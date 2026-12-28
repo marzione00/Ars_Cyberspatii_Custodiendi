@@ -68,6 +68,24 @@ I programmi riducono TLS 1.3 ai termini che contano per la ricerca: un solo nume
 
 Sono scritti per la lezione l’argomento sulle due liste in termini di insiemi, il programma del descrittore con le sue tre proprietà, l’esercizio, il problema con i suoi numeri e la lettura della domanda alla luce dei principi. `tests/unit/principles.test.mjs` controlla che la lezione usi il linguaggio dei permessi, le varianti del programma citate nel testo, il conto delle parole d’ordine e, su mille valori casuali, la formula del problema contata caso per caso e il segno di $f(x) - x$.
 
+## Fonti della lezione sul rischio
+
+| Affermazione | Fonte |
+|---|---|
+| Le decisioni di priorità; la perdita annua attesa adottata dal NIST per gli acquisti dell’amministrazione statunitense; le righe dell’analisi di una banca; le frequenze degli eventi rari come congettura e il prezzo di un’assicurazione come controllo; il metodo del consiglio dell’università di Anderson, con l’esempio da 20 a 16; i consulenti e il bilancio politicamente possibile; gli assicuratori e i rischi correlati | Anderson, §27.2 |
+| NotPetya: la data, il servizio di aggiornamento del software di contabilità, le imprese straniere, i danni di Maersk, FedEx e Mondelez, il rifiuto degli assicuratori di Mondelez | Anderson, §2.2.3 |
+| Chi custodisce un sistema e chi ne sopporta il danno | Anderson, §8.6 |
+| Anello più debole, somma degli sforzi, sforzo migliore; i frutti più bassi e le password deboli | Anderson, §8.6.3, con H. R. Varian, *Economics of Information Security*, Kluwer, 2004, pp. 1–15, e R. Böhme, T. Moore, WEIS 2009, secondo Anderson |
+| La causa Judd contro Citibank, la Regulation E, le banche britanniche, olandesi e norvegesi | Anderson, §12.4.3 |
+| Il rischio come prodotto di probabilità e costo, le scale qualitative, la tabella dei livelli, le minacce intenzionali | Stallings e Brown, §14.3 |
+| Gli alberi di attacco, i nodi AND e OR, i costi sui rami | Stallings e Brown, §1.5; B. Schneier, *Dr. Dobb’s Journal*, dicembre 1999 |
+| I tre difetti delle tabelle del rischio | L. A. Cox, *Risk Analysis* 28 (2), 2008, pp. 497–512, dal [sommario](https://econpapers.repec.org/RePEc:wly:riskan:v:28:y:2008:i:2:p:497-512) e da chi lo riassume |
+| Il modello, le due famiglie, il limite di $1/e$ | L. A. Gordon, M. P. Loeb, *ACM Transactions on Information and System Security* 5 (4), 2002, pp. 438–457, dal sommario e dalle esposizioni successive |
+| L’estensione alle funzioni con logaritmo convesso | Y. Baryshnikov, WEIS 2012, e M. Lelarge, secondo l’esposizione in [arXiv:2207.09497](https://arxiv.org/pdf/2207.09497), §2.3 |
+| L’esempio che si avvicina alla metà della perdita attesa | J. Willemson, [WEIS 2006](https://www.econinfosec.org/archive/weis2006/docs/12.pdf) |
+
+Sono scritti per la lezione l’esempio delle due classi che invertono l’ordine, la dimostrazione del limite in quattro passi, l’esempio dell’albero di attacco, il calcolo sulle perdite correlate, la domanda e il problema con i suoi numeri. `tests/unit/risk.test.mjs` controlla la tabella della banca, le classi dell’esempio, il limite di Gordon e Loeb su 800 funzioni casuali delle due famiglie, i numeri del problema, lo scarto delle perdite correlate anche con una simulazione, e i minimi dell’albero.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -182,7 +200,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§9.1–9.3, 12.2 e 22.4.1.3; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -193,7 +211,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | Crittografia, Protocolli |
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | Accessi |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
-| 8 (pp. 275–312) | economia della sicurezza | Fondamenti, Conflitto |
+| 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |
 | 9 (pp. 315–340) | rapporto Anderson, Bell e LaPadula, Biba, canali nascosti | **Modelli 2**, Origini |
 | 10 (pp. 341–374) | compartimenti, reticoli, muraglia cinese, cartelle cliniche | Modelli |
 | 11 (pp. 375–404) | controllo dell’inferenza, riservatezza differenziale | Web |
@@ -208,7 +226,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 23 (pp. 777–814) | guerra elettronica e dell’informazione | Conflitto |
 | 25 (pp. 865–908) | apprendimento automatico, elezioni | Rilevamento, Conflitto |
 | 26 (pp. 909–964) | sorveglianza, protezione dei dati | Web, Conflitto |
-| 27, 28 (pp. 965–1058) | rischio, sviluppo, valutazione, sostenibilità | Fondamenti, Conflitto |
+| 27, 28 (pp. 965–1058) | rischio, sviluppo, valutazione, sostenibilità | **Fondamenti 3** (§27.2), Conflitto |
 
 **Passi da precisare.** I valori numerici ripresi nelle lezioni sono stati ricalcolati.
 
@@ -218,6 +236,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 124 | sei codici ben scelti bastano a violare la serratura | ne bastano quattro (0, 1, 32768, 32769), e tre sono insufficienti: è il problema della lezione Protocolli 2, controllato da una prova automatica |
 | 130 | il racconto dell’identificazione aggirata in volo | Anderson stesso riferisce che è contestato; le lezioni non lo riprendono |
 | 139 | la debolezza del protocollo a chiave segreta del 1978 è illustrata con la perdita della chiave di Alice | la formulazione classica riguarda una vecchia chiave di sessione: D. Denning, G. M. Sacco, 1981, ed è quella seguita dalla lezione Protocolli 3 |
+| 968 | nella figura 27.1 la frode maggiore agli sportelli automatici, 250 000 dollari con 0,2 casi all’anno, ha una perdita attesa di 100 000 dollari | il prodotto è 50 000 dollari; la lezione Fondamenti 3 riporta il valore corretto, e `tests/unit/risk.test.mjs` lo controlla |
 | 321 | nel sistema Z un utente chiederebbe all’amministratore di declassificare per un certo tempo un documento | nell’articolo di McLean del 1987 (§4) non vi è amministratore: ogni richiesta di accesso porta tutti i soggetti e tutti gli oggetti al livello più basso |
 
 ## Bishop, *Computer Security: Art and Science*
@@ -266,11 +285,11 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 
 ## Stallings e Brown, *Computer Security: Principles and Practice*
 
-W. Stallings, L. Brown, 5ª ed., Pearson, 2024. È un panorama aggiornato e descrittivo, utile per norme, sistemi reali e terminologia; la parte formale si riduce al modello di Bell e LaPadula. La copia consultata è un’edizione elettronica senza le pagine della stampa, e i rinvii sono quindi ai paragrafi. Sono stati letti i §§1.4, 4.1–4.3 e 4.5, parte del 2.1, il paragrafo sulla frequenza di base nel §8.2 e il §23.1 fino ai domini; degli altri è stato consultato l’indice.
+W. Stallings, L. Brown, 5ª ed., Pearson, 2024. È un panorama aggiornato e descrittivo, utile per norme, sistemi reali e terminologia; la parte formale si riduce al modello di Bell e LaPadula. La copia consultata è un’edizione elettronica senza le pagine della stampa, e i rinvii sono quindi ai paragrafi. Sono stati letti i §§1.4, 1.5, 4.1–4.3, 4.5 e 14.3, parte del 2.1, il paragrafo sulla frequenza di base nel §8.2 e il §23.1 fino ai domini; degli altri è stato consultato l’indice.
 
 | Paragrafi | Argomento | Dove serve |
 |---|---|---|
-| 1.4–1.6 | principi di progetto, superfici e alberi di attacco | **Fondamenti 2** (§1.4), Fondamenti |
+| 1.4–1.6 | principi di progetto, superfici e alberi di attacco | **Fondamenti 2** (§1.4), **Fondamenti 3** (§1.5) |
 | 2, 20, 21 | cifrari, impronte, chiavi pubbliche | Crittografia |
 | 3 | autenticazione delle persone, biometria | Accessi |
 | 4 | DAC, MAC, ruoli, attributi, identità federate | **Modelli 1**, Accessi |
@@ -281,7 +300,7 @@ W. Stallings, L. Brown, 5ª ed., Pearson, 2024. È un panorama aggiornato e desc
 | 9 | filtri, prevenzione | Reti |
 | 10, 11 | memoria, programmazione sicura | rinvio ad Ars Programmandi e SistemiLab |
 | 12, 13 | sistemi operativi, macchine virtuali, nuvola, dispositivi connessi | Accessi |
-| 14–19 | gestione del rischio, controlli, personale, registri, diritto ed etica | Fondamenti, Conflitto |
+| 14–19 | gestione del rischio, controlli, personale, registri, diritto ed etica | **Fondamenti 3** (§14.3), Conflitto |
 | 22–24 | TLS, IPsec, Kerberos, X.509, reti senza fili | Reti, Protocolli |
 
 **Da usare.** L’esercizio 3.2 ricorda un generatore di password di otto caratteri con soli $2^{15}$ valori iniziali: a una velocità che richiede 112 anni per tutte le $36^8$ combinazioni, i casi effettivi si provano in 41 secondi. Il calcolo è stato rifatto e serve alla lezione sulle password.

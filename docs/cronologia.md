@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.14.0
+
+Terza lezione dei Fondamenti, «Il rischio e i suoi limiti»: la perdita annua attesa, con la tabella di una banca e la correzione di una riga di Anderson; le scale qualitative e un esempio in cui il loro prodotto inverte l’ordine delle perdite attese; il modello di Gordon e Loeb, con la dimostrazione del limite di $1/e$ per le funzioni con logaritmo convesso e il controesempio di Willemson; gli alberi di attacco; ciò che il calcolo trascura: le perdite correlate e NotPetya, l’avversario che sceglie, chi paga il danno. Una domanda e un problema, senza programmi.
+
 ## 0.13.0
 
 Seconda lezione dei Fondamenti, «I principi di Saltzer e Schroeder»: gli otto principi del 1975 e i due che gli autori ritenevano applicabili soltanto in parte, l’argomento di Glaser per le impostazioni predefinite sicure, la mediazione completa e il descrittore che sopravvive alla revoca, il privilegio minimo e la separazione dei privilegi, sendmail e il meccanismo comune minimo, il progetto aperto e il fattore di lavoro, i conflitti fra i principi e la loro diversa fortuna. Un programma, un esercizio, una domanda, un problema.

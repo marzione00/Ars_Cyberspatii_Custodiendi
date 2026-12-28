@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '0.13.0';
+const VERSION = '0.14.0';
 const PREFIX = `cyberspatii-custodiendi ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -171,7 +171,8 @@ const SUMS = {
   'content/en/guida.md': 'dE73WcmHKSvBHtnm420i63IyiA/4qYkiYRlY/Th0JrQ=',
   'content/en/lessons/0/01-che-cosa-significa-sicuro.md': '4GZcL/xhDnZMOILVTNySLiLfwFexkCKGTZMvp8BVLN8=',
   'content/en/lessons/0/02-saltzer-e-schroeder.md': 'ehYJeYESMIFRR1IkPsazL/S01pY2G2Nzt7aZ5Fbg2wQ=',
-  'content/en/lessons/0/indice.json': '8L+l01JZbevcuX4UMA/6R4XsS0QLZkPY0Plh5ojou5Y=',
+  'content/en/lessons/0/03-il-rischio.md': 'wTmyPCHxDjXtXe0reo63q9qIi7YbEKEwfxkMrdr7nMw=',
+  'content/en/lessons/0/indice.json': 'FXEMe+u8pwtp7W5eG30brLzDAOpvlJQD/iCoNZrjYV8=',
   'content/en/lessons/1/01-needham-schroeder.md': 'pKLmHELPPK4JSp3hXOkIPh1VTyDMqz+XkSxT/Ktpdzk=',
   'content/en/lessons/1/02-domanda-e-risposta.md': '3YDhcGxLPVa71UO8/3F7OLfd1sY4zsfaA+DXskW08Z4=',
   'content/en/lessons/1/03-server-fidati.md': 'jqJG4gys2QyvZO6aL54XD99XTOLjR5TTVa4dnNKZupY=',
@@ -191,7 +192,8 @@ const SUMS = {
   'content/it/guida.md': 'N4VR5pp88IIbIwxerA9aGuf/TQcfuexrKX72T1tLnqs=',
   'content/it/lessons/0/01-che-cosa-significa-sicuro.md': 'Z4K9aranDFPyUqcC59EzYBfZNj72jhSKUsHnOJspFsw=',
   'content/it/lessons/0/02-saltzer-e-schroeder.md': 'v0oytCw5biuhw1QC94VRZCMRW1kvzodYXhpmdZFVAVU=',
-  'content/it/lessons/0/indice.json': 'Qrjq2FCxM8lcqnH/9p7xAn+udvuCh/qyJazK0Zyvs/4=',
+  'content/it/lessons/0/03-il-rischio.md': 'jyawwrVIsPHCD6JkCKOPGQkGALpJbE39/R2vd3cxZE8=',
+  'content/it/lessons/0/indice.json': '8Ht9/Wj6VdhXtJBcY+lIP18F6lAzXW4bz97xGX0/PTQ=',
   'content/it/lessons/1/01-needham-schroeder.md': 'AaN4DLVwVeUkLlu9ba8CASUDElFvNNU1iRjSIrvM3fs=',
   'content/it/lessons/1/02-domanda-e-risposta.md': 'q0/P888IrR5G6Qw3x3lGaCfut7flDbuVL4Qk2mdV5DY=',
   'content/it/lessons/1/03-server-fidati.md': '2oBkezT/XYXFvmCpdrrRJ5UZl7dan2amLmT1fOTI9IQ=',
@@ -206,12 +208,12 @@ const SUMS = {
   'content/it/lessons/modelli/05-non-interferenza.md': 'Uw1DTHutSR+F1OstG4Kb4t+zuR/DWtvN4riUOubWNBU=',
   'content/it/lessons/modelli/06-flusso-nei-programmi.md': 'EjJ/DgqaxsAx3RAGORTB2TRktxQ0w7IsHxGvNjvTEp4=',
   'content/it/lessons/modelli/indice.json': 'mftki9HjtlxTimeOa8/ylTqfS5MOmRHa/On9u7ShheA=',
-  'crediti.html': 'T1pEhqj277qn4ZBDDe7/OoaWSRf6axexSgoR5cw6bao=',
-  'en/credits.html': 'jBZfY2k8r0ucUCOsqBfVeA8wHTdwrGItIOQ0kfwD/VM=',
-  'en/index.html': 'ekCekNxYfBj8oPlLYejz3JMSVdfq7EWmBp/dlCQ0ZPs=',
+  'crediti.html': 'XyBcWiMq16lS+pBQbNWy6aesghhVasgRO6O5GgSiGBw=',
+  'en/credits.html': 'sLmGaIEgvYns5PbCArLHO4D5hc57xJY8pc/XMzmYv5M=',
+  'en/index.html': '6pkWN8Hqiy9AIbYkt+huh3y1oEgvxZ4JpJiBMUrffEw=',
   'en/lab.html': 'XkDzfAFOeMiWv8Do/8aq+1n4viG3UzDl0mZON5CqtE0=',
   'en/manifest.webmanifest': 'dsnS3bmjOietCg7Rvk7WeLaZap832kxXmIVkMeViU9Q=',
-  'index.html': 'ht5GQpXW5FQD1r1xvmYMjnlR57GoqOOrU2c6c5EC0dI=',
+  'index.html': 'v3MfX/aizKCrrAmabfQXn9R9/JDgcPUYOkVlAolSoEQ=',
   'lab.html': 'sEuivHUVpnXHfl2squBfNI7eBxcOZus0919dI0UXYV8=',
   'manifest.webmanifest': 'Evr2Kpz+jRoBqT+PYTgdabuMwlwUiQbhgWJq9PQTo78=',
 };

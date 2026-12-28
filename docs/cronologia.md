@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.8.0
+
+Quinta lezione dei Modelli, «La non interferenza»: la riservatezza definita attraverso ciò che un osservatore può notare, il teorema di svolgimento e il suo inverso, un controllo che per i sistemi finiti dà sempre risposta, la prova che nessuna condizione sulle singole esecuzioni equivale alla definizione. Un programma con due copie dello stesso documento riporta la domanda a quelle che il laboratorio sa trattare; un esercizio, una domanda, un problema. La figura `confronto` mostra la stessa successione di comandi in due esecuzioni, con i momenti calcolati dal nuovo `models/interference.mjs`; un simbolo nuovo, `confronto`.
+
+Nel disegno un comando che non nomina soggetti è attribuito a chi per primo ne vede cambiare i propri diritti, e prima era sempre attribuito al primo soggetto del programma. Le parole di un programma citate nel testo non vengono più spezzate a fine riga.
+
+Fra le fonti, due passi del capitolo 8 di Bishop da correggere.
+
 ## 0.7.0
 
 Il laboratorio impara un secondo linguaggio, quello dei **permessi**: soggetti, oggetti, diritti, comandi con condizioni sulla presenza e sull’assenza di un diritto, proprietà `never` e `possible`. La ricerca visita tutti gli stati raggiungibili, e una violazione si segue un comando alla volta. Due viste nuove: la matrice, con ciò che è appena cambiato, e l’elenco dei comandi possibili, fra i quali si può scegliere. La parte Modelli apre questo linguaggio, con la propria guida; le altre conservano quello dei protocolli.

@@ -128,6 +128,20 @@ def livelli():
     return s
 
 
+def confronto():
+    s = Scene(centre=(32, 38))
+    # The same thing twice, on two tracks; one of the two has something that the other lacks.
+    for y in (-18, 4):
+        s.box(-22, y, -4, 44, 14, 4, top=LOW)
+    s.box(-18, -15, 0, 8, 8, 8, top=HIGH)
+    s.box(-4, -15, 0, 8, 8, 14, top=ICE)
+    s.box(10, -15, 0, 8, 8, 8, top=HIGH)
+    s.box(-18, 7, 0, 8, 8, 8, top=HIGH)
+    s.line((-4, 7, 0), (4, 7, 0), (4, 15, 0), (-4, 15, 0), (-4, 7, 0), stroke_dasharray='2 2.4')
+    s.box(10, 7, 0, 8, 8, 8, top=HIGH)
+    return s
+
+
 def scambio():
     s = Scene(centre=(32, 38))
     # Two participants, and a closed message on the way.
@@ -216,6 +230,7 @@ NAMES = [
     'lucchetto',
     'tabella',
     'livelli',
+    'confronto',
     'scambio',
     'varco',
     'emissione',

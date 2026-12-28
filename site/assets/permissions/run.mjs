@@ -5,7 +5,8 @@
 //
 //   kind      script, attack (it ends where a «never» is false), reached (where a «possible» is true)
 //   lanes     the subjects, in the order of the drawing
-//   steps     { command, names, line, granted, missing, given, taken }: granted, whether its conditions held; missing, those
+//   steps     { command, names, by, line, granted, missing, given, taken }: by, the subject who runs it; granted, whether
+//             its conditions held; missing, those
 //             that did not; given and taken, the facts that it has changed
 //   moments   the states, before any command and after each of them
 import { it } from '../common/i18n.mjs';
@@ -45,7 +46,9 @@ function missing({ commands, facts }, state, command, names) {
     );
 }
 function step(program, state, { command, names }) {
-  const { line } = program.commands[command];
+  const { line, effects } = program.commands[command];
+  // Whoever is named first; a command that names no subject belongs to the one whose rights it changes first.
+  const by = names.find(name => program.subjects.includes(name)) ?? effects[0].left;
   const one = program.cases.find(
     other => other.command === command && other.names.every((name, i) => name === names[i]),
   );
@@ -56,6 +59,7 @@ function step(program, state, { command, names }) {
     done: {
       command,
       names,
+      by,
       line,
       granted,
       missing: granted ? [] : missing(program, state, command, names),

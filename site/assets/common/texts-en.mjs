@@ -90,6 +90,28 @@ export default {
     'On the blank symbol the machine writes 1, goes back and stops in the state f.',
   'Il diritto f è entrato in una casella che non lo conteneva. Sapere in anticipo se ciò accadrà equivale a sapere se la macchina si ferma.':
     'The right f has entered a cell that did not hold it. To know in advance whether this will happen is to know whether the machine stops.',
+  // figures/models/twins.mjs
+  'Un documento letto da Anna e scritto da Bruno, in due esecuzioni affiancate: una intera, l’altra senza i comandi di Anna':
+    'A document read by Anna and written by Bruno, in two runs side by side: one in full, the other without the commands of Anna',
+  documento: 'document',
+  'La stessa successione di comandi, a sinistra per intero e a destra senza quelli di Anna. Il documento riservato è libero in entrambe.':
+    'The same succession of commands, on the left in full and on the right without those of Anna. The confidential document is free in both.',
+  'Anna apre il documento per leggerlo, e il sistema lo blocca. A destra il comando è stato tolto, e nulla cambia.':
+    'Anna opens the document to read it, and the system locks it. On the right the command has been removed, and nothing changes.',
+  'Bruno chiede di scrivere. A sinistra la risposta è «occupato», a destra «fatto»: Bruno apprende che Anna sta leggendo.':
+    'Bruno asks to write. On the left the answer is “busy”, on the right “done”: Bruno learns that Anna is reading.',
+  'Anna chiude il documento, che torna libero. Le due esecuzioni sono ora nello stesso stato.':
+    'Anna closes the document, which is free again. The two runs are now in the same state.',
+  'Bruno chiede ancora di scrivere, e le due risposte coincidono. Decidendo se aprire il documento, Anna trasmette una cifra a ogni tentativo.':
+    'Bruno asks to write again, and the two answers coincide. By deciding whether to open the document, Anna transmits one digit at every attempt.',
+  'In un altro sistema il lettore cede il passo. Anna apre di nuovo il documento.':
+    'In another system the reader gives way. Anna opens the document again.',
+  'Bruno chiede di scrivere. La lettura di Anna viene interrotta, e la risposta è «fatto» in entrambe le esecuzioni.':
+    'Bruno asks to write. Anna’s reading is interrupted, and the answer is “done” in both runs.',
+  occupato: 'busy',
+  fatto: 'done',
+  chiudere: 'close',
+  leggere: 'read',
   // figures/protocols/middle.mjs
   'L’attacco di Lowe: l’avversario E fra i due partecipanti A e B':
     'Lowe’s attack: the adversary E between the two participants A and B',

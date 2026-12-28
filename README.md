@@ -1,4 +1,4 @@
-# Ars Cyberspatii Custodiendi 0.7.0
+# Ars Cyberspatii Custodiendi 0.8.0
 
 *Quis custodiet ipsos custodes?*
 
@@ -8,7 +8,7 @@ Libro online sulla sicurezza informatica, con un laboratorio nel browser. Chi lo
 
 *Ars Cyberspatii Custodiendi is an online book on computer security, with a laboratory in the browser: one writes a protocol, follows it one message at a time and looks for an attack against it. The site is available in Italian and in English. The documents of the project are in Italian.*
 
-**Stato.** Impianto completo e prime otto lezioni. Lezioni pubblicate: 8. Esercizi: 5. Il percorso previsto è nel [piano](docs/piano.md).
+**Stato.** Impianto completo e prime nove lezioni. Lezioni pubblicate: 9. Esercizi: 6. Il percorso previsto è nel [piano](docs/piano.md).
 
 | Sezione | Parti |
 |---|---|

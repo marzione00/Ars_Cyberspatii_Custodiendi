@@ -49,6 +49,23 @@ Le proposizioni 1, 2 e 3 e il problema dell’azienda sono controllati da `tests
 
 Gli autori osservano che la regola E1 si potrebbe ricavare dalla E2, e la conservano (p. A-1-13); la lezione la mantiene come loro. La Proposizione 1 rende esplicito l’argomento dell’articolo. Le Proposizioni 2, 3 e 4 e il problema delle persone sufficienti sono dimostrati nella lezione e non provengono dalle fonti elencate, salvo il teorema di Hall. La Proposizione 2 è l’osservazione, nota per le relazioni a tre termini nella teoria delle basi di dati, che le proiezioni a coppie non bastano sempre a ricostruirle.
 
+## Fonti della lezione sulla non interferenza
+
+| Affermazione | Fonte |
+|---|---|
+| La definizione per mezzo delle risposte e della successione ridotta | J. A. Goguen, J. Meseguer, *IEEE Symposium on Security and Privacy*, 1982, pp. 11–20, definizioni 3 e 4, nella [copia in rete](https://www.cs.purdue.edu/homes/ninghui/readings/AccessControl/goguen_meseguer_82.pdf) |
+| Il teorema di svolgimento | J. A. Goguen, J. Meseguer, *IEEE Symposium on Security and Privacy*, 1984, secondo Rushby; nella forma di J. Rushby, [CSL-92-02](https://www.csl.sri.com/~rushby/papers/csl-92-2-long.pdf), SRI International, 1992, teorema 1, p. 10 |
+| Una relazione adatta esiste sempre | Rushby, teorema 6, pp. 22–23 |
+| Le condizioni sotto le quali le regole di Bell e LaPadula sono sufficienti | Rushby, teorema 2 e corollario 1, pp. 12–15 e 19–20 |
+| Le politiche con un intermediario | Rushby, pp. 1–4 e capitolo 4 |
+| Il tempo polinomiale per i sistemi finiti | S. Eggert, R. van der Meyden, H. Schnoor, T. Wilke, *IEEE Symposium on Security and Privacy*, 2011, pp. 196–211 |
+| I blocchi che non ritardano chi scrive dal basso, e l’attesa senza limite di chi legge dall’alto | J. McDermott, S. Jajodia, [*Orange Locking*](https://apps.dtic.mil/sti/pdfs/ADA465539.pdf), Naval Research Laboratory, 1992, §§3–6 |
+| Le proprietà di insiemi di esecuzioni | M. R. Clarkson, F. B. Schneider, *Journal of Computer Security* 18 (6), 2010, pp. 1157–1210, letto nella versione del 2009 |
+| Due copie affiancate | G. Barthe, P. R. D’Argenio, T. Rezk, *Mathematical Structures in Computer Science* 21 (6), 2011, dal sommario |
+| La composizione con spazi limitati | D. McCullough, *IEEE Symposium on Security and Privacy*, 1988, pp. 177–186, secondo Bishop, §8.2.4 |
+
+Il documento conteso è un caso particolare del problema dei lettori e degli scrittori trattato da McDermott e Jajodia. La Proposizione 2 riunisce il teorema 6 di Rushby e un procedimento elementare; la dimostrazione della Proposizione 3 è scritta per la lezione, mentre l’enunciato è noto. `tests/unit/interference.test.mjs` confronta l’esame delle coppie con la definizione, provata su tutte le successioni abbastanza lunghe da distinguere due stati, in 400 macchine casuali; costruisce il secondo sistema della Proposizione 3 per 300 esecuzioni casuali; controlla il problema del contatore per ogni $N$ fino a 12.
+
 ## Santos, *Cybersecurity: A Practical Engineering Approach*
 
 H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con esercizi di laboratorio. Serve per il versante pratico e normativo; la parte formale sui protocolli e la storia vi sono assenti.
@@ -122,7 +139,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 
 ## Bishop, *Computer Security: Art and Science*
 
-M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, i capitoli 5 e 6, i §§8.1–8.2, i §§10.1–10.2 e il capitolo 13; degli altri è stato consultato l’indice.
+M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, i capitoli 5 e 6, i §§8.1–8.3, i §§10.1–10.2 e il capitolo 13; degli altri è stato consultato l’indice.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -132,7 +149,7 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 5 (pp. 123–150) | Bell e LaPadula, il teorema fondamentale e la critica di McLean con il sistema Z | **Modelli 2** |
 | 6 (pp. 151–168) | Biba, Lipner, Clark e Wilson | **Modelli 3 e 4** |
 | 7 (pp. 169–186) | muraglia cinese, cartelle cliniche, ruoli | Modelli |
-| 8 (pp. 187–214) | non interferenza, teorema di svolgimento, composizione di politiche | Modelli; Fondamenti 1 |
+| 8 (pp. 187–214) | non interferenza, teorema di svolgimento, composizione di politiche | **Modelli 5**; Fondamenti 1 |
 | 9–11 (pp. 217–308) | cifrari, scambio di chiavi, certificati | Crittografia, **Protocolli 3** |
 | 12 (pp. 309–338) | password, domanda e risposta, biometria | Accessi |
 | 13 (pp. 341–352) | gli otto principi di Saltzer e Schroeder, con esempi | Fondamenti 2 |
@@ -159,6 +176,8 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 159, tabella degli utenti | integrità dei «System controllers» (SP, …) | (ISP, …): SP è una categoria di riservatezza |
 | 159–160 | il modello completo soddisferebbe tutti i requisiti di Lipner | con le regole strette i revisori, (ISL, { IP, ID }), non possono leggere i registri, (ISL, ∅), come chiede invece il quinto requisito; calcolato sulle due tabelle |
 | 190 | la chiusura transitiva dell’esempio di Gong e Qian ha sei coppie | ne ha sette: manca (Lilith, Alice), che appartiene all’insieme di partenza; la conclusione dell’esempio non cambia |
+| 193, secondo esempio | senza i comandi di Holly, Lucy vedrebbe 1 | con lo stato iniziale (0, 1) dell’esempio precedente xor1 porta il bit basso da 1 a 0, e Lucy vede 0; la conclusione non cambia |
+| 196, lemma 8-2 | due comandi di domini che possono interferire con d si potrebbero scambiare | è falso: due comandi che scrivono 0 e 1 nella stessa cella danno stati diversi secondo l’ordine. La dimostrazione del teorema 8-1 non ne fa uso |
 
 ## Stallings e Brown, *Computer Security: Principles and Practice*
 

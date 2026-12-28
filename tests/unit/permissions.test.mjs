@@ -94,6 +94,13 @@ test('un’esecuzione: comandi accolti e respinti, scelti dal lettore, ragioni d
     'carla reads report',
   ]);
   assert.deepEqual([many(1), many(2)], ['un comando', '2 comandi']);
+  assert.deepEqual(
+    first.steps.map(({ by }) => by),
+    ['bruno', 'anna'],
+  );
+  const silent = compile(`subject anna, bruno; object report; right wrote;
+    command write(f) then bruno wrote f; run write(report);`);
+  assert.equal(scripted(silent).steps[0].by, 'bruno');
   assert.equal(typeof drawRun, 'function');
 });
 test('la ricerca raggiunge gli stessi stati della matrice degli accessi scritta a parte', () => {

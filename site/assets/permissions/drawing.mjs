@@ -24,16 +24,15 @@ export function drawRun(run, { onpick = null } = {}) {
           ? [all[0], it`e altri ${all.length - 1} cambiamenti`]
           : all
         : [it`respinto`];
-      const actor = step.names.find(name => run.lanes.includes(name)) ?? run.lanes[0];
       const reached =
-        [...step.given, ...step.taken].find(({ subject }) => subject !== actor)?.subject ?? actor;
+        [...step.given, ...step.taken].find(({ subject }) => subject !== step.by)?.subject ?? step.by;
       const bad = run.kind === 'attack' && i === last;
       return {
         labels: [called(step), ...notes],
         name: ['message', bad && 'foe', !step.granted && 'refused'].filter(Boolean).join(' '),
         title: describe(step),
         draw(x, y) {
-          const [from, to] = [y(actor), y(reached)];
+          const [from, to] = [y(step.by), y(reached)];
           const top = to < from ? from - ROW + 20 : from + 20;
           return [
             shaft(x, from, to),

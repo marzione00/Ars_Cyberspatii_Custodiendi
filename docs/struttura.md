@@ -34,7 +34,7 @@ Il codice è diviso in sei parti. Ognuna conosce soltanto quelle elencate dopo d
 | `lab/` | il laboratorio | `protocol/`, `permissions/`, `figures/`, `common/` |
 | `home/` | pagina di ingresso, stile delle pagine di solo testo | `protocol/`, `permissions/`, `figures/`, `common/` |
 | `figures/` | le figure animate delle lezioni | `models/`, `common/` |
-| `models/` | la matrice degli accessi, la macchina di Turing che essa imita, i livelli di Bell e LaPadula, le politiche di Biba | `common/` |
+| `models/` | la matrice degli accessi, la macchina di Turing che essa imita, i livelli di Bell e LaPadula, le politiche di Biba, le macchine e la non interferenza | `common/` |
 | `protocol/` | il linguaggio dei protocolli: lettura, deduzioni, ricerca, esecuzione, disegno | `common/` |
 | `permissions/` | il linguaggio dei permessi: lettura, ricerca, esecuzione, disegno | `common/` |
 | `common/` | ciò che serve a tutte le pagine | nient’altro |
@@ -66,7 +66,7 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri (
 
 ### `models/`
 
-`access.mjs` esegue i comandi di Harrison, Ruzzo e Ullman su una matrice e dice quali diritti trapelano; `turing.mjs` traduce una macchina di Turing in comandi e la segue passo per passo. La figura `turing` mostra i momenti così calcolati, e `tests/unit/models.test.mjs` confronta matrice e macchina su trecento macchine casuali. `levels.mjs` contiene i livelli, le tre proprietà di Bell e LaPadula, il sistema Z, e calcola dove può essere arrivata un’informazione al termine di un’esecuzione. `integrity.mjs` contiene le tre politiche di Biba. Le figure usano questi modelli; il linguaggio dei permessi è scritto a parte, e una prova confronta la sua ricerca con `access.mjs`.
+`access.mjs` esegue i comandi di Harrison, Ruzzo e Ullman su una matrice e dice quali diritti trapelano; `turing.mjs` traduce una macchina di Turing in comandi e la segue passo per passo. La figura `turing` mostra i momenti così calcolati, e `tests/unit/models.test.mjs` confronta matrice e macchina su trecento macchine casuali. `levels.mjs` contiene i livelli, le tre proprietà di Bell e LaPadula, il sistema Z, e calcola dove può essere arrivata un’informazione al termine di un’esecuzione. `integrity.mjs` contiene le tre politiche di Biba. `interference.mjs` esegue macchine che rispondono a dei comandi, e dice se ciò che fa una persona può essere notato da un’altra, esaminando coppie di stati. Le figure usano questi modelli; il linguaggio dei permessi è scritto a parte, e una prova confronta la sua ricerca con `access.mjs`.
 
 ### `figures/`
 

@@ -29,6 +29,8 @@ Dopo `then`, `q reads f` inserisce il diritto e `not p owns f` lo toglie. Gli ef
 
 Una lettera minuscola è una variabile. In un comando le variabili sono quelle elencate fra parentesi; in una proprietà stanno per nomi qualsiasi, e la proprietà riguarda ogni scelta possibile. Una variabile alla sinistra di un diritto prende i nomi dei soggetti, altrimenti quelli di soggetti e oggetti. **Due variabili possono indicare lo stesso nome**, come nel modello di Harrison, Ruzzo e Ullman: è ciò che rende possibili alcune violazioni, e per escluderlo si scrive `p is not q`.
 
+Nel disegno un comando sta sulla linea del primo soggetto fra i nomi scelti. Se non ne contiene, sta su quella del soggetto che compare per primo dopo `then`.
+
 ## Rapporto con il modello di Harrison, Ruzzo e Ullman
 
 I comandi sono quelli del modello, con due differenze. Mancano le operazioni che creano e distruggono soggetti e oggetti: gli stati raggiungibili sono perciò in numero finito, e la domanda se un diritto possa trapelare ha sempre risposta. Vi sono in più le condizioni sull’assenza di un diritto, che il modello esclude e senza le quali la divisione dinamica dei compiti non si può esprimere, a meno di togliere diritti (lezione Modelli 4, Proposizione 3).

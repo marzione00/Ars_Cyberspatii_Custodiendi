@@ -214,7 +214,7 @@ La scheda Regole mostra quale assegnamento viene respinto. Riceve un valore segr
 Una variabile può comparire a destra e a sinistra dello stesso assegnamento: `salary` può ricevere direttamente la somma.
 ```
 
-## Esercizio: Quanto manca {#distanza}
+## Esercizio: La distanza dal codice {#distanza}
 
 Il programma misura di quanto il codice supera il tentativo, e lo scrive nella variabile segreta `gap`, che vale $0$ se non lo supera. Nel farlo cambia `guess`, che alla fine rivela il codice. Lo si riscriva in modo che `gap` riceva lo stesso valore e che `guess` conservi quello iniziale.
 

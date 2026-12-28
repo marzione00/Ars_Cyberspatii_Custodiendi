@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.17.0
+
+Seconda lezione delle Origini, «Shannon e il segreto»: il rapporto del 1945 e l’articolo del 1949, il modello con l’ipotesi di Kerckhoffs, una proposizione sul limite inferiore dell’equivocazione della chiave con la sua dimostrazione, la distanza di unicità, la sostituzione e i cifrari moderni, Vigenère e Kasiski, la caratteristica di lavoro, diffusione e confusione. Il cifrario perfetto resta esposto in Ars Computandi Quantica, al quale la lezione rinvia. Una domanda su CRIME e un problema sulla sostituzione.
+
+Fra le fonti, un errore dell’articolo di Shannon: $\log_{10} 26!$ vale circa 26,6 e non 20.
+
+Cinque titoli di tono colloquiale prendono una forma più sobria: «Il numero minimo di codici», «La distanza dal codice», «Il limite dell’investimento», «A chi spetta la perdita», «L’investimento ottimale».
+
 ## 0.16.0
 
 Si apre la parte **Origini**, con la lezione «Kerckhoffs e la separazione fra metodo e chiave»: il contesto dell’articolo del 1883, i precedenti di Wilkins e del trattato sulle serrature, i sei requisiti, una forma quantitativa dell’argomento, lo spazio delle chiavi come condizione necessaria e non sufficiente, Mifare Classic, le tabelle del DES e la gara per l’AES. Una domanda e un problema, senza programmi.

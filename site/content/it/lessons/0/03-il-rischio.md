@@ -35,7 +35,7 @@ Le classi sono però intervalli, e il loro prodotto non conserva l’ordine dell
 
 Louis Anthony Cox ha studiato nel 2008 queste tabelle in generale e ne ha mostrato tre difetti: distinguono correttamente soltanto una piccola parte delle coppie di rischi, possono assegnare il livello più alto al rischio minore, come nell’esempio, e quando probabilità e gravità variano in senso opposto possono fare peggio di una scelta a caso.
 
-## Quanto conviene spendere {#investimento}
+## Il limite dell’investimento {#investimento}
 
 Lawrence Gordon e Martin Loeb proposero nel 2002 un modello semplice. Un insieme di informazioni subisce una violazione con probabilità $v$, e la violazione costa $L$. Chi investe la somma $z$ porta la probabilità a $S(z)$, con $S(0) = v$ e $S$ decrescente e convessa, perché ogni euro in più rende meno del precedente. Il guadagno netto dell’investimento è
 
@@ -75,7 +75,7 @@ Si supponga che l’obiettivo sia leggere il conto di un cliente, e che vi si ar
 
 Il rischio completa la definizione della prima lezione. Questa stabilisce se un attacco esiste, mentre la perdita attesa indica quali attacchi affrontare per primi e quanto spendere. I suoi numeri sono però più affidabili dove contano meno, per le perdite piccole e frequenti, e meno affidabili dove contano di più, per quelle grandi e rare. Anderson descrive consulenti che elencano tutte le minacce immaginabili, attribuiscono loro probabilità nominali, trovano una perdita attesa superiore alle entrate della banca e la riducono fino alla cifra che giustifica il bilancio più alto che il responsabile della sicurezza ritiene politicamente possibile. Il suo consiglio è di distinguere, in ogni stima, la parte che viene dai dati, quella che viene dalle congetture e quella che viene dalla politica interna.
 
-## Domanda: Il rischio di chi {#chi}
+## Domanda: A chi spetta la perdita {#chi}
 
 Negli Stati Uniti, secondo Anderson, la Federal Reserve ha recepito nella Regulation E l’orientamento della causa di Dorothy Judd contro Citibank: le banche rimborsano i prelievi contestati, a meno che dimostrino la frode del cliente. In Gran Bretagna, nei Paesi Bassi e in Norvegia le banche sostennero per anni che i propri sportelli erano infallibili, e che un cliente che denunciava un prelievo mai fatto sbagliava o mentiva. Si dica come cambia, fra i due regimi, la perdita attesa che una banca calcola per le frodi agli sportelli, che cosa ne segue per l’investimento in sicurezza secondo il modello di Gordon e Loeb, e che cosa accade alla perdita dei clienti.
 
@@ -85,7 +85,7 @@ Gli sportelli e gli attacchi possono essere gli stessi, mentre la perdita che en
 Il limite della proposizione, $vL/e$, si riduce in proporzione, e con esso la somma che la banca ha ragione di investire: un investimento che conveniva quando la perdita era sua può non convenire più. La perdita complessiva non diminuisce, si trasferisce a chi non ha alcun modo di ridurla, perché il cliente non controlla gli sportelli né le procedure della banca. È il caso, descritto da Anderson, in cui chi custodisce un sistema non è chi ne sopporta il danno. La regola sull’onere della prova riporta la perdita su chi può prevenirla, e con essa l’interesse a farlo.
 ```
 
-## Problema: Quanto investire {#investire}
+## Problema: L’investimento ottimale {#investire}
 
 Si supponga $S(z) = v^{\alpha z + 1}$, con $v = 0{,}5$, $L = 10^6$ euro e $\alpha = 10^{-5}$ per euro. Si verifichi che $\ln S$ è convessa, si calcolino la somma migliore $z^*$, la probabilità di violazione che ne risulta e il guadagno netto, e si confronti $z^*$ con il limite della proposizione. Si dica infine che cosa cambia con $\alpha = 10^{-6}$.
 

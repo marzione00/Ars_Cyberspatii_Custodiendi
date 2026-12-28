@@ -163,7 +163,7 @@ The customer enters the two codes in alternation, and each time the meter finds 
 Remembering all the codes received would solve the problem with a growing memory. If the supplier includes in every code a number that grows with each purchase, the meter can keep only the highest one received and reject those that do not exceed it; in exchange, whoever buys two codes must enter them in the right order. A challenge from the meter, as in (3), is not practicable, because the device does not communicate with the supplier.
 ```
 
-## Problem: How many codes are enough {#finestra}
+## Problem: The minimum number of codes {#finestra}
 
 A remote control transmits an encrypted 16-bit counter, which after 65535 starts again from 0. The lock remembers the last valid value $v$. If the value received exceeds $v$ by a number between 1 and 16 it opens at once; if it exceeds it by a number between 17 and 32767 it opens only when it receives, immediately afterwards, the next value as well. Anderson observes that a thief in possession of the codes for 0, 1, 20000, 20001, 40000 and 40001 can open the lock for ever. Verify the statement and determine the minimum number of codes that is enough.
 

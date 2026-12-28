@@ -120,6 +120,21 @@ Sono scritti per la lezione la proposizione sulla doppia compilazione nella form
 
 Sono scritti per la lezione la forma quantitativa dell’argomento, il conto in bit del segreto del metodo, la spiegazione dell’analisi delle frequenze, la domanda e il problema con i suoi numeri. Al-Kindi nel IX secolo è un dato comune alle storie della crittografia, non ricontrollato su una fonte primaria. `tests/unit/kerckhoffs.test.mjs` controlla $26!$ e i suoi bit, la ricerca del DES, i numeri del problema e, con una simulazione, la frazione degli anni senza catture.
 
+## Fonti della lezione su Shannon
+
+| Affermazione | Fonte |
+|---|---|
+| Il modello: le trasformazioni, le probabilità a priori, il nemico che conosce il sistema; l’equivocazione; la ridondanza; il cifrario casuale e la distanza di unicità; i sistemi ideali; $\log_{10} 26!$ «circa 20», $D$ circa $0{,}7$ cifre decimali e «circa 30 lettere»; l’esperimento fra 20 e 30 lettere, intorno a 27; Vigenère a circa $2d$; la caratteristica di lavoro; diffusione, confusione, prodotti di operazioni che non commutano; la compressione come unico modo di eliminare le statistiche; la nota che data il rapporto al 1946 | C. E. Shannon, *Bell System Technical Journal* 28 (4), 1949, pp. 656–715, nelle copie in rete della [York University](https://www.eecs.yorku.ca/~roumani/book/repo/files/Shannon1949.txt) e della [Carnegie Mellon University](https://www.andrew.cmu.edu//course/18-330/2025s/reading/shannon1949.pdf) |
+| Il rapporto del 1° settembre 1945 | C. E. Shannon, memorandum MM-45-110-92, nella [riproduzione in rete](https://evervault.com/papers/shannon.pdf) |
+| Il rapporto lungo il doppio, il contenuto degli articoli del 1948 e 1949, la nota sul memorandum futuro, l’ordine fra teoria dell’informazione e crittografia, l’errore su $\log_{10} 26!$ | W. Diffie, [prefazione](https://www.iacr.org/museum/shannon/wdiffie-preface.pdf) all’edizione dell’IACR, 2015, letta in sintesi |
+| L’entropia di circa 2,3 bit per lettera con legami entro otto lettere; circa un bit per lettera con legami fino a cento | C. E. Shannon, *Bell System Technical Journal* 30, 1951, pp. 50–64, dal [testo](https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf) |
+| Il metodo di Kasiski del 1863 | dato comune alle storie della crittografia, non ricontrollato su una fonte primaria |
+| CRIME: Rizzo e Duong, ekoparty 2012, la lunghezza delle richieste compresse e il cookie; Kelsey dieci anni prima; la compressione TLS disattivata; BREACH sulle risposte HTTP | Y. Gluck, N. Harris, A. Prado, [*BREACH*](https://css.csail.mit.edu/6.566/2018/readings/breach.pdf), 2013; [Computerworld](https://www.computerworld.com/article/1529279/crime-attack-abuses-ssl-tls-data-compression-feature-to-hijack-https-sessions.html), settembre 2012 |
+| TLS 1.3 senza compressione | E. Rescorla, RFC 8446, 2018, §4.1.2 |
+| Il cifrario perfetto e il teorema sulla lunghezza della chiave | Ars Computandi Quantica, modulo 0, lezione «Informazione e segretezza» |
+
+Sono scritti per la lezione la proposizione nella forma data e la sua dimostrazione, l’esempio di FKHHU nel cifrario di Cesare, la tabella dei cifrari moderni con l’ipotesi di un bit di informazione per carattere, la stima per Vigenère con legami lunghi, il conto sulle coppie note per un cifrario a blocchi casuale, la domanda e il problema. `tests/unit/shannon.test.mjs` verifica per enumerazione, su una sostituzione di tre simboli con sorgente non uniforme e messaggi fino a cinque simboli, l’identità della dimostrazione e il limite inferiore, e controlla tutti i numeri della lezione.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

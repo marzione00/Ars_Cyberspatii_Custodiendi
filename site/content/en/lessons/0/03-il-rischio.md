@@ -35,7 +35,7 @@ The classes, however, are intervals, and their product does not preserve the ord
 
 Louis Anthony Cox studied these tables in general in 2008 and showed three defects: they correctly distinguish only a small part of the pairs of risks, they can assign the higher level to the smaller risk, as in the example, and when probability and severity vary in opposite directions they can do worse than a random choice.
 
-## How much it pays to spend {#investimento}
+## The limit of investment {#investimento}
 
 Lawrence Gordon and Martin Loeb proposed a simple model in 2002. A set of information suffers a breach with probability $v$, and the breach costs $L$. Whoever invests the sum $z$ brings the probability down to $S(z)$, with $S(0) = v$ and $S$ decreasing and convex, because every additional euro yields less than the one before. The net benefit of the investment is
 
@@ -75,7 +75,7 @@ Suppose that the goal is to read the account of a customer, and that it can be r
 
 Risk completes the definition of the first lesson. That definition establishes whether an attack exists, while the expected loss indicates which attacks to address first and how much to spend. Its figures, however, are more reliable where they matter less, for small and frequent losses, and less reliable where they matter more, for large and rare ones. Anderson describes consultants who list every threat they can think of, attach notional probabilities to them, find an expected loss greater than the income of the bank and bring it down to the figure that justifies the largest budget the security officer considers politically possible. His advice is to distinguish, in every estimate, the part that comes from data, the part that comes from guesswork and the part that comes from office politics.
 
-## Question: Whose risk {#chi}
+## Question: On whom the loss falls {#chi}
 
 In the United States, according to Anderson, the Federal Reserve incorporated into Regulation E the view taken in the case of Dorothy Judd against Citibank: banks refund disputed withdrawals unless they prove fraud by the customer. In Britain, the Netherlands and Norway banks maintained for years that their cash machines were infallible, and that a customer who reported a withdrawal never made was mistaken or lying. Say how the expected loss that a bank computes for fraud at cash machines changes between the two regimes, what follows for investment in security according to the model of Gordon and Loeb, and what happens to the loss of the customers.
 
@@ -85,7 +85,7 @@ The cash machines and the attacks may be the same, while the loss that enters th
 The limit of the proposition, $vL/e$, shrinks in proportion, and with it the sum that the bank has reason to invest: an investment that paid when the loss was its own may no longer pay. The overall loss does not decrease; it moves to whoever has no way of reducing it, since the customer controls neither the machines nor the procedures of the bank. It is the case, described by Anderson, in which whoever guards a system is not whoever bears its damage. The rule on the burden of proof brings the loss back to whoever can prevent it, and with it the interest in doing so.
 ```
 
-## Problem: How much to invest {#investire}
+## Problem: The optimal investment {#investire}
 
 Suppose $S(z) = v^{\alpha z + 1}$, with $v = 0.5$, $L = 10^6$ euros and $\alpha = 10^{-5}$ per euro. Check that $\ln S$ is convex, compute the best sum $z^*$, the resulting probability of a breach and the net benefit, and compare $z^*$ with the limit of the proposition. Finally say what changes with $\alpha = 10^{-6}$.
 

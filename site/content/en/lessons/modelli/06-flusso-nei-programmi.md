@@ -214,7 +214,7 @@ The Rules tab shows which assignment is refused. It receives a secret value, and
 A variable can appear on the right and on the left of the same assignment: `salary` can receive the sum directly.
 ```
 
-## Exercise: How much is missing {#distanza}
+## Exercise: The distance from the code {#distanza}
 
 The program measures by how much the code exceeds the guess, and writes it in the secret variable `gap`, which is $0$ if the code does not exceed it. In doing so it changes `guess`, which at the end reveals the code. Rewrite it so that `gap` receives the same value and `guess` keeps the initial one.
 

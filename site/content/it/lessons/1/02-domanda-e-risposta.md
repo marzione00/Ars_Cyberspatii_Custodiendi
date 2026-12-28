@@ -163,7 +163,7 @@ Il cliente inserisce i due codici alternandoli, e ogni volta il contatore trova 
 Ricordare tutti i codici ricevuti risolverebbe il problema con una memoria crescente. Se il fornitore include in ogni codice un numero che cresce a ogni acquisto, il contatore può conservare soltanto il più alto ricevuto e respingere quelli che non lo superano; in cambio, chi acquista due codici deve inserirli nell’ordine giusto. Una domanda del contatore, come nella (3), non è praticabile, perché l’apparecchio non comunica con il fornitore.
 ```
 
-## Problema: Quanti codici bastano {#finestra}
+## Problema: Il numero minimo di codici {#finestra}
 
 Un telecomando trasmette un contatore di 16 bit cifrato, che dopo 65535 riprende da 0. La serratura ricorda l’ultimo valore valido $v$. Se il valore ricevuto supera $v$ di un numero compreso fra 1 e 16 si apre subito; se lo supera di un numero compreso fra 17 e 32767 si apre soltanto quando riceve, subito dopo, anche il valore successivo. Anderson osserva che un ladro in possesso dei codici per 0, 1, 20000, 20001, 40000 e 40001 può aprire la serratura per sempre. Si verifichi l’affermazione e si determini il numero minimo di codici sufficiente.
 

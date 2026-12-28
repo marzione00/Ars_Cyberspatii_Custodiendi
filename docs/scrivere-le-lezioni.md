@@ -33,8 +33,8 @@ I blocchi delimitati da tre accenti gravi hanno un nome che ne indica il ruolo:
 
 | Blocco | Effetto |
 |---|---|
-| `esempio` | programma completo, con il disegno dell’esecuzione prevista e i pulsanti che lo aprono nel laboratorio |
-| `esempio vista=nome` | al rallentatore si apre nella vista indicata: `knowledge`, `deduction`, `beliefs` |
+| `esempio` | programma completo, nel [linguaggio](struttura.md#lab) della parte, con il disegno dell’esecuzione e i pulsanti che lo aprono nel laboratorio |
+| `esempio vista=nome` | al rallentatore si apre nella vista indicata: `knowledge`, `deduction`, `beliefs` per un protocollo, `matrix`, `commands` per un sistema di permessi |
 | `uscita` | l’esito dell’esempio che precede, una riga per proprietà |
 | `figura nome=intermediario` | figura animata; il contenuto è la didascalia. I nomi sono in `site/assets/figures/index.mjs` |
 
@@ -46,6 +46,8 @@ secret Nb between A, B | attacco 5
 A authenticates B on Na | nessuno
 ```
 ````
+
+Per un sistema di permessi gli esiti sono `violazione N` e `nessuna` per una proprietà `never`, `possibile N` e `impossibile` per una proprietà `possible`, dove N è il numero dei comandi. Il disegno mostra i comandi richiesti con `run`; se il programma non ne ha, quelli trovati dalla ricerca per la prima proprietà che ne richiede.
 
 ## Commenti ai programmi
 
@@ -67,7 +69,7 @@ Un esercizio comincia con `## Esercizio: Titolo {#nome}`. Il nome contiene lette
 
 Il contenuto di un blocco `regola` è il messaggio mostrato quando il vincolo non è rispettato.
 
-La verifica accetta ogni protocollo che abbia gli stessi partecipanti della soluzione, almeno le stesse sessioni e le stesse proprietà, e contro il quale la ricerca non trovi attacchi.
+La verifica accetta ogni protocollo che abbia gli stessi partecipanti della soluzione, almeno le stesse sessioni e le stesse proprietà, e contro il quale la ricerca non trovi attacchi. Un sistema di permessi deve avere gli stessi soggetti, gli stessi oggetti e le stesse proprietà, lasciare intatti i diritti iniziali di cui le proprietà parlano, e rispettarle tutte.
 
 ## Domande ed esercizi teorici
 

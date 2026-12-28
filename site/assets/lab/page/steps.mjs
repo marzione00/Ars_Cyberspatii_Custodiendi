@@ -1,25 +1,19 @@
-// The slow motion: the commands, the message in progress and the view that shows it.
+// The slow motion: the commands, the step in progress and the view that shows it.
 import { $, still } from '../../common/dom.mjs';
 import { it } from '../../common/i18n.mjs';
-import { beliefs } from '../views/beliefs.mjs';
-import { deduction } from '../views/deduction.mjs';
-import { knowledge } from '../views/knowledge.mjs';
-import { propertyView } from '../views/properties.mjs';
 import { showView } from './layout.mjs';
-import { openAttack, readProgram, results } from './run.mjs';
-import { lab, say, state } from './state.mjs';
-import { story } from './story.mjs';
+import { choose, openFound, readProgram, results } from './run.mjs';
+import { lab, language, say, state } from './state.mjs';
 
-const VIEWS = { knowledge, deduction, beliefs };
-const REST = 2600; // milliseconds between two messages, to read the sentence
+const REST = 2600; // milliseconds between two steps, to read the sentence
 let timer = 0;
 
 const ready = () => Boolean(state.program) || readProgram();
-// The properties speak of the whole protocol: the messages are followed in another view.
+// The properties speak of the whole program: its steps are followed in another view.
 const leaveResults = () => {
-  if (state.view === 'results') showView('knowledge');
+  if (state.view === 'results') showView(language.views[0].id);
 };
-const last = () => state.run.arrows.length;
+const last = () => language.steps(state.run).length;
 
 export function showCommands() {
   const following = state.view !== 'results' && state.run;
@@ -47,7 +41,7 @@ function move(by) {
   leaveResults();
   showStep();
 }
-/** Goes to a message, as when it is pressed in the drawing. */
+/** Goes to a step, as when it is pressed in the drawing. */
 export function jump(index) {
   pause();
   state.at = index + 1;
@@ -86,15 +80,16 @@ export function showStep() {
   if (state.view === 'results') {
     state.drawing.mark(null);
     lab.editor.show(null);
-    panel.replaceChildren(propertyView(results(), openAttack));
+    panel.replaceChildren(language.properties(results(), openFound));
     return;
   }
   const { run, at, program } = state;
-  const arrow = at ? run.arrows[at - 1] : null;
+  const step = at ? language.steps(run)[at - 1] : null;
   scrollDrawing(state.drawing.mark(at - 1));
-  lab.editor.show(arrow ? arrow.line : null);
-  say(it`Messaggio ${at} di ${last()}. ` + story(run, at));
-  panel.replaceChildren(VIEWS[state.view](run, at, program));
+  lab.editor.show(step ? step.line : null);
+  say(language.story(run, at, program));
+  const { show } = language.views.find(({ id }) => id === state.view);
+  panel.replaceChildren(show(run, at, program, choose));
 }
 export function connect() {
   $('step').onclick = () => move(1);

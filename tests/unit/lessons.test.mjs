@@ -6,14 +6,11 @@ import { readdirSync } from 'node:fs';
 import { SITE, read } from '../support/files.mjs';
 import { mathMarkup } from '../../site/assets/common/math.mjs';
 import { NAMES } from '../../site/assets/figures/index.mjs';
-import { compile } from '../../site/assets/protocol/compile.mjs';
-import { attack } from '../../site/assets/protocol/run.mjs';
-import { search } from '../../site/assets/protocol/search.mjs';
+import { languageOf } from '../../site/assets/lab/languages/index.mjs';
 import { check } from '../../site/assets/lab/lessons/check.mjs';
 import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
 import { MODULES, READY, SECTIONS } from '../../site/assets/lab/modules.mjs';
 
-const VIEWS = new Set([null, 'results', 'knowledge', 'deduction', 'beliefs']);
 const files = folder =>
   readdirSync(new URL(folder, SITE), { recursive: true })
     .filter(name => name.endsWith('.md'))
@@ -23,23 +20,25 @@ const every = blocks => blocks.flatMap(block => [block, ...(block.blocks ?? [])]
 
 for (const language of ['it', 'en'])
   test(`${language}: programmi, esiti ed esercizi`, () => {
-    for (const file of files(`content/${language}/lessons/`))
+    for (const file of files(`content/${language}/lessons/`)) {
+      const tongue = languageOf({ id: file.split('/')[3] });
+      const views = [null, 'results', ...tongue.views.map(({ id }) => id)];
       for (const block of every(readLesson(read(file)).blocks)) {
         if (block.kind === 'figure')
           assert.ok(NAMES.includes(block.name) && block.text, `${file}: ${block.name}`);
         if (block.kind === 'question') assert.ok(block.answer.split(' ').length > 60, `${file}#${block.id}`);
         if (block.kind === 'example') {
           const where = `${file}: ${block.text.split('\n')[0]}`;
-          assert.ok(VIEWS.has(block.view), where);
-          const program = compile(block.text);
-          const { claims, complete } = search(program);
+          assert.ok(views.includes(block.view), where);
+          const program = tongue.compile(block.text);
+          const { claims, complete } = tongue.search(program);
           assert.ok(complete, where);
           assert.deepEqual(
             block.expected,
             claims.map(found => ({
               claim: found.claim.text,
               verdict: found.verdict,
-              length: found.events && attack(program, found).arrows.length,
+              length: found.events && tongue.steps(tongue.follow(program, found)).length,
             })),
             where,
           );
@@ -47,25 +46,26 @@ for (const language of ['it', 'en'])
         if (block.kind === 'exercise') {
           const where = `${file}#${block.id}`;
           assert.ok(block.hints.length && block.wrong.length, where);
-          assert.ok(check(block.solution, block).passed, where);
+          assert.ok(check(block.solution, block, tongue).passed, where);
           for (const wrong of [block.start, ...block.wrong])
-            assert.equal(check(wrong, block).passed, false, `${where}: risposta sbagliata accettata`);
+            assert.equal(check(wrong, block, tongue).passed, false, `${where}: risposta sbagliata accettata`);
         }
       }
+    }
   });
 test('un esercizio accetta le soluzioni equivalenti e difende i propri vincoli', () => {
   const exercise = readLesson(read('content/it/lessons/1/01-needham-schroeder.md')).blocks.find(
     ({ kind }) => kind === 'exercise',
   );
   const answer = (message, more = 'B authenticates A on Na;') =>
-    check(`agent A, B; nonce Na by A; A -> B : ${message}; ${more}`, exercise);
+    check(`agent A, B; nonce Na by A; A -> B : ${message}; ${more}`, exercise, languageOf({ id: '1' }));
   assert.ok(answer('{B, Na}sk(A)').passed);
   assert.ok(answer('{{A, B, Na}sk(A)}pk(B)').passed);
   assert.match(answer('{Na, B}sk(A)', '').message, /Manca la proprietà/);
   assert.match(answer('{Na, B}sk(A); B -> A : Na').message, /un solo messaggio/);
   assert.match(answer('{Na, B}sk(C)').message, /Riga 1/);
   assert.match(
-    check('agent A, B, C; nonce Na by A; A -> B : {Na, B}sk(A);', exercise).message,
+    check('agent A, B, C; nonce Na by A; A -> B : {Na, B}sk(A);', exercise, languageOf({ id: '1' })).message,
     /partecipanti/,
   );
 });
@@ -95,14 +95,18 @@ test('le parti annunciate non hanno lezioni, quelle pronte ne hanno', () => {
     for (const lesson of JSON.parse(read(`content/it/lessons/${id}/indice.json`)))
       assert.ok(symbols.has(lesson.simbolo), lesson.file);
 });
-test('il disegno della pagina di ingresso è un attacco', () => {
-  const programs = [...read('index.html').matchAll(/data-program="([^"]*)"/g)].map(([, text]) =>
-    text.replaceAll('&#10;', '\n').replaceAll('&gt;', '>'),
-  );
-  // A part whose lessons are only of theory has no protocol to draw.
+test('i disegni della pagina di ingresso sono ciò che la ricerca trova', () => {
+  const programs = [
+    ...read('index.html').matchAll(/<figure(?: data-language="(\w+)")? data-program="([^"]*)"/g),
+  ];
   const drawn = READY.filter(({ id }) =>
     files(`content/it/lessons/${id}/`).some(file => read(file).includes('```esempio')),
   );
   assert.equal(programs.length, drawn.length);
-  for (const text of programs) assert.equal(search(compile(text)).claims[0].verdict, 'attack');
+  programs.forEach(([, name, text], i) => {
+    const language = languageOf(drawn[i]);
+    assert.equal(name === 'permissions', language === languageOf({ id: 'modelli' }));
+    const program = language.compile(text.replaceAll('&#10;', '\n').replaceAll('&gt;', '>'));
+    assert.equal(language.search(program).claims[0].verdict, 'attack');
+  });
 });

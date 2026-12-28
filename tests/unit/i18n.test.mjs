@@ -59,7 +59,7 @@ const shape = text =>
 
 test('lezioni e guida in inglese hanno la struttura di quelli italiani', () => {
   assert.deepEqual(files('content/en/'), TEXTS.map(twin));
-  for (const name of TEXTS.filter(name => !/guida\.md$/.test(name))) {
+  for (const name of TEXTS.filter(name => !/guida[\w-]*\.md$/.test(name))) {
     const [here, there] = [name, twin(name)].map(one => readLesson(read(one)));
     assert.equal(there.simbolo, here.simbolo, name);
     assert.equal(there.fonti, here.fonti, name);

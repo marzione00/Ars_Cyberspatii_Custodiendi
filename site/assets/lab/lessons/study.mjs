@@ -2,9 +2,6 @@
 import { button, el, markup, symbol } from '../../common/dom.mjs';
 import { LANG, both, it } from '../../common/i18n.mjs';
 import { figureNode } from '../../figures/index.mjs';
-import { compile } from '../../protocol/compile.mjs';
-import { drawRun } from '../../protocol/drawing.mjs';
-import { intended } from '../../protocol/run.mjs';
 import { READY, called } from '../modules.mjs';
 import { check } from './check.mjs';
 import { colours } from './colours.mjs';
@@ -19,7 +16,7 @@ async function load(path) {
 }
 
 /** The program with its comments as text beside the lines they explain. */
-const program = text =>
+const program = (text, { reserved }) =>
   el(
     'div',
     { class: 'explained' },
@@ -28,28 +25,30 @@ const program = text =>
         'div',
         { class: code.length ? 'line' : 'line whole' },
         notes.length ? el('div', { class: 'note' }, el('p', {}, notes.join(' '))) : null,
-        code.length ? el('pre', { tabindex: '0' }, el('code', {}, colours(code.join('\n')))) : null,
+        code.length ? el('pre', { tabindex: '0' }, el('code', {}, colours(code.join('\n'), reserved))) : null,
       ),
     ),
   );
 /** What the search finds, as the text declares it: a test compares it with what the search really finds. */
-const expectedList = expected =>
+const expectedList = (expected, language) =>
   el(
     'ul',
     { class: 'expected', 'aria-label': it`Esito della ricerca` },
-    expected.map(({ claim, verdict, length }) =>
+    expected.map(one =>
       el(
         'li',
-        { class: verdict },
-        el('code', {}, claim),
-        el('span', {}, length ? it`attacco in ${length} messaggi` : it`nessun attacco`),
+        { class: BAD.includes(one.verdict) ? 'attack' : 'none' },
+        el('code', {}, one.claim),
+        el('span', {}, language.expected(one)),
       ),
     ),
   );
 
+const BAD = ['attack', 'missing'];
+
 export class Study {
   /**
-   * host: the panel. address(lesson): tells the page what is open. openProgram, openExercise: the rest of the
+   * host: the panel. language: the one of the programs of the module. address(lesson): tells the page what is open. openProgram, openExercise: the rest of the
    * laboratory. text(): the program in the editor.
    */
   constructor(parts) {
@@ -97,7 +96,9 @@ export class Study {
       el(
         'p',
         { class: 'aside' },
-        it`Le lezioni seguono un ordine progressivo, e ciascuna si può leggere anche separatamente. Gli esempi si aprono nell’editor, dove è possibile seguirli un messaggio alla volta.`,
+        it`Le lezioni seguono un ordine progressivo, e ciascuna si può leggere anche separatamente.` +
+          ' ' +
+          this.language.words.path,
       ),
     );
     this.host.scrollTop = 0;
@@ -226,18 +227,28 @@ export class Study {
     );
     return place;
   }
+  /** What the drawing of an example shows: the run that the program asks for, or what the search finds when it asks for none. */
+  shown(made) {
+    const { language } = this;
+    const run = language.first(made);
+    if (language.steps(run).length) return run;
+    const found = language.search(made).claims.find(({ events }) => events?.length);
+    return found ? language.follow(made, found) : run;
+  }
   example({ text, expected, view }) {
-    const drawing = drawRun(intended(compile(text)), { compact: true }).node;
+    const { language } = this;
+    const made = language.compile(text);
+    const drawing = language.draw(this.shown(made), { compact: true }).node;
     return el(
       'figure',
       { class: 'example' },
       el(
         'div',
-        { class: 'strip', tabindex: '0', role: 'region', 'aria-label': it`Protocollo ${++this.drawn}` },
+        { class: 'strip', tabindex: '0', role: 'region', 'aria-label': it`Disegno ${++this.drawn}` },
         drawing,
       ),
-      program(text),
-      expected ? expectedList(expected) : null,
+      program(text, language),
+      expected ? expectedList(expected, language) : null,
       el(
         'div',
         { class: 'tools' },
@@ -272,7 +283,7 @@ export class Study {
     const hints = el('ol', { class: 'hints' });
     const answer = el('div');
     const verify = () => {
-      const { passed, message } = check(this.text(), exercise);
+      const { passed, message } = check(this.text(), exercise, this.language);
       result.replaceChildren(el('p', { class: passed ? 'passed' : 'failed' }, message));
     };
     const begin = () => {
@@ -286,7 +297,7 @@ export class Study {
     });
     const solution = button(it`Mostra la soluzione`, () => {
       const hidden = !answer.children.length;
-      if (hidden) answer.append(program(exercise.solution));
+      if (hidden) answer.append(program(exercise.solution, this.language));
       else answer.replaceChildren();
       solution.textContent = hidden ? it`Nascondi la soluzione` : it`Mostra la soluzione`;
     });

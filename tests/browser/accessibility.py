@@ -7,6 +7,7 @@ AXE = (ROOT / 'node_modules/axe-core/axe.min.js').read_text()
 RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']
 LAB = 'lab.html?modulo='
 LESSON = '1&lezione=01-needham-schroeder'
+RIGHTS = 'modelli&lezione=04-clark-e-wilson'
 PLACES = [
     ('', None),
     ('crediti.html', None),
@@ -21,6 +22,11 @@ PLACES = [
     (LAB + LESSON, '#view-beliefs'),
     (LAB + LESSON, '#reading'),
     (LAB + LESSON, '#panel-path .example .tools button:last-child'),
+    (LAB + 'modelli&sezione=guida', None),
+    (LAB + RIGHTS, '#run'),
+    (LAB + RIGHTS, '#view-matrix'),
+    (LAB + RIGHTS, '#view-commands'),
+    (LAB + RIGHTS, '#panel-path .example .tools button:last-child'),
 ]
 
 

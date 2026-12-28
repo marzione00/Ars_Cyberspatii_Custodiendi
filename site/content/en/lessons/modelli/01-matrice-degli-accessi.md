@@ -94,6 +94,37 @@ The set of the unsafe states can in any case be listed, by trying the succession
 
 The last row concerns a particular system, studied in the same year by Anita Jones, Richard Lipton and Lawrence Snyder, in which the commands are four and do not depend on the case. The difference is that between a question about all systems and a question about a given system: the theorem excludes the first, and leaves the second open.
 
+The laboratory applies the second row of the table. Its language of permissions writes the commands of Harrison, Ruzzo and Ullman except those that create, and the search examines all the reachable states: for the names declared the answer is final. The example takes up the situation described at the beginning. Every step is lawful, and the document arrives at a person to whom Anna would not have entrusted it.
+
+```esempio
+// A document passes from hand to hand, always between people who trust one another.
+
+// The people.
+subject anna, bruno, carla;
+// The document.
+object report;
+// To read the document, and to trust somebody.
+right reads, trusts;
+
+// At the start only Anna reads the document.
+anna reads report;
+// Anna trusts Bruno.
+anna trusts bruno;
+// Bruno trusts Carla.
+bruno trusts carla;
+
+// Whoever reads a document can show it to those they trust.
+command share(p, q, f)
+  if p reads f and p trusts q
+  then q reads f;
+
+// Anna does not trust Carla, who should not read the document.
+never carla reads report;
+```
+```uscita
+never carla reads report | violazione 2
+```
+
 ## Meaning and limits of the result {#limiti}
 
 It does not follow from the theorem that the security of permissions is out of reach. What follows is that designers must choose: either rules simple enough for their consequences to be foreseen, or freer rules, whose consequences will have to be watched. Operating systems in fact follow the first way, with a few fixed commands, and the models that impose levels and flows, which the next lesson will treat, add to them constraints that no subject can remove.

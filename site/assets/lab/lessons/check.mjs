@@ -1,45 +1,26 @@
-// Checks the answer to an exercise. The protocol must keep the participants and the properties of the solution, respect the
-// constraints that the text declares, and leave no attack to the search: every protocol that does it is accepted.
+// Checks the answer to an exercise. The program must keep what the exercise is about, respect the constraints that the text
+// declares, and leave nothing wrong to the search: every program that does it is accepted.
 import { it } from '../../common/i18n.mjs';
-import { compile } from '../../protocol/compile.mjs';
-import { search } from '../../protocol/search.mjs';
 
 const no = message => ({ passed: false, message });
-const names = ({ agents, servers }) => [...agents, '|', ...servers].join();
-const claimsOf = ({ claims }) => claims.map(({ text }) => text).sort();
+const RIGHT = ['none', 'reached'];
 
-export function check(text, exercise) {
+/** language: what it asks of a program is in differs(), size(), broken(), passed; see languages/index.mjs. */
+export function check(text, exercise, language) {
   const code = text.replace(/\/\/[^\n]*|\/\*[\s\S]*?\*\//g, '');
   for (const { refuse, demand, message } of exercise.rules)
     if ((refuse && new RegExp(refuse).test(code)) || (demand && !new RegExp(demand).test(code)))
       return no(message);
   let mine;
   try {
-    mine = compile(text);
+    mine = language.compile(text);
   } catch (error) {
     if (error.name !== 'ProgramError') throw error;
     return no(it`Riga ${error.line}. ` + error.message);
   }
-  const right = compile(exercise.solution);
-  if (names(mine) !== names(right))
-    return no(it`I partecipanti devono rimanere quelli del testo di partenza.`);
-  if (mine.sessions < right.sessions)
-    return no(it`Il numero delle sessioni deve rimanere quello del testo di partenza.`);
-  if (right.leaked.some(name => !mine.leaked.includes(name)))
-    return no(
-      it`Ciò che l’avversario conosce delle esecuzioni passate deve rimanere quello del testo di partenza.`,
-    );
-  const kept = claimsOf(mine);
-  const lost = claimsOf(right).find(claim => !kept.includes(claim));
-  if (lost) return no(it`Manca la proprietà richiesta: ${lost}.`);
-  for (const { messages, message } of exercise.rules)
-    if (messages && mine.messages.length > messages) return no(message);
-  const { claims } = search(mine);
-  const broken = claims.find(({ verdict }) => verdict !== 'none');
-  if (!broken) return { passed: true, message: it`Corretto: la ricerca non trova attacchi.` };
-  return no(
-    broken.verdict === 'attack'
-      ? it`Esiste ancora un attacco contro la proprietà ${broken.claim.text}. Con Esegui è possibile seguirlo.`
-      : it`La ricerca si è interrotta prima di esaminare tutti i casi: servono meno messaggi o meno sessioni.`,
-  );
+  const different = language.differs(mine, language.compile(exercise.solution));
+  if (different) return no(different);
+  for (const { most, message } of exercise.rules) if (most && language.size(mine) > most) return no(message);
+  const broken = language.search(mine).claims.find(({ verdict }) => !RIGHT.includes(verdict));
+  return broken ? no(language.broken(broken)) : { passed: true, message: language.passed };
 }

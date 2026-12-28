@@ -1,33 +1,29 @@
-// From the text of the editor to the protocol, its execution and the search for an attack.
+// From the text of the editor to the program, its execution and what the search finds.
 import { $ } from '../../common/dom.mjs';
 import { it } from '../../common/i18n.mjs';
-import { whole } from '../../common/numbers.mjs';
-import { compile } from '../../protocol/compile.mjs';
-import { drawRun } from '../../protocol/drawing.mjs';
-import { attack, intended } from '../../protocol/run.mjs';
-import { search } from '../../protocol/search.mjs';
 import { area, showView } from './layout.mjs';
-import { lab, say, state } from './state.mjs';
+import { lab, language, say, state } from './state.mjs';
 import { jump, pause, restart, showCommands, showStep, watch } from './steps.mjs';
 
 const explain = error => [error.message, error.hint].filter(Boolean).join(' ');
 
 /** Follows an execution: it is drawn, and nothing has happened yet. */
 function follow(run) {
+  const back = run === state.first ? '' : language.words.back;
   state.run = run;
-  state.drawing = drawRun(run, { onpick: jump });
+  state.drawing = language.draw(run, { onpick: jump });
   $('messages').replaceChildren(state.drawing.node);
   $('messages').scrollLeft = 0;
   state.at = 0;
-  $('which').textContent = run.kind === 'attack' ? it`Torna all’esecuzione prevista` : '';
-  $('which').hidden = run.kind !== 'attack';
+  $('which').textContent = back;
+  $('which').hidden = !back;
 }
 /** Reads the program and draws its execution. An error is explained and, if asked, marked on its line. */
 export function readProgram({ mark = true } = {}) {
   pause();
   state.result = null;
   try {
-    state.program = compile(lab.editor.text);
+    state.program = language.compile(lab.editor.text);
   } catch (error) {
     if (error.name !== 'ProgramError') throw error;
     state.program = null;
@@ -36,30 +32,35 @@ export function readProgram({ mark = true } = {}) {
     showCommands();
     return false;
   }
-  follow(intended(state.program));
+  state.first = language.first(state.program);
+  follow(state.first);
   return true;
 }
 /** What the search finds, worked out once. */
 export function results() {
-  state.result ??= search(state.program);
+  state.result ??= language.search(state.program);
   return state.result;
 }
 export function run() {
   clearTimeout(waiting);
   if (!readProgram()) return area('code');
-  const { claims, states } = results();
+  results();
   showView('results');
-  const found = claims.filter(({ verdict }) => verdict === 'attack').length;
-  if (!claims.length) say(it`Il protocollo non dichiara proprietà da verificare.`);
-  else if (found) say(it`Ricerca conclusa: ${found} proprietà su ${claims.length} hanno un attacco.`);
-  else say(it`Ricerca conclusa: nessun attacco fra i ${whole(states)} stati esaminati.`);
+  say(language.outcome(results()));
   area('result');
 }
-/** Opens the attack against a property and follows it. */
-export function openAttack(found) {
-  follow(attack(state.program, found));
-  showView('knowledge');
+/** Follows what the search has found for a property. */
+export function openFound(found) {
+  follow(language.follow(state.program, found));
+  showView(language.views[0].id);
   watch();
+}
+/** Goes on with a run that a view has made longer: its last step is the one in progress. */
+export function choose(run) {
+  const left = $('messages').scrollLeft;
+  follow(run);
+  $('messages').scrollLeft = left;
+  jump(language.steps(run).length - 1);
 }
 /** Opens a program in the editor: ready at its first step, run at once, or followed in slow motion in a view. */
 export function openProgram(text, { how = 'ready', view = null, focus = false } = {}) {
@@ -70,13 +71,13 @@ export function openProgram(text, { how = 'ready', view = null, focus = false } 
   if (how === 'watch') {
     // With an attack to show, that is what the slow motion shows.
     const found = results().claims.find(({ verdict }) => verdict === 'attack');
-    if (found) follow(attack(state.program, found));
-    showView(view ?? 'knowledge');
+    if (found) follow(language.follow(state.program, found));
+    showView(view ?? language.views[0].id);
     watch();
     area('result');
     return;
   }
-  showView('knowledge');
+  showView(language.views[0].id);
   restart();
   if (focus) {
     area('code');
@@ -90,13 +91,14 @@ export function edited() {
   waiting = setTimeout(() => {
     if (!readProgram({ mark: false })) return;
     showStep();
-    say(it`Protocollo aggiornato. Premi Esegui per cercare un attacco.`);
+    say(language.words.updated);
   }, 350);
 }
 export function connect() {
   $('run').onclick = run;
   $('which').onclick = () => {
-    follow(intended(state.program));
+    state.first = language.first(state.program);
+    follow(state.first);
     restart();
   };
   $('check').onclick = () => {

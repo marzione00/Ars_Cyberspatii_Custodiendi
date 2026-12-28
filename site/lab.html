@@ -21,11 +21,11 @@
   <link rel="stylesheet" href="assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
   <link rel="stylesheet" href="assets/common/theme.css" integrity="sha384-Mj2LIFyd7vswzCGlKuNzl21QBzNzUrnl+jIqstZqoBuHwxs/ti/Q07OzKaAuISzq">
   <link rel="stylesheet" href="assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
-  <link rel="stylesheet" href="assets/lab/page/lab.css" integrity="sha384-1/dLulNtilsprXYxhZwKWdXYrJwQHiNdeUJyhYdobvRk1oAhS/mDNM0FP/YUGVPg">
+  <link rel="stylesheet" href="assets/lab/page/lab.css" integrity="sha384-FiWjthsz2JD0uxHYeu59WpoiqIDjddy4dUcKaT19pIQ/+l5oqS2aHQ0MPFk2rzZI">
   <link rel="stylesheet" href="assets/lab/lessons/lessons.css" integrity="sha384-y46KrYd/XgIdb/DsNCACD5kYmszzUu0g/6pAweZ07fd2ligAzvujhdBW9appr3c4">
   <link rel="stylesheet" href="assets/figures/figures.css" integrity="sha384-5kgjGg67YXTdAx7gWdKjTSw98dxlP9E5UYSpFk4qMNupe/Ct8TaLps3ec1viwkLo">
-  <link rel="stylesheet" href="assets/lab/views/views.css" integrity="sha384-elPCeWKcj4ojMswaFU6jiLhqQEd1ShQCc9DXcFayoFr+DguM5LZ3bOPY1Nz7d858">
-  <script type="module" src="assets/lab/page/main.mjs" integrity="sha384-/18IFFNKQrCRY93xfaTbCIC6KUbzQlfIQKjYZoppq0GxcXp3kC73csaarHiICVRi"></script>
+  <link rel="stylesheet" href="assets/lab/views/views.css" integrity="sha384-LS2Px1j27dk3ejoVN+SFlhcaH4PZQcIG5Bey4MIVl8kW6ETzbSCHfdL6V5gvDK6U">
+  <script type="module" src="assets/lab/page/main.mjs" integrity="sha384-qZllWt5fIEo9A+AsLZuebCrEd/nd6IZqXQPrLynaSjILXLWHT+n/G46Ih5fxCkCP"></script>
 </head>
 <body>
   <a class="skip" href="#editor">Vai all’editor</a>
@@ -66,9 +66,6 @@
       <div class="tabs">
         <div role="tablist" id="views" aria-label="Viste">
           <button type="button" role="tab" id="view-results" aria-controls="panel-results" aria-selected="true">Proprietà</button>
-          <button type="button" role="tab" id="view-knowledge" aria-controls="panel-knowledge" aria-selected="false" tabindex="-1">Conoscenza</button>
-          <button type="button" role="tab" id="view-deduction" aria-controls="panel-deduction" aria-selected="false" tabindex="-1">Deduzioni</button>
-          <button type="button" role="tab" id="view-beliefs" aria-controls="panel-beliefs" aria-selected="false" tabindex="-1">Convinzioni</button>
         </div>
       </div>
       <div class="tools step-tools">
@@ -82,9 +79,6 @@
       <div id="messages" class="messages-strip" tabindex="0" role="region" aria-label="Messaggi"></div>
       <p id="status" class="status" role="status"></p>
       <div id="panel-results" class="panel" role="tabpanel" aria-labelledby="view-results" tabindex="0"></div>
-      <div id="panel-knowledge" class="panel" role="tabpanel" aria-labelledby="view-knowledge" tabindex="0" hidden></div>
-      <div id="panel-deduction" class="panel" role="tabpanel" aria-labelledby="view-deduction" tabindex="0" hidden></div>
-      <div id="panel-beliefs" class="panel" role="tabpanel" aria-labelledby="view-beliefs" tabindex="0" hidden></div>
     </section>
   </main>
   <footer class="signature slim"><a href="crediti.html"><strong>Marzio De Corato</strong> · Licenza CC BY-NC-SA 4.0</a></footer>

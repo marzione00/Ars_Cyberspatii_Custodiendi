@@ -21,9 +21,9 @@
   <link rel="stylesheet" href="assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
   <link rel="stylesheet" href="assets/common/theme.css" integrity="sha384-Mj2LIFyd7vswzCGlKuNzl21QBzNzUrnl+jIqstZqoBuHwxs/ti/Q07OzKaAuISzq">
   <link rel="stylesheet" href="assets/home/home.css" integrity="sha384-Zc6GgQpolRf335Yqpw7mCFwFz/3prJ0o/2buWTlqOUkf6mPXT7c6ECTwtz0wMzM5">
-  <link rel="stylesheet" href="assets/lab/views/views.css" integrity="sha384-elPCeWKcj4ojMswaFU6jiLhqQEd1ShQCc9DXcFayoFr+DguM5LZ3bOPY1Nz7d858">
+  <link rel="stylesheet" href="assets/lab/views/views.css" integrity="sha384-LS2Px1j27dk3ejoVN+SFlhcaH4PZQcIG5Bey4MIVl8kW6ETzbSCHfdL6V5gvDK6U">
   <link rel="stylesheet" href="assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
-  <script type="module" src="assets/home/home.mjs" integrity="sha384-b8CSce/Qz+5BiPgfy6byCz+CekyeIkmDTfZdHaQDxbyTZcpanTC9TyBoZiwe+btP"></script>
+  <script type="module" src="assets/home/home.mjs" integrity="sha384-R9eqWXMy42aJWN3d4rOABoRRVI2aZPSbjdPzbpauSlTydBlpfbBcn1sJR9KAPxsq"></script>
   <script defer src="assets/common/background.js" integrity="sha384-AFsy+s+E37mGCQZZobGqOTYCR5sx0f5MAVxwq5nNOjlylYjzeCI5HV2Fh5C1f/0F"></script>
 </head>
 <body>
@@ -110,6 +110,7 @@
           <p class="use">Matrice degli accessi, livelli, flusso dell’informazione.</p>
           <p>La matrice degli accessi e il problema indecidibile di Harrison, Ruzzo e Ullman, i modelli di Bell e LaPadula, di Biba, di Clark e Wilson, la non interferenza e i reticoli del flusso.</p>
         </div>
+        <figure data-language="permissions" data-program="subject anna, bruno, carla;&#10;object report;&#10;right reads, trusts;&#10;anna reads report;&#10;anna trusts bruno;&#10;bruno trusts carla;&#10;command share(p, q, f) if p reads f and p trusts q then q reads f;&#10;never carla reads report;"></figure>
       </li>
     </ol>
     <h2 class="part">Sistemi</h2>
@@ -185,15 +186,15 @@
         <span class="state">in preparazione</span>
       </li>
     </ol>
-    <p class="note samples">I disegni sono attacchi trovati dalla ricerca: accanto al modulo 0 la ripetizione di un ordine cifrato, accanto al modulo 1 l’attacco di Lowe al protocollo di Needham e Schroeder. Ogni linea è un partecipante, il tempo scorre da sinistra a destra e in rosso è l’avversario E, che si presenta a B come A.</p>
+    <p class="note samples">I disegni mostrano ciò che la ricerca trova mentre la pagina si apre: accanto al modulo 0 la ripetizione di un ordine cifrato, accanto ai Modelli i comandi che portano un documento a chi non avrebbe dovuto leggerlo, accanto al modulo 1 l’attacco di Lowe al protocollo di Needham e Schroeder. Ogni linea è un partecipante e il tempo scorre da sinistra a destra; in rosso è ciò che viola una proprietà.</p>
     <section class="machine-path">
       <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#scambio"/></svg></span>
       <div>
-        <h2><a href="lab.html?modulo=1&amp;sezione=guida">Scrivere un protocollo</a></h2>
-        <p>Il linguaggio ha poche istruzioni: chi partecipa, quali valori sono nuovi, i messaggi, le proprietà da verificare. La guida le elenca e le inserisce nel programma; il disegno segue il testo mentre lo scrivi.</p>
+        <h2><a href="lab.html?modulo=1&amp;sezione=guida">Scrivere un programma</a></h2>
+        <p>I linguaggi del laboratorio sono due, con poche istruzioni ciascuno. Il primo descrive un protocollo: chi partecipa, quali valori sono nuovi, i messaggi, le proprietà. Il secondo, nella parte Modelli, descrive permessi e comandi. Una guida elenca le istruzioni e le inserisce nel programma; il disegno segue il testo mentre lo scrivi.</p>
       </div>
     </section>
-    <p class="note">Gli attacchi mostrati agiscono su modelli astratti dei protocolli e nessun programma del sito comunica con altri sistemi. Il sito è in costruzione: sono pubblicate le prime sette lezioni.</p>
+    <p class="note">Gli attacchi mostrati agiscono su modelli astratti e nessun programma del sito comunica con altri sistemi. Il sito è in costruzione: sono pubblicate le prime otto lezioni.</p>
     <p class="note" role="status" id="offline" hidden></p>
   </main>
   <footer class="signature">

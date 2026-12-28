@@ -48,9 +48,11 @@ L’ultimo passaggio serve dopo **ogni** modifica a `site/`: senza, il browser r
 
 **Una lezione.** Si corregge in `site/content/it/` e nella copia inglese: [Scrivere le lezioni](scrivere-le-lezioni.md).
 
-**Un’istruzione del linguaggio.** La parola va in `RESERVED` di `protocol/lexer.mjs`, la lettura in `protocol/compile.mjs`, il significato in `protocol/roles.mjs` o `protocol/search.mjs`. Seguono la guida in `lab/page/guide.mjs`, [Il linguaggio](laboratorio/linguaggio.md) e una prova con un protocollo di esito noto.
+**Un’istruzione del linguaggio.** Per i protocolli la parola va in `RESERVED` di `protocol/compile.mjs`, la lettura nello stesso file, il significato in `protocol/roles.mjs` o `protocol/search.mjs`; per i permessi, in `permissions/compile.mjs` e `permissions/search.mjs`. Seguono la tabella della guida in `lab/languages/`, la pagina del linguaggio ([protocolli](laboratorio/linguaggio.md), [permessi](laboratorio/permessi.md)) e una prova con un programma di esito noto.
 
-**Una vista.** Un file in `lab/views/` con una funzione che riceve l’esecuzione, il momento e il programma, e restituisce un nodo. Va collegata in `VIEWS` di `lab/page/steps.mjs`, nell’elenco di `lab/page/layout.mjs` e nelle schede di `lab.html`.
+**Un linguaggio.** Una cartella accanto a `protocol/`, e in `lab/languages/` un file che offra quanto è elencato in testa a `index.mjs`; lì si indica anche quali parti del sito lo usano.
+
+**Una vista.** Un file in `lab/views/` con una funzione che riceve l’esecuzione, il momento e il programma, e restituisce un nodo. Va aggiunta all’elenco `views` del suo linguaggio, in `lab/languages/`: la scheda viene creata da sé.
 
 **Una figura.** Un file nella cartella del suo modulo, in `figures/`, con una funzione che restituisce `{ scene, steps, show }`: la scena disegnata, una frase per ogni momento, e `show(k, t)`, che dispone la scena nel momento `k` mentre `t` va da 0 a 1. `show()` dipende soltanto dai suoi argomenti, così ogni momento si raggiunge da qualunque altro. Ciò che la figura mostra viene esportato, e `tests/unit/figures.test.mjs` lo confronta con i risultati della ricerca. Una riga in `figures/index.mjs` le dà il nome.
 

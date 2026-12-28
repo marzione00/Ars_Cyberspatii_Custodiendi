@@ -4,12 +4,11 @@ import json
 import re
 
 from playwright.sync_api import expect
-from served import MODULES, ROOT, SITE, chromium, ready, report, serve, watched
+from served import MODULES, ROOT, SITE, VIEWS, chromium, ready, report, serve, watched
 
 SOURCE = (ROOT / 'tests/support/italian.mjs').read_text()
 WORDS = re.search(r'\(\?:il\|gli.*?\)(?=\(\?!)', SOURCE)[0]
 ITALIAN = re.compile(r'(?<![\w.{-])' + WORDS + r'(?!\w)', re.I)
-VIEWS = ('results', 'knowledge', 'deduction', 'beliefs')
 
 
 def read(page, where):
@@ -44,7 +43,7 @@ def main():
                     page.click('#watch')
                     while page.locator('#step').is_enabled():
                         page.click('#step')
-                        for view in VIEWS[1:]:
+                        for view in VIEWS[module]:
                             page.click('#view-' + view)
                             read(page, (module, lesson['file'], view))
                     page.click('#view-results')

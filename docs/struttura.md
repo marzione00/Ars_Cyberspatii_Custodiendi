@@ -27,27 +27,27 @@ site/sw.js              uso senza rete e impronte dei file conservati
 site/SHA256SUMS         impronte di tutti i file pubblicati
 ```
 
-Il codice è diviso in cinque parti. Ognuna conosce soltanto quelle elencate dopo di lei, e una prova lo controlla (`tests/unit/modules.test.mjs`).
+Il codice è diviso in sei parti. Ognuna conosce soltanto quelle elencate dopo di lei, e una prova lo controlla (`tests/unit/modules.test.mjs`).
 
 | Cartella di `site/assets/` | Contenuto | Può usare |
 |---|---|---|
-| `lab/` | il laboratorio | `protocol/`, `figures/`, `common/` |
-| `home/` | pagina di ingresso, stile delle pagine di solo testo | `protocol/`, `figures/`, `common/` |
+| `lab/` | il laboratorio | `protocol/`, `permissions/`, `figures/`, `common/` |
+| `home/` | pagina di ingresso, stile delle pagine di solo testo | `protocol/`, `permissions/`, `figures/`, `common/` |
 | `figures/` | le figure animate delle lezioni | `models/`, `common/` |
 | `models/` | la matrice degli accessi, la macchina di Turing che essa imita, i livelli di Bell e LaPadula, le politiche di Biba | `common/` |
-| `protocol/` | linguaggio, deduzioni, ricerca, disegno di un’esecuzione | `common/` |
+| `protocol/` | il linguaggio dei protocolli: lettura, deduzioni, ricerca, esecuzione, disegno | `common/` |
+| `permissions/` | il linguaggio dei permessi: lettura, ricerca, esecuzione, disegno | `common/` |
 | `common/` | ciò che serve a tutte le pagine | nient’altro |
 
 ### `common/`
 
-Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri (`numbers.mjs`), testi delle lezioni (`markdown.mjs`, `math.mjs`), uso senza rete (`offline.mjs`), regola sui testi pericolosi (`guard.js`), regola sulle pagine che possono mostrare il laboratorio (`portal.mjs`), colori e caratteri (`theme.css`, `fonts.css`).
+Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri (`numbers.mjs`), testi delle lezioni (`markdown.mjs`, `math.mjs`), ciò che i due linguaggi hanno in comune (`program.mjs`: errori, divisione in parole, lettura; `timeline.mjs`: la cornice del disegno di un’esecuzione), uso senza rete (`offline.mjs`), regola sui testi pericolosi (`guard.js`), regola sulle pagine che possono mostrare il laboratorio (`portal.mjs`), colori e caratteri (`theme.css`, `fonts.css`).
 
 ### `protocol/`
 
 | File | Contenuto |
 |---|---|
-| `lexer.mjs` | dal testo alle parole; le stesse parole danno i colori all’editor |
-| `compile.mjs` | dalle parole al protocollo: partecipanti, valori, messaggi, proprietà |
+| `compile.mjs` | le parole riservate; dalle parole al protocollo: partecipanti, valori, messaggi, proprietà |
 | `roles.mjs` | lo stesso protocollo visto da ciascun partecipante: che cosa può leggere, che cosa conserva chiuso |
 | `terms.mjs` | i termini di cui sono fatti i messaggi |
 | `knowledge.mjs` | ciò che qualcuno conosce e ciò che ne può dedurre |
@@ -55,9 +55,18 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri (
 | `run.mjs` | un’esecuzione messaggio per messaggio, prevista o di attacco, con la conoscenza di tutti |
 | `drawing.mjs` | il disegno di un’esecuzione |
 
+### `permissions/`
+
+| File | Contenuto |
+|---|---|
+| `compile.mjs` | dalle parole al sistema: soggetti, oggetti, diritti, comandi, proprietà; un comando diventa un caso per ogni scelta dei nomi |
+| `search.mjs` | la ricerca, fra gli stati raggiungibili, di quelli vietati e di quelli richiesti |
+| `run.mjs` | un’esecuzione comando per comando, scritta nel programma, trovata dalla ricerca o scelta da chi legge |
+| `drawing.mjs` | il disegno di un’esecuzione |
+
 ### `models/`
 
-`access.mjs` esegue i comandi di Harrison, Ruzzo e Ullman su una matrice e dice quali diritti trapelano; `turing.mjs` traduce una macchina di Turing in comandi e la segue passo per passo. La figura `turing` mostra i momenti così calcolati, e `tests/unit/models.test.mjs` confronta matrice e macchina su trecento macchine casuali. `levels.mjs` contiene i livelli, le tre proprietà di Bell e LaPadula, il sistema Z, e calcola dove può essere arrivata un’informazione al termine di un’esecuzione. `integrity.mjs` contiene le tre politiche di Biba. Da qui partirà il linguaggio dei permessi.
+`access.mjs` esegue i comandi di Harrison, Ruzzo e Ullman su una matrice e dice quali diritti trapelano; `turing.mjs` traduce una macchina di Turing in comandi e la segue passo per passo. La figura `turing` mostra i momenti così calcolati, e `tests/unit/models.test.mjs` confronta matrice e macchina su trecento macchine casuali. `levels.mjs` contiene i livelli, le tre proprietà di Bell e LaPadula, il sistema Z, e calcola dove può essere arrivata un’informazione al termine di un’esecuzione. `integrity.mjs` contiene le tre politiche di Biba. Le figure usano questi modelli; il linguaggio dei permessi è scritto a parte, e una prova confronta la sua ricerca con `access.mjs`.
 
 ### `figures/`
 
@@ -73,18 +82,25 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri (
 
 ```
 page/          la pagina: main.mjs collega editor, ricerca, passi, schede, condivisione, guida
+languages/     ciò che la pagina chiede a un linguaggio, e i due che lo offrono: protocolli e permessi
 lessons/       lettura delle lezioni, percorso, commenti riga per riga, verifica degli esercizi
-views/         una vista per file: proprietà, conoscenza, deduzioni, convinzioni
+views/         una vista per file: proprietà, conoscenza, deduzioni, convinzioni; matrice, comandi
 modules.mjs    le undici parti del sito e le sezioni del menu; «ready» indica quelle che hanno lezioni
 ```
 
+La pagina non sa quale linguaggio sta usando. `languages/index.mjs` lo sceglie in base alla parte del sito, i permessi per i Modelli e i protocolli per le altre, ed elenca in testa al file le funzioni e i testi che ogni linguaggio deve fornire.
+
 ## Che cosa succede quando si esegue un programma
+
+Per un protocollo:
 
 1. `lab/page/run.mjs` passa il testo a `compile()`, che restituisce il protocollo oppure un errore con la riga e un suggerimento.
 2. `intended()` prepara l’esecuzione prevista e `drawRun()` la disegna; premendo un messaggio si salta a quel punto.
 3. `search()` cerca, per ogni proprietà, uno stato raggiungibile in cui sia falsa.
 4. `attack()` trasforma gli eventi trovati in una esecuzione da seguire: riunisce ciò che l’avversario lascia passare e annota per ogni momento la conoscenza di tutti.
-5. Le viste leggono gli stessi dati; `lab/page/story.mjs` scrive la frase del messaggio.
+5. Le viste leggono gli stessi dati; `lab/languages/story.mjs` scrive la frase del messaggio.
+
+Per un sistema di permessi i passaggi sono gli stessi, con `scripted()` al posto di `intended()` e `followed()` al posto di `attack()`. Una vista può inoltre proporre un’altra esecuzione: è ciò che fa la scheda dei comandi quando se ne sceglie uno.
 
 ## Le due lingue
 

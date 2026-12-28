@@ -1,7 +1,7 @@
 // The program outside the page: a file, a link that contains it.
 import { $, el } from '../../common/dom.mjs';
 import { both, it } from '../../common/i18n.mjs';
-import { lab, module, say } from './state.mjs';
+import { lab, language, module, say } from './state.mjs';
 
 const MAX_LINK = 20000;
 /** The program that the address carries after the #, or an empty text. */
@@ -15,7 +15,7 @@ export function sharedProgram() {
 }
 function download() {
   const url = URL.createObjectURL(new Blob([lab.editor.text], { type: 'text/plain' }));
-  el('a', { href: url, download: it`protocollo.txt` }).click();
+  el('a', { href: url, download: language.file }).click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 async function share() {

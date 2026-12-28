@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.7.0
+
+Il laboratorio impara un secondo linguaggio, quello dei **permessi**: soggetti, oggetti, diritti, comandi con condizioni sulla presenza e sull’assenza di un diritto, proprietà `never` e `possible`. La ricerca visita tutti gli stati raggiungibili, e una violazione si segue un comando alla volta. Due viste nuove: la matrice, con ciò che è appena cambiato, e l’elenco dei comandi possibili, fra i quali si può scegliere. La parte Modelli apre questo linguaggio, con la propria guida; le altre conservano quello dei protocolli.
+
+Quarta lezione dei Modelli, «Il modello di Clark e Wilson»: le procedure certificate, le nove regole, perché un’autorizzazione leghi tre termini, perché la divisione dei compiti richieda memoria, perché certificare spetti alle persone. Due programmi, due esercizi, una domanda, un problema. Nella lezione sulla matrice degli accessi un esempio da eseguire.
+
+Le tabelle della guida restano nella larghezza della loro parte della pagina.
+
 ## 0.6.0
 
 Terza lezione dei Modelli, «Il modello di Biba»: i livelli di fiducia, la corrispondenza con Bell e LaPadula come rovesciamento di un ordine, le tre politiche, riservatezza e integrità insieme, ciò che la corrispondenza non dà, l’impossibilità di un controllo esatto. La figura `politiche` mostra le stesse richieste con le tre politiche; i dati vengono dal nuovo `models/integrity.mjs`.

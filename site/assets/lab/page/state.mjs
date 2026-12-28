@@ -1,5 +1,6 @@
 // What the parts of the laboratory share: the module of the page, the open program, the step in progress.
 import { $ } from '../../common/dom.mjs';
+import { languageOf } from '../languages/index.mjs';
 import { READY } from '../modules.mjs';
 
 /** The parts of the page. Each one is created once, by main.mjs. */
@@ -14,6 +15,8 @@ export const lab = {
 const query = new URLSearchParams(location.search);
 export const asked = (italian, english) => query.get(italian) ?? query.get(english);
 export const module = READY.find(one => one.id === asked('modulo', 'module')) ?? READY[0];
+/** The language of its programs. */
+export const language = languageOf(module);
 
 /** What is happening on the page. */
 export const state = {
@@ -23,11 +26,13 @@ export const state = {
   result: null,
   /** The execution that is followed: the intended one, or an attack. */
   run: null,
+  /** The one that opens with the program. */
+  first: null,
   /** Its drawing: { node, mark }. */
   drawing: null,
-  /** How many messages have been followed. */
+  /** How many of its steps have been followed. */
   at: 0,
-  /** The open tab: results, knowledge, deduction, beliefs. */
+  /** The open tab: results, or one of the views of the language. */
   view: 'results',
   /** The steps follow one another by themselves. */
   watching: false,

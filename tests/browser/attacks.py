@@ -106,6 +106,26 @@ def programs(context, base):
         page.wait_for_timeout(100)
         assert page.evaluate('1 + 1', None) == 2
         assert page.locator('#status').inner_text(), text[:40]
+    names = ', '.join('name' + str(i) for i in range(8))
+    wide = f'subject {names};\nright has;\ncommand go(p, q, f, g) then p has f and q has g;\n'
+    ready(
+        page,
+        base
+        + 'lab.html?modulo=modelli#'
+        + quote('subject anna;\n// <img src=x onerror=1>\n"<svg>"', safe=''),
+    )
+    assert not page.locator('.paint img, .paint svg').count()
+    for text in (
+        wide + 'never name0 has name1 and name2 has name3 and name4 has name5;',
+        wide * 200,
+        '(' * 15000,
+    ):
+        page.locator('textarea').evaluate(
+            "(field, text) => { field.value = text; field.dispatchEvent(new Event('input')); }", text
+        )
+        page.click('#run')
+        page.wait_for_timeout(100)
+        assert page.locator('#status').inner_text(), text[:40]
     assert page.evaluate(TAKEN) is None
     assert not page.wrong, page.wrong
     page.close()

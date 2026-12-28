@@ -11,10 +11,8 @@ import { showGuide } from './guide.mjs';
 import { area, connect as connectLayout, reading, showPanel } from './layout.mjs';
 import { connect as connectRun, edited, openProgram, run } from './run.mjs';
 import { connect as connectSharing, sharedProgram } from './sharing.mjs';
-import { asked, lab, module, state } from './state.mjs';
+import { asked, lab, language, module, state } from './state.mjs';
 import { connect as connectSteps } from './steps.mjs';
-
-const BLANK = it`// Un partecipante invia a un altro un numero cifrato; il programma si può modificare ed eseguire di nuovo.\n\n// I due partecipanti.\nagent A, B;\n// Un numero imprevedibile, generato da A.\nnonce Na by A;\n\n// A lo invia a B, cifrato con la chiave pubblica di B.\nA -> B : {Na}pk(B);\n\n// Il numero deve restare fra i due.\nsecret Na between A, B;\n// B vuole essere certo che provenga da A: chiunque, però, può cifrare per B.\nB authenticates A on Na;\n`;
 
 function header() {
   $('title').textContent = module.title;
@@ -69,11 +67,12 @@ function guardLinks(event) {
   if (!discardEdits()) event.preventDefault();
 }
 function createParts() {
-  lab.editor = new Editor($('editor-host'), { change: edited, run });
+  lab.editor = new Editor($('editor-host'), { change: edited, run, reserved: language.reserved });
   document.addEventListener('click', guardLinks);
   lab.study = new Study({
     host: $('panel-path'),
     module,
+    language,
     address,
     reading,
     openProgram: (text, options) => {
@@ -95,7 +94,7 @@ function createParts() {
 async function openPlace() {
   const lesson = asked('lezione', 'lesson');
   await lab.study.index();
-  openProgram(sharedProgram() || BLANK);
+  openProgram(sharedProgram() || language.blank);
   if (lesson && !location.hash) await lab.study.open(lesson, false, asked('paragrafo', 'part'));
   if (asked('sezione', 'section') === 'guida') showPanel('guide');
 }
@@ -109,7 +108,7 @@ async function start() {
     lab.editor.insert(text);
     area('code');
   };
-  await Promise.all([showGuide($('panel-guide'), insert), openPlace()]);
+  await Promise.all([showGuide($('panel-guide'), language.guide, insert), openPlace()]);
   document.documentElement.dataset.ready = 'true';
   await offline();
 }

@@ -38,6 +38,17 @@ Le tre proposizioni sono dimostrate nel testo e controllate da `tests/unit/level
 
 Le proposizioni 1, 2 e 3 e il problema dell’azienda sono controllati da `tests/unit/integrity.test.mjs`. Su 10.000 esecuzioni casuali per ciascuna politica, quella stretta e quella del livello di magra non hanno ammesso alcun passaggio dal basso verso l’alto; quella ad anelli lo ha ammesso in 6.150.
 
+## Fonti della lezione su Clark e Wilson
+
+| Affermazione | Fonte |
+|---|---|
+| Le nove regole, le procedure eseguite una alla volta, le terne della regola E2, le certificazioni affidate alle persone e da ridurre al minimo | D. D. Clark, D. R. Wilson, *IEEE Symposium on Security and Privacy*, 1987, pp. 184–194, nella ristampa in appendice a [NIST SP 500-160](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication500-160.pdf), pp. A-1-12 – A-1-15 |
+| Il vincolo dei conti di una banca, le copie distinte di una procedura in Unix | Bishop, §6.4 |
+| I due autori, il versamento sul conto sbagliato, le utenze fittizie | Anderson, §12.2 |
+| La scelta di persone distinte per operazioni distinte | P. Hall, *Journal of the London Mathematical Society* 10, 1935, pp. 26–30 |
+
+Gli autori osservano che la regola E1 si potrebbe ricavare dalla E2, e la conservano (p. A-1-13); la lezione la mantiene come loro. La Proposizione 1 rende esplicito l’argomento dell’articolo. Le Proposizioni 2, 3 e 4 e il problema delle persone sufficienti sono dimostrati nella lezione e non provengono dalle fonti elencate, salvo il teorema di Hall. La Proposizione 2 è l’osservazione, nota per le relazioni a tre termini nella teoria delle basi di dati, che le proiezioni a coppie non bastano sempre a ricostruirle.
+
 ## Santos, *Cybersecurity: A Practical Engineering Approach*
 
 H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con esercizi di laboratorio. Serve per il versante pratico e normativo; la parte formale sui protocolli e la storia vi sono assenti.
@@ -71,7 +82,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§9.1–9.3; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§9.1–9.3 e 12.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -86,7 +97,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 9 (pp. 315–340) | rapporto Anderson, Bell e LaPadula, Biba, canali nascosti | **Modelli 2**, Origini |
 | 10 (pp. 341–374) | compartimenti, reticoli, muraglia cinese, cartelle cliniche | Modelli |
 | 11 (pp. 375–404) | controllo dell’inferenza, riservatezza differenziale | Web |
-| 12 (pp. 405–470) | contabilità, Clark e Wilson, carte di pagamento | Modelli, Protocolli |
+| 12 (pp. 405–470) | contabilità, Clark e Wilson, carte di pagamento | **Modelli 4**, Protocolli |
 | 13, 14, 16 | serrature, contatori, stampa di sicurezza | esempi |
 | 15 (pp. 529–548) | autenticazione incondizionata, controllo condiviso | Crittografia |
 | 17 (pp. 571–598) | biometria, errori dei due tipi | Accessi, Rilevamento |
@@ -119,7 +130,7 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 2, 3 (pp. 31–92) | matrice degli accessi, decidibilità, *take-grant*, matrice tipata | **Modelli 1** |
 | 4 (pp. 95–122) | politiche di sicurezza, meccanismi sicuri e precisi | Modelli |
 | 5 (pp. 123–150) | Bell e LaPadula, il teorema fondamentale e la critica di McLean con il sistema Z | **Modelli 2** |
-| 6 (pp. 151–168) | Biba, Lipner, Clark e Wilson | **Modelli 3**, Modelli 4 |
+| 6 (pp. 151–168) | Biba, Lipner, Clark e Wilson | **Modelli 3 e 4** |
 | 7 (pp. 169–186) | muraglia cinese, cartelle cliniche, ruoli | Modelli |
 | 8 (pp. 187–214) | non interferenza, teorema di svolgimento, composizione di politiche | Modelli; Fondamenti 1 |
 | 9–11 (pp. 217–308) | cifrari, scambio di chiavi, certificati | Crittografia, **Protocolli 3** |

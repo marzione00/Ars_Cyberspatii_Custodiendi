@@ -9,6 +9,13 @@ export default {
   'Il sito è pronto per l’uso senza rete.': 'The site is ready for use without a network.',
   'Preparazione della copia per l’uso senza rete. Lascia aperta la pagina fino al termine.':
     'Preparing the offline copy. Keep this page open until it is ready.',
+  // common/program.mjs
+  'Il carattere «{0}» non fa parte del linguaggio.': 'The character “{0}” is not part of the language.',
+  'Il programma supera {0} caratteri.': 'The program has more than {0} characters.',
+  'la fine del programma': 'the end of the program',
+  'Manca «{0}»: al suo posto c’è {1}.': '“{0}” is missing: {1} is there instead.',
+  'Qui serve un nome.': 'A name is needed here.',
+  'Ogni istruzione finisce con un punto e virgola.': 'Every instruction ends with a semicolon.',
   // common/theme-button.mjs
   'Tema scuro': 'Dark theme',
   'Tema chiaro': 'Light theme',
@@ -142,28 +149,163 @@ export default {
     'B opens the ticket with the key it shares with S, checks that the time is the present one, and with Kab opens the rest.',
   'B restituisce l’ora cifrata con Kab, e A ne conclude che dall’altra parte vi è chi ha saputo aprire il biglietto.':
     'B returns the time encrypted with Kab, and A concludes that on the other side there is somebody who was able to open the ticket.',
-  // lab/lessons/check.mjs
-  'Riga {0}. ': 'Line {0}. ',
+  // lab/languages/permissions.mjs
+  'Stato iniziale. Nessun comando è ancora stato eseguito.': 'Initial state. No command has been run yet.',
+  'Stato iniziale. La scheda Comandi elenca quelli che si possono eseguire.':
+    'Initial state. The Commands tab lists those that can be run.',
+  'Comando {0} di {1}: {2}.': 'Command {0} of {1}: {2}.',
+  'Viene respinto, perché non vale la condizione {0}.':
+    'It is refused, because the condition {0} does not hold.',
+  'Le condizioni valgono, e nulla cambia.': 'The conditions hold, and nothing changes.',
+  'Le condizioni valgono; la matrice cambia: {0}.': 'The conditions hold; the matrix changes: {0}.',
+  'La proprietà è violata: {0}.': 'The property is violated: {0}.',
+  'Lo stato richiesto è raggiunto: {0}.': 'The state asked for is reached: {0}.',
+  'permessi.txt': 'permissions.txt',
+  '// Un documento passa di mano in mano; il programma si può modificare ed eseguire di nuovo.\n\n// Le persone.\nsubject anna, bruno, carla;\n// Il documento.\nobject report;\n// Leggere, e fidarsi di qualcuno.\nright reads, trusts;\n\n// Anna legge il documento e si fida di Bruno, che si fida di Carla.\nanna reads report;\nanna trusts bruno;\nbruno trusts carla;\n\n// Chi legge un documento lo può mostrare a chi gode della sua fiducia.\ncommand share(p, q, f)\n  if p reads f and p trusts q\n  then q reads f;\n\n// Anna non vorrebbe che arrivasse a Carla.\nnever carla reads report;\n':
+    '// A document passes from hand to hand; the program can be changed and run again.\n\n// The people.\nsubject anna, bruno, carla;\n// The document.\nobject report;\n// To read, and to trust somebody.\nright reads, trusts;\n\n// Anna reads the document and trusts Bruno, who trusts Carla.\nanna reads report;\nanna trusts bruno;\nbruno trusts carla;\n\n// Whoever reads a document can show it to those they trust.\ncommand share(p, q, f)\n  if p reads f and p trusts q\n  then q reads f;\n\n// Anna would not want it to reach Carla.\nnever carla reads report;\n',
+  Esecuzione: 'Run',
+  'Comandi eseguiti e proprietà': 'Commands run and properties',
+  'Torna ai comandi del programma': 'Back to the commands of the program',
+  'Permessi aggiornati. Premi Esegui per esaminare gli stati raggiungibili.':
+    'Permissions updated. Press Run to examine the reachable states.',
+  'Gli esempi si aprono nell’editor, dove è possibile seguirli un comando alla volta e sceglierne altri.':
+    'The examples open in the editor, where they can be followed one command at a time, and other commands can be chosen.',
+  Matrice: 'Matrix',
+  Comandi: 'Commands',
+  'Il programma non dichiara proprietà da verificare.': 'The program declares no property to verify.',
+  'Ricerca conclusa: proprietà non rispettate, {0} su {1}.':
+    'Search finished: properties not respected, {0} of {1}.',
+  'Ricerca conclusa: proprietà rispettate in tutti i {0} stati esaminati.':
+    'Search finished: properties respected in all the {0} states examined.',
+  'violazione con {0}': 'violation in {0}',
+  'nessuna violazione': 'no violation',
+  'possibile con {0}': 'possible in {0}',
+  impossibile: 'impossible',
+  'Soggetti e oggetti devono rimanere quelli del testo di partenza.':
+    'Subjects and objects must remain those of the starting text.',
+  'Manca la proprietà richiesta: {0}.': 'The required property is missing: {0}.',
+  'I diritti di cui parlano le proprietà devono avere all’inizio il valore del testo di partenza.':
+    'The rights that the properties speak of must start as they do in the starting text.',
+  'Corretto: le proprietà sono rispettate in ogni stato raggiungibile.':
+    'Correct: the properties are respected in every reachable state.',
+  'La proprietà {0} si può ancora violare. Con Esegui è possibile vedere come.':
+    'The property {0} can still be violated. With Run it is possible to see how.',
+  'Lo stato richiesto da {0} non si raggiunge più: i comandi impediscono anche ciò che è lecito.':
+    'The state asked for by {0} is no longer reached: the commands also prevent what is lawful.',
+  'La ricerca si è interrotta prima di esaminare tutti gli stati: servono meno nomi o meno diritti.':
+    'The search stopped before examining all the states: fewer names or fewer rights are needed.',
+  'chi può compiere azioni: persone, programmi': 'who can act: people, programs',
+  'ciò su cui si agisce': 'what is acted upon',
+  'i diritti, e tutto ciò che la matrice deve ricordare':
+    'the rights, and everything that the matrix must remember',
+  'un diritto che vale dall’inizio': 'a right that holds from the start',
+  'una regola: se la condizione vale, la matrice cambia':
+    'a rule: if the condition holds, the matrix changes',
+  'un comando da seguire quando il programma si apre': 'a command to be followed when the program opens',
+  'nessuna successione di comandi deve portare a questo stato':
+    'no succession of commands must lead to this state',
+  'qualche successione di comandi deve portare a questo stato':
+    'some succession of commands must lead to this state',
+  'una sola lettera minuscola è una variabile, che sta per un nome qualsiasi':
+    'a single small letter is a variable, which stands for any name',
+  'entrambe le condizioni valgono': 'both conditions hold',
+  'nelle condizioni, il diritto manca; dopo then, viene tolto':
+    'in the conditions, the right is absent; after then, it is removed',
+  'i due nomi sono diversi; senza questa condizione possono coincidere':
+    'the two names are different; without this condition they can coincide',
+  // lab/languages/protocols.mjs
+  'protocollo.txt': 'protocol.txt',
+  '// Un partecipante invia a un altro un numero cifrato; il programma si può modificare ed eseguire di nuovo.\n\n// I due partecipanti.\nagent A, B;\n// Un numero imprevedibile, generato da A.\nnonce Na by A;\n\n// A lo invia a B, cifrato con la chiave pubblica di B.\nA -> B : {Na}pk(B);\n\n// Il numero deve restare fra i due.\nsecret Na between A, B;\n// B vuole essere certo che provenga da A: chiunque, però, può cifrare per B.\nB authenticates A on Na;\n':
+    '// One participant sends another an encrypted number; the program can be changed and run again.\n\n// The two participants.\nagent A, B;\n// An unpredictable number, generated by A.\nnonce Na by A;\n\n// A sends it to B, encrypted with the public key of B.\nA -> B : {Na}pk(B);\n\n// The number must remain between the two.\nsecret Na between A, B;\n// B wants to be certain that it comes from A; anybody, however, can encrypt for B.\nB authenticates A on Na;\n',
+  Messaggi: 'Messages',
+  'Messaggi e proprietà': 'Messages and properties',
+  'Torna all’esecuzione prevista': 'Back to the intended run',
+  'Protocollo aggiornato. Premi Esegui per cercare un attacco.':
+    'Protocol updated. Press Run to look for an attack.',
+  'Gli esempi si aprono nell’editor, dove è possibile seguirli un messaggio alla volta.':
+    'The examples open in the editor, where they can be followed one message at a time.',
+  'Messaggio {0} di {1}. ': 'Message {0} of {1}. ',
+  Conoscenza: 'Knowledge',
+  Deduzioni: 'Deductions',
+  Convinzioni: 'Beliefs',
+  'Il protocollo non dichiara proprietà da verificare.': 'The protocol declares no property to verify.',
+  'Ricerca conclusa: {0} proprietà su {1} hanno un attacco.':
+    'Search complete: {0} properties out of {1} have an attack.',
+  'Ricerca conclusa: nessun attacco fra i {0} stati esaminati.':
+    'Search complete: no attack among the {0} states examined.',
+  'attacco in {0} messaggi': 'attack in {0} messages',
+  'nessun attacco': 'no attack',
   'I partecipanti devono rimanere quelli del testo di partenza.':
     'The participants must remain those of the initial text.',
   'Il numero delle sessioni deve rimanere quello del testo di partenza.':
     'The number of sessions must remain that of the initial text.',
   'Ciò che l’avversario conosce delle esecuzioni passate deve rimanere quello del testo di partenza.':
     'What the adversary knows of past executions must remain that of the starting text.',
-  'Manca la proprietà richiesta: {0}.': 'The required property is missing: {0}.',
   'Corretto: la ricerca non trova attacchi.': 'Correct: the search finds no attack.',
   'Esiste ancora un attacco contro la proprietà {0}. Con Esegui è possibile seguirlo.':
     'There is still an attack against the property {0}. With Run it can be followed.',
   'La ricerca si è interrotta prima di esaminare tutti i casi: servono meno messaggi o meno sessioni.':
     'The search stopped before examining every case: fewer messages or fewer sessions are needed.',
+  'i partecipanti onesti, ciascuno con una chiave pubblica e una privata':
+    'the honest participants, each with a public and a private key',
+  'un partecipante fidato, conosciuto da tutti': 'a trusted participant, known to all',
+  'un numero imprevedibile, generato da A in ogni sessione':
+    'an unpredictable number, generated by A in every session',
+  'una chiave nuova, generata da A in ogni sessione': 'a fresh key, generated by A in every session',
+  'l’ora corrente, nota a tutti; in un’esecuzione passata aveva un altro valore':
+    'the present time, known to all; in a past execution it had another value',
+  'l’avversario ha registrato un’esecuzione passata e ne conosce K':
+    'the adversary has recorded a past execution and knows its K',
+  'un messaggio da A a B': 'a message from A to B',
+  'il valore resta sconosciuto all’avversario': 'the value remains unknown to the adversary',
+  'quando B conclude, A ha partecipato con lo stesso valore':
+    'when B concludes, A has taken part with the same value',
+  'come sopra, con una sessione di A distinta per ogni conclusione di B':
+    'as above, with a distinct session of A for each conclusion of B',
+  'quante volte ciascuno ripete la propria parte, da 1 a 3':
+    'how many times each repeats its own part, from 1 to 3',
+  'la chiave pubblica di A, nota a tutti': 'the public key of A, known to all',
+  'la chiave privata di A; {m}sk(A) è una firma': 'the private key of A; {m}sk(A) is a signature',
+  'la chiave che A e S condividono da sempre': 'the key that A and S have always shared',
+  'il messaggio m cifrato con la chiave k': 'the message m encrypted with the key k',
+  'l’impronta di m': 'the hash of m',
+  // lab/languages/story.mjs
+  ' e ': ' and ',
+  'Il valore {0} doveva restare segreto, e l’avversario può ricavarlo.':
+    'The value {0} was to remain secret, and the adversary can derive it.',
+  '{0} ha concluso convinto di avere parlato con {1}, e nessuna sessione di {2} corrisponde alla sua.':
+    '{0} has concluded in the belief that it talked to {1}, and no session of {2} corresponds to its own.',
+  'Ciascuno conosce i nomi, le chiavi pubbliche e i propri valori. L’avversario E controlla la rete e possiede una chiave come gli altri.':
+    'Everybody knows the names, the public keys and its own values. The adversary E controls the network and has a key like the others.',
+  'Ciascuno conosce i nomi, le chiavi pubbliche e i propri valori. Nessun messaggio è ancora partito.':
+    'Everybody knows the names, the public keys and its own values. No message has left yet.',
+  'Ha inoltre registrato un’esecuzione passata, e ne ha ottenuto {0}.':
+    'It has also recorded a past execution, and has obtained {0} from it.',
+  'L’avversario consegna {0} il messaggio {1}, presentandosi come {2}.':
+    'The adversary delivers {1} {0}, posing as {2}.',
+  'L’avversario consegna {0} il messaggio {1}, con il proprio nome.':
+    'The adversary delivers {1} {0}, under its own name.',
+  '{0} invia {1} {2}, e l’avversario lo trattiene.': '{0} sends {1} {2}, and the adversary keeps it back.',
+  '{0} ha scelto di parlare con E, e gli invia {1}.': '{0} has chosen to talk to E, and sends it {1}.',
+  '{0} invia {1} {2}. L’avversario lo ascolta e lo lascia passare.':
+    '{0} sends {1} {2}. The adversary listens to it and lets it through.',
+  '{0} invia {1} {2}.': '{0} sends {1} {2}.',
+  'L’avversario ne ricava {0}.': 'The adversary derives {0} from it.',
+  'L’avversario ne conserva una copia che non può aprire.': 'The adversary keeps a copy that it cannot open.',
+  '{0} vi legge {1}, e conserva ciò che non può aprire.':
+    '{0} reads {1} in it, and keeps what it cannot open.',
+  '{0} vi legge {1}.': '{0} reads {1} in it.',
+  '{0} non può aprirlo per intero, e conserva la parte chiusa.':
+    '{0} cannot open the whole of it, and keeps the closed part.',
+  '{0} vi ritrova soltanto ciò che già conosceva.': '{0} finds in it only what it already knew.',
+  // lab/lessons/check.mjs
+  'Riga {0}. ': 'Line {0}. ',
   // lab/lessons/study.mjs
   'Il testo non è disponibile.': 'The text is not available.',
   'Esito della ricerca': 'Outcome of the search',
-  'attacco in {0} messaggi': 'attack in {0} messages',
-  'nessun attacco': 'no attack',
   'LEZIONE {0}': 'LESSON {0}',
-  'Le lezioni seguono un ordine progressivo, e ciascuna si può leggere anche separatamente. Gli esempi si aprono nell’editor, dove è possibile seguirli un messaggio alla volta.':
-    'The lessons follow a progressive order, and each can also be read on its own. The examples open in the editor, where they can be followed one message at a time.',
+  'Le lezioni seguono un ordine progressivo, e ciascuna si può leggere anche separatamente.':
+    'The lessons follow a progressive order, and each one can also be read separately.',
   '← Percorso': '← Path',
   'Lezione {0}': 'Lesson {0}',
   Lezioni: 'Lessons',
@@ -174,7 +316,7 @@ export default {
   'Lezione successiva: {0}': 'Next lesson: {0}',
   'Prosegui con {0}: {1}': 'Continue with {0}: {1}',
   Fonti: 'Sources',
-  'Protocollo {0}': 'Protocol {0}',
+  'Disegno {0}': 'Drawing {0}',
   Esegui: 'Run',
   'Al rallentatore': 'Slow motion',
   'Mostra lo svolgimento': 'Show the solution',
@@ -251,29 +393,6 @@ export default {
   // lab/page/editor.mjs
   Programma: 'Program',
   // lab/page/guide.mjs
-  'i partecipanti onesti, ciascuno con una chiave pubblica e una privata':
-    'the honest participants, each with a public and a private key',
-  'un partecipante fidato, conosciuto da tutti': 'a trusted participant, known to all',
-  'un numero imprevedibile, generato da A in ogni sessione':
-    'an unpredictable number, generated by A in every session',
-  'una chiave nuova, generata da A in ogni sessione': 'a fresh key, generated by A in every session',
-  'l’ora corrente, nota a tutti; in un’esecuzione passata aveva un altro valore':
-    'the present time, known to all; in a past execution it had another value',
-  'l’avversario ha registrato un’esecuzione passata e ne conosce K':
-    'the adversary has recorded a past execution and knows its K',
-  'un messaggio da A a B': 'a message from A to B',
-  'il valore resta sconosciuto all’avversario': 'the value remains unknown to the adversary',
-  'quando B conclude, A ha partecipato con lo stesso valore':
-    'when B concludes, A has taken part with the same value',
-  'come sopra, con una sessione di A distinta per ogni conclusione di B':
-    'as above, with a distinct session of A for each conclusion of B',
-  'quante volte ciascuno ripete la propria parte, da 1 a 3':
-    'how many times each repeats its own part, from 1 to 3',
-  'la chiave pubblica di A, nota a tutti': 'the public key of A, known to all',
-  'la chiave privata di A; {m}sk(A) è una firma': 'the private key of A; {m}sk(A) is a signature',
-  'la chiave che A e S condividono da sempre': 'the key that A and S have always shared',
-  'il messaggio m cifrato con la chiave k': 'the message m encrypted with the key k',
-  'l’impronta di m': 'the hash of m',
   Inserisci: 'Insert',
   'Inserisci {0}': 'Insert {0}',
   Guida: 'Guide',
@@ -283,58 +402,15 @@ export default {
   'Mostra le lezioni': 'Show the lessons',
   'Allarga il disegno': 'Widen the drawing',
   // lab/page/main.mjs
-  '// Un partecipante invia a un altro un numero cifrato; il programma si può modificare ed eseguire di nuovo.\n\n// I due partecipanti.\nagent A, B;\n// Un numero imprevedibile, generato da A.\nnonce Na by A;\n\n// A lo invia a B, cifrato con la chiave pubblica di B.\nA -> B : {Na}pk(B);\n\n// Il numero deve restare fra i due.\nsecret Na between A, B;\n// B vuole essere certo che provenga da A: chiunque, però, può cifrare per B.\nB authenticates A on Na;\n':
-    '// One participant sends another an encrypted number; the program can be changed and run again.\n\n// The two participants.\nagent A, B;\n// An unpredictable number, generated by A.\nnonce Na by A;\n\n// A sends it to B, encrypted with the public key of B.\nA -> B : {Na}pk(B);\n\n// The number must remain between the two.\nsecret Na between A, B;\n// B wants to be certain that it comes from A; anybody, however, can encrypt for B.\nB authenticates A on Na;\n',
   'Il programma contiene modifiche. Vuoi abbandonarle? Per conservarle, annulla e scarica il file.':
     'The program has unsaved changes. Discard them? To keep your changes, cancel and download the file.',
   'Apri il laboratorio in una scheda propria.': 'Open the laboratory in a tab of its own.',
   'Il laboratorio non si apre dentro un’altra pagina.': 'The laboratory does not open inside another page.',
-  // lab/page/run.mjs
-  'Torna all’esecuzione prevista': 'Back to the intended run',
-  'Il protocollo non dichiara proprietà da verificare.': 'The protocol declares no property to verify.',
-  'Ricerca conclusa: {0} proprietà su {1} hanno un attacco.':
-    'Search complete: {0} properties out of {1} have an attack.',
-  'Ricerca conclusa: nessun attacco fra i {0} stati esaminati.':
-    'Search complete: no attack among the {0} states examined.',
-  'Protocollo aggiornato. Premi Esegui per cercare un attacco.':
-    'Protocol updated. Press Run to look for an attack.',
   // lab/page/sharing.mjs
-  'protocollo.txt': 'protocol.txt',
   'Il programma è troppo lungo per un collegamento: scarica il file.':
     'The program is too long for a link: download the file.',
   'Collegamento copiato: apre questo programma.': 'Link copied: it opens this program.',
   'Il collegamento è nella barra degli indirizzi.': 'The link is in the address bar.',
-  // lab/page/steps.mjs
-  'Messaggio {0} di {1}. ': 'Message {0} of {1}. ',
-  // lab/page/story.mjs
-  ' e ': ' and ',
-  'Il valore {0} doveva restare segreto, e l’avversario può ricavarlo.':
-    'The value {0} was to remain secret, and the adversary can derive it.',
-  '{0} ha concluso convinto di avere parlato con {1}, e nessuna sessione di {2} corrisponde alla sua.':
-    '{0} has concluded in the belief that it talked to {1}, and no session of {2} corresponds to its own.',
-  'Ciascuno conosce i nomi, le chiavi pubbliche e i propri valori. L’avversario E controlla la rete e possiede una chiave come gli altri.':
-    'Everybody knows the names, the public keys and its own values. The adversary E controls the network and has a key like the others.',
-  'Ciascuno conosce i nomi, le chiavi pubbliche e i propri valori. Nessun messaggio è ancora partito.':
-    'Everybody knows the names, the public keys and its own values. No message has left yet.',
-  'Ha inoltre registrato un’esecuzione passata, e ne ha ottenuto {0}.':
-    'It has also recorded a past execution, and has obtained {0} from it.',
-  'L’avversario consegna {0} il messaggio {1}, presentandosi come {2}.':
-    'The adversary delivers {1} {0}, posing as {2}.',
-  'L’avversario consegna {0} il messaggio {1}, con il proprio nome.':
-    'The adversary delivers {1} {0}, under its own name.',
-  '{0} invia {1} {2}, e l’avversario lo trattiene.': '{0} sends {1} {2}, and the adversary keeps it back.',
-  '{0} ha scelto di parlare con E, e gli invia {1}.': '{0} has chosen to talk to E, and sends it {1}.',
-  '{0} invia {1} {2}. L’avversario lo ascolta e lo lascia passare.':
-    '{0} sends {1} {2}. The adversary listens to it and lets it through.',
-  '{0} invia {1} {2}.': '{0} sends {1} {2}.',
-  'L’avversario ne ricava {0}.': 'The adversary derives {0} from it.',
-  'L’avversario ne conserva una copia che non può aprire.': 'The adversary keeps a copy that it cannot open.',
-  '{0} vi legge {1}, e conserva ciò che non può aprire.':
-    '{0} reads {1} in it, and keeps what it cannot open.',
-  '{0} vi legge {1}.': '{0} reads {1} in it.',
-  '{0} non può aprirlo per intero, e conserva la parte chiusa.':
-    '{0} cannot open the whole of it, and keeps the closed part.',
-  '{0} vi ritrova soltanto ciò che già conosceva.': '{0} finds in it only what it already knew.',
   // lab/views/beliefs.mjs
   'E, che si presenta come {0}': 'E, posing as {0}',
   'E, come crede': 'E, as it believes',
@@ -348,6 +424,31 @@ export default {
   'Crede di parlare con': 'Believes it is talking to',
   'Parla con': 'Is talking to',
   Stato: 'State',
+  // lab/views/claims.mjs
+  violazione: 'violation',
+  possibile: 'possible',
+  'ricerca interrotta': 'search interrupted',
+  'Si arriva a uno stato vietato con {0}, rispettando ogni volta le condizioni.':
+    'A forbidden state is reached in {0}, respecting the conditions every time.',
+  'Nessuna successione di comandi conduce a uno stato vietato.':
+    'No succession of commands leads to a forbidden state.',
+  'Lo stato richiesto si raggiunge con {0}.': 'The state asked for is reached in {0}.',
+  'Nessuna successione di comandi conduce allo stato richiesto.':
+    'No succession of commands leads to the state asked for.',
+  'Gli stati esaminati non bastano per rispondere.': 'The states examined are not enough for an answer.',
+  'Una proprietà si dichiara con never oppure con possible: la guida ne descrive la forma.':
+    'A property is declared with never or with possible: the guide describes its form.',
+  'Segui la violazione': 'Follow the violation',
+  'Segui i comandi': 'Follow the commands',
+  'Stati raggiungibili: {0}, esaminati tutti. Per i nomi dichiarati la risposta è definitiva.':
+    'Reachable states: {0}, all of them examined. For the names declared the answer is final.',
+  'Stati esaminati: {0}, il massimo ammesso. Le proprietà senza risposta richiedono meno nomi o meno diritti.':
+    'States examined: {0}, the most allowed. The properties without an answer need fewer names or fewer rights.',
+  // lab/views/commands.mjs
+  'In questo stato nessun comando può cambiare la matrice.':
+    'In this state no command can change the matrix.',
+  'Comandi che in questo stato cambiano la matrice: {0}. Premendone uno lo si esegue.':
+    'Commands that change the matrix in this state: {0}. Pressing one runs it.',
   // lab/views/deduction.mjs
   'noto dall’inizio': 'known from the beginning',
   'ascoltato in un’esecuzione passata': 'heard in a past execution',
@@ -371,9 +472,13 @@ export default {
   'ascolta la rete': 'listens to the network',
   'Con il bordo intero i valori conosciuti, con quello tratteggiato i messaggi conservati e ancora chiusi. In evidenza ciò che è cambiato con l’ultimo messaggio. Nomi e chiavi pubbliche sono noti a tutti.':
     'With a solid border the known values, with a dashed one the messages kept and still closed. Highlighted, what changed with the last message. Names and public keys are known to all.',
+  // lab/views/matrix.mjs
+  'La matrice degli accessi': 'The access matrix',
+  Soggetto: 'Subject',
+  'In evidenza i diritti appena entrati nella matrice, barrati quelli appena tolti, in rosso quelli che violano una proprietà.':
+    'The rights that have just entered the matrix stand out, those just removed are crossed out, those that violate a property are in red.',
   // lab/views/properties.mjs
   attacco: 'attack',
-  'ricerca interrotta': 'search interrupted',
   'Chi crede di svolgere il protocollo fra {0} usa un {1} che l’avversario non conosce.':
     'Anyone who believes it is running the protocol between {0} uses a {1} that the adversary does not know.',
   'A ogni conclusione di {0} corrisponde una sessione distinta di {1} con gli stessi valori di {2}.':
@@ -387,21 +492,61 @@ export default {
     'States examined: {0}, all those reachable with the declared sessions. An outcome without attacks holds within these limits.',
   'Stati esaminati: {0}, il massimo ammesso. Le proprietà senza risposta richiedono meno sessioni o meno messaggi.':
     'States examined: {0}, the most allowed. The properties without an answer need fewer sessions or fewer messages.',
+  // permissions/compile.mjs
+  'Il programma non dichiara alcun soggetto.': 'The program declares no subject.',
+  'Per dichiararne uno: subject anna;': 'To declare one: subject anna;',
+  'Un’istruzione non può cominciare con «{0}».': 'An instruction cannot begin with “{0}”.',
+  '«{0}» è una parola del linguaggio.': '“{0}” is a word of the language.',
+  '«{0}» è il nome di una variabile.': '“{0}” is the name of a variable.',
+  'Una sola lettera minuscola indica una variabile.': 'A single small letter denotes a variable.',
+  'Il nome {0} è già usato.': 'The name {0} is already in use.',
+  'Il laboratorio ammette al massimo {0} nomi di questo genere.':
+    'The laboratory allows at most {0} names of this kind.',
+  'Il nome {0} non è stato dichiarato.': 'The name {0} has not been declared.',
+  'Per dichiarare un diritto: right {0};': 'To declare a right: right {0};',
+  'Per dichiarare un soggetto: subject {0};': 'To declare a subject: subject {0};',
+  'Per dichiarare un oggetto: object {0};': 'To declare an object: object {0};',
+  'Un comando si scrive così: command grant(p, f) if p owns f then p reads f;':
+    'A command is written like this: command grant(p, f) if p owns f then p reads f;',
+  'Una variabile è una sola lettera minuscola: «{0}» non lo è.':
+    'A variable is a single small letter: “{0}” is not.',
+  'Una variabile compare due volte.': 'A variable appears twice.',
+  'Un comando ha al massimo {0} variabili.': 'A command has at most {0} variables.',
+  'Dopo le condizioni va scritto che cosa cambia: then p reads f;':
+    'After the conditions one writes what changes: then p reads f;',
+  'Un comando può dare e togliere diritti; «is» serve soltanto nelle condizioni.':
+    'A command can give and remove rights; “is” serves only in the conditions.',
+  'Il laboratorio ammette al massimo {0} comandi.': 'The laboratory allows at most {0} commands.',
+  'Una proprietà ha al massimo {0} variabili.': 'A property has at most {0} variables.',
+  'Il laboratorio ammette al massimo {0} proprietà.': 'The laboratory allows at most {0} properties.',
+  'La differenza si scrive così: p is not q.': 'The difference is written like this: p is not q.',
+  'La variabile {0} non è fra quelle del comando.': 'The variable {0} is not among those of the command.',
+  'Le variabili si elencano fra parentesi.': 'The variables are listed in parentheses.',
+  '{0} è un oggetto, e un oggetto non ha diritti.': '{0} is an object, and an object has no rights.',
+  'Il comando {0} non è stato dichiarato.': 'The command {0} has not been declared.',
+  'Il comando {0} chiede {1} nomi.': 'The command {0} asks for {1} names.',
+  '{0} è un oggetto, e qui serve un soggetto.': '{0} is an object, and a subject is needed here.',
+  'Il laboratorio esegue al massimo {0} comandi in fila.':
+    'The laboratory runs at most {0} commands in a row.',
+  'I casi da esaminare sono troppi: servono meno nomi o meno variabili.':
+    'There are too many cases to examine: fewer names or fewer variables are needed.',
+  // permissions/drawing.mjs
+  'e altri {0} cambiamenti': 'and {0} more changes',
+  respinto: 'refused',
+  'nulla cambia': 'nothing changes',
+  'Lo stato iniziale, senza alcun comando': 'The initial state, without any command',
+  'Violazione con {0}: {1}': 'Violation in {0}: {1}',
+  'Esecuzione di {0}: {1}': 'Run of {0}: {1}',
+  // permissions/run.mjs
+  'un comando': 'one command',
+  '{0} comandi': '{0} commands',
   // protocol/compile.mjs
-  'Il programma supera {0} caratteri.': 'The program has more than {0} characters.',
-  'la fine del programma': 'the end of the program',
-  'Manca «{0}»: al suo posto c’è {1}.': '“{0}” is missing: {1} is there instead.',
-  'Qui serve un nome.': 'A name is needed here.',
-  'Ogni istruzione finisce con un punto e virgola.': 'Every instruction ends with a semicolon.',
   'Il protocollo non contiene alcun messaggio.': 'The protocol contains no message.',
   'Un messaggio si scrive così: A -> B : Na;': 'A message is written like this: A -> B : Na;',
   '{0} non viene mai a conoscenza di {1}: la proprietà non si può verificare.':
     '{0} never gets to know {1}: the property cannot be verified.',
-  'Un’istruzione non può cominciare con «{0}».': 'An instruction cannot begin with “{0}”.',
-  '«{0}» è una parola del linguaggio.': '“{0}” is a word of the language.',
   '«{0}» è il nome dell’avversario.': '“{0}” is the name of the adversary.',
   'Scegli un altro nome.': 'Choose another name.',
-  'Il nome {0} è già usato.': 'The name {0} is already in use.',
   'Il laboratorio ammette al massimo {0} partecipanti di questo genere.':
     'The laboratory allows at most {0} participants of this kind.',
   'Dopo il nome va scritto chi genera il valore: nonce Na by A;':
@@ -419,7 +564,6 @@ export default {
   'Il laboratorio ammette al massimo {0} messaggi.': 'The laboratory allows at most {0} messages.',
   'Troppe parentesi una dentro l’altra.': 'Too many brackets one inside the other.',
   'Qui serve un nome, una graffa o una funzione.': 'A name, a brace or a function is needed here.',
-  'Il nome {0} non è stato dichiarato.': 'The name {0} has not been declared.',
   'Una chiave condivisa appartiene a due partecipanti: shared(A, B).':
     'A shared key belongs to two participants: shared(A, B).',
   'Una chiave pubblica o privata appartiene a un solo partecipante: pk(A).':
@@ -439,8 +583,6 @@ export default {
   'sessione {0}': 'session {0}',
   'Attacco in {0} messaggi: {1}': 'Attack in {0} messages: {1}',
   'Esecuzione prevista, {0} messaggi: {1}': 'Intended run, {0} messages: {1}',
-  // protocol/lexer.mjs
-  'Il carattere «{0}» non fa parte del linguaggio.': 'The character “{0}” is not part of the language.',
   // protocol/roles.mjs
   '{0} non sa ancora chi sia {1}, e non può scrivergli.':
     '{0} does not know yet who {1} is, and cannot write to it.',

@@ -4,10 +4,12 @@ import json
 import re
 
 from playwright.sync_api import expect
-from served import DRAWN, MODULES, SITE, chromium, ready, report, serve, watched
+from served import MODULES, SITE, chromium, ready, report, serve, watched
+from served import VIEWS as ALL_VIEWS
 
 LESSON = 'lab.html?modulo=1&lezione=01-needham-schroeder'
-VIEWS = ['knowledge', 'deduction', 'beliefs']
+VIEWS = ALL_VIEWS[1]
+PERMISSIONS = 'lab.html?modulo=modelli&lezione=04-clark-e-wilson'
 
 
 def lessons_of(module):
@@ -20,7 +22,7 @@ def entry(page, base):
     expect(page.locator('.choices > li')).to_have_count(11)
     expect(page.locator('.choices > li.soon')).to_have_count(11 - len(MODULES))
     expect(page.locator('.choices > li.soon a')).to_have_count(0)
-    expect(page.locator('.choices figure > svg')).to_have_count(len(DRAWN))
+    expect(page.locator('.choices figure > svg')).to_have_count(len(MODULES))
     expect(page.locator('.part')).to_have_text(['Premesse', 'Teoria', 'Sistemi'])
     page.click('.choices a[href$="modulo=1"]')
     expect(page.locator('#title')).to_have_text('Protocolli e autenticazione')
@@ -84,6 +86,48 @@ def attack(page, base):
     report('rallentatore: avanza da solo e si ferma')
 
 
+def permissions(page, base):
+    """The second language: a violation is followed in the matrix, and a command is chosen by hand."""
+    ready(page, base + PERMISSIONS)
+    expect(page.locator('#views [role=tab]')).to_have_text(['Proprietà', 'Matrice', 'Comandi'])
+    expect(page.locator('.areas-bar [data-area=result]')).to_have_text('Esecuzione')
+    page.locator('#panel-path .example').nth(1).get_by_role('button', name='Esegui').click()
+    expect(page.locator('#status')).to_contain_text('proprietà non rispettate, 1 su 2')
+    page.locator('.properties .attack').get_by_role('button', name='Segui la violazione').click()
+    page.click('#watch')
+    while page.locator('#step').is_enabled():
+        page.click('#step')
+    expect(page.locator('#status')).to_contain_text(
+        'La proprietà è violata: anna entered invoice, anna approved'
+    )
+    expect(page.locator('.rights .broken')).to_have_text(['entered', 'approved'])
+    expect(page.locator('#messages .message.foe')).to_have_count(1)
+    page.click('#which')
+    expect(page.locator('#messages .message')).to_have_count(0)
+    page.click('#view-commands')
+    for name, left in (('enter(bruno, invoice)', 3), ('approve(anna, bruno, invoice)', 2)):
+        page.get_by_role('button', name=name).click()
+        expect(page.locator('.orders li')).to_have_count(left)
+    expect(page.locator('#status')).to_contain_text('Comando 2 di 2')
+    typed = page.locator('textarea')
+    refused = 'subject anna, bruno;\nobject report;\nright owns, reads;\nanna owns report;\n'
+    refused += 'command grant(p, q, f) if p owns f then q reads f;\nrun grant(bruno, anna, report);\n'
+    typed.fill(refused)
+    expect(page.locator('#status')).to_contain_text('Permessi aggiornati')
+    page.click('#step')
+    expect(page.locator('#status')).to_contain_text(
+        'respinto, perché non vale la condizione bruno owns report'
+    )
+    expect(page.locator('#messages .refused')).to_have_count(1)
+    typed.fill(refused.replace('p owns f', 'p owns g'))
+    page.click('#run')
+    expect(page.locator('#status')).to_contain_text('Riga 5')
+    page.click('#tab-guide')
+    page.locator('#panel-guide .gates button').first.click()
+    assert 'subject anna, bruno;' in typed.input_value()
+    report('permessi: violazione seguita nella matrice, comandi scelti a mano, un comando respinto, guida')
+
+
 def editor(page, base):
     ready(page, base + 'lab.html?modulo=1')
     typed = page.locator('textarea')
@@ -139,6 +183,7 @@ def reading(page, base):
 def exercises(page, base):
     """A wrong start is refused; the solution, copied from the page, is accepted. The answers open and close."""
     count = questions = 0
+    page.on('dialog', lambda dialog: dialog.accept())  # the solution of the previous exercise is left
     for module in MODULES:
         for name, _ in lessons_of(module):
             ready(page, f'{base}lab.html?modulo={module}&lezione={name}')
@@ -186,12 +231,22 @@ def phone(base):
         for area in ('code', 'result', 'study'):
             page.click(f'.areas-bar [data-area={area}]')
             expect(page.locator('#' + area)).to_be_visible()
-        page.locator('#panel-path .example').first.get_by_role('button', name='Al rallentatore').click()
-        expect(page.locator('#result')).to_be_visible()
-        for view in VIEWS:
-            page.click('#view-' + view)
-            wide = page.evaluate("(p => p.scrollWidth - p.clientWidth)(document.querySelector('#result'))")
-            assert wide <= 0, (view, wide)
+        for address, views in ((LESSON, VIEWS), (PERMISSIONS, ALL_VIEWS['modelli'])):
+            ready(page, base + address)
+            page.locator('#panel-path .example').first.get_by_role('button', name='Al rallentatore').click()
+            expect(page.locator('#result')).to_be_visible()
+            for view in views:
+                page.click('#view-' + view)
+                wide = page.evaluate(
+                    "(p => p.scrollWidth - p.clientWidth)(document.querySelector('#result'))"
+                )
+                assert wide <= 0, (view, wide)
+            page.click('.areas-bar [data-area=study]')
+            page.click('#tab-guide')
+            wide = page.evaluate(
+                "(p => p.scrollWidth - p.clientWidth)(document.querySelector('#panel-guide'))"
+            )
+            assert wide <= 0, (address, wide)
         assert not page.wrong, page.wrong
     report('telefono: una parte alla volta, nessuno scorrimento laterale della pagina e delle lezioni')
 
@@ -200,7 +255,7 @@ def main():
     with serve() as base:
         with chromium(permissions=['clipboard-read', 'clipboard-write'], reduced_motion='reduce') as context:
             page = watched(context, base)
-            for part in (entry, lessons, attack, editor, reading, exercises):
+            for part in (entry, lessons, attack, permissions, editor, reading, exercises):
                 part(page, base)
                 assert not page.wrong, (part.__name__, page.wrong)
         phone(base)

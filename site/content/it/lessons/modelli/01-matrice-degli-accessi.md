@@ -92,6 +92,37 @@ L’insieme degli stati insicuri si può comunque elencare, provando le successi
 
 L’ultima riga riguarda un sistema particolare, studiato nello stesso anno da Anita Jones, Richard Lipton e Lawrence Snyder, nel quale i comandi sono quattro e non dipendono dal caso. La differenza è quella fra una domanda su tutti i sistemi e una domanda su un sistema dato: il teorema esclude la prima, e lascia aperta la seconda.
 
+Il laboratorio applica la seconda riga della tabella. Il suo linguaggio dei permessi scrive i comandi di Harrison, Ruzzo e Ullman tranne quelli che creano, e la ricerca esamina tutti gli stati raggiungibili: per i nomi dichiarati la risposta è definitiva. L’esempio riprende la situazione descritta all’inizio. Ogni passaggio è lecito, e il documento arriva a una persona alla quale Anna non lo avrebbe affidato.
+
+```esempio
+// Un documento passa di mano in mano, sempre fra persone che si fidano l’una dell’altra.
+
+// Le persone.
+subject anna, bruno, carla;
+// Il documento.
+object report;
+// Leggere il documento, e fidarsi di qualcuno.
+right reads, trusts;
+
+// All’inizio soltanto Anna legge il documento.
+anna reads report;
+// Anna si fida di Bruno.
+anna trusts bruno;
+// Bruno si fida di Carla.
+bruno trusts carla;
+
+// Chi legge un documento lo può mostrare a chi gode della sua fiducia.
+command share(p, q, f)
+  if p reads f and p trusts q
+  then q reads f;
+
+// Anna non si fida di Carla, che non dovrebbe leggere il documento.
+never carla reads report;
+```
+```uscita
+never carla reads report | violazione 2
+```
+
 ## Significato e limiti del risultato {#limiti}
 
 Dal teorema non segue che la sicurezza dei permessi sia irraggiungibile. Ne segue che chi progetta deve scegliere: o regole abbastanza semplici da poterne prevedere le conseguenze, o regole più libere, le cui conseguenze andranno sorvegliate. I sistemi operativi seguono di fatto la prima via, con pochi comandi fissi, e i modelli che impongono livelli e flussi, dei quali tratterà la lezione successiva, vi aggiungono vincoli che nessun soggetto può rimuovere.

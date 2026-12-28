@@ -10,22 +10,24 @@
 //   claims    { kind, …, line, text }: 'secret' with value and between; 'agreement' with by, with, on and once
 //   roles     by name, what each participant does: see roles.mjs
 import { it } from '../common/i18n.mjs';
-import { ProgramError, RESERVED, words } from './lexer.mjs';
+import { Reader } from '../common/program.mjs';
 import { rolesOf } from './roles.mjs';
 import { ADVERSARY, agent, idOf, shared, tuple, variable } from './terms.mjs';
 
-const LIMITS = { text: 20000, agents: 4, servers: 2, values: 12, messages: 12, depth: 8, sessions: 3 };
+/** The words with a meaning of their own, by the colour that the editor gives them. */
+export const RESERVED = {
+  keyword: ['agent', 'server', 'nonce', 'key', 'by', 'time', 'leaked', 'sessions'],
+  claim: ['secret', 'between', 'authenticates', 'on', 'once'],
+  function: ['pk', 'sk', 'shared', 'h'],
+};
+const LIMITS = { agents: 4, servers: 2, values: 12, messages: 12, depth: 8, sessions: 3 };
 const WORDS = new Set(Object.values(RESERVED).flat());
 
-export function compile(text) {
-  if (text.length > LIMITS.text) throw new ProgramError(it`Il programma supera ${LIMITS.text} caratteri.`, 1);
-  return new Reader(words(text)).program();
-}
+export const compile = text => new ProtocolReader(text).program();
 
-class Reader {
-  constructor(list) {
-    this.list = list;
-    this.at = 0;
+class ProtocolReader extends Reader {
+  constructor(text) {
+    super(text);
     this.agents = [];
     this.servers = [];
     this.values = new Map();
@@ -34,45 +36,13 @@ class Reader {
     this.claims = [];
     this.sessions = 1;
   }
-  get word() {
-    return this.list[this.at];
-  }
-  fail(message, hint, line = this.word.line) {
-    throw new ProgramError(message, line, hint);
-  }
-  is(text) {
-    return this.word.kind !== 'end' && this.word.text === text;
-  }
-  take(text) {
-    if (!this.is(text)) return false;
-    this.at++;
-    return true;
-  }
-  expect(text, hint) {
-    if (this.take(text)) return;
-    const found = this.word.kind === 'end' ? it`la fine del programma` : `«${this.word.text}»`;
-    // A missing sign is an error of the line where it should have been.
-    const { line } = this.list[Math.max(0, this.at - 1)];
-    this.fail(it`Manca «${text}»: al suo posto c’è ${found}.`, hint, line);
-  }
-  name() {
-    if (this.word.kind !== 'name') this.fail(it`Qui serve un nome.`);
-    return this.list[this.at++].text;
-  }
-  names() {
-    const all = [this.name()];
-    while (this.take(',')) all.push(this.name());
-    return all;
-  }
 
   program() {
-    while (this.word.kind !== 'end') {
-      const from = this.at;
-      this.statement(this.word.line);
-      const text = this.list.slice(from, this.at).map(word => word.text);
-      this.expect(';', it`Ogni istruzione finisce con un punto e virgola.`);
+    while (!this.ended) {
+      const { line } = this.word;
+      const text = this.statementText(() => this.statement(line));
       const claim = this.claims.at(-1);
-      if (claim && !claim.text) claim.text = text.join(' ').replaceAll(' ,', ',');
+      if (claim && !claim.text) claim.text = text;
     }
     if (!this.messages.length)
       this.fail(

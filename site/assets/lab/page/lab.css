@@ -209,6 +209,9 @@ main {
   color: var(--accent);
   white-space: nowrap;
 }
+.data.gates th[scope='row'] {
+  white-space: pre-wrap;
+}
 .data .value {
   font-family: var(--mono);
   overflow-wrap: anywhere;

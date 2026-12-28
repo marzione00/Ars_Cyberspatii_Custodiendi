@@ -48,6 +48,13 @@
 .run .message.foe {
   --hue: var(--red);
 }
+.run .message.refused {
+  --hue: var(--muted);
+}
+.run .message.refused .content {
+  fill: var(--muted);
+  text-decoration: line-through;
+}
 .run .touch {
   fill: transparent;
 }
@@ -193,6 +200,38 @@
   border-color: transparent;
   padding-inline: 0;
   color: var(--muted);
+}
+
+/* Rights, and the commands that change them */
+.terms-known .broken {
+  background: color-mix(in srgb, var(--red) 18%, transparent);
+  border-color: var(--red);
+  color: var(--bright);
+}
+.terms-known .gone {
+  color: var(--muted);
+  border-style: dashed;
+  text-decoration: line-through;
+}
+.rights td {
+  min-width: 90px;
+}
+.rights .terms-known {
+  margin-top: 0;
+}
+.orders ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  padding: 0;
+}
+.orders li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+  font: 0.86rem var(--mono);
+  color: var(--soft);
 }
 
 /* Deductions */

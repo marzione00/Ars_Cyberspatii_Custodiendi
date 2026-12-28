@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { markdownMarkup } from '../../site/assets/common/markdown.mjs';
 import { mathMarkup } from '../../site/assets/common/math.mjs';
+import { languageOf } from '../../site/assets/lab/languages/index.mjs';
 import { check } from '../../site/assets/lab/lessons/check.mjs';
 import { compile } from '../../site/assets/protocol/compile.mjs';
 import { search } from '../../site/assets/protocol/search.mjs';
@@ -52,7 +53,7 @@ test('la verifica di un esercizio respinge un testo qualunque senza interrompers
     solution: 'agent A, B; nonce Na by A; A -> B : {Na}pk(B); secret Na between A, B;',
   };
   for (const text of ['', 'agent', 'agent A;', '/*', '"', 'agent A, B; A -> B : A;'])
-    assert.equal(check(text, exercise).passed, false, text);
+    assert.equal(check(text, exercise, languageOf({ id: '1' })).passed, false, text);
 });
 test('il testo di una lezione resta testo', () => {
   for (const hostile of [

@@ -7,7 +7,8 @@ import { fit } from '../lessons/notes.mjs';
 const LINE = 24;
 const PAD = 10;
 export class Editor {
-  constructor(host, { change, run }) {
+  constructor(host, { change, run, reserved }) {
+    this.reserved = reserved;
     this.typed = el('textarea', {
       id: 'editor',
       class: 'typed',
@@ -66,7 +67,7 @@ export class Editor {
   }
   draw() {
     // The last line needs a character, or the two layers have different heights.
-    this.paint.replaceChildren(colours(this.text), '\n');
+    this.paint.replaceChildren(colours(this.text, this.reserved), '\n');
     this.numbers.textContent = this.text
       .split('\n')
       .map((_, i) => i + 1)

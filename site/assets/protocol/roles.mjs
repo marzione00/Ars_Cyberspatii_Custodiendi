@@ -3,7 +3,7 @@
 // takes the value it finds in the message. The difference between the protocol as it is written and as a participant sees
 // it is where most attacks live.
 import { it } from '../common/i18n.mjs';
-import { ProgramError } from './lexer.mjs';
+import { ProgramError } from '../common/program.mjs';
 import { agent, idOf, inverse, variable } from './terms.mjs';
 
 /**

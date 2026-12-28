@@ -18,16 +18,24 @@ const attributes = text =>
       quoted ?? plain,
     ]),
   );
-// «secret Nb between A, B | attacco 5»: the property, the outcome of the search, the messages of the shortest attack.
+// «secret Nb between A, B | attacco 5»: the property, the outcome of the search, the steps of the shortest way to it.
+const OUTCOMES = {
+  attacco: 'attack',
+  violazione: 'attack',
+  possibile: 'reached',
+  nessuno: 'none',
+  nessuna: 'none',
+  impossibile: 'missing',
+};
 const expectation = text =>
   text
     .trim()
     .split('\n')
     .map(line => {
-      const found = /^(.+?) \| (?:attacco (\d+)|nessuno)$/.exec(line.trim());
-      if (!found) throw Error('Esito scritto male: ' + line);
-      const [, claim, length] = found;
-      return { claim, verdict: length ? 'attack' : 'none', length: length ? Number(length) : null };
+      const found = /^(.+?) \| (\w+)(?: (\d+))?$/.exec(line.trim());
+      if (!found || !OUTCOMES[found[2]]) throw Error('Esito scritto male: ' + line);
+      const [, claim, outcome, length] = found;
+      return { claim, verdict: OUTCOMES[outcome], length: length ? Number(length) : null };
     });
 
 /** The heading between two lines of dashes: titolo, obiettivo, simbolo, fonti. */
@@ -116,7 +124,7 @@ function readBlocks(source) {
       exercise.rules.push({
         refuse: given.vieta,
         demand: given.richiede,
-        messages: given.messaggi && Number(given.messaggi),
+        most: given.messaggi && Number(given.messaggi),
         message: body,
       });
     else throw Error(`Blocco sconosciuto: ${name}`);

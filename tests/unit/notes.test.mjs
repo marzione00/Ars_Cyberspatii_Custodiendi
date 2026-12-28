@@ -30,12 +30,13 @@ test('i commenti lunghi seguono la larghezza dell’editor e il codice non cambi
   assert.equal(explained(fit(long, 40))[0].notes.join(' '), explained(long)[0].notes[0]);
 });
 
-/** The instructions without a comment above them; a line that only closes a block needs none. */
+/** The instructions without a comment above them; a line that goes on with a command needs none. */
 export function unexplained(code) {
   const all = rows(code);
   return all
     .filter(
-      ({ text, note }, i) => note === null && !/^[\s}]*$/.test(text) && (all[i - 1]?.note ?? null) === null,
+      ({ text, note }, i) =>
+        note === null && !/^\s*(?:(?:if|then) .*)?$/.test(text) && (all[i - 1]?.note ?? null) === null,
     )
     .map(({ text }) => text.trim());
 }

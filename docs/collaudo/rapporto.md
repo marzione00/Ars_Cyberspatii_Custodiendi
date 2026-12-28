@@ -1,24 +1,25 @@
-# 0.6.0 · Stato delle verifiche
+# 0.7.0 · Stato delle verifiche
 
 Verifica locale del 28 dicembre 2026, in Chromium su Linux. Il controllo completo del sito pubblicato e quello sui dispositivi veri restano da eseguire.
 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 74 superate: deduzioni, linguaggio, ricerca, lezioni, figure, traduzioni, pagine, moduli, robustezza. |
+| Prove unitarie | 80 superate: deduzioni, i due linguaggi, ricerca, lezioni, figure, traduzioni, pagine, moduli, robustezza. |
 | Deduzioni | 6.000 casi generati a caso, confrontati con un secondo procedimento scritto a parte. |
 | Protocolli noti | Attacco di Lowe trovato in sei messaggi e assente nella versione corretta, anche con due sessioni; replica e firma senza destinatario riconosciute; nessun attacco, entro i limiti dichiarati, per Needham–Schroeder simmetrico e Otway–Rees; con una vecchia chiave compromessa, l’attacco di Denning e Sacco in tre messaggi, assente quando il biglietto contiene l’ora. |
 | Matrice degli accessi | Matrice e macchina di Turing confrontate su 300 macchine casuali, con un solo comando eseguibile a ogni passo. |
+| Linguaggio dei permessi | Su 300 programmi casuali la ricerca raggiunge gli stessi stati di `models/access.mjs`, scritto a parte; nei 57 che violano la proprietà di prova, l’esecuzione mostrata porta a uno stato vietato con il minor numero di comandi. |
 | Livelli | Le tre proposizioni della lezione provate su 4.000 esecuzioni casuali del modello e 1.000 del sistema Z. |
 | Integrità | Le tre politiche di Biba su 1.000 esecuzioni casuali ciascuna, la corrispondenza con la proprietà stella su tutti i livelli di un reticolo di dodici, le etichette del problema per esaurimento. |
-| Lezioni | 7 lezioni, 8 programmi, 3 esercizi, 7 domande e 6 problemi per ciascuna lingua. Gli esiti scritti nel testo coincidono con quelli calcolati; il problema della finestra è controllato per esaurimento su un contatore ridotto. |
-| Laboratorio | `tests/browser/laboratory.py`: ingresso, lezioni, attacco seguito in tre viste, editor, file, collegamento, esercizi, lettura, larghezza di telefono. |
+| Lezioni | 8 lezioni, 11 programmi, 5 esercizi, 8 domande e 7 problemi per ciascuna lingua. Gli esiti scritti nel testo coincidono con quelli calcolati; il problema della finestra è controllato per esaurimento su un contatore ridotto. |
+| Laboratorio | `tests/browser/laboratory.py`: ingresso, lezioni, attacco seguito in tre viste, violazione seguita nella matrice, comandi scelti a mano, editor, file, collegamento, esercizi, lettura, larghezza di telefono, guida compresa. |
 | Figure | `tests/browser/figures.py`: 7 figure e 40 momenti per ciascuna lingua; avvio, pausa e ripresa. |
 | Inglese | `tests/browser/english.py`: nessuna parola italiana in pagine, lezioni, viste, esercizi e guida. |
-| Accessibilità | `tests/browser/accessibility.py`: axe-core in 13 situazioni, due temi e due larghezze, senza violazioni; comandi con la tastiera. |
-| Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, programmi oltre i limiti, script modificati, pagina incorniciata. |
+| Accessibilità | `tests/browser/accessibility.py`: axe-core in 18 situazioni, due temi e due larghezze, senza violazioni; comandi con la tastiera. |
+| Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, programmi oltre i limiti nei due linguaggi, script modificati, pagina incorniciata. |
 | Uso senza rete | `tests/browser/offline.py`: apertura dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
-| Integrità | SHA-256 di 109 file pubblicati e SRI di 54 risorse locali. |
+| Integrità | SHA-256 di 124 file pubblicati e SRI di 54 risorse locali. |
 | Sito pubblicato | Pubblicato il 28 dicembre 2026; letta la pagina di ingresso. Il resto del [protocollo](protocollo.md) è da eseguire. |
 | Dispositivi veri | Da eseguire: le misure del telefono sono state emulate. |
 

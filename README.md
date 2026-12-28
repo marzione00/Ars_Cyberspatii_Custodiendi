@@ -1,14 +1,14 @@
-# Ars Cyberspatii Custodiendi 0.6.0
+# Ars Cyberspatii Custodiendi 0.7.0
 
 *Quis custodiet ipsos custodes?*
 
 **Sito: <https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/>** · **In English: <https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/en/>**
 
-Libro online sulla sicurezza informatica, con un laboratorio nel browser. Chi lo usa scrive un protocollo in un piccolo linguaggio, lo segue un messaggio alla volta e ne cerca un attacco: l’avversario controlla la rete e possiede soltanto ciò che può dedurre. I calcoli avvengono sul dispositivo, senza account e senza installazioni. Il sito è in italiano e in inglese.
+Libro online sulla sicurezza informatica, con un laboratorio nel browser. Chi lo usa scrive un protocollo in un piccolo linguaggio, lo segue un messaggio alla volta e ne cerca un attacco: l’avversario controlla la rete e possiede soltanto ciò che può dedurre. Un secondo linguaggio descrive chi ha quali diritti e come cambiano, e la ricerca dice se uno stato vietato si può raggiungere. I calcoli avvengono sul dispositivo, senza account e senza installazioni. Il sito è in italiano e in inglese.
 
 *Ars Cyberspatii Custodiendi is an online book on computer security, with a laboratory in the browser: one writes a protocol, follows it one message at a time and looks for an attack against it. The site is available in Italian and in English. The documents of the project are in Italian.*
 
-**Stato.** Impianto completo e prime sette lezioni. Lezioni pubblicate: 7. Esercizi: 3. Il percorso previsto è nel [piano](docs/piano.md).
+**Stato.** Impianto completo e prime otto lezioni. Lezioni pubblicate: 8. Esercizi: 5. Il percorso previsto è nel [piano](docs/piano.md).
 
 | Sezione | Parti |
 |---|---|
@@ -32,7 +32,7 @@ Gli attacchi agiscono su modelli astratti: nessun programma del sito comunica co
 | [`tests/`](tests) | prove automatiche |
 | [`tools/`](tools) | comandi per controllare e aggiornare |
 
-[Piano](docs/piano.md) · [Il linguaggio](docs/laboratorio/linguaggio.md) · [Che cosa calcola il laboratorio](docs/laboratorio/calcoli.md) · [Struttura del codice](docs/struttura.md) · [Guida allo sviluppo](docs/sviluppo.md) · [Guida di stile](docs/stile.md) · [Scrivere le lezioni](docs/scrivere-le-lezioni.md) · [Fonti](docs/fonti/riferimenti.md) · [Pubblicazione e controlli](docs/pubblicazione.md) · [Cronologia](docs/cronologia.md) · [Collaudo](docs/collaudo/rapporto.md)
+[Piano](docs/piano.md) · [Il linguaggio dei protocolli](docs/laboratorio/linguaggio.md) · [Il linguaggio dei permessi](docs/laboratorio/permessi.md) · [Che cosa calcola il laboratorio](docs/laboratorio/calcoli.md) · [Struttura del codice](docs/struttura.md) · [Guida allo sviluppo](docs/sviluppo.md) · [Guida di stile](docs/stile.md) · [Scrivere le lezioni](docs/scrivere-le-lezioni.md) · [Fonti](docs/fonti/riferimenti.md) · [Pubblicazione e controlli](docs/pubblicazione.md) · [Cronologia](docs/cronologia.md) · [Collaudo](docs/collaudo/rapporto.md)
 
 Per provarlo sul proprio computer:
 

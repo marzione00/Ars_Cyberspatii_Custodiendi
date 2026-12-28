@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.6.0
+
+Terza lezione dei Modelli, «Il modello di Biba»: i livelli di fiducia, la corrispondenza con Bell e LaPadula come rovesciamento di un ordine, le tre politiche, riservatezza e integrità insieme, ciò che la corrispondenza non dà, l’impossibilità di un controllo esatto. La figura `politiche` mostra le stesse richieste con le tre politiche; i dati vengono dal nuovo `models/integrity.mjs`.
+
+Fra le fonti, cinque passi del capitolo 6 di Bishop da correggere. Il conteggio delle esecuzioni riportato per la lezione su Bell e LaPadula è stato rifatto con un generatore migliore: 202 su 10.000, al posto di 269.
+
 ## 0.5.0
 
 Seconda lezione dei Modelli, «Il modello di Bell e LaPadula»: i livelli, le tre proprietà, una dimostrazione di dove può arrivare un’informazione, il teorema fondamentale e la critica di McLean, il sistema Z, e la prova che nessuna condizione sui soli stati caratterizza la riservatezza. Due figure, `reticolo` e `sistema_z`, con i dati calcolati dal nuovo `models/levels.mjs`; un simbolo nuovo, `livelli`.

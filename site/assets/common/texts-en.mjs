@@ -33,11 +33,33 @@ export default {
     'The same person can write at their own level and, without reading, at the one that dominates it.',
   'Con i tre livelli rimasti non vi è alcun rapporto di dominanza: non può leggere né scrivere, benché due di essi abbiano un grado inferiore.':
     'With the three levels that remain there is no relation of dominance: the person can neither read nor write, although two of them have a lower grade.',
+  // figures/models/policies.mjs
+  'Un programma, un documento scaricato e una taratura, con le tre politiche di Biba':
+    'A program, a downloaded document and a calibration, with the three policies of Biba',
+  taratura: 'calibration',
+  alto: 'high',
+  'più fidato': 'more trusted',
+  programma: 'program',
+  scaricato: 'download',
+  basso: 'low',
+  'Un programma lavora al livello alto, dove sta la taratura di un apparecchio. Più in basso vi è un documento scaricato dalla rete.':
+    'A program works at the high level, where the calibration of a device stands. Lower down there is a document downloaded from the network.',
+  'Politica stretta: il programma chiede di leggere il documento, e la richiesta viene respinta.':
+    'Strict policy: the program asks to read the document, and the request is refused.',
+  'Livello di magra: la lettura è accolta, e il programma scende al livello di ciò che ha letto.':
+    'Low-water mark: the reading is granted, and the program goes down to the level of what it has read.',
+  'Dal livello basso il programma chiede di scrivere sulla taratura, che ora sta più in alto, e la richiesta viene respinta.':
+    'From the low level the program asks to write to the calibration, which now stands higher up, and the request is refused.',
+  'Politica ad anelli: la lettura è accolta, e il programma resta al livello alto.':
+    'Ring policy: the reading is granted, and the program stays at the high level.',
+  'Anche la scrittura è accolta. Ciò che veniva dalla rete può avere raggiunto la taratura.':
+    'The writing is granted too. What came from the network may have reached the calibration.',
+  'leggere?': 'read?',
+  'scrivere?': 'write?',
   // figures/models/systemz.mjs
   'Il sistema Z: il livello segreto scende a quello riservato, e Bruno legge il piano':
     'System Z: the secret level goes down to the confidential one, and Bruno reads the plan',
   piano: 'plan',
-  'leggere?': 'read?',
   'Anna lavora al livello segreto e legge il piano. Bruno è autorizzato soltanto al livello riservato.':
     'Anna works at the secret level and reads the plan. Bruno is authorised only at the confidential level.',
   'Bruno chiede di leggere il piano. La regola di Bell e LaPadula respinge la richiesta, perché il livello di Bruno non domina quello del piano.':

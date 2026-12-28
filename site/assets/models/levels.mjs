@@ -15,6 +15,11 @@ export const join = (one, other) => ({
   rank: Math.max(one.rank, other.rank),
   set: [...new Set([...one.set, ...other.set])].sort().join(''),
 });
+/** The highest level that both dominate. */
+export const meet = (one, other) => ({
+  rank: Math.min(one.rank, other.rank),
+  set: [...one.set].filter(category => other.set.includes(category)).join(''),
+});
 const BOTTOM = { rank: 0, set: '' };
 const reads = right => right !== 'a';
 const writes = right => right !== 'r';

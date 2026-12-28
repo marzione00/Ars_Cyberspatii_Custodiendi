@@ -7,6 +7,7 @@ const FIGURES = {
   turing: () => import('./models/turing.mjs').then(module => module.figure()),
   reticolo: () => import('./models/lattice.mjs').then(module => module.figure()),
   sistema_z: () => import('./models/systemz.mjs').then(module => module.figure()),
+  politiche: () => import('./models/policies.mjs').then(module => module.figure()),
   // Protocols
   intermediario: () => import('./protocols/middle.mjs').then(module => module.figure()),
   biglietto: () => import('./protocols/ticket.mjs').then(module => module.figure()),

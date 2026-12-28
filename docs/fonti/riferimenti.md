@@ -24,7 +24,19 @@ Le lezioni citano le fonti primarie nell’intestazione. Questa pagina raccoglie
 | Il sistema Z, la risposta sulla tranquillità, l’insufficienza delle definizioni fondate sui soli stati | J. McLean, *IEEE Symposium on Security and Privacy*, 1987, pp. 123–131, §§4–6, nella [copia in rete](https://www.cs.purdue.edu/homes/ninghui/readings/AccessControl/mcLean_87.pdf) |
 | Il contesto degli anni Sessanta, lo studio del 1972, ADEPT-50, l’accumulo ai livelli alti | Anderson, §§9.3.1–9.3.4 |
 
-Le tre proposizioni sono dimostrate nel testo e controllate da `tests/unit/levels.test.mjs`. In una prova più ampia, su 10.000 esecuzioni casuali con livello corrente che non scende, nessuna ha trasmesso informazione verso il basso; su altre 10.000, nelle quali può scendere, 269 lo hanno fatto, benché ogni stato fosse sicuro. La Proposizione 3 rende esplicita, con quattro stati, la tesi di McLean, che nell’articolo è sostenuta per mezzo del sistema Z.
+Le tre proposizioni sono dimostrate nel testo e controllate da `tests/unit/levels.test.mjs`. In una prova più ampia, su 10.000 esecuzioni casuali con livello corrente che non scende, nessuna ha trasmesso informazione verso il basso; su altre 10.000, nelle quali può scendere, lo hanno fatto in 202, benché ogni stato fosse sicuro. I conteggi usano il generatore di `tests/support/random.mjs`, con seme 1. La Proposizione 3 rende esplicita, con quattro stati, la tesi di McLean, che nell’articolo è sostenuta per mezzo del sistema Z.
+
+## Fonti della lezione su Biba
+
+| Affermazione | Fonte |
+|---|---|
+| Le tre politiche, il danno diretto e quello indiretto, le minacce interne affidate alla verifica, i limiti dichiarati della politica ad anelli | K. J. Biba, MITRE MTR-3153, Rev. 1, 1977, pp. 13–18, 27–34 e 50–51, nella [copia in rete](https://apps.dtic.mil/sti/pdfs/ADA039324.pdf) |
+| La prima versione del 1975, l’elettrocardiografo | Anderson, §9.3.5 |
+| Livelli di Windows, divieto iniziale di scrivere più in alto, livello minore all’avvio di un programma | Microsoft, [Mandatory Integrity Control](https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control) e [Windows Integrity Mechanism Design](https://learn.microsoft.com/en-us/previous-versions/dotnet/articles/bb625963(v=msdn.10)) |
+| L’integrità si può violare con un calcolo sbagliato, senza passaggi dall’esterno | A. Sabelfeld, A. C. Myers, *IEEE Journal on Selected Areas in Communications* 21 (1), 2003 |
+| Riservatezza e integrità per le aziende | S. B. Lipner, *IEEE Symposium on Security and Privacy*, 1982, secondo Bishop, §6.3 |
+
+Le proposizioni 1, 2 e 3 e il problema dell’azienda sono controllati da `tests/unit/integrity.test.mjs`. Su 10.000 esecuzioni casuali per ciascuna politica, quella stretta e quella del livello di magra non hanno ammesso alcun passaggio dal basso verso l’alto; quella ad anelli lo ha ammesso in 6.150.
 
 ## Santos, *Cybersecurity: A Practical Engineering Approach*
 
@@ -99,7 +111,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 
 ## Bishop, *Computer Security: Art and Science*
 
-M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, il capitolo 5, i §§8.1–8.2, i §§10.1–10.2 e il capitolo 13; degli altri è stato consultato l’indice.
+M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, i capitoli 5 e 6, i §§8.1–8.2, i §§10.1–10.2 e il capitolo 13; degli altri è stato consultato l’indice.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -107,7 +119,8 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 2, 3 (pp. 31–92) | matrice degli accessi, decidibilità, *take-grant*, matrice tipata | **Modelli 1** |
 | 4 (pp. 95–122) | politiche di sicurezza, meccanismi sicuri e precisi | Modelli |
 | 5 (pp. 123–150) | Bell e LaPadula, il teorema fondamentale e la critica di McLean con il sistema Z | **Modelli 2** |
-| 6, 7 (pp. 151–186) | Biba, Lipner, Clark e Wilson, muraglia cinese, cartelle cliniche, ruoli | Modelli |
+| 6 (pp. 151–168) | Biba, Lipner, Clark e Wilson | **Modelli 3**, Modelli 4 |
+| 7 (pp. 169–186) | muraglia cinese, cartelle cliniche, ruoli | Modelli |
 | 8 (pp. 187–214) | non interferenza, teorema di svolgimento, composizione di politiche | Modelli; Fondamenti 1 |
 | 9–11 (pp. 217–308) | cifrari, scambio di chiavi, certificati | Crittografia, **Protocolli 3** |
 | 12 (pp. 309–338) | password, domanda e risposta, biometria | Accessi |
@@ -129,6 +142,11 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 142 | la dimostrazione del teorema 5-15 conclude che «the get-read rule» conserva la sicurezza | si tratta della regola give-read |
 | 146 | nell’esempio sul sistema Z lo stato iniziale, con $f_c(s)$ basso e $f_o(o)$ alto, contiene $(s, o, w)$ ed è trattato come sicuro | per la definizione 5-2 w comprende la lettura, e lo stato viola già la proprietà semplice; l’esempio torna con a, scrivere senza leggere. Controllato in `tests/unit/levels.test.mjs` |
 | 147 | Nettuno sarebbe stato trovato da Adams e Lavoisier | Adams e Le Verrier |
+| 154, teorema 6-1 | «for all n > 1» | vale già per n = 1, un solo soggetto fra due oggetti |
+| 155 | «Theorem 6–1 holds for this model, too», detto della politica ad anelli | è falso: un soggetto alto legge un oggetto basso e scrive in uno alto. Biba (pp. 31 e 51) dichiara che la politica non protegge dal danno indiretto |
+| 159, tabella degli oggetti | «Development code/test data» ha integrità (ISL, { IP }) | dev’essere (ISL, { ID }): con il valore stampato gli sviluppatori non possono né leggere né modificare il proprio codice |
+| 159, tabella degli utenti | integrità dei «System controllers» (SP, …) | (ISP, …): SP è una categoria di riservatezza |
+| 159–160 | il modello completo soddisferebbe tutti i requisiti di Lipner | con le regole strette i revisori, (ISL, { IP, ID }), non possono leggere i registri, (ISL, ∅), come chiede invece il quinto requisito; calcolato sulle due tabelle |
 | 190 | la chiusura transitiva dell’esempio di Gong e Qian ha sei coppie | ne ha sette: manca (Lilith, Alice), che appartiene all’insieme di partenza; la conclusione dell’esempio non cambia |
 
 ## Stallings e Brown, *Computer Security: Principles and Practice*

@@ -86,6 +86,26 @@ Sono scritti per la lezione l’argomento sulle due liste in termini di insiemi,
 
 Sono scritti per la lezione l’esempio delle due classi che invertono l’ordine, la dimostrazione del limite in quattro passi, l’esempio dell’albero di attacco, il calcolo sulle perdite correlate, la domanda e il problema con i suoi numeri. `tests/unit/risk.test.mjs` controlla la tabella della banca, le classi dell’esempio, il limite di Gordon e Loeb su 800 funzioni casuali delle due famiglie, i numeri del problema, lo scarto delle perdite correlate anche con una simulazione, e i minimi dell’albero.
 
+## Fonti della lezione sulla fiducia
+
+| Affermazione | Fonte |
+|---|---|
+| Il discorso del premio Turing, i tre passi, la sequenza `\v`, il programma `login`, il compilatore che si riproduce | K. Thompson, *Communications of the ACM* 27 (8), 1984, pp. 761–763, nella [copia in rete](https://inst.eecs.berkeley.edu/~cs161/fa08/papers/p761-thompson.pdf) e secondo Anderson, §21.3.1 |
+| La conclusione estesa agli strumenti di compilazione e all’hardware | Anderson, §21.3.1 |
+| La valutazione di Multics del 1974 come prima comparsa dell’idea | Anderson, §9.3.4; P. A. Karger, R. R. Schell, ESD-TR-74-193, 1974, secondo D. A. Wheeler |
+| La doppia compilazione, la dimostrazione formale, il caso di due compilatori alterati nello stesso modo | D. A. Wheeler, [ACSAC 2005](https://arxiv.org/abs/1004.5548); [tesi di dottorato](https://arxiv.org/abs/1004.5534), George Mason University, 2009, dai sommari; B. Schneier, [commento del 2006](https://www.schneier.com/blog/archives/2006/01/countering_trus.html) |
+| La porta nascosta in xz: versioni, sintomi e tempi, systemd, i file di prova, la riga presente soltanto negli archivi | A. Freund, [messaggio alla lista oss-security](https://www.openwall.com/lists/oss-security/2024/03/29/4), 29 marzo 2024 |
+| Jia Tan dal 2021, la sollecitazione dell’aprile 2022, le modifiche accettate da solo alla fine del 2022 | M. Lins, R. Mayrhofer, M. Roland, D. Hofer, M. Schwaighofer, [arXiv:2404.08987](https://arxiv.org/abs/2404.08987), 13 aprile 2024 |
+| Le centinaia di radici nei browser; DigiNotar e il rifiuto dei browser; le conseguenze per l’amministrazione olandese; Comodo; la trasparenza, il primo registro, Symantec, l’obbligo del 2018 | Anderson, §§21.6 e 7.2.1 |
+| DigiNotar: il 10 luglio, i 128 certificati del 19 luglio, la revoca del 29 agosto, circa 300 000 indirizzi, oltre il 99 per cento in Iran | Fox-IT, rapporto preliminare del 5 settembre 2011, nella [copia depositata presso la SEC](https://www.sec.gov/Archives/edgar/data/1044777/000119312511241796/dex992.htm) e secondo i resoconti di stampa |
+| Chrome riconobbe il certificato falso | Google, [Security Blog](https://security.googleblog.com/2011/08/update-on-attempted-man-in-middle.html), 29 agosto 2011 |
+| Il record CAA e l’obbligo dall’8 settembre 2017 | P. Hallam-Baker, R. Stradling, RFC 6844, 2013; [CA/Browser Forum, Ballot 187](https://cabforum.org/2017/03/08/ballot-187-make-caa-checking-mandatory/) |
+| Il Kazakistan nel 2019 e la sovranità | Anderson, nota al §5.7.5 |
+| Il vincolo sui nomi dei certificati | D. Cooper e altri, RFC 5280, 2008, §4.2.1.10 |
+| La trasparenza dei certificati, l’albero, i prefissi, la divisione con la più grande potenza di 2, il cammino di verifica | B. Laurie, A. Langley, E. Kasper, [RFC 6962](https://www.rfc-editor.org/rfc/rfc6962), 2013, §§1 e 2.1 |
+
+Sono scritti per la lezione la proposizione sulla doppia compilazione nella forma data, il calcolo sull’unione delle autorità, la domanda e il problema con le sue dimostrazioni. `tests/unit/trust.test.mjs` controlla su un modello di compilatori che il confronto riconosce il binario alterato e non quello onesto, e che un secondo compilatore alterato in accordo lo nasconde; il calcolo sulle autorità; e, su alberi costruiti secondo la RFC 6962 con SHA-256 fino a 200 elementi, la profondità, la lunghezza e la validità delle prove e il rifiuto di una prova per un certificato assente.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -200,7 +220,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -208,7 +228,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 2 (pp. 17–62) | gli avversari: Stati, criminalità, dilettanti; attribuzione | Fondamenti, Conflitto |
 | 3 (pp. 63–118) | psicologia, inganno, password | Accessi |
 | 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
-| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | Crittografia, Protocolli |
+| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | Accessi |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |
@@ -221,7 +241,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 17 (pp. 571–598) | biometria, errori dei due tipi | Accessi, Rilevamento |
 | 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | Canali laterali |
 | 20 (pp. 667–698) | Signal, Tor, moduli hardware, registri distribuiti | Crittografia, Reti |
-| 21 (pp. 699–736) | instradamento, nomi, negazione del servizio, malware, certificati | Reti, Rilevamento |
+| 21 (pp. 699–736) | instradamento, nomi, negazione del servizio, malware, certificati | Reti, Rilevamento, **Fondamenti 4** (§§21.3.1, 21.6) |
 | 22 (pp. 737–776) | telefoni, applicazioni | Reti, Accessi, **Fondamenti 2** (§22.4.1.3) |
 | 23 (pp. 777–814) | guerra elettronica e dell’informazione | Conflitto |
 | 25 (pp. 865–908) | apprendimento automatico, elezioni | Rilevamento, Conflitto |
@@ -237,6 +257,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 130 | il racconto dell’identificazione aggirata in volo | Anderson stesso riferisce che è contestato; le lezioni non lo riprendono |
 | 139 | la debolezza del protocollo a chiave segreta del 1978 è illustrata con la perdita della chiave di Alice | la formulazione classica riguarda una vecchia chiave di sessione: D. Denning, G. M. Sacco, 1981, ed è quella seguita dalla lezione Protocolli 3 |
 | 968 | nella figura 27.1 la frode maggiore agli sportelli automatici, 250 000 dollari con 0,2 casi all’anno, ha una perdita attesa di 100 000 dollari | il prodotto è 50 000 dollari; la lezione Fondamenti 3 riporta il valore corretto, e `tests/unit/risk.test.mjs` lo controlla |
+| 246 | DigiNotar avrebbe emesso i certificati falsi il 9 luglio 2011, e l’attacco sarebbe diventato pubblico «on the 29th», che nel contesto si legge come il 29 luglio | secondo il rapporto di Fox-IT il primo certificato falso per Google è del 10 luglio, e l’attacco divenne pubblico il 29 agosto; la lezione Fondamenti 4 segue il rapporto |
 | 321 | nel sistema Z un utente chiederebbe all’amministratore di declassificare per un certo tempo un documento | nell’articolo di McLean del 1987 (§4) non vi è amministratore: ogni richiesta di accesso porta tutti i soggetti e tutti gli oggetti al livello più basso |
 
 ## Bishop, *Computer Security: Art and Science*

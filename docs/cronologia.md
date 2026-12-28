@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.15.0
+
+Con la lezione «Di chi ci si fida» la parte **Fondamenti** è completa, con quattro lezioni. La lezione esamina due catene di fiducia, dal sorgente al programma eseguito e da un nome a una chiave: il compilatore di Thompson, la doppia compilazione di Wheeler con una proposizione e la sua dimostrazione, la porta nascosta in xz; le autorità di certificazione come unione di fiducie, DigiNotar, il record CAA e la trasparenza dei certificati. Una domanda e un problema sulle prove dei registri, senza programmi.
+
+Fra le fonti, un passo di Anderson sulle date di DigiNotar da correggere.
+
 ## 0.14.0
 
 Terza lezione dei Fondamenti, «Il rischio e i suoi limiti»: la perdita annua attesa, con la tabella di una banca e la correzione di una riga di Anderson; le scale qualitative e un esempio in cui il loro prodotto inverte l’ordine delle perdite attese; il modello di Gordon e Loeb, con la dimostrazione del limite di $1/e$ per le funzioni con logaritmo convesso e il controesempio di Willemson; gli alberi di attacco; ciò che il calcolo trascura: le perdite correlate e NotPetya, l’avversario che sceglie, chi paga il danno. Una domanda e un problema, senza programmi.

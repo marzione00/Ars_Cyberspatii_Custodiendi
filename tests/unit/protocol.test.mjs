@@ -130,6 +130,41 @@ test('con un server: Needham e Schroeder a chiave segreta, Otway e Rees', () => 
     [0],
   );
 });
+test('una vecchia chiave compromessa: l’attacco di Denning e Sacco, 1981, e la correzione con l’ora', () => {
+  const head = 'agent A, B;\nserver S;\nkey Kab by S;\n';
+  const old =
+    head +
+    'nonce Na by A;\nnonce Nb by B;\nA -> S : A, B, Na;\nS -> A : {Na, B, Kab, {Kab, A}shared(B, S)}shared(A, S);\n' +
+    'A -> B : {Kab, A}shared(B, S);\nB -> A : {Nb}Kab;\nA -> B : {h(Nb)}Kab;\n' +
+    'secret Kab between A, B;\nA authenticates B on Nb;\nB authenticates A on Nb;\n';
+  assert.deepEqual(verdicts(old), [0, 0, 0]);
+  assert.deepEqual(verdicts(old + 'leaked Kab;'), [3, 0, 3]);
+  const program = compile(old + 'leaked Kab;');
+  const run = attack(program, search(program).claims[0]);
+  assert.equal(describe(run.arrows[0]), 'E (A) → B : {Kab#0, A}shared(B, S)');
+  assert.deepEqual(
+    [...new Set([...run.moments[0].adversary.known.values()].map(({ origin }) => origin.rule))].sort(),
+    ['initial', 'leaked', 'open', 'part', 'past'],
+  );
+  const dated =
+    head +
+    'time T;\nleaked Kab;\nA -> S : A, B;\nS -> A : {B, Kab, T, {Kab, A, T}shared(B, S)}shared(A, S);\n' +
+    'A -> B : {Kab, A, T}shared(B, S);\nsecret Kab between A, B;\nB authenticates A on Kab;\n';
+  assert.deepEqual(verdicts(dated), [0, 0]);
+  // Without the time in the ticket the old one is accepted again.
+  assert.deepEqual(verdicts(dated.replaceAll('{Kab, A, T}', '{Kab, A}')), [1, 1]);
+});
+test('l’ora e il passato: che cosa si può dichiarare', () => {
+  refuse('agent A, B;\ntime T;\nleaked T;\nA -> B : A;', 3, /è l’ora/);
+  refuse('agent A, B;\nleaked K;\nA -> B : A;', 2, /K non è stato dichiarato/);
+  refuse('agent A, B;\ntime A;', 2, /già usato/);
+  refuse('agent A, B;\ntime T;\nA -> B : {A}T;', 3, /non è una chiave/);
+  // The time is known to all, the past values only to who has recorded them.
+  const program = compile('agent A, B;\ntime T;\nnonce Na by A;\nleaked Na;\nA -> B : {Na, T}pk(B);');
+  const known = [...intended(program).moments[0].adversary.known.keys()];
+  for (const one of ['T', 'Na#0', '{Na#0, T#0}pk(B)']) assert.ok(known.includes(one), one);
+  assert.ok(!known.includes('T#0'));
+});
 test('ogni messaggio di un attacco si può ricavare da ciò che l’avversario conosceva prima', () => {
   for (const text of [
     NS,

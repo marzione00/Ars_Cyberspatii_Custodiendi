@@ -141,6 +141,9 @@
 .prose .formula math {
   font-size: 1.2em;
 }
+.joined {
+  white-space: nowrap;
+}
 .prose {
   counter-reset: formula;
 }

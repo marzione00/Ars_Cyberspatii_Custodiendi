@@ -1,21 +1,21 @@
-# 0.2.1 · Stato delle verifiche
+# 0.3.0 · Stato delle verifiche
 
 Verifica locale del 28 dicembre 2026, in Chromium su Linux. Il controllo completo del sito pubblicato e quello sui dispositivi veri restano da eseguire.
 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 56 superate: deduzioni, linguaggio, ricerca, lezioni, figure, traduzioni, pagine, moduli, robustezza. |
+| Prove unitarie | 59 superate: deduzioni, linguaggio, ricerca, lezioni, figure, traduzioni, pagine, moduli, robustezza. |
 | Deduzioni | 6.000 casi generati a caso, confrontati con un secondo procedimento scritto a parte. |
-| Protocolli noti | Attacco di Lowe trovato in sei messaggi e assente nella versione corretta, anche con due sessioni; replica e firma senza destinatario riconosciute; nessun attacco, entro i limiti dichiarati, per Needham–Schroeder simmetrico e Otway–Rees. |
-| Lezioni | 3 lezioni, 6 programmi, 2 esercizi, 3 domande e 2 problemi per ciascuna lingua. Gli esiti scritti nel testo coincidono con quelli calcolati; il problema della finestra è controllato per esaurimento su un contatore ridotto. |
+| Protocolli noti | Attacco di Lowe trovato in sei messaggi e assente nella versione corretta, anche con due sessioni; replica e firma senza destinatario riconosciute; nessun attacco, entro i limiti dichiarati, per Needham–Schroeder simmetrico e Otway–Rees; con una vecchia chiave compromessa, l’attacco di Denning e Sacco in tre messaggi, assente quando il biglietto contiene l’ora. |
+| Lezioni | 4 lezioni, 8 programmi, 3 esercizi, 4 domande e 3 problemi per ciascuna lingua. Gli esiti scritti nel testo coincidono con quelli calcolati; il problema della finestra è controllato per esaurimento su un contatore ridotto. |
 | Laboratorio | `tests/browser/laboratory.py`: ingresso, lezioni, attacco seguito in tre viste, editor, file, collegamento, esercizi, lettura, larghezza di telefono. |
-| Figure | `tests/browser/figures.py`: 2 figure e 13 momenti per ciascuna lingua; avvio, pausa e ripresa. |
+| Figure | `tests/browser/figures.py`: 3 figure e 19 momenti per ciascuna lingua; avvio, pausa e ripresa. |
 | Inglese | `tests/browser/english.py`: nessuna parola italiana in pagine, lezioni, viste, esercizi e guida. |
 | Accessibilità | `tests/browser/accessibility.py`: axe-core in 13 situazioni, due temi e due larghezze, senza violazioni; comandi con la tastiera. |
 | Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, programmi oltre i limiti, script modificati, pagina incorniciata. |
 | Uso senza rete | `tests/browser/offline.py`: apertura dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
-| Integrità | SHA-256 di 90 file pubblicati e SRI di 54 risorse locali. |
+| Integrità | SHA-256 di 93 file pubblicati e SRI di 54 risorse locali. |
 | Sito pubblicato | Pubblicato il 28 dicembre 2026; letta la pagina di ingresso. Il resto del [protocollo](protocollo.md) è da eseguire. |
 | Dispositivi veri | Da eseguire: le misure del telefono sono state emulate. |
 

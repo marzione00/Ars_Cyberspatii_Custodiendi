@@ -55,7 +55,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 1 (pp. 3–16) | politica, meccanismo, garanzia, incentivo; definizioni | **Fondamenti 1** |
 | 2 (pp. 17–62) | gli avversari: Stati, criminalità, dilettanti; attribuzione | Fondamenti, Conflitto |
 | 3 (pp. 63–118) | psicologia, inganno, password | Accessi |
-| 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2**, server fidati e Kerberos |
+| 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
 | 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | Crittografia, Protocolli |
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | Accessi |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
@@ -83,7 +83,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 121 | con cento vetture la ricerca dura «less than a minute» | con codici distinti e casuali la media è 65537/101 ≈ 649 tentativi, 65 secondi; è la mediana, circa 45 secondi, a essere inferiore a un minuto |
 | 124 | sei codici ben scelti bastano a violare la serratura | ne bastano quattro (0, 1, 32768, 32769), e tre sono insufficienti: è il problema della lezione Protocolli 2, controllato da una prova automatica |
 | 130 | il racconto dell’identificazione aggirata in volo | Anderson stesso riferisce che è contestato; le lezioni non lo riprendono |
-| 139 | la debolezza del protocollo a chiave segreta del 1978 è illustrata con la perdita della chiave di Alice | la formulazione classica riguarda una vecchia chiave di sessione: D. Denning, G. Sacco, 1981; da verificare sulla fonte per la lezione sui server fidati |
+| 139 | la debolezza del protocollo a chiave segreta del 1978 è illustrata con la perdita della chiave di Alice | la formulazione classica riguarda una vecchia chiave di sessione: D. Denning, G. M. Sacco, 1981, ed è quella seguita dalla lezione Protocolli 3 |
 
 ## Biblioteca di riferimento
 

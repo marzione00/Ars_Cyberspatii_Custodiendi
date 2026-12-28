@@ -16,7 +16,7 @@ Il rilevamento e la misura della riservatezza hanno natura statistica: per quell
 | **Origini** | Kerckhoffs e la separazione fra metodo e chiave; Shannon e il segreto; i sistemi condivisi, Multics e il rapporto Anderson; la chiave pubblica; il verme di Morris; da Wiener a Gibson, la parola ciberspazio | informazione, calcolo, automi che si riproducono | lettura |
 | **Crittografia** | cifrari e indistinguibilità; funzioni di impronta; autenticazione dei messaggi; firme; scambio di chiavi; dimostrazioni per riduzione; il divario fra modello simbolico e modello computazionale | funzioni unidirezionali, riduzioni dal caso medio | esperimenti |
 | **Modelli** | matrice degli accessi e teorema di Harrison, Ruzzo e Ullman; Bell e LaPadula; Biba; Clark e Wilson; reticoli del flusso; non interferenza | indecidibilità della sicurezza, raggiungibilità | linguaggio dei permessi |
-| **1 Protocolli** | **Needham e Schroeder**; **domanda e risposta**; server fidati e Kerberos; Woo e Lam, i messaggi che non si possono aprire; Diffie e Hellman; TLS 1.3 | NP-completezza e indecidibilità della ricerca | linguaggio dei protocolli |
+| **1 Protocolli** | **Needham e Schroeder**; **domanda e risposta**; **server fidati e Kerberos**; Woo e Lam, i messaggi che non si possono aprire; Diffie e Hellman; TLS 1.3 | NP-completezza e indecidibilità della ricerca | linguaggio dei protocolli |
 | **2 Accessi** | identità e autenticazione delle persone; permessi e capacità; processi, contenitori e macchine virtuali; il monitor di riferimento | dal modello alla realizzazione | linguaggio dei permessi |
 | **3 Canali laterali** | il confinamento di Lampson; attacchi al tempo di calcolo; cache; esecuzione speculativa; contromisure a tempo costante | che cosa l’astrazione trascura | esperimenti |
 | **4 Reti** | nomi e instradamento; filtri e reti private; certificati; negazione del servizio | fiducia fra sistemi autonomi | esperimenti |
@@ -41,7 +41,7 @@ Il sito rinvia, senza ripeterli, agli argomenti già esposti nei siti gemelli.
 - [x] Linguaggio dei protocolli, ricerca degli attacchi, quattro viste
 - [x] Lezione campione, in italiano e in inglese
 - [x] Prima lezione dei Fondamenti e seconda dei Protocolli, da Anderson
-- [ ] Rilettura delle prime tre lezioni da parte dell’autore: registro, lunghezza, equilibrio fra teoria e storia
+- [ ] Rilettura delle prime quattro lezioni da parte dell’autore: registro, lunghezza, equilibrio fra teoria e storia
 - [ ] Modulo 1 completo
 - [ ] Fondamenti e Origini
 - [ ] Modelli, con il linguaggio dei permessi, poi modulo 2

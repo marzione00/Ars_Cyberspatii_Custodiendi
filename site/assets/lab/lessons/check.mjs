@@ -25,6 +25,10 @@ export function check(text, exercise) {
     return no(it`I partecipanti devono rimanere quelli del testo di partenza.`);
   if (mine.sessions < right.sessions)
     return no(it`Il numero delle sessioni deve rimanere quello del testo di partenza.`);
+  if (right.leaked.some(name => !mine.leaked.includes(name)))
+    return no(
+      it`Ciò che l’avversario conosce delle esecuzioni passate deve rimanere quello del testo di partenza.`,
+    );
   const kept = claimsOf(mine);
   const lost = claimsOf(right).find(claim => !kept.includes(claim));
   if (lost) return no(it`Manca la proprietà richiesta: ${lost}.`);

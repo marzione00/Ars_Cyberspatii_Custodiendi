@@ -8,6 +8,8 @@ const INSTRUCTIONS = [
   ['server S;', it`un partecipante fidato, conosciuto da tutti`],
   ['nonce Na by A;', it`un numero imprevedibile, generato da A in ogni sessione`],
   ['key K by A;', it`una chiave nuova, generata da A in ogni sessione`],
+  ['time T;', it`l’ora corrente, nota a tutti; in un’esecuzione passata aveva un altro valore`],
+  ['leaked K;', it`l’avversario ha registrato un’esecuzione passata e ne conosce K`],
   ['A -> B : {Na, A}pk(B);', it`un messaggio da A a B`],
   ['secret Na between A, B;', it`il valore resta sconosciuto all’avversario`],
   ['B authenticates A on Na;', it`quando B conclude, A ha partecipato con lo stesso valore`],

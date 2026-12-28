@@ -18,12 +18,13 @@ const party = (name, { servers }) => (servers.includes(name) ? agent(name) : var
 function role(name, program) {
   const self = idOf(party(name, program));
   const own = [...program.values].filter(([, { owner }]) => owner === name).map(([value]) => value);
+  const times = [...program.values].filter(([, { type }]) => type === 'time').map(([value]) => value);
   const events = program.messages
     .map((message, index) => ({ ...message, index }))
     .filter(({ from, to }) => from === name || to === name);
   // Who begins has chosen the others; who answers learns who they are from what it receives.
   const begins = events[0]?.from === name;
-  const bound = new Set([name, ...own, ...program.servers, ...(begins ? program.agents : [])]);
+  const bound = new Set([name, ...own, ...times, ...program.servers, ...(begins ? program.agents : [])]);
   const kept = new Map();
 
   const makes = term => {

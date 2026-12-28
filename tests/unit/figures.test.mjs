@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { read } from '../support/files.mjs';
 import { MESSAGES } from '../../site/assets/figures/protocols/middle.mjs';
 import { MESSAGES as RELAYED } from '../../site/assets/figures/protocols/relay.mjs';
+import { MESSAGES as GRANTED } from '../../site/assets/figures/protocols/ticket.mjs';
 import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
 import { compile } from '../../site/assets/protocol/compile.mjs';
 import { attack, intended } from '../../site/assets/protocol/run.mjs';
@@ -25,6 +26,14 @@ test('la figura del ripetitore trasporta i messaggi del protocollo a domanda e r
   assert.deepEqual(
     RELAYED,
     intended(program).arrows.map(({ from, to, term }) => [from, to, idOf(term)]),
+  );
+});
+test('la figura del biglietto segue lo scambio di Kerberos della lezione', () => {
+  const lesson = readLesson(read('content/it/lessons/1/03-server-fidati.md'));
+  const program = compile(lesson.blocks.findLast(({ kind }) => kind === 'example').text);
+  assert.deepEqual(
+    GRANTED,
+    intended(program).arrows.map(({ from, to }) => [from, to]),
   );
 });
 test('il problema della finestra: quattro codici bastano, tre no', () => {

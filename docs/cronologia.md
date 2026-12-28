@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.3.0
+
+Nel modulo 1 la lezione «Server fidati e Kerberos»: il protocollo a chiave segreta del 1978, l’attacco di Denning e Sacco, l’ora nel biglietto, la dimostrazione che due parti non raggiungono un accordo comune su una rete che perde messaggi, con una figura animata, due programmi, una domanda, un problema e un esercizio.
+
+Il linguaggio acquista due istruzioni. `leaked` dà all’avversario un’esecuzione passata e i valori che ne sono sfuggiti; `time` dichiara l’ora corrente. I programmi già scritti conservano il proprio significato, salvo quelli che usano `time` o `leaked` come nomi.
+
+La punteggiatura che segue una formula resta sulla stessa riga.
+
 ## 0.2.1
 
 La licenza, i crediti e i commenti del codice indicano Marzio De Corato come unico autore; restano le licenze dei caratteri.

@@ -17,6 +17,7 @@ const MOST_STATES = 12000;
 /** The participants of the sessions: for each part, one for each session, played by the agent with the same name. */
 export function actorsOf({ roles, sessions, values }) {
   const mark = (value, session) => (sessions > 1 ? `${value}#${session}` : value);
+  const now = [...values].filter(([, { type }]) => type === 'time').map(([name]) => [name, ['time', name]]);
   return Object.values(roles)
     .filter(({ events }) => events.length)
     .flatMap(role =>
@@ -26,16 +27,21 @@ export function actorsOf({ roles, sessions, values }) {
         at: 0,
         values: {
           [role.name]: agent(role.name),
+          ...Object.fromEntries(now),
           ...Object.fromEntries(role.owns.map(name => [name, [values.get(name).type, mark(name, i + 1)]])),
         },
       })),
     );
 }
-/** What the adversary knows before anything happens: the names, the public keys, its own keys and values. */
-export function atFirst({ agents, servers }) {
+/**
+ * What the adversary knows before anything happens: the names, the public keys, its own keys and values, the time. If the
+ * program says that something has leaked, also a whole past execution between honest participants, whose values are
+ * marked with #0, and the leaked values of that execution.
+ */
+export function atFirst({ agents, servers, values, messages, leaked }) {
   const all = [...agents, ...servers].map(agent);
   const self = agent(ADVERSARY);
-  return new Knowledge([
+  const known = new Knowledge([
     ...all,
     self,
     ...[...all, self].map(one => ['pk', one]),
@@ -43,7 +49,16 @@ export function atFirst({ agents, servers }) {
     ...all.map(one => shared(one, self)),
     ['nonce', 'Ne'],
     ['key', 'Ke'],
+    ...[...values].filter(([, { type }]) => type === 'time').map(([name]) => ['time', name]),
   ]);
+  if (!leaked.length) return known;
+  const past = Object.fromEntries([
+    ...agents.map(name => [name, agent(name)]),
+    ...[...values].map(([name, { type }]) => [name, [type, name + '#0']]),
+  ]);
+  for (const { term } of messages) known.add(fill(term, past), { rule: 'past' });
+  for (const name of leaked) known.add(past[name], { rule: 'leaked' });
+  return known;
 }
 
 export function search(program, limit = MOST_STATES) {

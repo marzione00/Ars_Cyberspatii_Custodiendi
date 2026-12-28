@@ -11,7 +11,7 @@ export class ProgramError extends Error {
 }
 /** The words with a meaning of their own, by the colour that the editor gives them. */
 export const RESERVED = {
-  keyword: ['agent', 'server', 'nonce', 'key', 'by', 'sessions'],
+  keyword: ['agent', 'server', 'nonce', 'key', 'by', 'time', 'leaked', 'sessions'],
   claim: ['secret', 'between', 'authenticates', 'on', 'once'],
   function: ['pk', 'sk', 'shared', 'h'],
 };

@@ -6,6 +6,8 @@ import { ADVERSARY, idOf } from '../../protocol/terms.mjs';
 
 const RULES = {
   initial: () => it`noto dall’inizio`,
+  past: () => it`ascoltato in un’esecuzione passata`,
+  leaked: () => it`sottratto dopo un’esecuzione passata`,
   heard: ({ message }) => it`ascoltato nel messaggio ${message + 1}`,
   part: () => it`è una parte di`,
   open: () => it`si ottiene aprendo`,

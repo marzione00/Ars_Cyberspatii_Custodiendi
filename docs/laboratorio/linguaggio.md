@@ -8,10 +8,12 @@ Un programma descrive un protocollo con poche istruzioni, ciascuna chiusa da un 
 | `server S;` | un partecipante fidato, conosciuto da tutti; l’avversario non può averne il ruolo |
 | `nonce Na by A;` | un numero imprevedibile, generato da A in ogni sessione |
 | `key K by S;` | una chiave nuova, generata da S in ogni sessione |
+| `time T;` | l’ora corrente, nota a tutti, avversario compreso |
 | `A -> B : {Na, A}pk(B);` | un messaggio |
 | `secret Na between A, B;` | una proprietà di segretezza |
 | `B authenticates A on Na;` | una proprietà di autenticazione |
 | `B authenticates A on Na once;` | la stessa, con una sessione distinta per ogni conclusione |
+| `leaked Kab;` | l’avversario ha registrato un’esecuzione passata e ne conosce `Kab` |
 | `sessions 2;` | quante volte ciascuno ripete la propria parte; una se manca |
 
 Un nome si dichiara prima di usarlo e una volta sola. `E` è riservato all’avversario, che non si dichiara.
@@ -41,6 +43,12 @@ Il compilatore respinge un protocollo che un partecipante onesto non potrebbe es
 - **`secret V between A, B`** è falsa se l’avversario può ricavare il valore `V` di una sessione i cui interlocutori, secondo il partecipante, sono tutti onesti. Chi ha generato il valore se lo aspetta segreto dall’inizio, gli altri dopo avere concluso.
 - **`B authenticates A on V`** è falsa se B conclude credendo di avere parlato con A, e nessuna sessione di A si è rivolta a B con lo stesso `V`.
 - Con **`once`** è falsa anche se le conclusioni di B sono più numerose delle sessioni corrispondenti di A, come accade quando un messaggio viene ripetuto.
+
+## Il passato
+
+Con `leaked Kab;` l’avversario comincia con una conoscenza più ampia: tutti i messaggi di un’esecuzione passata fra partecipanti onesti, e il valore che `Kab` aveva allora. I valori del passato sono segnati con `#0`. L’istruzione si può scrivere per una chiave o per un nonce, e per più valori insieme.
+
+`time T;` dichiara l’ora corrente. È uguale per tutte le sessioni della ricerca, tutti la conoscono e un partecipante la riconosce quando la riceve; nell’esecuzione passata valeva `T#0`, sicché un messaggio di allora viene respinto da chi la controlla. Il modello considera quindi due soli istanti, prima e adesso: gli scarti fra gli orologi e la durata della finestra di validità restano fuori.
 
 ## Limiti
 

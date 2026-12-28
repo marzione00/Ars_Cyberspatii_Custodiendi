@@ -12,11 +12,21 @@ const SAID = {
     it`${by} ha concluso convinto di avere parlato con ${other}, e nessuna sessione di ${other} corrisponde alla sua.`,
 };
 
+const start = ({ kind }) =>
+  kind === 'attack'
+    ? it`Ciascuno conosce i nomi, le chiavi pubbliche e i propri valori. L’avversario E controlla la rete e possiede una chiave come gli altri.`
+    : it`Ciascuno conosce i nomi, le chiavi pubbliche e i propri valori. Nessun messaggio è ancora partito.`;
+/** What the adversary has from a past execution, when the program says that something has leaked. */
+const past = ({ moments }) => {
+  const stolen = [...moments[0].adversary.known.values()].filter(({ origin }) => origin.rule === 'leaked');
+  return stolen.length
+    ? ' ' +
+        it`Ha inoltre registrato un’esecuzione passata, e ne ha ottenuto ${list(stolen.map(({ term }) => idOf(term)))}.`
+    : '';
+};
+
 export function story(run, at) {
-  if (!at)
-    return run.kind === 'attack'
-      ? it`Ciascuno conosce i nomi, le chiavi pubbliche e i propri valori. L’avversario E controlla la rete e possiede una chiave come gli altri.`
-      : it`Ciascuno conosce i nomi, le chiavi pubbliche e i propri valori. Nessun messaggio è ancora partito.`;
+  if (!at) return start(run) + (run.kind === 'attack' ? past(run) : '');
   const arrow = run.arrows[at - 1];
   const [before, after] = [run.moments[at - 1], run.moments[at]];
   const first = !run.arrows.slice(0, at - 1).some(({ from }) => from === arrow.from);

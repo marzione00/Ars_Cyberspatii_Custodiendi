@@ -52,7 +52,15 @@ export function markup(source) {
   (function copy(from, to) {
     for (const node of from.childNodes) {
       if (node.nodeType === 3) {
-        to.append(node.textContent);
+        // The punctuation that follows a formula stays on its line.
+        const [, sign, rest] = /^([,.;:)»?!]*)([^]*)$/.exec(node.textContent);
+        const formula = to.lastChild;
+        if (sign && formula?.localName === 'math') {
+          const joined = el('span', { class: 'joined' });
+          formula.replaceWith(joined);
+          joined.append(formula, sign);
+          to.append(rest);
+        } else to.append(node.textContent);
         continue;
       }
       if (node.nodeType !== 1 || !ELEMENTS.has(node.localName)) continue;

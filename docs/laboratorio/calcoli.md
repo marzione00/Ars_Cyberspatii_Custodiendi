@@ -10,6 +10,10 @@ L’avversario è la rete, secondo il modello di Dolev e Yao. Ascolta ogni messa
 
 `knowledge.mjs` mantiene l’insieme dei termini noti già scomposto: ogni successione viene divisa, ogni termine chiuso viene aperto appena la chiave diventa disponibile. Un termine si può inviare se appartiene all’insieme oppure se si compone con termini che si possono inviare. Che questo basti è dimostrato nella lezione 1 del modulo 1; `tests/unit/deduction.test.mjs` confronta inoltre le risposte, su seimila casi casuali, con quelle di un secondo procedimento che applica tutte le regole a tutte le parti dei termini.
 
+## Il passato
+
+Con `leaked`, prima di cominciare, l’avversario riceve tutti i messaggi dell’esecuzione prevista, composti con valori segnati `#0`, e i valori indicati. L’aggiunta è la stessa in ogni stato, e perciò non ne aumenta le componenti: ciò che l’avversario conosce resta determinato dai partecipanti.
+
 ## La ricerca
 
 Uno stato è formato dal punto raggiunto da ogni partecipante e dai valori che ha trovato; ciò che l’avversario conosce ne è determinato. Da ogni stato si prosegue in tutti i modi possibili, in ampiezza: il primo stato in cui una proprietà è falsa fornisce un attacco con il minor numero di passi dei partecipanti.
@@ -28,7 +32,8 @@ Alcune semplificazioni riducono gli stati senza perdere attacchi:
 | Il numero delle sessioni è fissato | l’assenza di attacchi vale per quel numero |
 | Nonce, chiavi e nomi non si confondono, e successioni di lunghezza diversa sono diverse | alcuni errori di tipo restano esclusi; fa eccezione una parte che il destinatario non può aprire |
 | L’avversario dispone di un solo nonce e di una sola chiave propri | un attacco che ne richieda due distinti non viene cercato |
-| Le chiavi private e quelle condivise restano segrete, e così le chiavi di sessioni passate | l’attacco di Denning e Sacco, che presuppone una vecchia chiave compromessa, non viene cercato |
+| Le chiavi private e quelle condivise restano segrete, e così le chiavi di sessioni passate salvo quelle indicate con `leaked` | un attacco che presupponga una vecchia chiave compromessa si trova soltanto se il programma la dichiara |
+| Il passato è una sola esecuzione, fra partecipanti onesti e senza interferenze; l’ora ha due soli valori, prima e adesso | gli scarti fra gli orologi e la durata della finestra di validità restano fuori |
 | Nessun legame algebrico fra i termini | Diffie e Hellman richiede un’estensione del linguaggio |
 
 ## Come leggere un esito
@@ -41,4 +46,4 @@ Per la verifica di un protocollo reale si usano strumenti sviluppati a questo sc
 
 ## Protocolli di controllo
 
-`tests/unit/protocol.test.mjs` sottopone alla ricerca protocolli il cui esito è noto in letteratura: Needham e Schroeder a chiave pubblica, con l’attacco di Lowe, e la versione corretta; Needham e Schroeder a chiave segreta; Otway e Rees; Woo e Lam, del quale viene ritrovato l’attacco in cui il destinatario restituisce il proprio nonce.
+`tests/unit/protocol.test.mjs` sottopone alla ricerca protocolli il cui esito è noto in letteratura: Needham e Schroeder a chiave pubblica, con l’attacco di Lowe, e la versione corretta; Needham e Schroeder a chiave segreta, anche con una vecchia chiave compromessa, dove si ritrova l’attacco di Denning e Sacco; la loro correzione con l’ora e lo scambio di Kerberos; Otway e Rees; Woo e Lam, del quale viene ritrovato l’attacco in cui il destinatario restituisce il proprio nonce.

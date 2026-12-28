@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'site'
-MODULES = [1]  # le parti che hanno lezioni
+MODULES = [0, 1]  # le parti che hanno lezioni
 
 
 class Quiet(SimpleHTTPRequestHandler):

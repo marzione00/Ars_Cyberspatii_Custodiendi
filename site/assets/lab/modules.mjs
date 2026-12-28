@@ -11,6 +11,7 @@ export const MODULES = [
     title: it`Fiducia, avversario, proprietà`,
     use: it`Che cosa si protegge, da chi, a quali condizioni.`,
     about: it`Il vocabolario della sicurezza: riservatezza, integrità, disponibilità e autenticità, i modelli dell’avversario, i principi di progetto, il rischio e il problema di stabilire di chi ci si debba fidare.`,
+    ready: true,
   },
   {
     id: 'origini',

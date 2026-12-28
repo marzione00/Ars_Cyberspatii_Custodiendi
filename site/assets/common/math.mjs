@@ -68,6 +68,8 @@ const GREEK = {
   gg: '≫',
   to: '→',
   vdash: '⊢',
+  models: '⊨',
+  parallel: '∥',
   rightarrow: '→',
   leftarrow: '←',
   Rightarrow: '⇒',

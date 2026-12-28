@@ -2,7 +2,7 @@
 
 Le lezioni citano le fonti primarie nell’intestazione. Questa pagina raccoglie i libri di riferimento, con il punto in cui servono, e il confronto con un elenco generale degli argomenti. Nessun file e nessun brano dei libri si trova nella repository.
 
-## Fonti della lezione campione
+## Fonti della lezione su Needham e Schroeder
 
 | Affermazione | Fonte |
 |---|---|
@@ -46,13 +46,51 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 | 207, eq. 5.1 | accuratezza = (FP + FN) / totale | quella formula è il tasso di errore; l’accuratezza è (TP + TN) / totale |
 | 248 | porta 445 per HTTPS | 443 |
 
+## Anderson, *Security Engineering*
+
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+
+| Capitolo | Argomento | Dove serve |
+|---|---|---|
+| 1 (pp. 3–16) | politica, meccanismo, garanzia, incentivo; definizioni | **Fondamenti 1** |
+| 2 (pp. 17–62) | gli avversari: Stati, criminalità, dilettanti; attribuzione | Fondamenti, Conflitto |
+| 3 (pp. 63–118) | psicologia, inganno, password | Accessi |
+| 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2**, server fidati e Kerberos |
+| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | Crittografia, Protocolli |
+| 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | Accessi |
+| 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
+| 8 (pp. 275–312) | economia della sicurezza | Fondamenti, Conflitto |
+| 9 (pp. 315–340) | rapporto Anderson, Bell e LaPadula, Biba, canali nascosti | Modelli, Origini |
+| 10 (pp. 341–374) | compartimenti, reticoli, muraglia cinese, cartelle cliniche | Modelli |
+| 11 (pp. 375–404) | controllo dell’inferenza, riservatezza differenziale | Web |
+| 12 (pp. 405–470) | contabilità, Clark e Wilson, carte di pagamento | Modelli, Protocolli |
+| 13, 14, 16 | serrature, contatori, stampa di sicurezza | esempi |
+| 15 (pp. 529–548) | autenticazione incondizionata, controllo condiviso | Crittografia |
+| 17 (pp. 571–598) | biometria, errori dei due tipi | Accessi, Rilevamento |
+| 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | Canali laterali |
+| 20 (pp. 667–698) | Signal, Tor, moduli hardware, registri distribuiti | Crittografia, Reti |
+| 21 (pp. 699–736) | instradamento, nomi, negazione del servizio, malware, certificati | Reti, Rilevamento |
+| 22 (pp. 737–776) | telefoni, applicazioni | Reti, Accessi |
+| 23 (pp. 777–814) | guerra elettronica e dell’informazione | Conflitto |
+| 25 (pp. 865–908) | apprendimento automatico, elezioni | Rilevamento, Conflitto |
+| 26 (pp. 909–964) | sorveglianza, protezione dei dati | Web, Conflitto |
+| 27, 28 (pp. 965–1058) | rischio, sviluppo, valutazione, sostenibilità | Fondamenti, Conflitto |
+
+**Passi da precisare.** I valori numerici ripresi nelle lezioni sono stati ricalcolati.
+
+| Pagina | Nel testo | Precisazione |
+|---|---|---|
+| 121 | con cento vetture la ricerca dura «less than a minute» | con codici distinti e casuali la media è 65537/101 ≈ 649 tentativi, 65 secondi; è la mediana, circa 45 secondi, a essere inferiore a un minuto |
+| 124 | sei codici ben scelti bastano a violare la serratura | ne bastano quattro (0, 1, 32768, 32769), e tre sono insufficienti: è il problema della lezione Protocolli 2, controllato da una prova automatica |
+| 130 | il racconto dell’identificazione aggirata in volo | Anderson stesso riferisce che è contestato; le lezioni non lo riprendono |
+| 139 | la debolezza del protocollo a chiave segreta del 1978 è illustrata con la perdita della chiave di Alice | la formulazione classica riguarda una vecchia chiave di sessione: D. Denning, G. Sacco, 1981; da verificare sulla fonte per la lezione sui server fidati |
+
 ## Biblioteca di riferimento
 
-Le edizioni dei volumi segnati con * sono state ricontrollate in rete il 28 dicembre 2026; le altre vanno verificate prima di citarle in una lezione. Santos è il solo volume già letto per questo progetto.
+Le edizioni dei volumi segnati con * sono state ricontrollate in rete il 28 dicembre 2026; le altre vanno verificate prima di citarle in una lezione. Santos e Anderson sono stati letti nelle parti indicate sopra.
 
 | Volume | Parti in cui serve |
 |---|---|
-| * R. Anderson, *Security Engineering*, 3ª ed., Wiley, 2020, gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html) | tutte; casi reali, economia della sicurezza |
 | * M. Bishop, *Computer Security: Art and Science*, 2ª ed., Addison-Wesley, 2018 | Fondamenti, Modelli, Accessi |
 | * C. Boyd, A. Mathuria, D. Stebila, *Protocols for Authentication and Key Establishment*, 2ª ed., Springer, 2020 | Protocolli, Reti |
 | * C. Cremers, S. Mauw, *Operational Semantics and Verification of Security Protocols*, Springer, 2012 | Protocolli, motore di ricerca |

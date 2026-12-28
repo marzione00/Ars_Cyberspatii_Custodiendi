@@ -36,7 +36,7 @@
     <nav class="modules" aria-label="Modules">
       <div class="group" role="group" aria-label="Premises">
         <span aria-hidden="true">Premises</span>
-        <span class="soon">Foundations</span>
+        <a href="lab.html?module=0">Foundations</a>
         <span class="soon">Origins</span>
       </div>
       <div class="group" role="group" aria-label="Theory">
@@ -68,15 +68,15 @@
     </div>
     <h2 class="part" id="scelta">Premises</h2>
     <ol class="choices">
-      <li class="soon">
+      <li>
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#recinto"/></svg></span>
         <div>
           <p class="eyebrow">Module 0</p>
-          <h3>Trust, adversary, properties</h3>
+          <h3><a href="lab.html?module=0">Trust, adversary, properties</a></h3>
           <p class="use">What is protected, from whom, on what conditions.</p>
           <p>The vocabulary of security: confidentiality, integrity, availability and authenticity, the models of the adversary, the principles of design, risk, and the problem of establishing whom one must trust.</p>
         </div>
-        <span class="state">in preparation</span>
+        <figure data-program="agent A, B;&#10;nonce Na by A;&#10;A -&gt; B : {A, Na}shared(A, B);&#10;B authenticates A on Na once;&#10;sessions 2;"></figure>
       </li>
       <li class="soon">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#disco"/></svg></span>
@@ -185,7 +185,7 @@
         <span class="state">in preparation</span>
       </li>
     </ol>
-    <p class="note samples">Beside module 1 is drawn the attack that the search finds against the Needham–Schroeder protocol: every line is a participant, time goes from left to right and in red is the adversary E, which poses as A before B.</p>
+    <p class="note samples">The drawings are attacks found by the search: beside module 0 the repetition of an encrypted order, beside module 1 Lowe’s attack on the Needham–Schroeder protocol. Every line is a participant, time goes from left to right and in red is the adversary E, which poses as A before B.</p>
     <section class="machine-path">
       <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#scambio"/></svg></span>
       <div>
@@ -193,7 +193,7 @@
         <p>The language has few instructions: who takes part, which values are fresh, the messages, the properties to verify. The guide lists them and puts them in the program; the drawing follows the text while you write it.</p>
       </div>
     </section>
-    <p class="note">The attacks shown act on abstract models of the protocols, and no program of the site communicates with other systems. The site is under construction: one lesson is published, which sets the register and the plan of those to come.</p>
+    <p class="note">The attacks shown act on abstract models of the protocols, and no program of the site communicates with other systems. The site is under construction: the first three lessons are published.</p>
     <p class="note" role="status" id="offline" hidden></p>
   </main>
   <footer class="signature">

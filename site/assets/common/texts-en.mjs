@@ -39,6 +39,23 @@ export default {
     'A returns Nb encrypted for E, which can now read it.',
   'E cifra Nb per B e completa lo scambio. B conclude convinto di parlare con A, che non gli ha mai scritto.':
     'E encrypts Nb for B and completes the exchange. B concludes in the belief that it is talking to A, which has never written to it.',
+  // figures/protocols/relay.mjs
+  'Due ripetitori fra l’automobile B e la chiave A': 'Two relays between the car B and the key A',
+  'fuori portata': 'out of range',
+  'A ha risposto': 'A has answered',
+  'ogni 100 metri: 0,67 microsecondi': 'every 100 metres: 0.67 microseconds',
+  'B è l’automobile, A la chiave, rimasta in casa. Il segnale dell’una non raggiunge l’altra, e lo sportello resta chiuso.':
+    'B is the car, A the key, left in the house. The signal of the one does not reach the other, and the door stays closed.',
+  'Un ripetitore viene portato accanto a B, un altro accanto ad A. Trasportano i segnali, e non possiedono alcuna chiave.':
+    'One relay is brought next to B, another next to A. They carry the signals, and possess no key.',
+  'B pone la domanda Nb. Il primo ripetitore la riceve e il secondo la consegna ad A, senza modificarla.':
+    'B puts the challenge Nb. The first relay receives it and the second delivers it to A, without modifying it.',
+  'A compone la risposta con la chiave condivisa. Per la stessa strada la risposta ritorna a B.':
+    'A composes the response with the shared key. By the same road the response returns to B.',
+  'B riconosce una risposta corretta e recente. La conclusione che A abbia partecipato è vera, e lo sportello si apre.':
+    'B recognises a correct and recent response. The conclusion that A has taken part is true, and the door opens.',
+  'Resta il ritardo. Fra andata e ritorno ogni 100 metri aggiungono almeno 0,67 microsecondi, che B può misurare soltanto se A risponde in un tempo noto.':
+    'The delay remains. There and back, every 100 metres add at least 0.67 microseconds, which B can measure only if A answers in a known time.',
   // lab/lessons/check.mjs
   'Riga {0}. ': 'Line {0}. ',
   'I partecipanti devono rimanere quelli del testo di partenza.':

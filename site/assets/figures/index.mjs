@@ -5,6 +5,7 @@ import { Player } from './engine/player.mjs';
 const FIGURES = {
   // Protocols
   intermediario: () => import('./protocols/middle.mjs').then(module => module.figure()),
+  ripetitore: () => import('./protocols/relay.mjs').then(module => module.figure()),
 };
 export const NAMES = Object.keys(FIGURES);
 

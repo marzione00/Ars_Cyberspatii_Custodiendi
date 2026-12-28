@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.2.0
+
+Si apre la parte **Fondamenti** con la lezione «Che cosa significa che un sistema è sicuro»: i quattro termini della definizione, l’asimmetria fra attacco e garanzia, la dimostrazione che la segretezza in senso pieno sfugge alle proprietà di traccia, una domanda e un problema.
+
+Nel modulo 1 la lezione «Domanda e risposta»: codici fissi e registrati, freschezza, attacco per riflessione, ripetitori e limiti sulla distanza, con una figura animata, tre programmi, una domanda, un problema e un esercizio.
+
+Le fonti comprendono la mappa di *Security Engineering* di Ross Anderson, con i passi ricalcolati. Nei disegni lunghi i nomi dei partecipanti restano al margine.
+
 ## 0.1.0
 
 Impianto della repository, ricavato da Ars Computandi Quantica 1.9.5: pagine nelle due lingue, politica di sicurezza, uso senza rete, controlli automatici, documentazione.

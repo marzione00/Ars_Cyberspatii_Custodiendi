@@ -36,7 +36,7 @@
     <nav class="modules" aria-label="Moduli">
       <div class="group" role="group" aria-label="Premesse">
         <span aria-hidden="true">Premesse</span>
-        <span class="soon">Fondamenti</span>
+        <a href="lab.html?modulo=0">Fondamenti</a>
         <span class="soon">Origini</span>
       </div>
       <div class="group" role="group" aria-label="Teoria">
@@ -69,15 +69,15 @@
     <p id="english" class="again" lang="en" hidden><a class="button" href="en/" hreflang="en">This site is also available in English</a></p>
     <h2 class="part" id="scelta">Premesse</h2>
     <ol class="choices">
-      <li class="soon">
+      <li>
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#recinto"/></svg></span>
         <div>
           <p class="eyebrow">Modulo 0</p>
-          <h3>Fiducia, avversario, proprietà</h3>
+          <h3><a href="lab.html?modulo=0">Fiducia, avversario, proprietà</a></h3>
           <p class="use">Che cosa si protegge, da chi, a quali condizioni.</p>
           <p>Il vocabolario della sicurezza: riservatezza, integrità, disponibilità e autenticità, i modelli dell’avversario, i principi di progetto, il rischio e il problema di stabilire di chi ci si debba fidare.</p>
         </div>
-        <span class="state">in preparazione</span>
+        <figure data-program="agent A, B;&#10;nonce Na by A;&#10;A -&gt; B : {A, Na}shared(A, B);&#10;B authenticates A on Na once;&#10;sessions 2;"></figure>
       </li>
       <li class="soon">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#disco"/></svg></span>
@@ -186,7 +186,7 @@
         <span class="state">in preparazione</span>
       </li>
     </ol>
-    <p class="note samples">Accanto al modulo 1 è disegnato l’attacco che la ricerca trova contro il protocollo di Needham e Schroeder: ogni linea è un partecipante, il tempo scorre da sinistra a destra e in rosso è l’avversario E, che si presenta a B come A.</p>
+    <p class="note samples">I disegni sono attacchi trovati dalla ricerca: accanto al modulo 0 la ripetizione di un ordine cifrato, accanto al modulo 1 l’attacco di Lowe al protocollo di Needham e Schroeder. Ogni linea è un partecipante, il tempo scorre da sinistra a destra e in rosso è l’avversario E, che si presenta a B come A.</p>
     <section class="machine-path">
       <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="assets/images/symbols.svg#scambio"/></svg></span>
       <div>
@@ -194,7 +194,7 @@
         <p>Il linguaggio ha poche istruzioni: chi partecipa, quali valori sono nuovi, i messaggi, le proprietà da verificare. La guida le elenca e le inserisce nel programma; il disegno segue il testo mentre lo scrivi.</p>
       </div>
     </section>
-    <p class="note">Gli attacchi mostrati agiscono su modelli astratti dei protocolli e nessun programma del sito comunica con altri sistemi. Il sito è in costruzione: è pubblicata una lezione, che fissa il registro e l’impianto delle successive.</p>
+    <p class="note">Gli attacchi mostrati agiscono su modelli astratti dei protocolli e nessun programma del sito comunica con altri sistemi. Il sito è in costruzione: sono pubblicate le prime tre lezioni.</p>
     <p class="note" role="status" id="offline" hidden></p>
   </main>
   <footer class="signature">

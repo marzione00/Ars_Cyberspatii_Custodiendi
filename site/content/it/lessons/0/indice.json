@@ -1,0 +1,3 @@
+[
+  {"file":"01-che-cosa-significa-sicuro.md","titolo":"Che cosa significa che un sistema è sicuro","obiettivo":"Trasformare la parola «sicuro» in un’affermazione che si possa dimostrare o confutare, dichiarando il sistema, l’avversario, la proprietà e le ipotesi.","simbolo":"recinto","fonti":["R. Anderson, Security Engineering, 3rd ed., 2020, §§1.1–1.8, 4.5","L. Lamport, Proving the Correctness of Multiprocess Programs, 1977","B. Alpern, F. B. Schneider, Defining Liveness, 1985","M. R. Clarkson, F. B. Schneider, Hyperproperties, 2010","H. M. D. Santos, Cybersecurity: A Practical Engineering Approach, 2022, §1.4"]}
+]

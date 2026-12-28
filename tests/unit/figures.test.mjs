@@ -3,9 +3,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { read } from '../support/files.mjs';
 import { MESSAGES } from '../../site/assets/figures/protocols/middle.mjs';
+import { MESSAGES as RELAYED } from '../../site/assets/figures/protocols/relay.mjs';
 import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
 import { compile } from '../../site/assets/protocol/compile.mjs';
-import { attack } from '../../site/assets/protocol/run.mjs';
+import { attack, intended } from '../../site/assets/protocol/run.mjs';
 import { search } from '../../site/assets/protocol/search.mjs';
 import { idOf } from '../../site/assets/protocol/terms.mjs';
 
@@ -17,4 +18,40 @@ test('la figura dell’intermediario contiene i sei messaggi dell’attacco', ()
     MESSAGES,
     attack(program, found).arrows.map(({ from, to, term }) => [from, to, idOf(term)]),
   );
+});
+test('la figura del ripetitore trasporta i messaggi del protocollo a domanda e risposta, senza alterarli', () => {
+  const lesson = readLesson(read('content/it/lessons/1/02-domanda-e-risposta.md'));
+  const program = compile(lesson.blocks.find(({ kind }) => kind === 'example').text);
+  assert.deepEqual(
+    RELAYED,
+    intended(program).arrows.map(({ from, to, term }) => [from, to, idOf(term)]),
+  );
+});
+test('il problema della finestra: quattro codici bastano, tre no', () => {
+  // The rule of the lock, on a counter small enough to try every set of codes.
+  const endless = (codes, size, near, far) => {
+    const known = new Set(codes);
+    const next = from =>
+      codes.filter(code => {
+        const step = (code - from + size) % size;
+        const pair = (step - 1 + size) % size;
+        return (
+          (step >= 1 && step <= near) || (pair > near && pair <= far && known.has((code - 1 + size) % size))
+        );
+      });
+    const seen = new Map();
+    const loops = code => {
+      if (seen.has(code)) return seen.get(code) === 'open';
+      seen.set(code, 'open');
+      const found = next(code).some(loops);
+      seen.set(code, 'closed');
+      return found;
+    };
+    return codes.some(code => !seen.has(code) && loops(code));
+  };
+  assert.ok(endless([0, 1, 20000, 20001, 40000, 40001], 65536, 16, 32767));
+  assert.ok(endless([0, 1, 32768, 32769], 65536, 16, 32767));
+  assert.ok(endless([0, 1, 16, 17], 32, 2, 15));
+  for (let a = 1; a < 32; a++)
+    for (let b = a; b < 32; b++) assert.ok(!endless([...new Set([0, a, b])], 32, 2, 15), `${a} ${b}`);
 });

@@ -22,6 +22,7 @@ export const MODULES = [
     title: it`Dal cifrario alla rete`,
     use: it`Kerckhoffs, Shannon, Multics, Internet.`,
     about: it`La storia delle idee, dai principi di Kerckhoffs alla teoria del segreto di Shannon, dai primi sistemi condivisi al verme di Morris, fino alla cibernetica di Wiener e all’origine della parola ciberspazio.`,
+    ready: true,
   },
   {
     id: 'crittografia',

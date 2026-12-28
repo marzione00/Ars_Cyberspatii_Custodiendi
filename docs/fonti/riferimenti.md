@@ -106,6 +106,20 @@ Sono scritti per la lezione l’esempio delle due classi che invertono l’ordin
 
 Sono scritti per la lezione la proposizione sulla doppia compilazione nella forma data, il calcolo sull’unione delle autorità, la domanda e il problema con le sue dimostrazioni. `tests/unit/trust.test.mjs` controlla su un modello di compilatori che il confronto riconosce il binario alterato e non quello onesto, e che un secondo compilatore alterato in accordo lo nasconde; il calcolo sulle autorità; e, su alberi costruiti secondo la RFC 6962 con SHA-256 fino a 200 elementi, la profondità, la lunghezza e la validità delle prove e il rifiuto di una prova per un certificato assente.
 
+## Fonti della lezione su Kerckhoffs
+
+| Affermazione | Fonte |
+|---|---|
+| L’articolo in due parti del 1883, i sei requisiti, il testo francese del secondo | A. Kerckhoffs, *Journal des sciences militaires* 9, 1883, pp. 5–38 e 161–191, nella [riproduzione di F. Petitcolas](https://www.petitcolas.net/kerckhoffs/) e secondo Guillot |
+| La nascita, la cittadinanza francese del 1873, l’insegnamento a HEC, l’età, le notizie scarse sui rapporti con i militari; i sistemi forzati in meno di un’ora, l’assedio del 1870, il telegrafo; la distinzione fra lo scambio momentaneo e la corrispondenza dei comandanti | P. Guillot, [*Auguste Kerckhoffs et la cryptographie militaire*](https://core.ac.uk/download/223528396.pdf), BibNum, 2013 |
+| La prima esposizione di ingegneria crittografica; Wilkins nel 1641; il trattato sulle serrature del 1853; il progetto aperto né necessario né sufficiente | Anderson, prefazione e §28.3.3, con C. Tomlinson (a cura di), *Rudimentary Treatise on the Construction of Locks*, 1853 |
+| Mifare Classic: Crypto-1, i 48 bit, Nohl nel 2007, Garcia e i colleghi di Nimega nel 2008, il tribunale, gli edifici, la sostituzione di serrature e carte | Anderson, §13.2.5 |
+| Il DES pubblicato e adottato nel 1977, la crittanalisi differenziale nota all’IBM nel 1974, i criteri segreti fino al 1994 | D. Coppersmith, *IBM Journal of Research and Development* 38 (3), 1994, pp. 243–250; per Biham e Shamir alla fine degli anni Ottanta, le esposizioni successive |
+| La macchina della EFF: 15 luglio 1998, meno di 250 000 dollari, 56 ore, 88 miliardi di chiavi al secondo | Electronic Frontier Foundation, [comunicato del 17 luglio 1998](https://www.eff.org/node/92585) e *Cracking DES*, O’Reilly, 1998 |
+| La gara per l’AES: 2 gennaio 1997, quindici candidati nell’agosto 1998, Rijndael il 2 ottobre 2000, FIPS 197 il 26 novembre 2001 | NIST, [AES Development](https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines/archived-crypto-projects/aes-development) |
+
+Sono scritti per la lezione la forma quantitativa dell’argomento, il conto in bit del segreto del metodo, la spiegazione dell’analisi delle frequenze, la domanda e il problema con i suoi numeri. Al-Kindi nel IX secolo è un dato comune alle storie della crittografia, non ricontrollato su una fonte primaria. `tests/unit/kerckhoffs.test.mjs` controlla $26!$ e i suoi bit, la ricerca del DES, i numeri del problema e, con una simulazione, la frazione degli anni senza catture.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

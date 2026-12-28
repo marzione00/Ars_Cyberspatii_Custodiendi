@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.16.0
+
+Si apre la parte **Origini**, con la lezione «Kerckhoffs e la separazione fra metodo e chiave»: il contesto dell’articolo del 1883, i precedenti di Wilkins e del trattato sulle serrature, i sei requisiti, una forma quantitativa dell’argomento, lo spazio delle chiavi come condizione necessaria e non sufficiente, Mifare Classic, le tabelle del DES e la gara per l’AES. Una domanda e un problema, senza programmi.
+
 ## 0.15.0
 
 Con la lezione «Di chi ci si fida» la parte **Fondamenti** è completa, con quattro lezioni. La lezione esamina due catene di fiducia, dal sorgente al programma eseguito e da un nome a una chiave: il compilatore di Thompson, la doppia compilazione di Wheeler con una proposizione e la sua dimostrazione, la porta nascosta in xz; le autorità di certificazione come unione di fiducie, DigiNotar, il record CAA e la trasparenza dei certificati. Una domanda e un problema sulle prove dei registri, senza programmi.

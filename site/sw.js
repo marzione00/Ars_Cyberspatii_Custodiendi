@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '0.15.0';
+const VERSION = '0.16.0';
 const PREFIX = `cyberspatii-custodiendi ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -128,7 +128,7 @@ const SUMS = {
   'assets/lab/lessons/notes.mjs': 'g98gvqHtBiahgZzfagTKeGlWjO1CzjiOSu0zkWzIYmc=',
   'assets/lab/lessons/read.mjs': 'BYcxItzepdBgy2KkR+U3l/hzuW7C8EVYUwbHVpJFcwU=',
   'assets/lab/lessons/study.mjs': 'nbelEzGB9CJpcZAHbdGW5y8nwVU+x/b+TbOsEHCQl1U=',
-  'assets/lab/modules.mjs': 'l7ucYo8GpLNEVbqigvsjSrVq7e8FFeDx9HUUGl7AB0k=',
+  'assets/lab/modules.mjs': 'qrlOwURKrPV1I2R+turBXP943TwtOEd31jUH6FB55ZU=',
   'assets/lab/page/editor.mjs': 'Fr7IX6jXqzSIWzD8uuf8x9P7HXlOkTOu8K96skdH3nI=',
   'assets/lab/page/guide.mjs': 'WvKSn5CkgiD8Stp+C/8yGkJR8vCcCPlNWnGwJe5F1pY=',
   'assets/lab/page/lab.css': 's8JMLIaXCKr4UsFYRJMsrocoeJpxj4s/KR7i/C6AOYc=',
@@ -188,6 +188,8 @@ const SUMS = {
   'content/en/lessons/modelli/05-non-interferenza.md': 'l4HMagd/LRFQyTW2pwphhWpwl/WNXcRSEoL6IbOxV9A=',
   'content/en/lessons/modelli/06-flusso-nei-programmi.md': '7MfPxFf6Cpc/XqIi9hb1sjfcL7SqWY8Yr1G39HCgmeg=',
   'content/en/lessons/modelli/indice.json': 'wQAHYA6aGLH2O0qAD5el4/Zrr1T50nQ0tVmCDZ9ESM8=',
+  'content/en/lessons/origini/01-kerckhoffs.md': 'JJ08mkPqpzplzoHGuoCDghX4Z4pQTCaO28GhgA+GTJs=',
+  'content/en/lessons/origini/indice.json': 'eMSPEehICHHLkUkWNh3E13VwKQxYkeXtVQIwnIKN8D8=',
   'content/it/guida-flussi.md': 'vZe93twh89ipCji9ss5PUj7MrTZTtHcj9psfzpFyIKo=',
   'content/it/guida-permessi.md': 'hPhlmibBRAOt/wONxi729y0rj2DZEcGVhQvfB+q9O4Q=',
   'content/it/guida.md': 'N4VR5pp88IIbIwxerA9aGuf/TQcfuexrKX72T1tLnqs=',
@@ -210,12 +212,14 @@ const SUMS = {
   'content/it/lessons/modelli/05-non-interferenza.md': 'Uw1DTHutSR+F1OstG4Kb4t+zuR/DWtvN4riUOubWNBU=',
   'content/it/lessons/modelli/06-flusso-nei-programmi.md': 'EjJ/DgqaxsAx3RAGORTB2TRktxQ0w7IsHxGvNjvTEp4=',
   'content/it/lessons/modelli/indice.json': 'mftki9HjtlxTimeOa8/ylTqfS5MOmRHa/On9u7ShheA=',
-  'crediti.html': 'RZlbaGmc8V8FpjMV+U8j+D0NuW/B7SbdE9Uww1k5X/8=',
-  'en/credits.html': '0V/UC1XDKtREJZLA/fxI6/skTqA0WMkdyr/vYK0FWTo=',
-  'en/index.html': 'jFVnlY+pezTdh4sC52JS/g80BFOiwmPEeEoKvaJyu9U=',
+  'content/it/lessons/origini/01-kerckhoffs.md': 'IeottX04eARp3H9+mF1l4sxwLzqOiHYJV2x941KD1CI=',
+  'content/it/lessons/origini/indice.json': 'Axg8vSe2oAAQUuehlhJkfoo/QetcN305VBRUj/NhAfE=',
+  'crediti.html': 'PMtycGzVLewAMMrv7A3nxC+Jt18nEPBfqMi95NkgZLE=',
+  'en/credits.html': 'z7KrTXhIhpbrukqEAZMK8duVxoR/Ot0BlR+6z/Ypc/g=',
+  'en/index.html': '1hZ2/eZUzZFQtV76a9LVrYRgQb/yKhCQqMjIDXO14Mg=',
   'en/lab.html': 'XkDzfAFOeMiWv8Do/8aq+1n4viG3UzDl0mZON5CqtE0=',
   'en/manifest.webmanifest': 'dsnS3bmjOietCg7Rvk7WeLaZap832kxXmIVkMeViU9Q=',
-  'index.html': 'qrvAiYBNqOuq7Byw8JdJl61NIsGzIR92siebJp07aKw=',
+  'index.html': 'wT3PXPjGD2NvLWGYeLGUoa+DqBUDc7J4nEVVdXIE85M=',
   'lab.html': 'sEuivHUVpnXHfl2squBfNI7eBxcOZus0919dI0UXYV8=',
   'manifest.webmanifest': 'Evr2Kpz+jRoBqT+PYTgdabuMwlwUiQbhgWJq9PQTo78=',
 };

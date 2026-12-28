@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: Per citare Ars Cyberspatii Custodiendi si possono usare questi dati.
+title: Ars Cyberspatii Custodiendi
+abstract: Libro online sulla sicurezza informatica con un laboratorio nel browser, nel quale un protocollo si segue un messaggio alla volta e se ne cerca un attacco.
+type: software
+authors:
+  - family-names: De Corato
+    given-names: Marzio
+version: 0.1.0
+date-released: 2026-12-28
+license: CC-BY-NC-SA-4.0
+url: https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/
+repository-code: https://github.com/marzione00/Ars_Cyberspatii_Custodiendi

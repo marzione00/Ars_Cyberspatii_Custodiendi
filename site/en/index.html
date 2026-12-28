@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types default">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Marzio De Corato">
+  <meta name="theme-color" content="#0b0a08">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="An online book on computer security with a laboratory in the browser: protocols followed one message at a time, automatic search for attacks, theory and history.">
+  <title>Ars Cyberspatii Custodiendi · Computer security</title>
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <link rel="alternate" hreflang="it" href="../">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/images/icon-192.png">
+  <script src="../assets/common/guard.js" integrity="sha384-6QuerTVsMJKXvNb6e+3UdRvF0+sxmsR5MUZ0dir5NWIRSVXd/u8xlvcEl/WrARDh"></script>
+  <script src="../assets/common/theme.js" integrity="sha384-1nfH/WyuoRvaSjlDT1fGQgypmnRkNr7MwjqCb/nhmkMZWTzXLtPQAvfLN6Jr3dBW"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
+  <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-P2JPaNexwyffUtNr3q32qBF9g7elhPFzTyiVBeWXU4sSTo43Y6vwOselm2T7yEaY">
+  <link rel="stylesheet" href="../assets/home/home.css" integrity="sha384-qV64CQkgUpF4X8T22To8FbSzApLQNA0UGyii5TuS9i2Q6KysJYeMHYCABYuy7IR2">
+  <link rel="stylesheet" href="../assets/lab/views/views.css" integrity="sha384-elPCeWKcj4ojMswaFU6jiLhqQEd1ShQCc9DXcFayoFr+DguM5LZ3bOPY1Nz7d858">
+  <link rel="stylesheet" href="../assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
+  <script type="module" src="../assets/home/home.mjs" integrity="sha384-b8CSce/Qz+5BiPgfy6byCz+CekyeIkmDTfZdHaQDxbyTZcpanTC9TyBoZiwe+btP"></script>
+  <script defer src="../assets/common/background.js" integrity="sha384-k5BiVjMz91D3XYcn6dG0KciBJkmAVlNTbyRqoD0HUda04NZ+eV1wFpxYINQzFTrT"></script>
+</head>
+<body>
+  <a class="skip" href="#scelta">Go to the choice of the module</a>
+  <header class="top">
+    <a class="brand" href="./" aria-current="page">
+      <img src="../assets/images/mark.svg" width="32" height="32" alt="">
+      <span>Ars <strong>Cyberspatii Custodiendi</strong></span>
+    </a>
+    <nav class="modules" aria-label="Modules">
+      <div class="group" role="group" aria-label="Premises">
+        <span aria-hidden="true">Premises</span>
+        <span class="soon">Foundations</span>
+        <span class="soon">Origins</span>
+      </div>
+      <div class="group" role="group" aria-label="Theory">
+        <span aria-hidden="true">Theory</span>
+        <span class="soon">Cryptography</span>
+        <span class="soon">Models</span>
+      </div>
+      <div class="group" role="group" aria-label="Systems">
+        <span aria-hidden="true">Systems</span>
+        <a href="lab.html?module=1">Protocols</a>
+        <span class="soon">Access</span>
+        <span class="soon">Side channels</span>
+        <span class="soon">Networks</span>
+        <span class="soon">Web</span>
+        <span class="soon">Detection</span>
+        <span class="soon">Conflict</span>
+      </div>
+    </nav>
+    <a class="tongue" id="tongue" href="../" hreflang="it" lang="it" title="Italiano">IT</a>
+    <button type="button" id="theme" class="quiet">Light theme</button>
+  </header>
+  <main class="page">
+    <div class="opening">
+      <div>
+        <h1>Ars <em>Cyberspatii Custodiendi</em></h1>
+        <p class="ask"><i lang="la">Quis custodiet ipsos custodes?</i></p>
+      </div>
+      <p class="lead">An online book on computer security, which sets out its foundations, its formal models and its history, together with a laboratory in which one writes a protocol, follows it one message at a time and looks for an attack against it. The adversary controls the network and possesses only what it can deduce. The calculations take place in the browser, without registration or installation.</p>
+    </div>
+    <h2 class="part" id="scelta">Premises</h2>
+    <ol class="choices">
+      <li class="soon">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#recinto"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 0</p>
+          <h3>Trust, adversary, properties</h3>
+          <p class="use">What is protected, from whom, on what conditions.</p>
+          <p>The vocabulary of security: confidentiality, integrity, availability and authenticity, the models of the adversary, the principles of design, risk, and the problem of establishing whom one must trust.</p>
+        </div>
+        <span class="state">in preparation</span>
+      </li>
+      <li class="soon">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#disco"/></svg></span>
+        <div>
+          <p class="eyebrow">Origins</p>
+          <h3>From the cipher to the network</h3>
+          <p class="use">Kerckhoffs, Shannon, Multics, the Internet.</p>
+          <p>The history of the ideas, from the principles of Kerckhoffs to Shannon’s theory of secrecy, from the first shared systems to the Morris worm, up to the cybernetics of Wiener and the origin of the word cyberspace.</p>
+        </div>
+        <span class="state">in preparation</span>
+      </li>
+    </ol>
+    <h2 class="part">Theory</h2>
+    <ol class="choices">
+      <li class="soon">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#lucchetto"/></svg></span>
+        <div>
+          <p class="eyebrow">Cryptography</p>
+          <h3>Cryptography and its proofs</h3>
+          <p class="use">Ciphers, hashes, signatures, games and reductions.</p>
+          <p>The constructions of modern cryptography and the meaning of a proof of security: definitions by means of games, reductions to hard problems, the distance between a scheme and its implementation.</p>
+        </div>
+        <span class="state">in preparation</span>
+      </li>
+      <li class="soon">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#tabella"/></svg></span>
+        <div>
+          <p class="eyebrow">Models</p>
+          <h3>The formal models of security</h3>
+          <p class="use">Access matrix, levels, information flow.</p>
+          <p>The access matrix and the undecidable problem of Harrison, Ruzzo and Ullman, the models of Bell and LaPadula, of Biba, of Clark and Wilson, non-interference and the lattices of information flow.</p>
+        </div>
+        <span class="state">in preparation</span>
+      </li>
+    </ol>
+    <h2 class="part">Systems</h2>
+    <ol class="choices">
+      <li>
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#scambio"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 1</p>
+          <h3><a href="lab.html?module=1">Protocols and authentication</a></h3>
+          <p class="use">Nonces, keys, intermediaries, attacks by composition.</p>
+          <p>How two distant parties establish to whom they are talking, and why a protocol can fail even when the cryptography it employs is perfect. Every protocol is written, followed one message at a time and submitted to the search for an attack.</p>
+        </div>
+        <figure data-program="agent A, B;&#10;nonce Na by A;&#10;nonce Nb by B;&#10;A -&gt; B : {Na, A}pk(B);&#10;B -&gt; A : {Na, Nb}pk(A);&#10;A -&gt; B : {Nb}pk(B);&#10;B authenticates A on Nb;"></figure>
+      </li>
+      <li class="soon">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#varco"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 2</p>
+          <h3>Access control and isolation</h3>
+          <p class="use">Identities, permissions, processes, virtual machines.</p>
+          <p>From the model to its implementation: permissions and capabilities in operating systems, the management of identities, the boundaries between processes and between machines, the reference monitor and the conditions it must satisfy.</p>
+        </div>
+        <span class="state">in preparation</span>
+      </li>
+      <li class="soon">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#emissione"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 3</p>
+          <h3>What a system reveals without saying it</h3>
+          <p class="use">Timing, power, caches, speculative execution.</p>
+          <p>The information that escapes through the time of a computation, its power consumption and the shared state of the processor, from Lampson’s confinement problem to the attacks on encryption and on speculative execution.</p>
+        </div>
+        <span class="state">in preparation</span>
+      </li>
+      <li class="soon">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#rete"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 4</p>
+          <h3>Networks and protected communication</h3>
+          <p class="use">Addresses, names, routing, TLS.</p>
+          <p>The assumptions of trust on which the protocols of the Internet rest, the attacks that exploit them and the protections added later: filters, private networks, certificates, TLS.</p>
+        </div>
+        <span class="state">in preparation</span>
+      </li>
+      <li class="soon">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#finestre"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 5</p>
+          <h3>The web and tracking</h3>
+          <p class="use">Origins, sessions, consent, privacy.</p>
+          <p>The same-origin policy and its exceptions, sessions, tracking across sites, consent to cookies and the means of measuring and limiting what is revealed about a person.</p>
+        </div>
+        <span class="state">in preparation</span>
+      </li>
+      <li class="soon">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#traccia"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 6</p>
+          <h3>Recognising hostile behaviour</h3>
+          <p class="use">System calls, thresholds, errors, explanations.</p>
+          <p>The traces that a program leaves while it runs and the methods for recognising hostile behaviour in them, with the weight of the base rate, the choice of the threshold and the explanation of the decisions.</p>
+        </div>
+        <span class="state">in preparation</span>
+      </li>
+      <li class="soon">
+        <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#catena"/></svg></span>
+        <div>
+          <p class="eyebrow">Module 7</p>
+          <h3>Supply chains, institutions and conflict</h3>
+          <p class="use">Supply chains, attribution, strategy.</p>
+          <p>Security as a relation between organisations and between states: the dependencies hidden in supply chains, the problem of attribution, regulation, the nature of conflict in cyberspace.</p>
+        </div>
+        <span class="state">in preparation</span>
+      </li>
+    </ol>
+    <p class="note samples">Beside module 1 is drawn the attack that the search finds against the Needham–Schroeder protocol: every line is a participant, time goes from left to right and in red is the adversary E, which poses as A before B.</p>
+    <section class="machine-path">
+      <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#scambio"/></svg></span>
+      <div>
+        <h2><a href="lab.html?module=1&amp;section=guida">Writing a protocol</a></h2>
+        <p>The language has few instructions: who takes part, which values are fresh, the messages, the properties to verify. The guide lists them and puts them in the program; the drawing follows the text while you write it.</p>
+      </div>
+    </section>
+    <p class="note">The attacks shown act on abstract models of the protocols, and no program of the site communicates with other systems. The site is under construction: one lesson is published, which sets the register and the plan of those to come.</p>
+    <p class="note" role="status" id="offline" hidden></p>
+  </main>
+  <footer class="signature">
+    <div>
+      <p><strong>Marzio De Corato</strong> · Licence <a rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en">CC BY-NC-SA 4.0</a></p>
+      <nav aria-label="About the site">
+        <a href="credits.html">Licence and credits</a>
+        <a href="https://github.com/marzione00/Ars_Cyberspatii_Custodiendi">Code of the site</a>
+      </nav>
+    </div>
+  </footer>
+  <noscript>
+    <p class="notice">The laboratory runs the calculations in the browser and requires JavaScript.</p>
+  </noscript>
+</body>
+</html>

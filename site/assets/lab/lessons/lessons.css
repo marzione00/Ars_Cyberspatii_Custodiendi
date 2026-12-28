@@ -1,0 +1,316 @@
+/* The lessons: their list, their pages, the programs and the exercises. From Ars Programmandi, with the drawings of the executions added. */
+.lesson-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+.card {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 8px 14px;
+  text-align: left;
+  background: var(--deep);
+  border: 1px solid var(--line);
+}
+.card .symbol {
+  width: 44px;
+  height: 44px;
+  padding: 2px;
+  background: #15120d;
+}
+.card > span {
+  display: grid;
+  line-height: 1.35;
+}
+.card .k {
+  font: 500 0.75rem var(--mono);
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.card .v {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--bright);
+}
+.card .w {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+.lesson-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.lesson-nav > :first-child {
+  margin-right: auto;
+}
+.lesson-head {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  background: var(--deep);
+  border: 1px solid var(--line-2);
+}
+.lesson-head .stand {
+  width: 76px;
+  height: 76px;
+  box-shadow: 0 0 24px var(--glow);
+}
+.lesson-head h2 {
+  margin: 2px 0 6px;
+}
+.lesson-head p:last-child {
+  color: var(--soft);
+}
+.prose {
+  max-width: 70ch;
+  font-size: 1.06rem;
+  line-height: 1.7;
+}
+.prose > * + * {
+  margin-top: 16px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose li + li {
+  margin-top: 4px;
+}
+.prose li::marker {
+  color: var(--accent);
+}
+.prose h2,
+.prose h3,
+.prose h4 {
+  margin-top: 28px;
+  font: 600 1.3rem/1.25 var(--title);
+  color: var(--bright);
+}
+.prose strong {
+  color: var(--bright);
+}
+.prose :not(pre) > code {
+  background: var(--raised);
+  color: var(--bright);
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+.prose blockquote {
+  margin: 16px 0;
+  padding: 8px 16px;
+  border-left: 3px solid var(--second);
+  background: var(--second-bg);
+  color: var(--soft);
+}
+/* A table wider than the column scrolls by itself. */
+.prose .wide {
+  overflow-x: auto;
+}
+.prose table {
+  border-collapse: collapse;
+  font-size: 0.96rem;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  text-align: left;
+}
+.prose th {
+  background: var(--deep);
+  font: 500 0.8rem var(--mono);
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.prose math {
+  font-size: 1.06em;
+}
+.prose .formula math {
+  font-size: 1.2em;
+}
+.prose {
+  counter-reset: formula;
+}
+/* Every formula on a line of its own has a number, which the text quotes as «la (3)». */
+.prose .formula {
+  display: grid;
+  grid-template-columns: minmax(2.6em, 1fr) max-content minmax(2.6em, 1fr);
+  align-items: center;
+  padding: 4px 0;
+  overflow-x: auto;
+  counter-increment: formula;
+}
+.prose .formula::before {
+  content: '';
+}
+.prose .formula::after {
+  content: '(' counter(formula) ')';
+  justify-self: end;
+  color: var(--soft);
+}
+/* On a phone the formula starts at the margin; one that is still too long scrolls, with its number after it. */
+@media (max-width: 640px) {
+  .prose .formula {
+    grid-template-columns: 0 max-content minmax(2.6em, 1fr);
+  }
+  .prose .formula math {
+    font-size: 1.08em;
+  }
+}
+/* A program with its comments: on a phone what a line does stands above it, on a wide panel beside it. */
+.explained {
+  background: var(--deep);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  container-type: inline-size;
+  padding: 6px 0;
+}
+.explained .note {
+  padding: 9px 14px 2px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.explained .note p + p {
+  margin-top: 6px;
+}
+.explained .whole .note {
+  padding: 8px 14px 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.explained pre {
+  margin: 0;
+  padding: 2px 14px 7px;
+  overflow-x: auto;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  tab-size: 4;
+  white-space: pre;
+}
+@container (min-width: 540px) {
+  .explained .line:not(.whole) {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 12fr);
+    align-items: start;
+  }
+  .explained .line:not(.whole):hover {
+    background: var(--raised);
+  }
+  .explained .line:not(.whole) .note {
+    order: 2;
+    padding: 4px 14px 4px 12px;
+    border-left: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+  .explained .line:not(.whole) pre {
+    grid-column: 1;
+    padding: 4px 14px;
+  }
+}
+.example,
+.exercise .tools {
+  margin: 20px 0 0;
+}
+.example .strip {
+  padding: 8px 6px;
+  overflow-x: auto;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+}
+.example .tools {
+  margin-top: 10px;
+}
+.expected {
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  margin-top: 0;
+  padding: 10px 14px !important;
+  background: var(--deep);
+  border: 1px solid var(--line);
+  border-top: 0;
+  font: 0.86rem var(--mono);
+}
+.expected li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 14px;
+  margin: 0 !important;
+}
+.expected code {
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+}
+.expected span {
+  color: var(--good);
+}
+.expected .attack span {
+  color: var(--red);
+}
+.sources {
+  margin-top: 34px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-2);
+  font-size: 0.95rem;
+  color: var(--soft);
+}
+.sources ul {
+  margin-top: 6px;
+  padding-left: 1.3em;
+}
+.onward {
+  margin-top: 22px;
+  min-height: 50px;
+  width: 100%;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.aside {
+  max-width: 78ch;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.gates td:last-child {
+  text-align: right;
+}
+.k-keyword {
+  color: var(--k-keyword);
+  font-weight: 600;
+}
+.k-comment {
+  color: var(--k-comment);
+  font-style: italic;
+}
+.k-number {
+  color: var(--k-number);
+}
+.k-function {
+  color: var(--k-function);
+}
+.k-type {
+  color: var(--k-type);
+  font-weight: 600;
+}
+.k-error {
+  color: var(--red);
+}

@@ -1,0 +1,14 @@
+// The figures by name, as the lessons call them. Each one is loaded when a page shows it, and returns
+// { scene, steps, show }: see engine/player.mjs.
+import { Player } from './engine/player.mjs';
+
+const FIGURES = {
+  // Protocols
+  intermediario: () => import('./protocols/middle.mjs').then(module => module.figure()),
+};
+export const NAMES = Object.keys(FIGURES);
+
+/** The node of a figure, with the caption written by the lesson; it opens at the given moment, counted from 0. */
+export async function figureNode(name, caption, moment) {
+  return new Player(await FIGURES[name](), caption, moment).node;
+}

@@ -1,0 +1,419 @@
+/* Colours, type and controls of every page. The shapes are those of Ars Programmandi and of SistemiLab
+   (see docs/licenza.md); the colours are of this site: a warm black, amber, ice. The names say what a colour is for:
+   accent for the page and its controls, second for what must stand apart from it, good for what is right. Red is the
+   colour of what goes against: the adversary, a property that is broken, an error of the program. */
+:root {
+  color-scheme: dark;
+  --bg: #0b0a08;
+  --deep: #100e0a;
+  --surface: #15120d;
+  --raised: #1d1911;
+  --field: #0e0c08;
+  --line: #3a3120;
+  --line-2: #6d5628;
+  --line-3: #57492c;
+  --edge: #a47a2c;
+  --accent: #f2b648;
+  --accent-2: #ffd88a;
+  --accent-bg: #2b2110;
+  --on-accent: #161003;
+  --second: #7fd0e8;
+  --second-bg: #10242b;
+  --good: #7ddc8c;
+  --good-bg: #0f2317;
+  --red: #ff6b5a;
+  --red-bg: #2a1512;
+  --red-ink: #ffb3a8;
+  --ink: #f0ebe0;
+  --soft: #cbc3b4;
+  --muted: #a79e8c;
+  --bright: #fffaf0;
+  --grid: rgb(242 182 72 / 0.05);
+  --glow: rgb(242 182 72 / 0.22);
+  --k-keyword: #f2b648;
+  --k-comment: #a79e8c;
+  --k-number: #ffd88a;
+  --k-function: #a9d6a0;
+  --k-type: #7fd0e8;
+  --title: 'Chakra Petch', 'Space Grotesk', system-ui, sans-serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --cut: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+:root[data-theme='chiaro'] {
+  color-scheme: light;
+  --bg: #f7f2e8;
+  --deep: #ece4d4;
+  --surface: #fffdf8;
+  --raised: #f3ecdf;
+  --field: #fffdf8;
+  --line: #d8cbb2;
+  --line-2: #a88a52;
+  --line-3: #c0ae8b;
+  --edge: #8a6a2c;
+  --accent: #7a4c00;
+  --accent-2: #5a3800;
+  --accent-bg: #fbe8c2;
+  --on-accent: #ffffff;
+  --second: #0b5c74;
+  --second-bg: #d7eef5;
+  --good: #1f6b3a;
+  --good-bg: #e0f3e6;
+  --red: #a3271a;
+  --red-bg: #fbe3de;
+  --red-ink: #8f2115;
+  --ink: #1f1a10;
+  --soft: #463d2c;
+  --muted: #61563f;
+  --bright: #0f0b04;
+  --grid: rgb(122 76 0 / 0.05);
+  --glow: rgb(122 76 0 / 0.14);
+  --k-keyword: #7a4c00;
+  --k-comment: #61563f;
+  --k-number: #5a3800;
+  --k-function: #2b5a24;
+  --k-type: #0b5c74;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+pre,
+figure,
+table {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--title);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--bright);
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--accent-2);
+}
+code,
+pre {
+  font-family: var(--mono);
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 6px 14px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-3);
+  border-radius: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+button:hover:not(:disabled),
+.button:hover {
+  color: var(--bright);
+  border-color: var(--accent);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.primary,
+.primary:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  clip-path: var(--cut);
+}
+.primary:hover:not(:disabled) {
+  background: var(--accent-2);
+}
+/* The cut corners also cut the outline: the focus is drawn inside. */
+.primary:focus-visible {
+  outline: 3px solid var(--on-accent);
+  outline-offset: -6px;
+}
+.quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--soft);
+}
+input,
+textarea {
+  background: var(--field);
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  padding: 8px 12px;
+  min-width: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 8px;
+  z-index: 50;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 8px 14px;
+}
+.skip:focus {
+  left: 8px;
+  color: var(--on-accent);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.symbol {
+  flex: none;
+  color: #f2b648;
+}
+/* The stand of a symbol stays dark in both themes, because the symbols are drawn for a dark background. */
+.stand {
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #17130b linear-gradient(rgb(242 182 72 / 0.08) 1px, transparent 1px) 0 0 / 16px 16px;
+  background-image:
+    linear-gradient(rgb(242 182 72 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(242 182 72 / 0.08) 1px, transparent 1px);
+  border: 1px solid var(--accent);
+}
+.eyebrow {
+  font: 500 0.75rem/1.6 var(--mono);
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.eyebrow.c {
+  color: var(--second);
+}
+
+/* Header */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  padding: 6px 20px 0;
+  background: var(--deep);
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding-bottom: 6px;
+  text-decoration: none;
+  color: var(--ink);
+  font: 700 1.2rem var(--title);
+}
+.brand:hover {
+  color: var(--bright);
+}
+.brand strong {
+  color: var(--accent);
+  font-weight: 700;
+}
+.modules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  flex: 1 1 auto;
+}
+/* A section of the menu: its name, small, over its parts. */
+.modules .group {
+  display: flex;
+  position: relative;
+  gap: 2px;
+  padding-top: 13px;
+}
+.modules .group + .group {
+  margin-left: 10px;
+  padding-left: 10px;
+  border-left: 1px solid var(--line-2);
+}
+.modules .group > span {
+  position: absolute;
+  top: 1px;
+  margin-left: 9px;
+  font: 500 0.66rem/1.3 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.modules a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 9px;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--soft);
+  border-bottom: 2px solid transparent;
+}
+/* A part of which there are no lessons yet. */
+.modules .group > .soon {
+  position: static;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 9px;
+  font: 400 0.95rem/1.6 var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.modules a:hover {
+  color: var(--bright);
+}
+.modules a[aria-current] {
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.top .tongue {
+  margin-left: auto;
+}
+.top .quiet {
+  margin-bottom: 6px;
+}
+.notice {
+  padding: 10px 20px;
+  background: var(--accent-bg);
+  border-bottom: 1px solid var(--accent);
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+@media (pointer: coarse) {
+  button,
+  .button {
+    min-height: 44px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button,
+  .button,
+  .card {
+    transition:
+      background 0.15s,
+      border-color 0.15s,
+      color 0.15s;
+  }
+}
+@media (max-width: 900px) {
+  .top {
+    padding: 4px 12px 0;
+    gap: 0 10px;
+  }
+  .brand {
+    min-height: 44px;
+    font-size: 1.15rem;
+    padding: 0;
+  }
+  .top .quiet {
+    margin: 0 0 0 auto;
+  }
+}
+/* The names of the modules on a line of their own, when they do not fit next to the title. */
+@media (max-width: 1719.98px) {
+  .modules {
+    order: 3;
+    flex: 1 0 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .modules a {
+    min-height: 42px;
+    padding: 0 11px;
+    white-space: nowrap;
+  }
+}
+/* The same page in the other language. */
+.tongue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--soft);
+  border: solid transparent;
+  border-width: 3px 0 2px;
+}
+.tongue:hover {
+  color: var(--bright);
+  border-bottom-color: var(--accent);
+}
+/* On a phone the title and the language stay on the first line, the modules and the theme on the second. */
+@media (max-width: 480px) {
+  .top {
+    gap: 0 4px;
+  }
+  .brand {
+    flex: 1 1 calc(100% - 50px);
+  }
+  .modules {
+    flex: 1 1 calc(100% - 120px);
+    min-width: 0;
+  }
+  .top .tongue {
+    min-width: 40px;
+  }
+  .top .quiet {
+    order: 4;
+    margin-left: 0;
+    padding: 0 6px;
+    font-size: 0.9rem;
+  }
+}

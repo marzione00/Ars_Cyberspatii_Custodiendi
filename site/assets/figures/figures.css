@@ -1,0 +1,295 @@
+/* The figures of the lessons. The colours of a solid are three, one for each side that is seen; the names of the
+   colours are those that the scenes give to their parts. */
+:root {
+  --f-line: #8a6c33;
+  --f-top: #2b2416;
+  --f-left: #110e08;
+  --f-right: #1c170e;
+  --f-teal: #2fd9c4;
+  --f-green: #a5dc6a;
+}
+:root[data-theme='chiaro'] {
+  --f-line: #a88a52;
+  --f-top: #f6e9cf;
+  --f-left: #cbb78d;
+  --f-right: #dfcda6;
+  --f-teal: #0b7468;
+  --f-green: #3f7a1c;
+}
+.figure {
+  margin: 24px 0;
+  border: 1px solid var(--line-2);
+  background: var(--deep);
+}
+.figure .stage {
+  overflow-x: auto;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 0 / 20px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 0 0 / 2px 20px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 100% 100% / 20px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 100% 100% / 2px 20px no-repeat,
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--field);
+}
+/* In a narrow column the drawing keeps a size at which its names can be read, and scrolls. */
+.scene {
+  display: block;
+  width: 100%;
+  min-width: 500px;
+  height: auto;
+  max-height: 70vh;
+}
+.scene text {
+  font: 500 14px var(--mono);
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.figure .moment {
+  min-height: 4.8em;
+  margin: 0;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--raised);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+.figure .tools {
+  margin: 0;
+  padding: 10px 18px;
+  border-top: 1px solid var(--line);
+}
+.figure .count {
+  margin-left: auto;
+  font: 0.82rem var(--mono);
+  color: var(--muted);
+}
+.figure figcaption {
+  padding: 10px 18px 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+/* Solids */
+.solid {
+  --hue: var(--f-line);
+}
+.solid path,
+.solid circle {
+  stroke: var(--hue);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+.solid .top {
+  fill: var(--f-top);
+}
+.solid .left {
+  fill: var(--f-left);
+}
+.solid .right {
+  fill: var(--f-right);
+}
+.solid.board .top {
+  fill: var(--field);
+}
+.solid:is(.main, .other, .teal, .green, .foe) .top {
+  fill: color-mix(in srgb, var(--hue) 46%, var(--f-top));
+}
+.solid:is(.main, .other, .teal, .green, .foe) .left {
+  fill: color-mix(in srgb, var(--hue) 18%, var(--f-left));
+}
+.solid:is(.main, .other, .teal, .green, .foe) .right {
+  fill: color-mix(in srgb, var(--hue) 28%, var(--f-right));
+}
+.solid.glass :is(.top, .left, .right) {
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.solid.tile .top {
+  fill-opacity: 0.8;
+}
+.solid.lit {
+  filter: drop-shadow(0 0 7px var(--glow));
+}
+.etch path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.7;
+}
+
+/* Lines */
+.track path,
+.axis path,
+.arrow path,
+.beam path,
+.curve path {
+  fill: none;
+  stroke: var(--hue, var(--f-line));
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.axis path {
+  stroke-width: 1;
+  stroke: var(--line-3);
+}
+.arrow path {
+  stroke-width: 2.2;
+}
+.beam path,
+.curve path {
+  stroke-width: 2.6;
+}
+.beam path {
+  filter: drop-shadow(0 0 5px var(--hue, var(--accent)));
+}
+.dashed path {
+  stroke-dasharray: 5 5;
+}
+
+.arrow.bold path {
+  stroke-width: 4;
+}
+.arrow.bright path {
+  stroke: var(--bright);
+}
+.dots path {
+  fill: none;
+  stroke: var(--hue, var(--accent));
+  stroke-width: 3.2;
+  stroke-linecap: round;
+}
+
+/* Texts */
+.scene .engraved text {
+  font-family: var(--title);
+  font-weight: 600;
+  fill: var(--hue, var(--accent));
+}
+.scene .engraved.bright text {
+  fill: var(--bright);
+}
+.scene .text.quiet text,
+.scene .engraved.quiet text {
+  font-weight: 400;
+  fill: var(--muted);
+}
+.scene .text.small text {
+  font-size: 12px;
+}
+.scene .text.large text {
+  font-size: 19px;
+  font-weight: 600;
+}
+.scene .text.start text,
+.scene .engraved.start text {
+  text-anchor: start;
+}
+.scene .text:is(.main, .other, .teal, .green, .foe) text {
+  fill: var(--hue);
+}
+.plate {
+  --hue: var(--edge);
+}
+.plate .frame {
+  fill: var(--surface);
+  stroke: var(--hue);
+}
+.plate .leader {
+  fill: none;
+  stroke: var(--hue);
+  stroke-width: 0.9;
+}
+.plate .pin {
+  fill: var(--hue);
+}
+.scene .plate text {
+  font: 600 13.5px var(--title);
+  fill: var(--accent);
+  text-anchor: start;
+}
+.scene .plate:is(.other, .teal, .green, .foe) text {
+  fill: var(--hue);
+}
+
+.key {
+  --hue: var(--f-line);
+}
+.key .mark {
+  fill: color-mix(in srgb, var(--hue) 46%, var(--f-top));
+  stroke: var(--hue);
+}
+.scene .key text {
+  text-anchor: start;
+  font: 500 13.5px var(--sans);
+  fill: var(--soft);
+}
+
+/* The colours, after the ordinary ones of each part */
+.main {
+  --hue: var(--accent);
+}
+.other {
+  --hue: var(--second);
+}
+.teal {
+  --hue: var(--f-teal);
+}
+.green {
+  --hue: var(--f-green);
+}
+.foe {
+  --hue: var(--red);
+}
+
+/* Packets */
+/* Without a colour: the rule weighs less than those of the colours, which come before it. */
+:where(.packet) {
+  --hue: var(--f-line);
+}
+.packet path {
+  stroke: var(--hue);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+.packet .top {
+  fill: color-mix(in srgb, var(--hue) 70%, white);
+}
+.packet .left {
+  fill: color-mix(in srgb, var(--hue) 70%, black);
+}
+.packet .right {
+  fill: var(--hue);
+}
+.packet .tag {
+  fill: var(--hue);
+}
+.scene .packet text {
+  font-size: 12.5px;
+  font-weight: 700;
+  fill: var(--on-accent);
+}
+@media (max-width: 600px) {
+  .scene text {
+    font-size: 17px;
+  }
+  .scene .plate text,
+  .scene .packet text {
+    font-size: 15px;
+  }
+}
+@media (forced-colors: active) {
+  .scene {
+    forced-color-adjust: none;
+  }
+}
+@media print {
+  .figure .tools {
+    display: none;
+  }
+}
+/* The place of a figure that is arriving, as tall as most of them, so that the text below does not move. */
+.figure.waiting {
+  min-height: 420px;
+}

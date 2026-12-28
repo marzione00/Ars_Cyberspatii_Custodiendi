@@ -1,0 +1,44 @@
+# Che cosa calcola il laboratorio
+
+Il laboratorio decide se, con un numero fissato di sessioni, un protocollo possa raggiungere uno stato in cui una proprietà è falsa. Questa pagina espone il modello, le semplificazioni e ciò che un esito autorizza a concludere.
+
+## Il modello
+
+L’avversario è la rete, secondo il modello di Dolev e Yao. Ascolta ogni messaggio inviato, e un partecipante riceve soltanto ciò che l’avversario può comporre. Possiede un nome, `E`, una coppia di chiavi, una chiave condivisa con ciascun altro partecipante, un nonce e una chiave propri. La crittografia è perfetta: un termine chiuso si apre con la chiave corrispondente e con nient’altro, e due termini sono uguali soltanto se sono scritti nello stesso modo.
+
+## Le deduzioni
+
+`knowledge.mjs` mantiene l’insieme dei termini noti già scomposto: ogni successione viene divisa, ogni termine chiuso viene aperto appena la chiave diventa disponibile. Un termine si può inviare se appartiene all’insieme oppure se si compone con termini che si possono inviare. Che questo basti è dimostrato nella lezione 1 del modulo 1; `tests/unit/deduction.test.mjs` confronta inoltre le risposte, su seimila casi casuali, con quelle di un secondo procedimento che applica tutte le regole a tutte le parti dei termini.
+
+## La ricerca
+
+Uno stato è formato dal punto raggiunto da ogni partecipante e dai valori che ha trovato; ciò che l’avversario conosce ne è determinato. Da ogni stato si prosegue in tutti i modi possibili, in ampiezza: il primo stato in cui una proprietà è falsa fornisce un attacco con il minor numero di passi dei partecipanti.
+
+Alcune semplificazioni riducono gli stati senza perdere attacchi:
+
+- quando un partecipante riceve un messaggio invia subito quelli che seguono, perché l’avversario può sempre consegnarli più tardi;
+- le sessioni dello stesso partecipante cominciano in ordine, perché sono identiche salvo i nomi dei valori;
+- le sessioni di chi comincia si aprono come passi separati, sicché il caso in cui non siano mai avvenute rimane compreso.
+
+## Le ipotesi
+
+| Ipotesi | Conseguenza |
+|---|---|
+| Ogni partecipante onesto svolge soltanto la propria parte | un attacco in cui A sia insieme iniziatore e destinatario non viene cercato |
+| Il numero delle sessioni è fissato | l’assenza di attacchi vale per quel numero |
+| Nonce, chiavi e nomi non si confondono, e successioni di lunghezza diversa sono diverse | alcuni errori di tipo restano esclusi; fa eccezione una parte che il destinatario non può aprire |
+| L’avversario dispone di un solo nonce e di una sola chiave propri | un attacco che ne richieda due distinti non viene cercato |
+| Le chiavi private e quelle condivise restano segrete, e così le chiavi di sessioni passate | l’attacco di Denning e Sacco, che presuppone una vecchia chiave compromessa, non viene cercato |
+| Nessun legame algebrico fra i termini | Diffie e Hellman richiede un’estensione del linguaggio |
+
+## Come leggere un esito
+
+- **Attacco**: esiste nel modello, e i suoi messaggi si possono seguire uno a uno. Fa uso soltanto di operazioni ammesse.
+- **Nessun attacco**: tutti gli stati raggiungibili sono stati visitati. L’esito vale per le sessioni e le ipotesi dichiarate, e non costituisce una dimostrazione di sicurezza in generale: il problema con sessioni illimitate è indecidibile.
+- **Ricerca interrotta**: gli stati superano il massimo ammesso, e la domanda resta aperta.
+
+Per la verifica di un protocollo reale si usano strumenti sviluppati a questo scopo, come ProVerif, Tamarin o Verifpal.
+
+## Protocolli di controllo
+
+`tests/unit/protocol.test.mjs` sottopone alla ricerca protocolli il cui esito è noto in letteratura: Needham e Schroeder a chiave pubblica, con l’attacco di Lowe, e la versione corretta; Needham e Schroeder a chiave segreta; Otway e Rees; Woo e Lam, del quale viene ritrovato l’attacco in cui il destinatario restituisce il proprio nonce.

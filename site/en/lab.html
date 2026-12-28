@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types default">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="author" content="Marzio De Corato">
+  <meta name="theme-color" content="#0b0a08">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Laboratory of security protocols: editor, lessons, execution one message at a time, search for attacks.">
+  <title>Laboratory · Ars Cyberspatii Custodiendi</title>
+  <link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
+  <link rel="alternate" hreflang="it" href="../lab.html">
+  <link rel="alternate" hreflang="en" href="lab.html">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../assets/images/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/images/icon-192.png">
+  <script src="../assets/common/guard.js" integrity="sha384-6QuerTVsMJKXvNb6e+3UdRvF0+sxmsR5MUZ0dir5NWIRSVXd/u8xlvcEl/WrARDh"></script>
+  <script src="../assets/common/theme.js" integrity="sha384-1nfH/WyuoRvaSjlDT1fGQgypmnRkNr7MwjqCb/nhmkMZWTzXLtPQAvfLN6Jr3dBW"></script>
+  <link rel="stylesheet" href="../assets/common/fonts.css" integrity="sha384-lpte+PTY+Nt5Yv5vy5i+mTWIO5snPvXskX5ytbNUFxwbEVGTUvB8DbX6SncJs/L4">
+  <link rel="stylesheet" href="../assets/common/theme.css" integrity="sha384-P2JPaNexwyffUtNr3q32qBF9g7elhPFzTyiVBeWXU4sSTo43Y6vwOselm2T7yEaY">
+  <link rel="stylesheet" href="../assets/common/signature.css" integrity="sha384-guZVAOyggjtl2LFOGXcDCh9Mp18et0HDa8tk9fG6ED1epLk64dI9HRleKAD5qxK8">
+  <link rel="stylesheet" href="../assets/lab/page/lab.css" integrity="sha384-aEugN2Cr/Epp7vu9k47mwzQViMmDkVimg4JPlfRNMsSa4OQw4NTkyIZTNwzLkx7s">
+  <link rel="stylesheet" href="../assets/lab/lessons/lessons.css" integrity="sha384-gjNS1xqglNbfPlDXg9tzmZRKc+4YuafjBlcj9f3tJTxLYi/OorK54HTETEdXMTVh">
+  <link rel="stylesheet" href="../assets/figures/figures.css" integrity="sha384-5kgjGg67YXTdAx7gWdKjTSw98dxlP9E5UYSpFk4qMNupe/Ct8TaLps3ec1viwkLo">
+  <link rel="stylesheet" href="../assets/lab/views/views.css" integrity="sha384-elPCeWKcj4ojMswaFU6jiLhqQEd1ShQCc9DXcFayoFr+DguM5LZ3bOPY1Nz7d858">
+  <script type="module" src="../assets/lab/page/main.mjs" integrity="sha384-/18IFFNKQrCRY93xfaTbCIC6KUbzQlfIQKjYZoppq0GxcXp3kC73csaarHiICVRi"></script>
+</head>
+<body>
+  <a class="skip" href="#editor">Go to the editor</a>
+  <header class="top">
+    <a class="brand" href="./">
+      <img src="../assets/images/mark.svg" width="32" height="32" alt="">
+      <span>Ars <strong>Cyberspatii Custodiendi</strong></span>
+    </a>
+    <h1 id="title" class="sr-only">Laboratory</h1>
+    <nav id="modules" class="modules" aria-label="Modules"></nav>
+    <a class="tongue" id="tongue" href="../lab.html" hreflang="it" lang="it" title="Italiano">IT</a>
+    <button type="button" id="theme" class="quiet">Light theme</button>
+  </header>
+  <main id="lab" data-area="study">
+    <section id="study" class="area" aria-label="Study">
+      <div class="tabs">
+        <div role="tablist" id="study-tabs" aria-label="Study">
+          <button type="button" role="tab" id="tab-path" aria-controls="panel-path" aria-selected="true">Path</button>
+          <button type="button" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false" tabindex="-1">Guide</button>
+        </div>
+      </div>
+      <div id="panel-path" class="panel" role="tabpanel" aria-labelledby="tab-path" tabindex="0"></div>
+      <div id="panel-guide" class="panel" role="tabpanel" aria-labelledby="tab-guide" tabindex="0" hidden></div>
+    </section>
+    <section id="code" class="area" aria-label="Program">
+      <div class="tools run-tools">
+        <button type="button" id="run" class="primary">Run</button>
+        <button type="button" id="check" hidden>Check exercise</button>
+        <button type="button" id="share" class="quiet">Copy link</button>
+        <button type="button" id="download" class="quiet">Download the text</button>
+      </div>
+      <div id="editor-host" class="editor"></div>
+      <div class="status-line">
+        <span id="editor-keys">Ctrl/⌘ Enter: run</span>
+      </div>
+    </section>
+    <section id="result" class="area" aria-label="Messages and properties">
+      <div class="tabs">
+        <div role="tablist" id="views" aria-label="Views">
+          <button type="button" role="tab" id="view-results" aria-controls="panel-results" aria-selected="true">Properties</button>
+          <button type="button" role="tab" id="view-knowledge" aria-controls="panel-knowledge" aria-selected="false" tabindex="-1">Knowledge</button>
+          <button type="button" role="tab" id="view-deduction" aria-controls="panel-deduction" aria-selected="false" tabindex="-1">Deductions</button>
+          <button type="button" role="tab" id="view-beliefs" aria-controls="panel-beliefs" aria-selected="false" tabindex="-1">Beliefs</button>
+        </div>
+      </div>
+      <div class="tools step-tools">
+        <button type="button" id="watch">Slow motion</button>
+        <button type="button" id="back" aria-label="Step back">Back</button>
+        <button type="button" id="step">Step</button>
+        <button type="button" id="first">Restart</button>
+        <button type="button" id="which" hidden></button>
+        <button type="button" id="widen" class="quiet">Widen the drawing</button>
+      </div>
+      <div id="messages" class="messages-strip" tabindex="0" role="region" aria-label="Messages"></div>
+      <p id="status" class="status" role="status"></p>
+      <div id="panel-results" class="panel" role="tabpanel" aria-labelledby="view-results" tabindex="0"></div>
+      <div id="panel-knowledge" class="panel" role="tabpanel" aria-labelledby="view-knowledge" tabindex="0" hidden></div>
+      <div id="panel-deduction" class="panel" role="tabpanel" aria-labelledby="view-deduction" tabindex="0" hidden></div>
+      <div id="panel-beliefs" class="panel" role="tabpanel" aria-labelledby="view-beliefs" tabindex="0" hidden></div>
+    </section>
+  </main>
+  <footer class="signature slim"><a href="credits.html"><strong>Marzio De Corato</strong> · Licence CC BY-NC-SA 4.0</a></footer>
+  <nav class="areas-bar" aria-label="Parts of the laboratory">
+    <button type="button" data-area="study" aria-pressed="true">Lessons</button>
+    <button type="button" data-area="code" aria-pressed="false">Program</button>
+    <button type="button" data-area="result" aria-pressed="false">Messages</button>
+  </nav>
+  <noscript>
+    <p class="notice">The laboratory runs the calculations in the browser and requires JavaScript.</p>
+  </noscript>
+</body>
+</html>

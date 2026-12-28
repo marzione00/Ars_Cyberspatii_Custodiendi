@@ -1,0 +1,30 @@
+# 0.1.0 · Stato delle verifiche
+
+Verifica locale del 28 dicembre 2026, in Chromium su Linux. Il controllo del sito pubblicato e quello sui dispositivi veri restano da eseguire.
+
+| Verifica | Esito e perimetro |
+|---|---|
+| Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
+| Prove unitarie | 54 superate: deduzioni, linguaggio, ricerca, lezioni, figure, traduzioni, pagine, moduli, robustezza. |
+| Deduzioni | 6.000 casi generati a caso, confrontati con un secondo procedimento scritto a parte. |
+| Protocolli noti | Attacco di Lowe trovato in sei messaggi e assente nella versione corretta, anche con due sessioni; replica e firma senza destinatario riconosciute; nessun attacco, entro i limiti dichiarati, per Needham–Schroeder simmetrico e Otway–Rees. |
+| Lezioni | 1 lezione, 2 programmi, 1 esercizio e 1 domanda per ciascuna lingua. Gli esiti scritti nel testo coincidono con quelli calcolati. |
+| Laboratorio | `tests/browser/laboratory.py`: ingresso, lezione, attacco seguito in tre viste, editor, file, collegamento, esercizio, lettura, larghezza di telefono. |
+| Figure | `tests/browser/figures.py`: 1 figura e 7 momenti per ciascuna lingua; avvio, pausa e ripresa. |
+| Inglese | `tests/browser/english.py`: nessuna parola italiana in pagine, lezione, viste, esercizio e guida. |
+| Accessibilità | `tests/browser/accessibility.py`: axe-core in 13 situazioni, due temi e due larghezze, senza violazioni; comandi con la tastiera. |
+| Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, programmi oltre i limiti, script modificati, pagina incorniciata. |
+| Uso senza rete | `tests/browser/offline.py`: apertura dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
+| Integrità | SHA-256 di 83 file pubblicati e SRI di 54 risorse locali. |
+| Sito pubblicato | Da eseguire dopo l’attivazione di GitHub Pages, con il [protocollo](protocollo.md). |
+| Dispositivi veri | Da eseguire: le misure del telefono sono state emulate. |
+
+## Limiti noti
+
+- La ricerca lavora con un numero limitato di sessioni e di stati. L’assenza di attacchi vale entro quei limiti e la pagina lo scrive accanto all’esito.
+- Il modello considera la crittografia perfetta: le debolezze degli algoritmi, i tempi di risposta e gli errori di realizzazione restano fuori.
+
+## Difetti corretti durante il collaudo
+
+- Una variante di Woo e Lam, inserita nelle prove come versione corretta, si è rivelata esposta a un attacco per riflessione, ora documentato dalla prova stessa.
+- Nei protocolli lunghi i nomi dei partecipanti uscivano dal disegno durante lo scorrimento: ora restano al margine.

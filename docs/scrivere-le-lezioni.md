@@ -1,0 +1,78 @@
+# Scrivere le lezioni
+
+Questa pagina descrive il formato dei file. Registro, impianto e notazione sono nella [Guida di stile](stile.md).
+
+Ogni lezione è un file Markdown nella cartella della sua parte, `site/content/it/lessons/<id>/`, dove l’identificativo è quello di `site/assets/lab/modules.mjs`. Il numero all’inizio del nome dà l’ordine. Per aggiungerne una si crea il file, si traduce la copia inglese, si esegue `npm run refresh`, che riscrive `indice.json`, e si controlla con `npm test`: la verifica sottopone ogni programma alla ricerca, confronta l’esito con quello scritto nel testo, prova la soluzione di ogni esercizio e controlla che le risposte sbagliate vengano respinte.
+
+La prima lezione di una parte annunciata richiede anche `ready: true` nella voce di `modules.mjs`, e nella pagina di ingresso il collegamento e il disegno al posto della scritta «in preparazione».
+
+## In due lingue
+
+Ogni lezione ha una copia in `site/content/en/`, con lo stesso nome di file. Le due copie hanno gli stessi blocchi nello stesso ordine; i nomi dei blocchi e degli attributi restano in italiano, e così gli esiti. Nella copia inglese si traducono testo e commenti. I nomi dei paragrafi e degli esercizi, come `{#destinatario}`, non cambiano.
+
+`tests/unit/i18n.test.mjs` confronta la struttura delle due copie, i programmi e gli esiti, e cerca testo italiano rimasto in quella inglese.
+
+## Intestazione
+
+```
+---
+titolo: Il protocollo di Needham e Schroeder
+obiettivo: Stabilire che cosa un protocollo garantisce davanti a un avversario.
+simbolo: scambio
+fonti: G. Lowe, An Attack on the Needham–Schroeder Public-Key Authentication Protocol, 1995 | Santos, §2.5.4
+---
+```
+
+`simbolo` è un disegno di `site/assets/images/symbols.svg`. Le fonti sono separate da una barra verticale.
+
+## Testo
+
+Sono ammessi titoli, grassetto, corsivo, elenchi, tabelle, citazioni, codice e formule fra `$`, o fra `$$` su una riga propria. Collegamenti, immagini e HTML restano testo. Ogni colonna di una tabella ha un nome.
+
+I blocchi delimitati da tre accenti gravi hanno un nome che ne indica il ruolo:
+
+| Blocco | Effetto |
+|---|---|
+| `esempio` | programma completo, con il disegno dell’esecuzione prevista e i pulsanti che lo aprono nel laboratorio |
+| `esempio vista=nome` | al rallentatore si apre nella vista indicata: `knowledge`, `deduction`, `beliefs` |
+| `uscita` | l’esito dell’esempio che precede, una riga per proprietà |
+| `figura nome=intermediario` | figura animata; il contenuto è la didascalia. I nomi sono in `site/assets/figures/index.mjs` |
+
+L’esito si scrive sempre, con le proprietà nell’ordine del programma e il numero dei messaggi dell’attacco:
+
+````
+```uscita
+secret Nb between A, B | attacco 5
+A authenticates B on Na | nessuno
+```
+````
+
+## Commenti ai programmi
+
+Ogni programma comincia con un commento che dice che cosa fa, seguito da una riga vuota; poi ogni istruzione ha sopra di sé un commento che la spiega a chi non conosce il linguaggio. Un commento ha al massimo 320 caratteri. `tests/unit/notes.test.mjs` lo controlla nelle due lingue. Nella pagina i commenti diventano testo accanto al codice; nell’editor si adattano alla larghezza dello schermo.
+
+## Esercizi
+
+Un esercizio comincia con `## Esercizio: Titolo {#nome}`. Il nome contiene lettere minuscole, cifre e trattini bassi. Dopo il testo seguono i blocchi:
+
+| Blocco | Effetto |
+|---|---|
+| `inizio` | programma da cui parte lo studente; la verifica deve respingerlo |
+| `soluzione` | programma corretto, mostrato su richiesta |
+| `sbagliata` | programma che la verifica deve respingere; serve soltanto al controllo |
+| `suggerimento` | aiuto mostrato su richiesta, uno alla volta |
+| `regola messaggi=1` | respinge il programma se i messaggi sono più numerosi |
+| `regola vieta="espressione"` | respinge il programma se il codice, tolti i commenti, contiene l’espressione regolare |
+| `regola richiede="espressione"` | respinge il programma se l’espressione manca |
+
+Il contenuto di un blocco `regola` è il messaggio mostrato quando il vincolo non è rispettato.
+
+La verifica accetta ogni protocollo che abbia gli stessi partecipanti della soluzione, almeno le stesse sessioni e le stesse proprietà, e contro il quale la ricerca non trovi attacchi.
+
+## Domande ed esercizi teorici
+
+Una domanda chiede una risposta in parole: il titolo comincia con `Domanda:`, in inglese `Question:`, e un blocco `risposta` contiene la risposta commentata, di almeno sessanta parole. Un esercizio teorico comincia con `Problema:`, in inglese `Problem:`, e un blocco `svolgimento` ne contiene la soluzione completa. La pagina mostra entrambe a richiesta.
+
+## Aggiungere un simbolo
+
+I simboli sono disegnati da `tools/symbols.py` in proiezione isometrica. Un simbolo nuovo è una funzione che restituisce la propria scena, con il nome aggiunto all’elenco in fondo al file.

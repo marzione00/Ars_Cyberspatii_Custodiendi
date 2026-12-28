@@ -1,0 +1,236 @@
+/* The drawing of an execution, and the views of a message. Red is the adversary. */
+.messages-strip {
+  flex: none;
+  max-height: max(34vh, 240px);
+  padding: 6px 10px;
+  overflow: auto;
+  background-color: var(--field);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  border-bottom: 1px solid var(--line);
+  scrollbar-color: var(--line-2) transparent;
+}
+.run {
+  display: block;
+  color: var(--ink);
+}
+.run text {
+  font: 500 12px var(--mono);
+  fill: var(--ink);
+}
+.run .life {
+  stroke: var(--line-3);
+  stroke-width: 1.4;
+}
+.run .lane-name {
+  font: 600 16px var(--title);
+  fill: var(--accent);
+}
+.run .lane.foe .life {
+  stroke: var(--red);
+  stroke-opacity: 0.55;
+  stroke-dasharray: 5 4;
+}
+.run .lane.foe .lane-name {
+  fill: var(--red);
+}
+.run .names .ground {
+  fill: none;
+}
+.run .names.held .ground {
+  fill: var(--field);
+}
+.run .message {
+  --hue: var(--accent);
+}
+.run .message.foe {
+  --hue: var(--red);
+}
+.run .touch {
+  fill: transparent;
+}
+.run .shaft {
+  fill: none;
+  stroke: var(--hue);
+  stroke-width: 2;
+}
+.run .head,
+.run .source {
+  fill: var(--hue);
+}
+.run .number,
+.run .note {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.run .message.foe .note {
+  fill: var(--red);
+}
+/* The label crosses the lines of the participants: a border of the colour of the ground keeps it legible. */
+.run .content,
+.run .note {
+  paint-order: stroke;
+  stroke: var(--field);
+  stroke-width: 4px;
+}
+.run .cursor {
+  fill: var(--accent);
+  fill-opacity: 0.1;
+  stroke: var(--accent);
+  stroke-opacity: 0.55;
+}
+.run.live .message {
+  cursor: pointer;
+}
+.run.stepping .message {
+  opacity: 0.4;
+}
+.run.stepping .message:is(.done, .now) {
+  opacity: 1;
+}
+
+/* Properties */
+.properties ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  padding: 0;
+}
+.properties li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 14px;
+  align-items: baseline;
+  padding: 14px 16px;
+  background: var(--deep);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--good);
+}
+.properties li.attack {
+  border-left-color: var(--red);
+}
+.properties li.unknown {
+  border-left-color: var(--muted);
+}
+.properties li > p {
+  grid-column: 1 / -1;
+  color: var(--soft);
+}
+.properties code {
+  font: 600 0.95rem var(--mono);
+  color: var(--bright);
+}
+.verdict {
+  font: 600 0.9rem var(--mono);
+  color: var(--good);
+}
+.attack > .verdict {
+  color: var(--red);
+}
+.unknown > .verdict {
+  color: var(--muted);
+}
+
+/* Knowledge */
+.knowers {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  padding: 0;
+}
+.knower {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  padding: 12px 14px;
+  background: var(--deep);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+}
+.knower.foe {
+  border-top-color: var(--red);
+}
+.knower > strong {
+  font: 600 1.1rem var(--title);
+  color: var(--accent);
+}
+.knower.foe > strong {
+  color: var(--red);
+}
+.reached {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.terms-known {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 0;
+}
+.terms-known li {
+  max-width: 100%;
+  padding: 3px 9px;
+  overflow-wrap: anywhere;
+  font: 0.86rem var(--mono);
+  color: var(--ink);
+  border: 1px solid var(--line-2);
+}
+.terms-known .closed {
+  color: var(--soft);
+  border-style: dashed;
+}
+.terms-known .new {
+  background: var(--second-bg);
+  border-color: var(--second);
+  color: var(--bright);
+}
+.terms-known .none {
+  border-color: transparent;
+  padding-inline: 0;
+  color: var(--muted);
+}
+
+/* Deductions */
+.deduction .tree {
+  margin-top: 12px;
+}
+.tree,
+.tree ul {
+  list-style: none;
+  padding: 0;
+}
+.tree ul {
+  margin: 6px 0 0 8px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line-2);
+}
+.tree li + li {
+  margin-top: 8px;
+}
+.tree code {
+  font: 600 0.92rem var(--mono);
+  color: var(--bright);
+}
+.rule {
+  font-size: 0.92rem;
+  color: var(--soft);
+}
+
+/* Beliefs */
+.beliefs .deceived td {
+  color: var(--red-ink);
+}
+.beliefs .deceived td:nth-of-type(2) {
+  font-weight: 600;
+  color: var(--red);
+}
+@media (forced-colors: active) {
+  .run {
+    forced-color-adjust: none;
+  }
+}

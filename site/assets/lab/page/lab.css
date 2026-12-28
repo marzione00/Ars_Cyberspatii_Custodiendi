@@ -1,0 +1,567 @@
+/* The laboratory: lessons on the left, program and messages on the right; on a phone, one part at a time.
+   The frame is that of Ars Programmandi. */
+html,
+body {
+  height: 100%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(330px, 5fr) minmax(0, 7fr);
+  grid-template-rows: minmax(250px, 4fr) minmax(430px, 10fr);
+  grid-template-areas: 'study code' 'study result';
+  gap: 10px;
+  padding: 10px;
+  overflow: auto;
+}
+/* In a low window the two parts keep a usable height and the page scrolls. */
+.area {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+}
+#study {
+  grid-area: study;
+}
+#code {
+  grid-area: code;
+}
+#result {
+  grid-area: result;
+}
+/* Two amber brackets mark the place where the program is written. */
+#code {
+  position: relative;
+}
+#code::before,
+#code::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--accent);
+  pointer-events: none;
+}
+#code::before {
+  left: -1px;
+  top: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+#code::after {
+  right: -1px;
+  bottom: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: var(--deep);
+  border-bottom: 1px solid var(--line);
+}
+.tabs [role='tablist'] {
+  display: flex;
+  flex-wrap: wrap;
+}
+.tabs [role='tab'] {
+  min-height: 44px;
+  padding: 0 16px;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--soft);
+}
+#views [role='tab'] {
+  padding: 0 13px;
+}
+.tabs [role='tab']:hover {
+  color: var(--bright);
+}
+.tabs [role='tab'][aria-selected='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.tabs [role='tab']:focus-visible {
+  outline-offset: -3px;
+}
+.panel {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px 22px 32px;
+  scrollbar-color: var(--line-2) transparent;
+}
+.panel:focus-visible {
+  outline-offset: -3px;
+}
+.panel h2 {
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+.panel h3 {
+  font-size: 1.2rem;
+}
+.empty {
+  color: var(--muted);
+}
+/* Exercises. The lessons have their own sheet, lessons/lessons.css. */
+.exercise {
+  margin-top: 28px;
+  padding: 20px 22px;
+  border: 1px solid var(--accent);
+  background:
+    linear-gradient(135deg, var(--accent) 8px, transparent 8px) 0 0 / 16px 16px no-repeat,
+    var(--raised);
+}
+.exercise h3 {
+  margin: 2px 0 10px;
+  font-size: 1.35rem;
+}
+.exercise .tools {
+  margin: 18px 0 0;
+}
+.hints {
+  padding-left: 1.4em;
+  margin-top: 14px;
+}
+.hints:empty {
+  display: none;
+}
+.hints li + li {
+  margin-top: 6px;
+}
+.exercise > div > .sample {
+  margin-top: 14px;
+}
+.check-result:not(:empty) {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+}
+.check-result > * + * {
+  margin-top: 10px;
+}
+.check-result:has(.failed) {
+  border-color: var(--red);
+  background: var(--red-bg);
+}
+.check-result:has(.passed) {
+  border-color: var(--good);
+  background: var(--good-bg);
+}
+.passed {
+  color: var(--good);
+  font-weight: 600;
+}
+.passed::before {
+  content: '✓ ';
+}
+.failed {
+  color: var(--red-ink);
+  font-weight: 600;
+}
+.failed::before {
+  content: '✗ ';
+}
+
+.data {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+.data caption,
+.hud-title {
+  text-align: left;
+  font: 500 0.75rem var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 18px 0 6px;
+}
+.data thead th {
+  font: 500 0.75rem var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.data th,
+.data td {
+  text-align: left;
+  vertical-align: top;
+  padding: 5px 12px 5px 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+}
+.data th[scope='row'] {
+  font-family: var(--mono);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.data .value {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+.data small {
+  color: var(--muted);
+}
+
+/* Editor */
+.run-tools {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.editor {
+  flex: 1;
+  min-height: 160px;
+  display: flex;
+  background: var(--field) linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 28px 28px;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  overflow: hidden;
+}
+.numbers,
+.paint,
+.typed {
+  font: 15px/24px var(--mono);
+  tab-size: 4;
+  font-variant-ligatures: none;
+  letter-spacing: 0;
+  padding: 10px;
+  white-space: pre;
+}
+.numbers {
+  flex: none;
+  min-width: 48px;
+  text-align: right;
+  color: var(--muted);
+  background: var(--deep);
+  border-right: 1px solid var(--line);
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+.stack {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+.paint,
+.typed {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  overflow: auto;
+}
+.paint {
+  pointer-events: none;
+  color: var(--ink);
+  scrollbar-color: transparent transparent;
+}
+.typed {
+  background: transparent;
+  color: transparent;
+  caret-color: var(--accent);
+  resize: none;
+  scrollbar-color: var(--line-2) transparent;
+}
+.typed:focus-visible {
+  outline: none;
+}
+.editor:focus-within {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.typed::selection {
+  background: color-mix(in srgb, var(--accent) 32%, transparent);
+  color: transparent;
+}
+.typed:disabled {
+  opacity: 1;
+}
+.marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+}
+.mark.current {
+  background: var(--accent-bg);
+  border-left: 4px solid var(--accent);
+}
+.mark.error {
+  background: var(--red-bg);
+  border-left: 4px solid var(--red);
+}
+.status-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  padding: 6px 26px 6px 12px;
+  font: 0.78rem/1.6 var(--mono);
+  color: var(--muted);
+  background: var(--deep);
+  border-top: 1px solid var(--line);
+}
+[data-error='true'] {
+  color: var(--red-ink) !important;
+  font-weight: 600;
+}
+
+/* Result */
+.status {
+  padding: 8px 14px;
+  font-size: 0.95rem;
+  color: var(--soft);
+  background: var(--raised);
+  border-bottom: 1px solid var(--line);
+}
+.status[data-error='true'] {
+  background: var(--red-bg);
+  border-color: var(--red);
+}
+#widen {
+  display: none;
+}
+@media (min-width: 901px) {
+  #widen:not([hidden]) {
+    display: inline-flex;
+  }
+  main[data-wide='true'] {
+    grid-template: minmax(330px, 1fr) / minmax(300px, 2fr) minmax(0, 3fr) !important;
+    grid-template-areas: 'code result' !important;
+  }
+  main[data-wide='true'] #study {
+    display: none;
+  }
+}
+@media (min-width: 1360px) {
+  main {
+    grid-template-columns: minmax(360px, 5fr) minmax(300px, 4fr) minmax(0, 7fr);
+    grid-template-rows: minmax(330px, 1fr);
+    grid-template-areas: 'study code result';
+  }
+  #messages {
+    max-height: 38vh;
+  }
+}
+/* The reading of a lesson: the text alone, with lines of the length of those of a book. */
+main[data-reading='true'] {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) !important;
+  grid-template-areas: 'study' !important;
+}
+main[data-reading='true'] > :is(#code, #result) {
+  display: none;
+}
+main[data-reading='true'] #panel-path > * {
+  max-width: 50rem;
+  margin-inline: auto;
+}
+main[data-reading='true'] .prose {
+  font-size: 1.09rem;
+  line-height: 1.72;
+}
+main[data-reading='true'] .prose > p:not(.formula) {
+  hyphens: auto;
+}
+.areas-bar {
+  display: none;
+}
+@media (max-width: 900px) {
+  html,
+  body {
+    height: 100dvh;
+  }
+  main {
+    display: block;
+    padding: 0;
+  }
+  main > .area {
+    display: none;
+    height: 100%;
+    border-width: 0;
+    overflow: auto;
+  }
+  main[data-area='study'] > #study,
+  main[data-area='code'] > #code,
+  main[data-area='result'] > #result {
+    display: flex;
+  }
+  #code::before,
+  #code::after {
+    display: none;
+  }
+  .tabs [role='tablist'] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #reading {
+    display: none;
+  }
+  .areas-bar {
+    display: flex;
+    background: var(--deep);
+    border-top: 1px solid var(--line);
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .areas-bar button {
+    flex: 1;
+  }
+  .areas-bar [aria-pressed='true'] {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-bg);
+    font-weight: 600;
+  }
+  .panel {
+    padding: 16px 14px 24px;
+  }
+  .status {
+    min-height: 0;
+  }
+  .status-line {
+    padding-right: 12px;
+  }
+  #editor-keys {
+    display: none;
+  }
+  .numbers,
+  .paint,
+  .typed,
+  input,
+  select {
+    font-size: 16px;
+  }
+  .exercise {
+    padding: 16px 14px;
+  }
+  .lesson-head {
+    padding: 12px;
+    gap: 12px;
+  }
+  .lesson-head .stand {
+    width: 56px;
+    height: 56px;
+  }
+}
+@media (forced-colors: active) {
+  .paint {
+    display: none;
+  }
+  .typed {
+    color: CanvasText;
+  }
+  [aria-selected='true'],
+  [aria-pressed='true'],
+  [aria-current] {
+    outline: 2px solid Highlight;
+  }
+}
+@media print {
+  :root,
+  body,
+  main,
+  #study {
+    background: none !important;
+  }
+  .top,
+  .onward,
+  .hints:empty,
+  .check-result,
+  .areas-bar,
+  #code,
+  #result,
+  .tabs,
+  .tools,
+  .lesson-nav {
+    display: none !important;
+  }
+  html,
+  body,
+  main,
+  main[data-reading='true'],
+  #study,
+  .panel {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .panel[hidden],
+  .signature {
+    display: none !important;
+  }
+  body,
+  html {
+    height: auto;
+  }
+  .panel,
+  #study {
+    overflow: visible;
+    border: 0;
+  }
+  .formula,
+  .exercise,
+  .strip,
+  table,
+  .explained .line {
+    break-inside: avoid;
+  }
+  h3 {
+    break-after: avoid;
+  }
+}
+
+.small {
+  min-height: 32px;
+  padding: 2px 10px;
+  font-size: 0.86rem;
+}
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+select {
+  min-height: 42px;
+  padding: 6px 10px;
+  background: var(--field);
+  border: 1px solid var(--edge);
+}
+.status {
+  min-height: 3.6rem;
+  line-height: 1.5;
+}
+.step-tools {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.step-tools .quiet {
+  margin-left: auto;
+}
+#steps {
+  flex: none;
+}

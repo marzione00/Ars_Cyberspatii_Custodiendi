@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '0.17.0';
+const VERSION = '0.18.0';
 const PREFIX = `cyberspatii-custodiendi ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -190,7 +190,8 @@ const SUMS = {
   'content/en/lessons/modelli/indice.json': 'wQAHYA6aGLH2O0qAD5el4/Zrr1T50nQ0tVmCDZ9ESM8=',
   'content/en/lessons/origini/01-kerckhoffs.md': 'JJ08mkPqpzplzoHGuoCDghX4Z4pQTCaO28GhgA+GTJs=',
   'content/en/lessons/origini/02-shannon.md': 'Pxt0lR4eQbJoWLuhOPgt4YbhuFDzHskfR99EAAIbNWM=',
-  'content/en/lessons/origini/indice.json': 'a5/2bxwQIQEsdnnMDr41puWHj71y2WTrSRKL/yONhZ4=',
+  'content/en/lessons/origini/03-multics.md': 'oF0iwcJ9j6T+I0pBuzSFIHIiA6TXwY2qXW0kBcGjKN0=',
+  'content/en/lessons/origini/indice.json': 'Vszu7JEAvT8NYGtrsbrvR8SOlrULIom25s65EyLuk9U=',
   'content/it/guida-flussi.md': 'vZe93twh89ipCji9ss5PUj7MrTZTtHcj9psfzpFyIKo=',
   'content/it/guida-permessi.md': 'hPhlmibBRAOt/wONxi729y0rj2DZEcGVhQvfB+q9O4Q=',
   'content/it/guida.md': 'N4VR5pp88IIbIwxerA9aGuf/TQcfuexrKX72T1tLnqs=',
@@ -215,13 +216,14 @@ const SUMS = {
   'content/it/lessons/modelli/indice.json': 'mftki9HjtlxTimeOa8/ylTqfS5MOmRHa/On9u7ShheA=',
   'content/it/lessons/origini/01-kerckhoffs.md': 'IeottX04eARp3H9+mF1l4sxwLzqOiHYJV2x941KD1CI=',
   'content/it/lessons/origini/02-shannon.md': 'cEpMJrGcshX1nxaxMstg8d02iBLdo5zWjMLKXZKcRTs=',
-  'content/it/lessons/origini/indice.json': 'p7IJ5D89hrLF/aqlqeksikGuwUoYybovMXubOfKqsak=',
-  'crediti.html': 'sPae5P5T0OWF0iTD62tyg3AyTn6yvpORm26g6r4rghk=',
-  'en/credits.html': 'gPBt69qE+Xx/vDnhmMraLuMwWm2t2bNdNWpoGHEOqmo=',
-  'en/index.html': 'bHhnhD/DMldTjCZEHll7L5+ATUEKaCR+tYOYGcnCZ3M=',
+  'content/it/lessons/origini/03-multics.md': '+H4RXN5c0ssSSo4XbWtkj4W7fYiMuGFV7ZABy4yBfQc=',
+  'content/it/lessons/origini/indice.json': 'YelUVFziCBV05XB8dcAZL9hI7R7uwDWJ/PDETjUv9oQ=',
+  'crediti.html': 'pjXe0q/D514taFUMF7YBrpla4d9JqYPg6Rq6HhaCoRY=',
+  'en/credits.html': 'ogBXFY9gmnhM+l1AsIdFFGufY1B28IYI3c2gVPfpbtM=',
+  'en/index.html': 'QLxrXk6K1XxHbgQWMyoRfhpyxmsNaRoPvgWpqesSLXg=',
   'en/lab.html': 'XkDzfAFOeMiWv8Do/8aq+1n4viG3UzDl0mZON5CqtE0=',
   'en/manifest.webmanifest': 'dsnS3bmjOietCg7Rvk7WeLaZap832kxXmIVkMeViU9Q=',
-  'index.html': '8Cs5O6UVKCnXOLjLH4Dp7f6Js4Kk/X2efC2fj6gRB98=',
+  'index.html': 'zhZo463gR/AqI/5UrZiRdqz8iQ/9kb5Zz3Gy/CNlM+w=',
   'lab.html': 'sEuivHUVpnXHfl2squBfNI7eBxcOZus0919dI0UXYV8=',
   'manifest.webmanifest': 'Evr2Kpz+jRoBqT+PYTgdabuMwlwUiQbhgWJq9PQTo78=',
 };

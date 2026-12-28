@@ -135,6 +135,26 @@ Sono scritti per la lezione la forma quantitativa dell’argomento, il conto in 
 
 Sono scritti per la lezione la proposizione nella forma data e la sua dimostrazione, l’esempio di FKHHU nel cifrario di Cesare, la tabella dei cifrari moderni con l’ipotesi di un bit di informazione per carattere, la stima per Vigenère con legami lunghi, il conto sulle coppie note per un cifrario a blocchi casuale, la domanda e il problema. `tests/unit/shannon.test.mjs` verifica per enumerazione, su una sostituzione di tre simboli con sorgente non uniforme e messaggi fino a cinque simboli, l’identità della dimostrazione e il limite inferiore, e controlla tutti i numeri della lezione.
 
+## Fonti della lezione su Multics e il rapporto Anderson
+
+| Affermazione | Fonte |
+|---|---|
+| L’incidente di CTSS: il file delle password scambiato con il messaggio del giorno per un errore dell’editor, visibile per un pomeriggio | F. J. Corbató, *Communications of the ACM* 34 (9), 1991, pp. 72–81, secondo Anderson, §3.4.9, e la [citazione](https://www.openwall.com/presentations/Passwords12-The-Future-Of-Hashing/mgp00002.txt) di Openwall; il meccanismo dell’editor in J. H. Saltzer, [CSR-RFC-92](https://web.mit.edu/~saltzer/www/publications/rfc/csr-rfc-092.pdf) |
+| CTSS dal 1961, con Marjorie Daggett e Robert Daley | D. Walden, T. Van Vleck (a cura di), [*Compatible Time-Sharing System (1961–1973)*](https://history.computer.org/pubs/2011-06-ctss.pdf), IEEE Computer Society, 2011 |
+| Multics dal 1965; Bell Laboratories ritirati nell’aprile 1969; servizio al MIT dall’autunno 1969; Honeywell dal 1970; l’ultimo sito, ad Halifax, spento alla fine di ottobre 2000 | [multicians.org](https://multicians.org/history.html) |
+| Multics come ispiratore di Unix; i livelli di Karger e i suoi spostamenti fra sistemi; Ware nel 1967; il rapporto Anderson come origine del monitor di riferimento | Anderson, §§6.3, 9.3.1, 9.3.4, pp. 227–228, 319–320, 323 |
+| Liste di controllo degli accessi, otto anelli e cancelli, password cifrate in modo non invertibile; «designed to be securable», non ancora verificato per intero; 2000 moduli, 300 nell’area più protetta, circa 200 righe ciascuno | J. H. Saltzer, *Communications of the ACM* 17 (7), 1974, pp. 388–402, nella [copia](https://www.eecg.utoronto.ca/~yuan/teaching/gradOS/papers/multics.pdf) dell’Università di Toronto |
+| Il rapporto Ware: febbraio 1970, Defense Science Board, classificato fino al 10 ottobre 1975, gruppo tecnico presieduto da Glaser | [RAND R-609-1](https://www.rand.org/pubs/reports/R609-1.html) |
+| Il gruppo di Glaser e i suoi membri, la lettera al maggiore Schell, l’utente ostile e le botole, i sistemi inadeguati, la sicurezza non aggiungibile in seguito, le squadre di attacco, l’inutilità delle correzioni, le tre condizioni del meccanismo di convalida, il nucleo, lo sviluppo sulla 6180 | J. P. Anderson, ESD-TR-73-51, [vol. I](https://apps.dtic.mil/sti/pdfs/AD0758206.pdf), pp. ii, 1–4, 9–10, 21, e [vol. II](https://apps.dtic.mil/sti/pdfs/AD0772806.pdf), pp. 10–19, nelle copie del DTIC |
+| La valutazione: periodo, scopo, il programma che tentava un accesso al minuto per 1100 ore, l’errore dell’istruzione execute e la modifica sul posto, il gestore dei segnali, la tabella 3, il profilo dell’attaccante, la botola con chiave di 72 bit, la botola nel compilatore, le conclusioni | P. A. Karger, R. R. Schell, ESD-TR-74-193, vol. II, 1974, §§1.3, 3.2–3.5, 4, nella ristampa unita all’articolo del 2002 ([copia](https://www.gwern.net/doc/cs/security/2002-karger.pdf)) |
+| La botola nella 6180 distribuita al Pentagono e trovata presso la General Motors; Thompson e la citazione corretta; l’anello 0 di 628 kilobyte e la politica di SELinux di 1767; la classe B2 del 1985; l’utilità residua delle prove di penetrazione | P. A. Karger, R. R. Schell, ACSAC 2002, §§2.4, 3.1, 4.1, 6.1 e nota 3 |
+| Il limite $N/(e\,t)$ | P. G. Bishop, R. E. Bloomfield, *IEEE Transactions on Reliability* 45 (4), 1996, pp. 550–560; la [versione](https://www.adelard.com/media/zvndcq40/issre96m.pdf) presentata a ISSRE 1996 |
+| L’andamento $k/t$ nei sistemi IBM e negli studi successivi, la spiegazione di Brady, Anderson e Ball, l’esempio dell’attaccante e del difensore, i difetti correlati | Anderson, §28.3.1, pp. 1036–1039 |
+| Il libro arancione, 15 agosto 1983, e il monitor di riferimento come base delle classi | CSC-STD-001-83, poi DoD 5200.28-STD, 26 dicembre 1985, §6.1 |
+| seL4: 8700 righe di C e 600 di assembler, la correttezza rispetto alla specifica, le ipotesi sul compilatore, sull’assembler e sull’hardware | G. Klein et al., [SOSP 2009](https://trustworthy.systems/publications/papers/Klein_EHACDEEKNSTW_09.pdf) |
+
+Sono scritti per la lezione la lettura delle tre condizioni come risposta a tre modi di aggirare la protezione, la dimostrazione della proposizione, il caso logaritmico, le due conseguenze per la sicurezza, la domanda e il conto della chiave di 72 bit. `tests/unit/multics.test.mjs` controlla le righe e le colonne della tabella, il limite su intensità scelte, su intensità casuali e con una simulazione delle prove, il caso logaritmico e tutti i numeri della domanda e del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -288,6 +308,8 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 968 | nella figura 27.1 la frode maggiore agli sportelli automatici, 250 000 dollari con 0,2 casi all’anno, ha una perdita attesa di 100 000 dollari | il prodotto è 50 000 dollari; la lezione Fondamenti 3 riporta il valore corretto, e `tests/unit/risk.test.mjs` lo controlla |
 | 246 | DigiNotar avrebbe emesso i certificati falsi il 9 luglio 2011, e l’attacco sarebbe diventato pubblico «on the 29th», che nel contesto si legge come il 29 luglio | secondo il rapporto di Fox-IT il primo certificato falso per Google è del 10 luglio, e l’attacco divenne pubblico il 29 agosto; la lezione Fondamenti 4 segue il rapporto |
 | 321 | nel sistema Z un utente chiederebbe all’amministratore di declassificare per un certo tempo un documento | nell’articolo di McLean del 1987 (§4) non vi è amministratore: ogni richiesta di accesso porta tutti i soggetti e tutti gli oggetti al livello più basso |
+| 1038 | il difensore, con $10^8$ ore di prova, troverebbe $100\,000$ difetti | il valore atteso è $10^6(1 - e^{-0{,}1}) \approx 95\,163$: è un arrotondamento, e la lezione Origini 3 riporta entrambi i numeri |
+| 1080 | la conferenza di Corbató è citata in *Communications of the ACM* «v 4 no 9» | il volume è il 34, settembre 1991 |
 
 ## Bishop, *Computer Security: Art and Science*
 

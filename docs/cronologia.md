@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.18.0
+
+Terza lezione delle Origini, «Multics e il rapporto Anderson»: l’incidente del file delle password in CTSS, la protezione in Multics secondo Saltzer, i rapporti di Ware e di James Anderson, il monitor di riferimento con le sue tre condizioni, il limite di Bishop e Bloomfield sui guasti residui dopo le prove, con la sua dimostrazione e il caso delle intensità distribuite in scala logaritmica, la valutazione di Karger e Schell con la tabella delle ore spese per ogni attacco e le due botole, il libro arancione, la classe B2 e seL4. Una domanda sulle prove di penetrazione e un problema sull’esempio di Ross Anderson dell’attaccante e del difensore.
+
 ## 0.17.0
 
 Seconda lezione delle Origini, «Shannon e il segreto»: il rapporto del 1945 e l’articolo del 1949, il modello con l’ipotesi di Kerckhoffs, una proposizione sul limite inferiore dell’equivocazione della chiave con la sua dimostrazione, la distanza di unicità, la sostituzione e i cifrari moderni, Vigenère e Kasiski, la caratteristica di lavoro, diffusione e confusione. Il cifrario perfetto resta esposto in Ars Computandi Quantica, al quale la lezione rinvia. Una domanda su CRIME e un problema sulla sostituzione.

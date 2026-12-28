@@ -18,6 +18,19 @@ export default {
   Pausa: 'Pause',
   Ricomincia: 'Start again',
   Avvia: 'Play',
+  // figures/models/turing.mjs
+  'Una macchina di Turing e la matrice degli accessi che la imita':
+    'A Turing machine and the access matrix that imitates it',
+  'La macchina ha davanti a sé due celle con il simbolo 1 e si trova nello stato p sulla prima. Nella matrice ogni cella è un soggetto, che possiede su sé stesso il simbolo e, sotto la testina, lo stato.':
+    'The machine has two cells with the symbol 1 in front of it, and is in the state p on the first. In the matrix every cell is a subject, which holds over itself the symbol and, under the head, the state.',
+  'Con il simbolo 1 la macchina si sposta a destra. Il comando controlla own, toglie p da s1 e lo mette in s2.':
+    'With the symbol 1 the machine moves to the right. The command tests own, removes p from s1 and puts it in s2.',
+  'Dopo s2 non vi è nulla. Il comando trova end, crea il soggetto s3 con il simbolo vuoto b e vi trasferisce lo stato.':
+    'After s2 there is nothing. The command finds end, creates the subject s3 with the blank symbol b and moves the state there.',
+  'Sul simbolo vuoto la macchina scrive 1, torna indietro e si ferma nello stato f.':
+    'On the blank symbol the machine writes 1, goes back and stops in the state f.',
+  'Il diritto f è entrato in una casella che non lo conteneva. Sapere in anticipo se ciò accadrà equivale a sapere se la macchina si ferma.':
+    'The right f has entered a cell that did not hold it. To know in advance whether this will happen is to know whether the machine stops.',
   // figures/protocols/middle.mjs
   'L’attacco di Lowe: l’avversario E fra i due partecipanti A e B':
     'Lowe’s attack: the adversary E between the two participants A and B',

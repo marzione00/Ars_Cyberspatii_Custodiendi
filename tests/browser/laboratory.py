@@ -4,7 +4,7 @@ import json
 import re
 
 from playwright.sync_api import expect
-from served import MODULES, SITE, chromium, ready, report, serve, watched
+from served import DRAWN, MODULES, SITE, chromium, ready, report, serve, watched
 
 LESSON = 'lab.html?modulo=1&lezione=01-needham-schroeder'
 VIEWS = ['knowledge', 'deduction', 'beliefs']
@@ -20,7 +20,7 @@ def entry(page, base):
     expect(page.locator('.choices > li')).to_have_count(11)
     expect(page.locator('.choices > li.soon')).to_have_count(11 - len(MODULES))
     expect(page.locator('.choices > li.soon a')).to_have_count(0)
-    expect(page.locator('.choices figure > svg')).to_have_count(len(MODULES))
+    expect(page.locator('.choices figure > svg')).to_have_count(len(DRAWN))
     expect(page.locator('.part')).to_have_text(['Premesse', 'Teoria', 'Sistemi'])
     page.click('.choices a[href$="modulo=1"]')
     expect(page.locator('#title')).to_have_text('Protocolli e autenticazione')

@@ -99,6 +99,10 @@ test('il disegno della pagina di ingresso è un attacco', () => {
   const programs = [...read('index.html').matchAll(/data-program="([^"]*)"/g)].map(([, text]) =>
     text.replaceAll('&#10;', '\n').replaceAll('&gt;', '>'),
   );
-  assert.equal(programs.length, READY.length);
+  // A part whose lessons are only of theory has no protocol to draw.
+  const drawn = READY.filter(({ id }) =>
+    files(`content/it/lessons/${id}/`).some(file => read(file).includes('```esempio')),
+  );
+  assert.equal(programs.length, drawn.length);
   for (const text of programs) assert.equal(search(compile(text)).claims[0].verdict, 'attack');
 });

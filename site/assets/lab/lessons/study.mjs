@@ -118,6 +118,8 @@ export class Study {
       this.host.replaceChildren(el('p', { class: 'empty' }, error.message));
       return;
     }
+    // A lesson of theory has nothing to run: it opens as a page to read.
+    if (!blocks.some(({ kind }) => kind === 'example' || kind === 'exercise')) this.reading(true);
     const near = (step, text) => {
       const other = lessons[place + step];
       return other ? button(text, () => this.open(other.file)) : null;

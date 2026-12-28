@@ -85,13 +85,75 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 130 | il racconto dell’identificazione aggirata in volo | Anderson stesso riferisce che è contestato; le lezioni non lo riprendono |
 | 139 | la debolezza del protocollo a chiave segreta del 1978 è illustrata con la perdita della chiave di Alice | la formulazione classica riguarda una vecchia chiave di sessione: D. Denning, G. M. Sacco, 1981, ed è quella seguita dalla lezione Protocolli 3 |
 
+## Bishop, *Computer Security: Art and Science*
+
+M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, il capitolo 5 salvo le pp. 135–137, i §§8.1–8.2, i §§10.1–10.2 e il capitolo 13; degli altri è stato consultato l’indice.
+
+| Capitolo | Argomento | Dove serve |
+|---|---|---|
+| 1 (pp. 3–28) | minacce, politica e meccanismo, garanzia | Fondamenti |
+| 2, 3 (pp. 31–92) | matrice degli accessi, decidibilità, *take-grant*, matrice tipata | **Modelli 1** |
+| 4 (pp. 95–122) | politiche di sicurezza, meccanismi sicuri e precisi | Modelli |
+| 5 (pp. 123–150) | Bell e LaPadula, il teorema fondamentale e la critica di McLean con il sistema Z | Modelli, livelli e flussi |
+| 6, 7 (pp. 151–186) | Biba, Lipner, Clark e Wilson, muraglia cinese, cartelle cliniche, ruoli | Modelli |
+| 8 (pp. 187–214) | non interferenza, teorema di svolgimento, composizione di politiche | Modelli; Fondamenti 1 |
+| 9–11 (pp. 217–308) | cifrari, scambio di chiavi, certificati | Crittografia, **Protocolli 3** |
+| 12 (pp. 309–338) | password, domanda e risposta, biometria | Accessi |
+| 13 (pp. 341–352) | gli otto principi di Saltzer e Schroeder, con esempi | Fondamenti 2 |
+| 14–16 (pp. 353–438) | identità, liste e capacità, flusso dell’informazione nei programmi | Accessi, Modelli |
+| 17 (pp. 439–474) | confinamento, canali nascosti | Canali laterali |
+| 18–21 (pp. 477–610) | garanzia, metodi formali, valutazione | Fondamenti |
+| 22 (pp. 613–643) | programmi ostili, teoria | Rilevamento; Ars Cybernetica |
+| 23–25 (pp. 645–770) | vulnerabilità, registri, rilevamento | Rilevamento |
+| 32 (pp. 935–940) | entropia | Crittografia |
+
+**Passi da non riprendere.**
+
+| Pagina | Nel testo | Correzione |
+|---|---|---|
+| 49, teorema 3-1 | nella dimostrazione i comandi che tolgono diritti si possono omettere | è falso: con $a[s, o] = \{q, r\}$, un comando che toglie $r$ e uno che lo inserisce dove è presente $q$, il diritto trapela soltanto se il primo viene eseguito. L’errore è già nell’articolo del 1976 e fu segnalato da Tripunitara e Li. La lezione Modelli 1 contiene una dimostrazione corretta, provata su 5.954 sistemi casuali: in 24 dei 1.117 con una perdita, questa dipende da una cancellazione |
+| 51 | il comando per l’ultima cella controlla end in $a[s_i, s_{i+1}]$ | in $a[s_k, s_k]$: il soggetto seguente non esiste ancora |
+| 52 | lo stesso comando non scrive il simbolo vuoto nella cella creata, e riporta «enter end from» | occorre inserire il simbolo vuoto in $a[s_{k+1}, s_{k+1}]$; senza, la simulazione si arresta alla cella nuova. Controllato in `tests/unit/models.test.mjs` |
+| 142 | la dimostrazione del teorema 5-15 conclude che «the get-read rule» conserva la sicurezza | si tratta della regola give-read |
+| 147 | Nettuno sarebbe stato trovato da Adams e Lavoisier | Adams e Le Verrier |
+| 190 | la chiusura transitiva dell’esempio di Gong e Qian ha sei coppie | ne ha sette: manca (Lilith, Alice), che appartiene all’insieme di partenza; la conclusione dell’esempio non cambia |
+
+## Stallings e Brown, *Computer Security: Principles and Practice*
+
+W. Stallings, L. Brown, 5ª ed., Pearson, 2024. È un panorama aggiornato e descrittivo, utile per norme, sistemi reali e terminologia; la parte formale si riduce al modello di Bell e LaPadula. La copia consultata è un’edizione elettronica senza le pagine della stampa, e i rinvii sono quindi ai paragrafi. Sono stati letti i §§1.4, 4.1–4.3 e 4.5, parte del 2.1, il paragrafo sulla frequenza di base nel §8.2 e il §23.1 fino ai domini; degli altri è stato consultato l’indice.
+
+| Paragrafi | Argomento | Dove serve |
+|---|---|---|
+| 1.4–1.6 | principi di progetto, superfici e alberi di attacco | Fondamenti |
+| 2, 20, 21 | cifrari, impronte, chiavi pubbliche | Crittografia |
+| 3 | autenticazione delle persone, biometria | Accessi |
+| 4 | DAC, MAC, ruoli, attributi, identità federate | **Modelli 1**, Accessi |
+| 5 | basi di dati, iniezioni, inferenza | Web |
+| 6 | programmi ostili | Rilevamento |
+| 7 | negazione del servizio | Reti |
+| 8 | rilevamento, frequenza di base, esche | Rilevamento |
+| 9 | filtri, prevenzione | Reti |
+| 10, 11 | memoria, programmazione sicura | rinvio ad Ars Programmandi e SistemiLab |
+| 12, 13 | sistemi operativi, macchine virtuali, nuvola, dispositivi connessi | Accessi |
+| 14–19 | gestione del rischio, controlli, personale, registri, diritto ed etica | Fondamenti, Conflitto |
+| 22–24 | TLS, IPsec, Kerberos, X.509, reti senza fili | Reti, Protocolli |
+
+**Da usare.** L’esercizio 3.2 ricorda un generatore di password di otto caratteri con soli $2^{15}$ valori iniziali: a una velocità che richiede 112 anni per tutte le $36^8$ combinazioni, i casi effettivi si provano in 41 secondi. Il calcolo è stato rifatto e serve alla lezione sulle password.
+
+**Passi da precisare.**
+
+| Paragrafo | Nel testo | Precisazione |
+|---|---|---|
+| 2.1 | il 3DES sarebbe una scelta appropriata «for decades to come», se contasse soltanto la sicurezza, per la chiave di 168 bit | il NIST ne ha vietato l’uso per cifrare dopo il 31 dicembre 2023 e ha ritirato la norma SP 800-67 il 1º gennaio 2024; pesano il blocco di 64 bit e una robustezza effettiva di circa 112 bit |
+| 4.3 | presenta la matrice e cita Harrison, Ruzzo e Ullman | non accenna al risultato di indecidibilità: per quello si usa Bishop |
+| intero volume | | nel testo non compaiono esecuzione speculativa (Spectre, Meltdown) né riservatezza differenziale: per i moduli 3 e 5 servono altre fonti |
+
 ## Biblioteca di riferimento
 
-Le edizioni dei volumi segnati con * sono state ricontrollate in rete il 28 dicembre 2026; le altre vanno verificate prima di citarle in una lezione. Santos e Anderson sono stati letti nelle parti indicate sopra.
+Le edizioni dei volumi segnati con * sono state ricontrollate in rete il 28 dicembre 2026; le altre vanno verificate prima di citarle in una lezione. Santos, Anderson, Bishop e Stallings sono trattati sopra, ciascuno con le parti lette.
 
 | Volume | Parti in cui serve |
 |---|---|
-| * M. Bishop, *Computer Security: Art and Science*, 2ª ed., Addison-Wesley, 2018 | Fondamenti, Modelli, Accessi |
 | * C. Boyd, A. Mathuria, D. Stebila, *Protocols for Authentication and Key Establishment*, 2ª ed., Springer, 2020 | Protocolli, Reti |
 | * C. Cremers, S. Mauw, *Operational Semantics and Verification of Security Protocols*, Springer, 2012 | Protocolli, motore di ricerca |
 | * D. Boneh, V. Shoup, *A Graduate Course in Applied Cryptography*, versione 0.6, 2023, gratuito [in rete](https://toc.cryptobook.us/) | Crittografia, Protocolli |

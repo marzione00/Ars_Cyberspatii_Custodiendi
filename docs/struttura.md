@@ -33,7 +33,8 @@ Il codice è diviso in cinque parti. Ognuna conosce soltanto quelle elencate dop
 |---|---|---|
 | `lab/` | il laboratorio | `protocol/`, `figures/`, `common/` |
 | `home/` | pagina di ingresso, stile delle pagine di solo testo | `protocol/`, `figures/`, `common/` |
-| `figures/` | le figure animate delle lezioni | `common/` |
+| `figures/` | le figure animate delle lezioni | `models/`, `common/` |
+| `models/` | la matrice degli accessi e la macchina di Turing che essa imita | `common/` |
 | `protocol/` | linguaggio, deduzioni, ricerca, disegno di un’esecuzione | `common/` |
 | `common/` | ciò che serve a tutte le pagine | nient’altro |
 
@@ -53,6 +54,10 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri (
 | `search.mjs` | la ricerca di uno stato in cui una proprietà è falsa |
 | `run.mjs` | un’esecuzione messaggio per messaggio, prevista o di attacco, con la conoscenza di tutti |
 | `drawing.mjs` | il disegno di un’esecuzione |
+
+### `models/`
+
+`access.mjs` esegue i comandi di Harrison, Ruzzo e Ullman su una matrice e dice quali diritti trapelano; `turing.mjs` traduce una macchina di Turing in comandi e la segue passo per passo. La figura `turing` mostra i momenti così calcolati, e `tests/unit/models.test.mjs` confronta matrice e macchina su trecento macchine casuali. Da qui partirà il linguaggio dei permessi.
 
 ### `figures/`
 

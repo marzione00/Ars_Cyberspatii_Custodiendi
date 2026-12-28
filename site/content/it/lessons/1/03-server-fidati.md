@@ -2,7 +2,7 @@
 titolo: Server fidati e Kerberos
 obiettivo: Seguire la distribuzione di una chiave da parte di un server, riconoscere il pericolo di una chiave vecchia, e distinguere ciò che ciascuno sa da ciò che entrambi sanno di sapere.
 simbolo: scambio
-fonti: R. Anderson, Security Engineering, 3rd ed., 2020, §§4.7.2–4.7.4 | R. M. Needham, M. D. Schroeder, Using Encryption for Authentication in Large Networks of Computers, 1978 | D. E. Denning, G. M. Sacco, Timestamps in Key Distribution Protocols, 1981 | R. M. Needham, M. D. Schroeder, Authentication Revisited, 1987 | J. G. Steiner, C. Neuman, J. I. Schiller, Kerberos: An Authentication Service for Open Network Systems, 1988 | J. Y. Halpern, Y. Moses, Knowledge and Common Knowledge in a Distributed Environment, 1990
+fonti: R. Anderson, Security Engineering, 3rd ed., 2020, §§4.7.2–4.7.4 | R. M. Needham, M. D. Schroeder, Using Encryption for Authentication in Large Networks of Computers, 1978 | D. E. Denning, G. M. Sacco, Timestamps in Key Distribution Protocols, 1981 | R. M. Needham, M. D. Schroeder, Authentication Revisited, 1987 | J. G. Steiner, C. Neuman, J. I. Schiller, Kerberos: An Authentication Service for Open Network Systems, 1988 | L. Gong, A Security Risk of Depending on Synchronized Clocks, 1992 | M. Bishop, Computer Security: Art and Science, 2003, §10.2 | J. Y. Halpern, Y. Moses, Knowledge and Common Knowledge in a Distributed Environment, 1990
 ---
 I protocolli della lezione precedente suppongono che i due partecipanti condividano già una chiave. In una rete con $n$ utenti, se ogni coppia deve averne una propria, le chiavi sono
 
@@ -140,7 +140,7 @@ Joseph Halpern e Yoram Moses hanno mostrato nel 1990 che l’ostacolo è la **co
 
 ## Significato e limiti del risultato {#limiti}
 
-Il guadagno sul numero delle chiavi ha due contropartite. La prima è la posizione di $S$, che conosce tutte le chiavi di sessione, può leggere ogni conversazione e, se si arresta, impedisce che ne comincino di nuove. È una componente fidata nel senso preciso della parola, e l’assenza di attacchi vale finché si comporta bene. La seconda è l’orologio: con il nonce ciascuno si affidava a un numero generato da sé, con l’ora si affida a una misura che un altro può alterare, e chi riporta indietro l’orologio di $B$ rende di nuovo validi i biglietti di allora. La sincronizzazione degli orologi va dunque protetta a sua volta.
+Il guadagno sul numero delle chiavi ha due contropartite. La prima è la posizione di $S$, che conosce tutte le chiavi di sessione, può leggere ogni conversazione e, se si arresta, impedisce che ne comincino di nuove. È una componente fidata nel senso preciso della parola, e l’assenza di attacchi vale finché si comporta bene. La seconda è l’orologio: con il nonce ciascuno si affidava a un numero generato da sé, con l’ora si affida a una misura che un altro può alterare, e chi riporta indietro l’orologio di $B$ rende di nuovo validi i biglietti di allora. È pericoloso anche un orologio in anticipo, come osservò Li Gong nel 1992: un messaggio datato nel futuro può essere trattenuto e consegnato quando il destinatario lo giudicherà recente, e rimettere l’orologio all’ora giusta non annulla i messaggi già inviati. La sincronizzazione va dunque protetta a sua volta.
 
 Restano fuori dal modello le parole d’ordine degli utenti, dalle quali Kerberos ricava la chiave fra $A$ e il primo server. Se la parola è debole, un messaggio cifrato con quella chiave permette all’avversario di provare le parole più comuni per conto proprio, senza che la rete se ne accorga.
 

@@ -15,7 +15,8 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'site'
-MODULES = [0, 1]  # le parti che hanno lezioni
+MODULES = [0, 'modelli', 1]  # le parti che hanno lezioni
+DRAWN = [0, 1]  # quelle con un protocollo disegnato nella pagina di ingresso
 
 
 class Quiet(SimpleHTTPRequestHandler):

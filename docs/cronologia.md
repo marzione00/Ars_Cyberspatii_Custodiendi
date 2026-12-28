@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.4.0
+
+Si apre la parte **Modelli** con la lezione «La matrice degli accessi»: la matrice e i comandi, un caso decidibile con una dimostrazione corretta, il teorema di Harrison, Ruzzo e Ullman, il confine fra i casi decidibili e gli altri, una domanda e un problema. La figura mostra una macchina di Turing e la matrice che la imita, con i momenti calcolati da un nuovo strato del codice, `models/`.
+
+Una lezione senza programmi si apre in modalità di lettura.
+
+Le fonti comprendono le mappe di Bishop e di Stallings e Brown, con i passi da correggere. La lezione su Kerberos tratta anche gli orologi in anticipo.
+
 ## 0.3.0
 
 Nel modulo 1 la lezione «Server fidati e Kerberos»: il protocollo a chiave segreta del 1978, l’attacco di Denning e Sacco, l’ora nel biglietto, la dimostrazione che due parti non raggiungono un accordo comune su una rete che perde messaggi, con una figura animata, due programmi, una domanda, un problema e un esercizio.

@@ -2,7 +2,7 @@
 titolo: Trusted servers and Kerberos
 obiettivo: Follow the distribution of a key by a server, recognise the danger of an old key, and distinguish what each party knows from what both know that they know.
 simbolo: scambio
-fonti: R. Anderson, Security Engineering, 3rd ed., 2020, §§4.7.2–4.7.4 | R. M. Needham, M. D. Schroeder, Using Encryption for Authentication in Large Networks of Computers, 1978 | D. E. Denning, G. M. Sacco, Timestamps in Key Distribution Protocols, 1981 | R. M. Needham, M. D. Schroeder, Authentication Revisited, 1987 | J. G. Steiner, C. Neuman, J. I. Schiller, Kerberos: An Authentication Service for Open Network Systems, 1988 | J. Y. Halpern, Y. Moses, Knowledge and Common Knowledge in a Distributed Environment, 1990
+fonti: R. Anderson, Security Engineering, 3rd ed., 2020, §§4.7.2–4.7.4 | R. M. Needham, M. D. Schroeder, Using Encryption for Authentication in Large Networks of Computers, 1978 | D. E. Denning, G. M. Sacco, Timestamps in Key Distribution Protocols, 1981 | R. M. Needham, M. D. Schroeder, Authentication Revisited, 1987 | J. G. Steiner, C. Neuman, J. I. Schiller, Kerberos: An Authentication Service for Open Network Systems, 1988 | L. Gong, A Security Risk of Depending on Synchronized Clocks, 1992 | M. Bishop, Computer Security: Art and Science, 2003, §10.2 | J. Y. Halpern, Y. Moses, Knowledge and Common Knowledge in a Distributed Environment, 1990
 ---
 The protocols of the previous lesson suppose that the two participants already share a key. In a network with $n$ users, if every pair must have its own, the keys are
 
@@ -140,7 +140,7 @@ Joseph Halpern and Yoram Moses showed in 1990 that the obstacle is **common know
 
 ## Meaning and limits of the result {#limiti}
 
-The gain in the number of keys has two costs. The first is the position of $S$, which knows all the session keys, can read every conversation and, if it stops, prevents new ones from beginning. It is a trusted component in the precise sense of the word, and the absence of attacks holds as long as it behaves well. The second is the clock: with the nonce each one relied on a number that it generated itself, with the time it relies on a measurement that somebody else can alter, and whoever sets back the clock of $B$ makes the tickets of that time valid again. The synchronisation of the clocks must therefore be protected in its turn.
+The gain in the number of keys has two costs. The first is the position of $S$, which knows all the session keys, can read every conversation and, if it stops, prevents new ones from beginning. It is a trusted component in the precise sense of the word, and the absence of attacks holds as long as it behaves well. The second is the clock: with the nonce each one relied on a number that it generated itself, with the time it relies on a measurement that somebody else can alter, and whoever sets back the clock of $B$ makes the tickets of that time valid again. A fast clock is dangerous too, as Li Gong observed in 1992: a message dated in the future can be held back and delivered when the recipient will judge it recent, and setting the clock right does not cancel the messages already sent. Synchronisation must therefore be protected in its turn.
 
 The passwords of the users, from which Kerberos derives the key between $A$ and the first server, remain outside the model. If the password is weak, a message encrypted with that key allows the adversary to try the commonest words on its own, without the network noticing.
 

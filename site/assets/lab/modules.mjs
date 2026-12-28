@@ -42,6 +42,7 @@ export const MODULES = [
     title: it`I modelli formali della sicurezza`,
     use: it`Matrice degli accessi, livelli, flusso dell’informazione.`,
     about: it`La matrice degli accessi e il problema indecidibile di Harrison, Ruzzo e Ullman, i modelli di Bell e LaPadula, di Biba, di Clark e Wilson, la non interferenza e i reticoli del flusso.`,
+    ready: true,
   },
   {
     id: '1',

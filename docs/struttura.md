@@ -12,7 +12,7 @@ tools/                  comandi per controllare e aggiornare
 package.json, *.toml    strumenti di chi modifica il codice: il sito non ne dipende
 ```
 
-`site/` è una cartella di file statici: si può copiare su qualunque server senza costruire niente. Il codice che si legge nella repository è quello che arriva al browser, con gli stessi nomi e gli stessi commenti. L’impianto è quello di [Ars Computandi Quantica](https://github.com/marzione00/Ars_Computandi_Quantica), a sua volta ricavato da [Ars Programmandi](https://github.com/marzione00/Ars_Programmandi).
+`site/` è una cartella di file statici: si può copiare su qualunque server senza costruire niente. Il codice che si legge nella repository è quello che arriva al browser, con gli stessi nomi e gli stessi commenti.
 
 Come si modifica il progetto è spiegato in [Sviluppo](sviluppo.md).
 

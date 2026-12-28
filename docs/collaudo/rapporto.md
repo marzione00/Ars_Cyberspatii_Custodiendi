@@ -1,4 +1,4 @@
-# 0.2.0 · Stato delle verifiche
+# 0.2.1 · Stato delle verifiche
 
 Verifica locale del 28 dicembre 2026, in Chromium su Linux. Il controllo completo del sito pubblicato e quello sui dispositivi veri restano da eseguire.
 

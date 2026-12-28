@@ -1,5 +1,5 @@
 // The drawing of an execution. Each participant is a line, time goes from left to right, a message is an arrow between two
-// lines: the shape is that of the circuits of Ars Computandi Quantica.
+// lines.
 import { svg } from '../common/dom.mjs';
 import { it } from '../common/i18n.mjs';
 import { ADVERSARY, idOf } from './terms.mjs';

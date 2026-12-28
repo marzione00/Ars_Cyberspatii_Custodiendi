@@ -1,7 +1,6 @@
 """Draws site/assets/images/symbols.svg: python3 tools/symbols.py
 
 Every symbol is a small isometric scene in a square of 64: x goes down to the right, y down to the left, z up.
-The shapes follow the symbols of SistemiLab and of Ars Computandi Quantica, the colours are those of this site.
 """
 
 import re

@@ -1,5 +1,5 @@
-// Formulas: from the notation of LaTeX, for the part used in the lessons, to MathML. From Ars Programmandi,
-// with the notation of Dirac and the matrices added: \ket{x}, \bra{x}, \braket{x}{y}, \pmatrix{a & b \\ c & d}.
+// Formulas: from the notation of LaTeX, for the part used in the lessons, to MathML,
+// with the notation of Dirac and the matrices: \ket{x}, \bra{x}, \braket{x}{y}, \pmatrix{a & b \\ c & d}.
 export const escapeHTML = text =>
   String(text).replace(
     /[&<>"']/g,

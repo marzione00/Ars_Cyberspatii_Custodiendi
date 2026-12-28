@@ -20,7 +20,7 @@ Un uso didattico, anche in una scuola o in un’università, è permesso quando 
 | `docs/licenza.md` | questa pagina: ambito, condizioni e casi particolari |
 | [REUSE.toml](../REUSE.toml) | licenza e titolare di ogni file, secondo la [specifica REUSE](https://reuse.software) |
 | [LICENSES/](../LICENSES) | testi completi di tutte le licenze presenti nella repository |
-| [componenti-di-terzi.md](componenti-di-terzi.md) | provenienza dei materiali ripresi e dei componenti di terzi |
+| [componenti-di-terzi.md](componenti-di-terzi.md) | licenze dei caratteri e degli strumenti di sviluppo |
 | [CITATION.cff](../CITATION.cff) | dati per la citazione |
 
 La stessa sintesi si legge nel sito, alla pagina [Licenza e crediti](https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/crediti.html).
@@ -29,10 +29,6 @@ La stessa sintesi si legge nel sito, alla pagina [Licenza e crediti](https://mar
 
 - In un testo: «Ars Cyberspatii Custodiendi, di Marzio De Corato, <https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/>, licenza CC BY-NC-SA 4.0».
 - In un programma che riprende un esempio: un commento con «Da Ars Cyberspatii Custodiendi, di Marzio De Corato, CC BY-NC-SA 4.0» e l’indicazione delle modifiche.
-
-## Parti di altri progetti
-
-L’impianto delle pagine, il motore delle figure e la lettura delle lezioni provengono da [Ars Computandi Quantica](https://github.com/marzione00/Ars_Computandi_Quantica), di Marzio De Corato e Danilo Bruschi, con la stessa licenza: chi riutilizza quei file cita entrambi. [REUSE.toml](../REUSE.toml) indica quali sono.
 
 ## Libri
 

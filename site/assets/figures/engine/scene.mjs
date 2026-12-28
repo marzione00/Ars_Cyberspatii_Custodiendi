@@ -1,5 +1,5 @@
 // A figure of the lessons: solids seen from above, plates with the names, packets that carry a value along a path.
-// The style is that of the computer of Ars Programmandi; the colours are in figures.css and follow the theme.
+// The colours are in figures.css and follow the theme.
 //
 // Three sheets lie one above the other: the ground, with what does not move or moves in its place; the air, with the
 // packets; the names. What is drawn first stays behind.

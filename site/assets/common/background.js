@@ -1,5 +1,4 @@
-/* SistemiLab · sfondo «alveare», © 2026 Marzio De Corato e Danilo Bruschi, CC BY-NC-SA 4.0.
-   Copiato da https://github.com/marzione00/Archittetura_PUB_ (sl/js/sfondo.js), come in Ars Programmandi, con i colori di questo sito.
+/* Lo sfondo «alveare», © 2026 Marzio De Corato, CC BY-NC-SA 4.0.
    Reticolo esagonale percorso da onde di attivazione, disegnato su una tela fissa dietro i contenuti.
    È attivo soltanto alle larghezze da scrivania. Non conserva dati e non effettua richieste di rete.
    Con la preferenza di sistema per il movimento ridotto, e durante le verifiche automatiche, mostra un fotogramma fermo. */

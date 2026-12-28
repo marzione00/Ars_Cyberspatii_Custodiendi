@@ -1,4 +1,4 @@
-# Ars Cyberspatii Custodiendi 0.2.0
+# Ars Cyberspatii Custodiendi 0.2.1
 
 *Quis custodiet ipsos custodes?*
 
@@ -8,7 +8,7 @@ Libro online sulla sicurezza informatica, con un laboratorio nel browser. Chi lo
 
 *Ars Cyberspatii Custodiendi is an online book on computer security, with a laboratory in the browser: one writes a protocol, follows it one message at a time and looks for an attack against it. The site is available in Italian and in English. The documents of the project are in Italian.*
 
-**Stato.** Versione 0.1.0: impianto completo e prime tre lezioni. Lezioni pubblicate: 3. Esercizi: 2. Il percorso previsto è nel [piano](docs/piano.md).
+**Stato.** Impianto completo e prime tre lezioni. Lezioni pubblicate: 3. Esercizi: 2. Il percorso previsto è nel [piano](docs/piano.md).
 
 | Sezione | Parti |
 |---|---|
@@ -46,4 +46,4 @@ I programmi restano nella pagina e il sito non raccoglie dati. [Privacy](docs/pr
 
 ## Autore e licenza
 
-Marzio De Corato, 2026. Testi, lezioni, disegni e codice originale sono distribuiti con licenza [CC BY-NC-SA 4.0](LICENSE): si possono riprodurre e modificare citando l’autore, senza scopi commerciali e con la stessa licenza. L’impianto delle pagine proviene da [Ars Computandi Quantica](https://github.com/marzione00/Ars_Computandi_Quantica), di Marzio De Corato e Danilo Bruschi. [Condizioni e casi particolari](docs/licenza.md) · [Componenti di terzi](docs/componenti-di-terzi.md) · [Come citare](CITATION.cff)
+Marzio De Corato, 2026. Testi, lezioni, disegni e codice originale sono distribuiti con licenza [CC BY-NC-SA 4.0](LICENSE): si possono riprodurre e modificare citando l’autore, senza scopi commerciali e con la stessa licenza. [Condizioni e casi particolari](docs/licenza.md) · [Componenti di terzi](docs/componenti-di-terzi.md) · [Come citare](CITATION.cff)

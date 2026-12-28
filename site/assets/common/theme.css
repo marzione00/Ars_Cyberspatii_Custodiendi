@@ -1,5 +1,4 @@
-/* Colours, type and controls of every page. The shapes are those of Ars Programmandi and of SistemiLab
-   (see docs/licenza.md); the colours are of this site: a warm black, amber, ice. The names say what a colour is for:
+/* Colours, type and controls of every page. The colours are a warm black, amber, ice. The names say what a colour is for:
    accent for the page and its controls, second for what must stand apart from it, good for what is right. Red is the
    colour of what goes against: the adversary, a property that is broken, an error of the program. */
 :root {

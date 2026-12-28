@@ -1,6 +1,5 @@
 // The comments of a program beside the lines they explain. A comment on its own line speaks of the code that follows
 // it, up to the next comment; what comes before the first empty line speaks of the whole program.
-// From Ars Programmandi, reduced to one language.
 const NOTE = /^(\s*)\/\/[ \t]?(.*)$/;
 
 /** The program one line at a time. note: the text of a line that is only a comment, otherwise null. */

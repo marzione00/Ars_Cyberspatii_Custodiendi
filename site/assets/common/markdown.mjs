@@ -1,5 +1,4 @@
 // Markdown, as markup that contains only the elements written here: links, images and HTML stay text.
-// From Ars Programmandi, by the same author.
 import { escapeHTML, mathMarkup } from './math.mjs';
 
 // Inline markup: escapes, formulas, strong, code and emphasis. Links and images stay inert text.

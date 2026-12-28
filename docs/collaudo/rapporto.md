@@ -1,6 +1,6 @@
 # 0.1.0 · Stato delle verifiche
 
-Verifica locale del 28 dicembre 2026, in Chromium su Linux. Il controllo del sito pubblicato e quello sui dispositivi veri restano da eseguire.
+Verifica locale del 28 dicembre 2026, in Chromium su Linux. Il controllo completo del sito pubblicato e quello sui dispositivi veri restano da eseguire.
 
 | Verifica | Esito e perimetro |
 |---|---|
@@ -16,7 +16,7 @@ Verifica locale del 28 dicembre 2026, in Chromium su Linux. Il controllo del sit
 | Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, programmi oltre i limiti, script modificati, pagina incorniciata. |
 | Uso senza rete | `tests/browser/offline.py`: apertura dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Integrità | SHA-256 di 83 file pubblicati e SRI di 54 risorse locali. |
-| Sito pubblicato | Da eseguire dopo l’attivazione di GitHub Pages, con il [protocollo](protocollo.md). |
+| Sito pubblicato | Pubblicato il 28 dicembre 2026; letta la pagina di ingresso. Il resto del [protocollo](protocollo.md) è da eseguire. |
 | Dispositivi veri | Da eseguire: le misure del telefono sono state emulate. |
 
 ## Limiti noti

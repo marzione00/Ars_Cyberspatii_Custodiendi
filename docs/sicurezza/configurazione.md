@@ -1,14 +1,14 @@
 # Configurazione della repository
 
-Queste impostazioni si attivano nell’account GitHub: nessun file della repository può farlo. Nessuna è stata ancora verificata.
+Queste impostazioni si attivano nell’account GitHub: nessun file della repository può farlo. La pubblicazione da GitHub Actions è attiva dal 28 dicembre 2026; le altre voci non sono state verificate.
 
 ## Necessaria
 
-- [ ] **Settings → Pages → Source: GitHub Actions**. Finché manca, il flusso `pubblica.yml` esegue i controlli e salta la pubblicazione.
+- [x] **Settings → Pages → Source: GitHub Actions**. Finché manca, il flusso `pubblica.yml` esegue i controlli e salta la pubblicazione.
 
 ## Raccomandate
 
-- [ ] **Settings → Pages → Enforce HTTPS**.
+- [x] **Settings → Pages → Enforce HTTPS**.
 - [ ] Account protetto da una passkey o da un secondo fattore, con i codici di recupero conservati altrove.
 - [ ] **Settings → Rules → Rulesets**: una regola per `main` che impedisca la riscrittura della storia e la cancellazione del ramo e richieda il controllo `verifica`. Lasciare al titolare un modo per rimediare.
 - [ ] **Settings → Security**: segnalazione privata delle vulnerabilità, avvisi sulle dipendenze, ricerca dei segreti.

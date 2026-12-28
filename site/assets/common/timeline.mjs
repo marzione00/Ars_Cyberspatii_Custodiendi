@@ -19,7 +19,7 @@ globalThis.document?.addEventListener(
 );
 
 /**
- * lanes: { name, foe }. row: the distance between two lines; bottom: the space under the last one. steps: { labels, name,
+ * lanes: { name, foe, look }; look: another class of the line. row: the distance between two lines; bottom: the space under the last one. steps: { labels, name,
  * title, draw(x, y) }: the texts that it must have room for, its class, what it says when it is pointed at, its shapes. label:
  * the drawing in words. onpick(index): a step has been pressed.
  */
@@ -33,7 +33,7 @@ export function timeline({ lanes, row, bottom, steps, label, onpick }) {
   const width = Math.round(Math.max(200, left + 26 + widths.reduce((sum, one) => sum + one, 0)));
   const height = TOP + (lanes.length - 1) * row + bottom;
   const cursor = svg('rect', { class: 'cursor', y: 4, height: height - 8 });
-  const lane = ({ foe }) => (foe ? 'lane foe' : 'lane');
+  const lane = ({ foe, look }) => ['lane', foe && 'foe', look].filter(Boolean).join(' ');
   const lines = lanes.map(one =>
     svg('g', { class: lane(one) }, svg('path', { class: 'life', d: `M${left} ${y(one.name)}H${width - 8}` })),
   );

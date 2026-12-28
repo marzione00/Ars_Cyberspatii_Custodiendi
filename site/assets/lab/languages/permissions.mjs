@@ -49,6 +49,7 @@ function story(run, at, program) {
 }
 
 export const permissions = {
+  id: 'permissions',
   reserved: RESERVED,
   file: it`permessi.txt`,
   blank: it`// Un documento passa di mano in mano; il programma si può modificare ed eseguire di nuovo.\n\n// Le persone.\nsubject anna, bruno, carla;\n// Il documento.\nobject report;\n// Leggere, e fidarsi di qualcuno.\nright reads, trusts;\n\n// Anna legge il documento e si fida di Bruno, che si fida di Carla.\nanna reads report;\nanna trusts bruno;\nbruno trusts carla;\n\n// Chi legge un documento lo può mostrare a chi gode della sua fiducia.\ncommand share(p, q, f)\n  if p reads f and p trusts q\n  then q reads f;\n\n// Anna non vorrebbe che arrivasse a Carla.\nnever carla reads report;\n`,
@@ -63,6 +64,7 @@ export const permissions = {
   search,
   first: scripted,
   follow: followed,
+  length: (_, { events }) => events?.length ?? null,
   steps: run => run.steps,
   draw: drawRun,
   story,

@@ -10,16 +10,27 @@ export class ProgramError extends Error {
     this.hint = hint;
   }
 }
-const WORD = /(\s+)|(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(\d+)|([\p{L}_][\p{L}\p{N}_]*)|(->|[:;,{}()])/uy;
+const PLAIN = ['->', ':', ';', ',', '{', '}', '(', ')'];
 const KINDS = ['space', 'comment', 'number', 'name', 'sign'];
+const WORD = /(\s+)|(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|(\d+)|([\p{L}_][\p{L}\p{N}_]*)/u.source;
+const made = new Map();
+/** The words of a language, by its signs; of two signs that begin alike, the longer comes first. */
+function wordsWith(signs) {
+  if (!made.has(signs)) {
+    const list = signs.map(sign => sign.replaceAll(/[$()*+.?[\\\]^{|}]/g, String.raw`\$&`));
+    made.set(signs, new RegExp(`${WORD}|(${list.join('|')})`, 'uy'));
+  }
+  return made.get(signs);
+}
 
 /** Every piece of the text, with its kind; an unknown character has the kind «unknown». */
-export function pieces(text) {
+export function pieces(text, signs = PLAIN) {
+  const word = wordsWith(signs);
   const out = [];
   let at = 0;
   while (at < text.length) {
-    WORD.lastIndex = at;
-    const found = WORD.exec(text);
+    word.lastIndex = at;
+    const found = word.exec(text);
     if (!found) {
       out.push({ kind: 'unknown', text: text[at] });
       at++;
@@ -31,10 +42,10 @@ export function pieces(text) {
   return out;
 }
 /** The words of a program with their lines, without spaces and comments; the last one has the kind «end». */
-function words(text) {
+function words(text, signs) {
   const out = [];
   let line = 1;
-  for (const piece of pieces(text)) {
+  for (const piece of pieces(text, signs)) {
     if (piece.kind === 'unknown')
       throw new ProgramError(it`Il carattere «${piece.text}» non fa parte del linguaggio.`, line);
     if (piece.kind !== 'space' && piece.kind !== 'comment') out.push({ ...piece, line });
@@ -46,9 +57,9 @@ function words(text) {
 
 const LONGEST = 20000;
 export class Reader {
-  constructor(text) {
+  constructor(text, signs) {
     if (text.length > LONGEST) throw new ProgramError(it`Il programma supera ${LONGEST} caratteri.`, 1);
-    this.list = words(text);
+    this.list = words(text, signs);
     this.at = 0;
   }
   get word() {

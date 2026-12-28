@@ -142,6 +142,17 @@ def confronto():
     return s
 
 
+def flusso():
+    s = Scene(centre=(32, 40))
+    # The lines of a program, and what goes from one to the next.
+    s.box(-20, -20, -5, 40, 40, 4, top=LOW)
+    for y, w, top in ((-15, 30, HIGH), (-3, 18, ICE), (9, 24, HIGH)):
+        s.box(-15, y, -1, w, 6, 6, top=top)
+    s.line((8, -9, -1), (8, 0, -1), (3, 0, -1), stroke_dasharray='2 2.4')
+    s.line((-6, 3, -1), (-6, 9, -1), stroke_dasharray='2 2.4')
+    return s
+
+
 def scambio():
     s = Scene(centre=(32, 38))
     # Two participants, and a closed message on the way.
@@ -231,6 +242,7 @@ NAMES = [
     'tabella',
     'livelli',
     'confronto',
+    'flusso',
     'scambio',
     'varco',
     'emissione',

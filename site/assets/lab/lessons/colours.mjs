@@ -1,4 +1,5 @@
-// The colours of a program: reserved, the words that have a meaning of their own in its language, by the colour they take.
+// The colours of a program: reserved, the words that have a meaning of their own in its language, by the colour they take, and
+// its signs, when it has more than the others.
 import { el } from '../../common/dom.mjs';
 import { pieces } from '../../common/program.mjs';
 
@@ -9,7 +10,7 @@ const kindOf = ({ kind, text }, reserved) => {
 };
 export function colours(text, reserved) {
   const out = document.createDocumentFragment();
-  for (const piece of pieces(text)) {
+  for (const piece of pieces(text, reserved.signs)) {
     const kind = kindOf(piece, reserved);
     out.append(kind ? el('span', { class: 'k-' + kind }, piece.text) : piece.text);
   }

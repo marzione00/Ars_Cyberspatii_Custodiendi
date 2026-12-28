@@ -36,7 +36,9 @@ export function unexplained(code) {
   return all
     .filter(
       ({ text, note }, i) =>
-        note === null && !/^\s*(?:(?:if|then|and) .*)?$/.test(text) && (all[i - 1]?.note ?? null) === null,
+        note === null &&
+        !/^\s*(?:(?:if|then|else|and|do) .*)?$/.test(text) &&
+        (all[i - 1]?.note ?? null) === null,
     )
     .map(({ text }) => text.trim());
 }

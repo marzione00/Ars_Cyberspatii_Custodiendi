@@ -8,6 +8,7 @@ RULES = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'
 LAB = 'lab.html?modulo='
 LESSON = '1&lezione=01-needham-schroeder'
 RIGHTS = 'modelli&lezione=04-clark-e-wilson'
+FLOWS = 'modelli&lezione=06-flusso-nei-programmi'
 PLACES = [
     ('', None),
     ('crediti.html', None),
@@ -27,6 +28,11 @@ PLACES = [
     (LAB + RIGHTS, '#view-matrix'),
     (LAB + RIGHTS, '#view-commands'),
     (LAB + RIGHTS, '#panel-path .example .tools button:last-child'),
+    (LAB + 'modelli&linguaggio=flows&sezione=guida', None),
+    (LAB + FLOWS, '#run'),
+    (LAB + FLOWS, '#view-memory'),
+    (LAB + FLOWS, '#view-rules'),
+    (LAB + FLOWS, '#panel-path .example .tools button:last-child'),
 ]
 
 

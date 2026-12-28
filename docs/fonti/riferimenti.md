@@ -66,6 +66,20 @@ Gli autori osservano che la regola E1 si potrebbe ricavare dalla E2, e la conser
 
 Il documento conteso è un caso particolare del problema dei lettori e degli scrittori trattato da McDermott e Jajodia. La Proposizione 2 riunisce il teorema 6 di Rushby e un procedimento elementare; la dimostrazione della Proposizione 3 è scritta per la lezione, mentre l’enunciato è noto. `tests/unit/interference.test.mjs` confronta l’esame delle coppie con la definizione, provata su tutte le successioni abbastanza lunghe da distinguere due stati, in 400 macchine casuali; costruisce il secondo sistema della Proposizione 3 per 300 esecuzioni casuali; controlla il problema del contatore per ogni $N$ fino a 12.
 
+## Fonti della lezione sul flusso nei programmi
+
+| Affermazione | Fonte |
+|---|---|
+| Flussi espliciti e impliciti, le regole del compilatore, l’indecidibilità ricondotta alla fermata | D. E. Denning, P. J. Denning, *Communications of the ACM* 20 (7), 1977, pp. 504–513, §2.2 e tabella I, nella [copia in rete](https://www.cs.utexas.edu/~shmat/courses/cs380s/denning.pdf) |
+| La correttezza delle regole, per esecuzioni che si fermano | D. Volpano, G. Smith, C. Irvine, *Journal of Computer Security* 4 (2–3), 1996, pp. 167–187, lemmi 6.3 e 6.4, teorema 6.8, nella [copia in rete](https://people.mpi-sws.org/~dg/teaching/lis2014/modules/ifc-1-volpano96.pdf) |
+| I due lemmi come corrispettivo delle proprietà semplice e stella | D. Volpano, G. Smith, *A Type-Based Approach to Program Security*, 1997, dal sommario |
+| La macchina con i livelli fissi, che ignora gli assegnamenti vietati; il programma che copia un segreto con un assegnamento mancato | J. S. Fenton, *The Computer Journal* 17 (2), 1974, pp. 143–147, e D. E. Denning, secondo Bishop, §§16.4.1–16.4.2 |
+| I controlli limitati all’esecuzione, con livelli fissi e con livelli che seguono i valori | A. Russo, A. Sabelfeld, [*Dynamic vs. Static Flow-Sensitive Security Analysis*](https://www.cse.chalmers.se/~andrei/csf10.pdf), 2010, §1, figura 1 e teorema 1 |
+| Quanto si può rivelare attraverso l’arresto | A. Askarov, S. Hunt, A. Sabelfeld, D. Sands, [ESORICS 2008](https://www.cse.chalmers.se/~andrei/esorics08.pdf), dal sommario |
+| Jif come estensione di Java | A. Sabelfeld, A. C. Myers, *IEEE Journal on Selected Areas in Communications* 21 (1), 2003 |
+
+La dimostrazione della Proposizione 1 segue l’idea di Volpano, Smith e Irvine, con un’induzione sul numero dei passi. La regola sui cicli del problema è una forma semplice di quelle studiate dagli stessi autori, e la dimostrazione è scritta per la lezione. `tests/unit/flows.test.mjs` prova le due proposizioni su 700 programmi casuali: dei 101 accettati nessuno distingue due segreti per mezzo dei risultati, e dei 599 respinti 136 sono innocui.
+
 ## Santos, *Cybersecurity: A Practical Engineering Approach*
 
 H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con esercizi di laboratorio. Serve per il versante pratico e normativo; la parte formale sui protocolli e la storia vi sono assenti.
@@ -139,7 +153,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 
 ## Bishop, *Computer Security: Art and Science*
 
-M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, i capitoli 5 e 6, i §§8.1–8.3, i §§10.1–10.2 e il capitolo 13; degli altri è stato consultato l’indice.
+M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, i capitoli 5 e 6, i §§8.1–8.3, i §§10.1–10.2, i §§16.1, 16.3 e 16.4 e il capitolo 13; degli altri è stato consultato l’indice.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -153,7 +167,7 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 9–11 (pp. 217–308) | cifrari, scambio di chiavi, certificati | Crittografia, **Protocolli 3** |
 | 12 (pp. 309–338) | password, domanda e risposta, biometria | Accessi |
 | 13 (pp. 341–352) | gli otto principi di Saltzer e Schroeder, con esempi | Fondamenti 2 |
-| 14–16 (pp. 353–438) | identità, liste e capacità, flusso dell’informazione nei programmi | Accessi, Modelli |
+| 14–16 (pp. 353–438) | identità, liste e capacità, flusso dell’informazione nei programmi | Accessi, **Modelli 6** |
 | 17 (pp. 439–474) | confinamento, canali nascosti | Canali laterali |
 | 18–21 (pp. 477–610) | garanzia, metodi formali, valutazione | Fondamenti |
 | 22 (pp. 613–643) | programmi ostili, teoria | Rilevamento; Ars Cybernetica |
@@ -178,6 +192,8 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 190 | la chiusura transitiva dell’esempio di Gong e Qian ha sei coppie | ne ha sette: manca (Lilith, Alice), che appartiene all’insieme di partenza; la conclusione dell’esempio non cambia |
 | 193, secondo esempio | senza i comandi di Holly, Lucy vedrebbe 1 | con lo stato iniziale (0, 1) dell’esempio precedente xor1 porta il bit basso da 1 a 0, e Lucy vede 0; la conclusione non cambia |
 | 196, lemma 8-2 | due comandi di domini che possono interferire con d si potrebbero scambiare | è falso: due comandi che scrivono 0 e 1 nella stessa cella danno stati diversi secondo l’ordine. La dimostrazione del teorema 8-1 non ne fa uso |
+| 420, esempio | fra i requisiti finali compare lub{ y, z } ≤ x | dev’essere lub{ b, c, x } ≤ d, come nella frase precedente dello stesso esempio |
+| 421 ed esercizio 5 | per il ciclo che copia b in a basterebbe lub{ i, n } ≤ glb{ a[i], i } | occorre anche b[i] ≤ a[i]: senza, il ciclo copierebbe valori segreti in un vettore pubblico |
 
 ## Stallings e Brown, *Computer Security: Principles and Practice*
 

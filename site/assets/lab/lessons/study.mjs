@@ -48,7 +48,8 @@ const BAD = ['attack', 'missing'];
 
 export class Study {
   /**
-   * host: the panel. language: the one of the programs of the module. address(lesson): tells the page what is open. openProgram, openExercise: the rest of the
+   * host: the panel. language: the one of the programs of the module. address(lesson): tells the page what is open. elsewhere(lesson): whether it opens in
+   * a page of its own. openProgram, openExercise: the rest of the
    * laboratory. text(): the program in the editor.
    */
   constructor(parts) {
@@ -109,6 +110,7 @@ export class Study {
     const place = lessons.findIndex(one => one.file === file || one.file === file + '.md');
     if (place < 0) return;
     const lesson = lessons[place];
+    if (this.elsewhere(lesson)) return;
     this.address(lesson);
     this.openExercise(null);
     this.figures = [];

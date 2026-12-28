@@ -48,9 +48,9 @@ L’ultimo passaggio serve dopo **ogni** modifica a `site/`: senza, il browser r
 
 **Una lezione.** Si corregge in `site/content/it/` e nella copia inglese: [Scrivere le lezioni](scrivere-le-lezioni.md).
 
-**Un’istruzione del linguaggio.** Per i protocolli la parola va in `RESERVED` di `protocol/compile.mjs`, la lettura nello stesso file, il significato in `protocol/roles.mjs` o `protocol/search.mjs`; per i permessi, in `permissions/compile.mjs` e `permissions/search.mjs`. Seguono la tabella della guida in `lab/languages/`, la pagina del linguaggio ([protocolli](laboratorio/linguaggio.md), [permessi](laboratorio/permessi.md)) e una prova con un programma di esito noto.
+**Un’istruzione del linguaggio.** Per i protocolli la parola va in `RESERVED` di `protocol/compile.mjs`, la lettura nello stesso file, il significato in `protocol/roles.mjs` o `protocol/search.mjs`; per i permessi, in `permissions/compile.mjs` e `permissions/search.mjs`; per i flussi, in `flows/compile.mjs`, `flows/certify.mjs` e `flows/run.mjs`. Seguono la tabella della guida in `lab/languages/`, la pagina del linguaggio ([protocolli](laboratorio/linguaggio.md), [permessi](laboratorio/permessi.md), [flussi](laboratorio/flussi.md)) e una prova con un programma di esito noto.
 
-**Un linguaggio.** Una cartella accanto a `protocol/`, e in `lab/languages/` un file che offra quanto è elencato in testa a `index.mjs`; lì si indica anche quali parti del sito lo usano.
+**Un linguaggio.** Una cartella accanto a `protocol/`, e in `lab/languages/` un file che offra quanto è elencato in testa a `index.mjs`; lì si indica anche quali parti o quali lezioni del sito lo usano.
 
 **Una vista.** Un file in `lab/views/` con una funzione che riceve l’esecuzione, il momento e il programma, e restituisce un nodo. Va aggiunta all’elenco `views` del suo linguaggio, in `lab/languages/`: la scheda viene creata da sé.
 

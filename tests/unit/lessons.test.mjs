@@ -21,7 +21,8 @@ const every = blocks => blocks.flatMap(block => [block, ...(block.blocks ?? [])]
 for (const language of ['it', 'en'])
   test(`${language}: programmi, esiti ed esercizi`, () => {
     for (const file of files(`content/${language}/lessons/`)) {
-      const tongue = languageOf({ id: file.split('/')[3] });
+      const [, , , id, name] = file.split('/');
+      const tongue = languageOf({ id }, name);
       const views = [null, 'results', ...tongue.views.map(({ id }) => id)];
       for (const block of every(readLesson(read(file)).blocks)) {
         if (block.kind === 'figure')
@@ -38,7 +39,7 @@ for (const language of ['it', 'en'])
             claims.map(found => ({
               claim: found.claim.text,
               verdict: found.verdict,
-              length: found.events && tongue.steps(tongue.follow(program, found)).length,
+              length: tongue.length(program, found),
             })),
             where,
           );

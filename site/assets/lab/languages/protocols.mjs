@@ -15,6 +15,7 @@ const names = ({ agents, servers }) => [...agents, '|', ...servers].join();
 const claimsOf = ({ claims }) => claims.map(({ text }) => text).sort();
 
 export const protocols = {
+  id: 'protocols',
   reserved: RESERVED,
   file: it`protocollo.txt`,
   blank: it`// Un partecipante invia a un altro un numero cifrato; il programma si può modificare ed eseguire di nuovo.\n\n// I due partecipanti.\nagent A, B;\n// Un numero imprevedibile, generato da A.\nnonce Na by A;\n\n// A lo invia a B, cifrato con la chiave pubblica di B.\nA -> B : {Na}pk(B);\n\n// Il numero deve restare fra i due.\nsecret Na between A, B;\n// B vuole essere certo che provenga da A: chiunque, però, può cifrare per B.\nB authenticates A on Na;\n`,
@@ -29,6 +30,7 @@ export const protocols = {
   search,
   first: intended,
   follow: attack,
+  length: (program, found) => found.events && attack(program, found).arrows.length,
   steps: run => run.arrows,
   draw: drawRun,
   story: (run, at) => it`Messaggio ${at} di ${run.arrows.length}. ` + story(run, at),

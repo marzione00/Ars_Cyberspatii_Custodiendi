@@ -171,6 +171,121 @@ export default {
     'B opens the ticket with the key it shares with S, checks that the time is the present one, and with Kab opens the rest.',
   'B restituisce l’ora cifrata con Kab, e A ne conclude che dall’altra parte vi è chi ha saputo aprire il biglietto.':
     'B returns the time encrypted with Kab, and A concludes that on the other side there is somebody who was able to open the ticket.',
+  // flows/compile.mjs
+  'Le proprietà si scrivono dopo l’ultima istruzione.':
+    'The properties are written after the last statement.',
+  'Il programma non dichiara variabili.': 'The program declares no variables.',
+  'Per esempio: secret pin; public answer;': 'For example: secret pin; public answer;',
+  '«{0}» è una parola del linguaggio.': '“{0}” is a word of the language.',
+  '{0} è già dichiarato.': '{0} is already declared.',
+  'Il laboratorio ammette al massimo {0} variabili.': 'The laboratory allows at most {0} variables.',
+  'La variabile {0} non è dichiarata.': 'The variable {0} is not declared.',
+  'Una variabile si dichiara con secret o con public.': 'A variable is declared with secret or with public.',
+  'Si possono confrontare due esecuzioni, e non di più.': 'Two runs can be compared, and no more.',
+  'I valori iniziali si scrivono così: run pin = 3, guess = 1;':
+    'The initial values are written like this: run pin = 3, guess = 1;',
+  'Dopo same va scritto results oppure halting.': 'After same write results or halting.',
+  'La proprietà compare due volte.': 'The property appears twice.',
+  'Le istruzioni sono una dentro l’altra troppe volte.': 'The statements are nested too deeply.',
+  'Il laboratorio ammette al massimo {0} istruzioni.': 'The laboratory allows at most {0} statements.',
+  'Manca la parentesi } che chiude il gruppo.': 'The bracket } that closes the group is missing.',
+  'Una scelta si scrive così: if pin = guess then answer := 1;':
+    'A choice is written like this: if pin = guess then answer := 1;',
+  'Un ciclo si scrive così: while n > 0 do n := n - 1;':
+    'A loop is written like this: while n > 0 do n := n - 1;',
+  'Un’istruzione non può cominciare con «{0}».': 'An instruction cannot begin with “{0}”.',
+  'Un assegnamento si scrive così: answer := guess + 1;':
+    'An assignment is written like this: answer := guess + 1;',
+  'Una condizione confronta due valori.': 'A condition compares two values.',
+  'Per esempio: pin = guess, oppure n > 0.': 'For example: pin = guess, or n > 0.',
+  'Qui serve un numero.': 'A number is needed here.',
+  'I numeri vanno da 0 a {0}.': 'The numbers go from 0 to {0}.',
+  'Le parentesi sono una dentro l’altra troppe volte.': 'The brackets are nested too deeply.',
+  // flows/drawing.mjs
+  vero: 'true',
+  falso: 'false',
+  'Lo stato iniziale, senza alcun passo': 'The initial state, without any step',
+  'Esecuzione: {0}': 'Run: {0}',
+  'Prima esecuzione: {0}. Seconda esecuzione: {1}': 'First run: {0}. Second run: {1}',
+  // lab/languages/flows.mjs
+  'è terminata': 'it has ended',
+  '{0}, e il valore è {1}': '{0}, and the value is {1}',
+  'la condizione {0} è vera': 'the condition {0} is true',
+  'la condizione {0} è falsa': 'the condition {0} is false',
+  'Il ciclo ritrova la memoria di prima: il programma non si ferma.':
+    'The loop finds the memory as it was before: the program does not halt.',
+  'Una delle due esecuzioni ritrova la memoria di prima e non si ferma, l’altra sì.':
+    'One of the two runs finds the memory as it was before and does not halt; the other does.',
+  'I passi mostrati terminano qui, e il programma prosegue.':
+    'The steps that are shown end here, and the program goes on.',
+  'I risultati pubblici sono diversi per {0}: chi li legge distingue i due segreti.':
+    'The public results differ in {0}: whoever reads them can tell the two secrets apart.',
+  'Valori iniziali della prima esecuzione: {0}. Della seconda: {1}.':
+    'Initial values of the first run: {0}. Of the second: {1}.',
+  'Valori iniziali: {0}.': 'Initial values: {0}.',
+  'Passo {0} di {1}.': 'Step {0} of {1}.',
+  'Prima esecuzione: {0}. Seconda: {1}.': 'First run: {0}. Second: {1}.',
+  'Esecuzione: {0}.': 'Run: {0}.',
+  'programma.txt': 'program.txt',
+  '// Un programma confronta un numero segreto con un tentativo; si può modificare ed eseguire di nuovo.\n\n// Il numero da non rivelare.\nsecret pin;\n// Il tentativo, e la risposta che tutti possono leggere.\npublic guess, answer;\n\n// La risposta dipende dal confronto.\nif pin = guess\n  then answer := 1;\n  else answer := 0;\n\n// Il compilatore accetta il programma?\ncertified;\n// Con lo stesso tentativo, la risposta è sempre la stessa?\nsame results;\n':
+    '// A program compares a secret number with a guess; it can be changed and run again.\n\n// The number not to be revealed.\nsecret pin;\n// The guess, and the answer that everybody can read.\npublic guess, answer;\n\n// The answer depends on the comparison.\nif pin = guess\n  then answer := 1;\n  else answer := 0;\n\n// Does the compiler accept the program?\ncertified;\n// With the same guess, is the answer always the same?\nsame results;\n',
+  Passi: 'Steps',
+  'Passi e proprietà': 'Steps and properties',
+  'Torna all’esecuzione del programma': 'Back to the run of the program',
+  'Programma aggiornato. Premi Esegui per confrontare le esecuzioni.':
+    'Program updated. Press Run to compare the runs.',
+  'Gli esempi si aprono nell’editor, dove è possibile seguirli un passo alla volta e cambiarne i valori iniziali.':
+    'The examples open in the editor, where they can be followed one step at a time and their initial values can be changed.',
+  Memoria: 'Memory',
+  Regole: 'Rules',
+  'Il programma non dichiara proprietà da verificare.': 'The program declares no property to verify.',
+  'Ricerca conclusa: proprietà non rispettate, {0} su {1}.':
+    'Search finished: properties not respected, {0} of {1}.',
+  'Ricerca conclusa: proprietà rispettate, dopo il confronto di {0} esecuzioni.':
+    'Search finished: properties respected, after comparing {0} runs.',
+  accettato: 'accepted',
+  'respinto: un assegnamento': 'refused: one assignment',
+  'respinto: {0} assegnamenti': 'refused: {0} assignments',
+  'risultati uguali': 'equal results',
+  '{0} risultati distinguibili': '{0} distinguishable results',
+  'arresto uguale': 'same halting',
+  'arresto diverso': 'different halting',
+  'Le variabili e i loro livelli devono rimanere quelli del testo di partenza.':
+    'The variables and their levels must remain those of the starting text.',
+  'Manca la proprietà richiesta: {0}.': 'The required property is missing: {0}.',
+  'Con {0} il programma non deve fermarsi.': 'With {0} the program must not halt.',
+  'Con {0} il programma non si ferma.': 'With {0} the program does not halt.',
+  'Con i valori iniziali {0}, il valore finale di {1} dev’essere {2}, e qui è {3}.':
+    'With the initial values {0}, the final value of {1} must be {2}, and here it is {3}.',
+  'Corretto: il compilatore accetta il programma, e i risultati sono quelli richiesti.':
+    'Correct: the compiler accepts the program, and the results are those required.',
+  'Il programma richiede troppi passi per confrontare tutte le esecuzioni.':
+    'The program needs too many steps to compare all the runs.',
+  'Il compilatore respinge ancora il programma. La scheda Regole mostra l’assegnamento da cambiare.':
+    'The compiler still refuses the program. The Rules tab shows the assignment to change.',
+  'I risultati pubblici dipendono ancora dal segreto. Con Esegui è possibile seguire due esecuzioni che li distinguono.':
+    'The public results still depend on the secret. With Run you can follow two runs that tell them apart.',
+  'Il segreto decide ancora se il programma si ferma.': 'The secret still decides whether the program halts.',
+  'una variabile il cui valore iniziale non va rivelato':
+    'a variable whose initial value must not be revealed',
+  'variabili che chiunque può leggere quando il programma si ferma':
+    'variables that anybody can read when the program halts',
+  'la variabile a sinistra riceve il valore a destra':
+    'the variable on the left receives the value on the right',
+  'una scelta; la parte else può mancare': 'a choice; the else part can be left out',
+  'un ciclo; le graffe riuniscono più istruzioni': 'a loop; the braces join several statements',
+  'i valori iniziali dell’esecuzione da seguire; due righe run ne confrontano due':
+    'the initial values of the run to follow; two run lines compare two of them',
+  'il compilatore deve accettare il programma': 'the compiler must accept the program',
+  'gli stessi valori pubblici iniziali devono dare gli stessi risultati pubblici':
+    'the same initial public values must give the same public results',
+  'il segreto non deve decidere se il programma si ferma':
+    'the secret must not decide whether the program halts',
+  'le operazioni; i numeri vanno da 0 a 7, e dopo 7 si ricomincia da 0':
+    'the operations; the numbers go from 0 to 7, and after 7 one begins again from 0',
+  'i confronti, che si uniscono con and e si negano con not':
+    'the comparisons, which are joined with and and denied with not',
+  'nel disegno, la variabile della seconda esecuzione': 'in the drawing, the variable of the second run',
   // lab/languages/permissions.mjs
   'Stato iniziale. Nessun comando è ancora stato eseguito.': 'Initial state. No command has been run yet.',
   'Stato iniziale. La scheda Comandi elenca quelli che si possono eseguire.':
@@ -194,9 +309,6 @@ export default {
     'The examples open in the editor, where they can be followed one command at a time, and other commands can be chosen.',
   Matrice: 'Matrix',
   Comandi: 'Commands',
-  'Il programma non dichiara proprietà da verificare.': 'The program declares no property to verify.',
-  'Ricerca conclusa: proprietà non rispettate, {0} su {1}.':
-    'Search finished: properties not respected, {0} of {1}.',
   'Ricerca conclusa: proprietà rispettate in tutti i {0} stati esaminati.':
     'Search finished: properties respected in all the {0} states examined.',
   'violazione con {0}': 'violation in {0}',
@@ -205,7 +317,6 @@ export default {
   impossibile: 'impossible',
   'Soggetti e oggetti devono rimanere quelli del testo di partenza.':
     'Subjects and objects must remain those of the starting text.',
-  'Manca la proprietà richiesta: {0}.': 'The required property is missing: {0}.',
   'I diritti di cui parlano le proprietà devono avere all’inizio il valore del testo di partenza.':
     'The rights that the properties speak of must start as they do in the starting text.',
   'Corretto: le proprietà sono rispettate in ogni stato raggiungibile.':
@@ -471,6 +582,35 @@ export default {
     'In this state no command can change the matrix.',
   'Comandi che in questo stato cambiano la matrice: {0}. Premendone uno lo si esegue.':
     'Commands that change the matrix in this state: {0}. Pressing one runs it.',
+  // lab/views/comparison.mjs
+  respinto: 'refused',
+  uguali: 'equal',
+  diversi: 'different',
+  uguale: 'equal',
+  diverso: 'different',
+  'Ogni assegnamento rispetta le regole del compilatore.':
+    'Every assignment respects the rules of the compiler.',
+  'Un assegnamento non rispetta le regole: la scheda Regole dice quale.':
+    'One assignment does not respect the rules: the Rules tab says which.',
+  '{0} assegnamenti non rispettano le regole: la scheda Regole dice quali.':
+    '{0} assignments do not respect the rules: the Rules tab says which.',
+  'Con gli stessi valori pubblici iniziali, tutte le esecuzioni che si fermano danno gli stessi risultati pubblici.':
+    'With the same initial public values, all the runs that halt give the same public results.',
+  'Con gli stessi valori pubblici iniziali si ottengono fino a {0} risultati pubblici diversi, secondo il segreto.':
+    'With the same initial public values up to {0} different public results are obtained, according to the secret.',
+  'Con gli stessi valori pubblici iniziali, il programma si ferma sempre oppure mai.':
+    'With the same initial public values, the program halts always or never.',
+  'Con gli stessi valori pubblici iniziali, il segreto decide se il programma si ferma.':
+    'With the same initial public values, the secret decides whether the program halts.',
+  'Una proprietà si dichiara con certified, same results, same halting: la guida ne descrive il significato.':
+    'A property is declared with certified, same results, same halting: the guide describes their meaning.',
+  'Le esecuzioni esaminate non bastano per rispondere.':
+    'The runs that were examined are not enough to answer.',
+  'Segui le due esecuzioni': 'Follow the two runs',
+  'Esecuzioni confrontate: {0}, una per ogni scelta dei valori iniziali.':
+    'Runs compared: {0}, one for each choice of the initial values.',
+  'Esecuzioni confrontate: {0}. Il programma richiede troppi passi per esaminarle tutte.':
+    'Runs compared: {0}. The program needs too many steps to examine them all.',
   // lab/views/deduction.mjs
   'noto dall’inizio': 'known from the beginning',
   'ascoltato in un’esecuzione passata': 'heard in a past execution',
@@ -499,6 +639,20 @@ export default {
   Soggetto: 'Subject',
   'In evidenza i diritti appena entrati nella matrice, barrati quelli appena tolti, in rosso quelli che violano una proprietà.':
     'The rights that have just entered the matrix stand out, those just removed are crossed out, those that violate a property are in red.',
+  // lab/views/memory.mjs
+  'prima esecuzione': 'first run',
+  'seconda esecuzione': 'second run',
+  pubblico: 'public',
+  'Valore iniziale di {0}, {1}': 'Initial value of {0}, {1}',
+  'Le variabili': 'The variables',
+  'I valori iniziali': 'The initial values',
+  Variabile: 'Variable',
+  Livello: 'Level',
+  Valore: 'Value',
+  'In evidenza il valore appena cambiato, in rosso i risultati pubblici che distinguono le due esecuzioni.':
+    'Highlighted, the value that has just changed; in red, the public results that tell the two runs apart.',
+  'I valori si possono cambiare, e l’esecuzione riparte da quelli scelti.':
+    'The values can be changed, and the run starts again from those chosen.',
   // lab/views/properties.mjs
   attacco: 'attack',
   'Chi crede di svolgere il protocollo fra {0} usa un {1} che l’avversario non conosce.':
@@ -514,11 +668,19 @@ export default {
     'States examined: {0}, all those reachable with the declared sessions. An outcome without attacks holds within these limits.',
   'Stati esaminati: {0}, il massimo ammesso. Le proprietà senza risposta richiedono meno sessioni o meno messaggi.':
     'States examined: {0}, the most allowed. The properties without an answer need fewer sessions or fewer messages.',
+  // lab/views/rules.mjs
+  'Il programma non contiene assegnamenti.': 'The program contains no assignments.',
+  nulla: 'nothing',
+  'Le regole del compilatore': 'The rules of the compiler',
+  Assegnamento: 'Assignment',
+  'Riceve da': 'Receives from',
+  'Dipende da': 'Depends on',
+  Esito: 'Outcome',
+  'Una variabile pubblica non può ricevere un valore segreto, né dipendere da una condizione segreta. L’esame riguarda il testo: non cambia da un passo all’altro.':
+    'A public variable cannot receive a secret value, nor depend on a secret condition. The examination concerns the text: it does not change from one step to the next.',
   // permissions/compile.mjs
   'Il programma non dichiara alcun soggetto.': 'The program declares no subject.',
   'Per dichiararne uno: subject anna;': 'To declare one: subject anna;',
-  'Un’istruzione non può cominciare con «{0}».': 'An instruction cannot begin with “{0}”.',
-  '«{0}» è una parola del linguaggio.': '“{0}” is a word of the language.',
   '«{0}» è il nome di una variabile.': '“{0}” is the name of a variable.',
   'Una sola lettera minuscola indica una variabile.': 'A single small letter denotes a variable.',
   'Il nome {0} è già usato.': 'The name {0} is already in use.',
@@ -554,7 +716,6 @@ export default {
     'There are too many cases to examine: fewer names or fewer variables are needed.',
   // permissions/drawing.mjs
   'e altri {0} cambiamenti': 'and {0} more changes',
-  respinto: 'refused',
   'nulla cambia': 'nothing changes',
   'Lo stato iniziale, senza alcun comando': 'The initial state, without any command',
   'Violazione con {0}: {1}': 'Violation in {0}: {1}',

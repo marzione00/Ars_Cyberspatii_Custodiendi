@@ -15,8 +15,8 @@ export const lab = {
 const query = new URLSearchParams(location.search);
 export const asked = (italian, english) => query.get(italian) ?? query.get(english);
 export const module = READY.find(one => one.id === asked('modulo', 'module')) ?? READY[0];
-/** The language of its programs. */
-export const language = languageOf(module);
+/** The language of the programs: that of the open lesson, or of the module. A lesson in another language opens the page again. */
+export const language = languageOf(module, asked('lezione', 'lesson'), asked('linguaggio', 'language'));
 
 /** What is happening on the page. */
 export const state = {

@@ -4,7 +4,7 @@ import json
 import re
 
 from playwright.sync_api import expect
-from served import MODULES, ROOT, SITE, VIEWS, chromium, ready, report, serve, watched
+from served import MODULES, ROOT, SITE, chromium, ready, report, serve, watched
 
 SOURCE = (ROOT / 'tests/support/italian.mjs').read_text()
 WORDS = re.search(r'\(\?:il\|gli.*?\)(?=\(\?!)', SOURCE)[0]
@@ -38,13 +38,14 @@ def main():
             for lesson in json.loads((SITE / f'content/en/lessons/{module}/indice.json').read_text()):
                 ready(page, f'{base}en/lab.html?module={module}&lesson={lesson["file"][:-3]}')
                 expect(page.locator('.lesson-head h2')).to_have_text(lesson['titolo'])
+                views = page.locator('#views [role=tab]').evaluate_all('all => all.map(tab => tab.id)')
                 for example in page.locator('.example').all():
                     example.get_by_role('button', name='Slow motion').click()
                     page.click('#watch')
                     while page.locator('#step').is_enabled():
                         page.click('#step')
-                        for view in VIEWS[module]:
-                            page.click('#view-' + view)
+                        for view in views[1:]:
+                            page.click('#' + view)
                             read(page, (module, lesson['file'], view))
                     page.click('#view-results')
                     read(page, (module, lesson['file'], 'results'))

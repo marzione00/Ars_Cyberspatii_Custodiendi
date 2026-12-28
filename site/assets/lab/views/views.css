@@ -234,6 +234,49 @@
   color: var(--soft);
 }
 
+/* Programs with secret and public variables */
+.run .lane.secret .life {
+  stroke: var(--second);
+  stroke-opacity: 0.6;
+}
+.run .lane.secret .lane-name {
+  fill: var(--second);
+}
+.run .part {
+  --hue: var(--accent);
+}
+.run .part.foe {
+  --hue: var(--red);
+}
+.run .part.foe .note {
+  fill: var(--red);
+}
+.run .shaft.broken {
+  stroke-dasharray: 4 4;
+}
+.run .source.open {
+  fill: var(--field);
+  stroke: var(--hue);
+  stroke-width: 1.6;
+}
+.rights select {
+  min-height: 36px;
+  padding: 4px 8px;
+  font: 0.95rem var(--mono);
+  color: var(--ink);
+  background: var(--deep);
+  border: 1px solid var(--line-2);
+}
+.checks th small {
+  display: block;
+}
+.checks .now {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+.checks .refused {
+  color: var(--red);
+}
+
 /* Deductions */
 .deduction .tree {
   margin-top: 12px;

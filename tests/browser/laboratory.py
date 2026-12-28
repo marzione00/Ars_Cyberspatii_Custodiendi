@@ -8,8 +8,9 @@ from served import MODULES, SITE, chromium, ready, report, serve, watched
 from served import VIEWS as ALL_VIEWS
 
 LESSON = 'lab.html?modulo=1&lezione=01-needham-schroeder'
-VIEWS = ALL_VIEWS[1]
+VIEWS = ALL_VIEWS['protocols']
 PERMISSIONS = 'lab.html?modulo=modelli&lezione=04-clark-e-wilson'
+FLOWS = 'lab.html?modulo=modelli&lezione=06-flusso-nei-programmi'
 
 
 def lessons_of(module):
@@ -128,6 +129,49 @@ def permissions(page, base):
     report('permessi: violazione seguita nella matrice, comandi scelti a mano, un comando respinto, guida')
 
 
+def flows(page, base):
+    """The third language: a lesson opens it, two runs are compared, the initial values change, a link carries it."""
+    ready(page, base + 'lab.html?modulo=modelli&lezione=05-non-interferenza')
+    page.click('#reading')
+    page.locator('.onward').click()
+    expect(page.locator('.lesson-head h2')).to_have_text('Il flusso dell’informazione nei programmi')
+    page.wait_for_selector('html[data-ready=true]')
+    expect(page.locator('#reading')).to_have_text('Torna al laboratorio')
+    page.locator('.example').first.get_by_role('button', name='Esegui').click()
+    expect(page.locator('#views [role=tab]')).to_have_text(['Proprietà', 'Memoria', 'Regole'])
+    expect(page.locator('#status')).to_contain_text('proprietà non rispettate, 2 su 2')
+    page.get_by_role('button', name='Segui le due esecuzioni').click()
+    page.click('#watch')
+    while page.locator('#step').is_enabled():
+        page.click('#step')
+    expect(page.locator('#status')).to_contain_text('I risultati pubblici sono diversi per answer')
+    expect(page.locator('.rights .broken')).to_have_text(['1', '0'])
+    expect(page.locator('#messages .part.foe')).to_have_count(2)
+    page.click('#first')
+    chosen = page.get_by_label('Valore iniziale di pin, seconda esecuzione')
+    chosen.select_option('0')
+    expect(chosen).to_be_focused()
+    page.click('#step')
+    page.click('#step')
+    expect(page.locator('#status')).not_to_contain_text('diversi')
+    page.click('#view-rules')
+    expect(page.locator('.checks .refused')).to_have_count(2)
+    page.locator('.example').nth(2).get_by_role('button', name='Esegui').click()
+    expect(page.locator('.properties .verdict')).to_have_text(['accettato', 'uguali', 'diverso'])
+    page.click('#share')
+    address = page.evaluate('navigator.clipboard.readText()')
+    assert 'linguaggio=flows' in address
+    ready(page, address)
+    expect(page.locator('#views [role=tab]')).to_have_text(['Proprietà', 'Memoria', 'Regole'])
+    assert 'while pin != guess' in page.locator('textarea').input_value()
+    ready(page, base + FLOWS)
+    page.get_by_role('button', name='Precedente').click()
+    page.wait_for_url('**lezione=05-non-interferenza')
+    page.wait_for_selector('html[data-ready=true]')
+    expect(page.locator('#views [role=tab]')).to_have_text(['Proprietà', 'Matrice', 'Comandi'])
+    report('flussi: due esecuzioni a confronto, valori iniziali scelti a mano, regole, collegamento')
+
+
 def editor(page, base):
     ready(page, base + 'lab.html?modulo=1')
     typed = page.locator('textarea')
@@ -231,7 +275,11 @@ def phone(base):
         for area in ('code', 'result', 'study'):
             page.click(f'.areas-bar [data-area={area}]')
             expect(page.locator('#' + area)).to_be_visible()
-        for address, views in ((LESSON, VIEWS), (PERMISSIONS, ALL_VIEWS['modelli'])):
+        for address, views in (
+            (LESSON, VIEWS),
+            (PERMISSIONS, ALL_VIEWS['permissions']),
+            (FLOWS, ALL_VIEWS['flows']),
+        ):
             ready(page, base + address)
             page.locator('#panel-path .example').first.get_by_role('button', name='Al rallentatore').click()
             expect(page.locator('#result')).to_be_visible()
@@ -255,7 +303,7 @@ def main():
     with serve() as base:
         with chromium(permissions=['clipboard-read', 'clipboard-write'], reduced_motion='reduce') as context:
             page = watched(context, base)
-            for part in (entry, lessons, attack, permissions, editor, reading, exercises):
+            for part in (entry, lessons, attack, permissions, flows, editor, reading, exercises):
                 part(page, base)
                 assert not page.wrong, (part.__name__, page.wrong)
         phone(base)

@@ -1,6 +1,7 @@
 // The program outside the page: a file, a link that contains it.
 import { $, el } from '../../common/dom.mjs';
 import { both, it } from '../../common/i18n.mjs';
+import { languageOf } from '../languages/index.mjs';
 import { lab, language, module, say } from './state.mjs';
 
 const MAX_LINK = 20000;
@@ -25,9 +26,9 @@ async function share() {
     return;
   }
   try {
-    await navigator.clipboard.writeText(
-      `${location.origin}${location.pathname}?${both('modulo', 'module')}=${module.id}#${hash}`,
-    );
+    const place = new URLSearchParams({ [both('modulo', 'module')]: module.id });
+    if (language !== languageOf(module)) place.set(both('linguaggio', 'language'), language.id);
+    await navigator.clipboard.writeText(`${location.origin}${location.pathname}?${place}#${hash}`);
     say(it`Collegamento copiato: apre questo programma.`);
   } catch {
     location.hash = hash;

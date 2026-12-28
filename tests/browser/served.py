@@ -16,9 +16,12 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'site'
 MODULES = [0, 'modelli', 1]  # le parti che hanno lezioni
-# Le viste del laboratorio, oltre alle proprietà: dipendono dal linguaggio della parte.
-PROTOCOL_VIEWS = ['knowledge', 'deduction', 'beliefs']
-VIEWS = {0: PROTOCOL_VIEWS, 1: PROTOCOL_VIEWS, 'modelli': ['matrix', 'commands']}
+# Le viste del laboratorio, oltre alle proprietà: dipendono dal linguaggio dei programmi.
+VIEWS = {
+    'protocols': ['knowledge', 'deduction', 'beliefs'],
+    'permissions': ['matrix', 'commands'],
+    'flows': ['memory', 'rules'],
+}
 
 
 class Quiet(SimpleHTTPRequestHandler):

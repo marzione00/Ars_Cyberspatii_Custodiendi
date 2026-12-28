@@ -5,6 +5,7 @@ import { offline } from '../../common/offline.mjs';
 import { admitted } from '../../common/portal.mjs';
 import { themeButton } from '../../common/theme-button.mjs';
 import { Study } from '../lessons/study.mjs';
+import { languageOf } from '../languages/index.mjs';
 import { MODULES, SECTIONS } from '../modules.mjs';
 import { Editor } from './editor.mjs';
 import { showGuide } from './guide.mjs';
@@ -50,6 +51,18 @@ function address(lesson) {
   history.replaceState(null, '', '?' + next);
   otherLanguage();
 }
+/** A lesson whose programs are in another language needs the page from the beginning. Says whether it has left. */
+function elsewhere({ file }) {
+  if (languageOf(module, file) === language) return false;
+  if (!discardEdits()) return true;
+  const next = new URLSearchParams({
+    [both('modulo', 'module')]: module.id,
+    [both('lezione', 'lesson')]: file.replace('.md', ''),
+  });
+  if (reading()) next.set(both('lettura', 'reading'), '1');
+  location.assign('?' + next);
+  return true;
+}
 function otherLanguage() {
   const link = $('tongue');
   link.href = link.href.split('?')[0] + location.search;
@@ -74,6 +87,7 @@ function createParts() {
     module,
     language,
     address,
+    elsewhere,
     reading,
     openProgram: (text, options) => {
       // Reading another lesson need not discard the current work.
@@ -95,6 +109,7 @@ async function openPlace() {
   const lesson = asked('lezione', 'lesson');
   await lab.study.index();
   openProgram(sharedProgram() || language.blank);
+  if (asked('lettura', 'reading')) reading(true);
   if (lesson && !location.hash) await lab.study.open(lesson, false, asked('paragrafo', 'part'));
   if (asked('sezione', 'section') === 'guida') showPanel('guide');
 }

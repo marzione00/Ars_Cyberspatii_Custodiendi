@@ -55,12 +55,12 @@ export function openFound(found) {
   showView(language.views[0].id);
   watch();
 }
-/** Goes on with a run that a view has made longer: its last step is the one in progress. */
-export function choose(run) {
+/** Goes on with a run that a view has made: its last step is the one in progress, or the moment that the view asks for. */
+export function choose(run, at = language.steps(run).length) {
   const left = $('messages').scrollLeft;
   follow(run);
   $('messages').scrollLeft = left;
-  jump(language.steps(run).length - 1);
+  jump(at - 1);
 }
 /** Opens a program in the editor: ready at its first step, run at once, or followed in slow motion in a view. */
 export function openProgram(text, { how = 'ready', view = null, focus = false } = {}) {
@@ -70,7 +70,7 @@ export function openProgram(text, { how = 'ready', view = null, focus = false } 
   if (!readProgram()) return area('code');
   if (how === 'watch') {
     // With an attack to show, that is what the slow motion shows.
-    const found = results().claims.find(({ verdict }) => verdict === 'attack');
+    const found = results().claims.find(({ verdict, events }) => verdict === 'attack' && events);
     if (found) follow(language.follow(state.program, found));
     showView(view ?? language.views[0].id);
     watch();

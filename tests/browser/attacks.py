@@ -126,6 +126,18 @@ def programs(context, base):
         page.click('#run')
         page.wait_for_timeout(100)
         assert page.locator('#status').inner_text(), text[:40]
+    loop = 'while a < 7 do { a := a + 1; '
+    deep = 'secret a, b, c, d, e;\n' + loop + loop.replace('a', 'b') + 'b := 0; } }\n'
+    hostile = 'secret a;\n// <img src=x onerror=1>\n"<svg>"'
+    ready(page, base + 'lab.html?modulo=modelli&linguaggio=flows#' + quote(hostile, safe=''))
+    assert not page.locator('.paint img, .paint svg').count()
+    for text in (deep + 'same results;', deep * 200, '{' * 15000, 'secret a; a := ' + '(' * 10000):
+        page.locator('textarea').evaluate(
+            "(field, text) => { field.value = text; field.dispatchEvent(new Event('input')); }", text
+        )
+        page.click('#run')
+        page.wait_for_timeout(100)
+        assert page.locator('#status').inner_text(), text[:40]
     assert page.evaluate(TAKEN) is None
     assert not page.wrong, page.wrong
     page.close()

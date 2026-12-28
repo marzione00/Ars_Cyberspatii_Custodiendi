@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.9.0
+
+Con la lezione «Il flusso dell’informazione nei programmi» la parte **Modelli** è completa. La lezione distingue i flussi espliciti da quelli impliciti, ricava dalla non interferenza le regole con cui un compilatore li controlla, dimostra che bastano e che nessun controllo può essere esatto, e mostra che cosa sfugge a chi osserva una sola esecuzione. Tre programmi, due esercizi, una domanda, un problema.
+
+Il laboratorio impara un terzo linguaggio, quello dei **flussi**: variabili segrete e pubbliche, assegnamenti, scelte, cicli. Applica le regole del compilatore e, a parte, confronta tutte le esecuzioni; due di esse si seguono affiancate, un passo alla volta, e i valori iniziali si possono cambiare. Una lezione può ora avere un linguaggio diverso da quello della propria parte.
+
+Fra le fonti, due passi del capitolo 16 di Bishop da correggere.
+
 ## 0.8.0
 
 Quinta lezione dei Modelli, «La non interferenza»: la riservatezza definita attraverso ciò che un osservatore può notare, il teorema di svolgimento e il suo inverso, un controllo che per i sistemi finiti dà sempre risposta, la prova che nessuna condizione sulle singole esecuzioni equivale alla definizione. Un programma con due copie dello stesso documento riporta la domanda a quelle che il laboratorio sa trattare; un esercizio, una domanda, un problema. La figura `confronto` mostra la stessa successione di comandi in due esecuzioni, con i momenti calcolati dal nuovo `models/interference.mjs`; un simbolo nuovo, `confronto`.

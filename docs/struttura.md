@@ -34,7 +34,7 @@ Il codice è diviso in cinque parti. Ognuna conosce soltanto quelle elencate dop
 | `lab/` | il laboratorio | `protocol/`, `figures/`, `common/` |
 | `home/` | pagina di ingresso, stile delle pagine di solo testo | `protocol/`, `figures/`, `common/` |
 | `figures/` | le figure animate delle lezioni | `models/`, `common/` |
-| `models/` | la matrice degli accessi e la macchina di Turing che essa imita | `common/` |
+| `models/` | la matrice degli accessi, la macchina di Turing che essa imita, i livelli di Bell e LaPadula | `common/` |
 | `protocol/` | linguaggio, deduzioni, ricerca, disegno di un’esecuzione | `common/` |
 | `common/` | ciò che serve a tutte le pagine | nient’altro |
 
@@ -57,7 +57,7 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri (
 
 ### `models/`
 
-`access.mjs` esegue i comandi di Harrison, Ruzzo e Ullman su una matrice e dice quali diritti trapelano; `turing.mjs` traduce una macchina di Turing in comandi e la segue passo per passo. La figura `turing` mostra i momenti così calcolati, e `tests/unit/models.test.mjs` confronta matrice e macchina su trecento macchine casuali. Da qui partirà il linguaggio dei permessi.
+`access.mjs` esegue i comandi di Harrison, Ruzzo e Ullman su una matrice e dice quali diritti trapelano; `turing.mjs` traduce una macchina di Turing in comandi e la segue passo per passo. La figura `turing` mostra i momenti così calcolati, e `tests/unit/models.test.mjs` confronta matrice e macchina su trecento macchine casuali. `levels.mjs` contiene i livelli, le tre proprietà di Bell e LaPadula, il sistema Z, e calcola dove può essere arrivata un’informazione al termine di un’esecuzione. Da qui partirà il linguaggio dei permessi.
 
 ### `figures/`
 

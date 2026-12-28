@@ -18,6 +18,36 @@ export default {
   Pausa: 'Pause',
   Ricomincia: 'Start again',
   Avvia: 'Play',
+  // figures/models/lattice.mjs
+  riservato: 'confidential',
+  segreto: 'secret',
+  'Gli otto livelli formati da due gradi e due categorie, ordinati per dominanza':
+    'The eight levels made of two grades and two categories, ordered by dominance',
+  'Un livello è formato da un grado e da un insieme di categorie, qui b, i bilanci, e p, il personale. Ogni linea sale da un livello a uno che lo domina.':
+    'A level is made of a grade and of a set of categories, here b, the budgets, and p, the staff. Every line goes up from a level to one that dominates it.',
+  'Un documento riservato sui bilanci può essere letto da chi lavora a uno dei quattro livelli che lo dominano.':
+    'A confidential document on the budgets can be read by whoever works at one of the four levels that dominate it.',
+  'Chi lavora al livello segreto con la categoria b legge ciò che sta al suo livello e ai tre che esso domina.':
+    'Whoever works at the secret level with the category b reads what lies at that level and at the three that it dominates.',
+  'La stessa persona può scrivere al proprio livello e, senza leggere, a quello che lo domina.':
+    'The same person can write at their own level and, without reading, at the one that dominates it.',
+  'Con i tre livelli rimasti non vi è alcun rapporto di dominanza: non può leggere né scrivere, benché due di essi abbiano un grado inferiore.':
+    'With the three levels that remain there is no relation of dominance: the person can neither read nor write, although two of them have a lower grade.',
+  // figures/models/systemz.mjs
+  'Il sistema Z: il livello segreto scende a quello riservato, e Bruno legge il piano':
+    'System Z: the secret level goes down to the confidential one, and Bruno reads the plan',
+  piano: 'plan',
+  'leggere?': 'read?',
+  'Anna lavora al livello segreto e legge il piano. Bruno è autorizzato soltanto al livello riservato.':
+    'Anna works at the secret level and reads the plan. Bruno is authorised only at the confidential level.',
+  'Bruno chiede di leggere il piano. La regola di Bell e LaPadula respinge la richiesta, perché il livello di Bruno non domina quello del piano.':
+    'Bruno asks to read the plan. The rule of Bell and LaPadula refuses the request, because Bruno’s level does not dominate that of the plan.',
+  'Nel sistema Z la stessa richiesta porta ogni soggetto e ogni oggetto al livello più basso.':
+    'In System Z the same request brings every subject and every object to the lowest level.',
+  'I livelli sono ora uguali, e la lettura è concessa. Anche questo stato soddisfa le tre proprietà.':
+    'The levels are now equal, and the reading is granted. This state too satisfies the three properties.',
+  'Il contenuto del piano è arrivato a Bruno, il cui livello non dominava quello del piano quando fu scritto.':
+    'The content of the plan has reached Bruno, whose level did not dominate that of the plan when it was written.',
   // figures/models/turing.mjs
   'Una macchina di Turing e la matrice degli accessi che la imita':
     'A Turing machine and the access matrix that imitates it',

@@ -15,6 +15,17 @@ Le lezioni citano le fonti primarie nell’intestazione. Questa pagina raccoglie
 | Indecidibilità con sessioni illimitate | N. Durgin, P. Lincoln, J. Mitchell, A. Scedrov, *Workshop on Formal Methods and Security Protocols*, 1999 |
 | NP-completezza con sessioni limitate | M. Rusinowitch, M. Turuani, *14th IEEE Computer Security Foundations Workshop*, 2001 |
 
+## Fonti della lezione su Bell e LaPadula
+
+| Affermazione | Fonte |
+|---|---|
+| Lo stato, le tre proprietà, il teorema fondamentale, la regola che modifica il livello di un oggetto | D. E. Bell, L. J. LaPadula, MITRE MTR-2997, 1976, secondo l’esposizione di Bishop, §§5.2–5.4 |
+| Il teorema vale anche con la condizione opposta alla proprietà stella | J. McLean, *Information Processing Letters* 20 (2), 1985, pp. 67–70, secondo Bishop, §5.4.1 |
+| Il sistema Z, la risposta sulla tranquillità, l’insufficienza delle definizioni fondate sui soli stati | J. McLean, *IEEE Symposium on Security and Privacy*, 1987, pp. 123–131, §§4–6, nella [copia in rete](https://www.cs.purdue.edu/homes/ninghui/readings/AccessControl/mcLean_87.pdf) |
+| Il contesto degli anni Sessanta, lo studio del 1972, ADEPT-50, l’accumulo ai livelli alti | Anderson, §§9.3.1–9.3.4 |
+
+Le tre proposizioni sono dimostrate nel testo e controllate da `tests/unit/levels.test.mjs`. In una prova più ampia, su 10.000 esecuzioni casuali con livello corrente che non scende, nessuna ha trasmesso informazione verso il basso; su altre 10.000, nelle quali può scendere, 269 lo hanno fatto, benché ogni stato fosse sicuro. La Proposizione 3 rende esplicita, con quattro stati, la tesi di McLean, che nell’articolo è sostenuta per mezzo del sistema Z.
+
 ## Santos, *Cybersecurity: A Practical Engineering Approach*
 
 H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con esercizi di laboratorio. Serve per il versante pratico e normativo; la parte formale sui protocolli e la storia vi sono assenti.
@@ -48,7 +59,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§9.1–9.3; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -60,7 +71,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | Accessi |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | Fondamenti, Conflitto |
-| 9 (pp. 315–340) | rapporto Anderson, Bell e LaPadula, Biba, canali nascosti | Modelli, Origini |
+| 9 (pp. 315–340) | rapporto Anderson, Bell e LaPadula, Biba, canali nascosti | **Modelli 2**, Origini |
 | 10 (pp. 341–374) | compartimenti, reticoli, muraglia cinese, cartelle cliniche | Modelli |
 | 11 (pp. 375–404) | controllo dell’inferenza, riservatezza differenziale | Web |
 | 12 (pp. 405–470) | contabilità, Clark e Wilson, carte di pagamento | Modelli, Protocolli |
@@ -84,17 +95,18 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 124 | sei codici ben scelti bastano a violare la serratura | ne bastano quattro (0, 1, 32768, 32769), e tre sono insufficienti: è il problema della lezione Protocolli 2, controllato da una prova automatica |
 | 130 | il racconto dell’identificazione aggirata in volo | Anderson stesso riferisce che è contestato; le lezioni non lo riprendono |
 | 139 | la debolezza del protocollo a chiave segreta del 1978 è illustrata con la perdita della chiave di Alice | la formulazione classica riguarda una vecchia chiave di sessione: D. Denning, G. M. Sacco, 1981, ed è quella seguita dalla lezione Protocolli 3 |
+| 321 | nel sistema Z un utente chiederebbe all’amministratore di declassificare per un certo tempo un documento | nell’articolo di McLean del 1987 (§4) non vi è amministratore: ogni richiesta di accesso porta tutti i soggetti e tutti gli oggetti al livello più basso |
 
 ## Bishop, *Computer Security: Art and Science*
 
-M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, il capitolo 5 salvo le pp. 135–137, i §§8.1–8.2, i §§10.1–10.2 e il capitolo 13; degli altri è stato consultato l’indice.
+M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, il capitolo 5, i §§8.1–8.2, i §§10.1–10.2 e il capitolo 13; degli altri è stato consultato l’indice.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
 | 1 (pp. 3–28) | minacce, politica e meccanismo, garanzia | Fondamenti |
 | 2, 3 (pp. 31–92) | matrice degli accessi, decidibilità, *take-grant*, matrice tipata | **Modelli 1** |
 | 4 (pp. 95–122) | politiche di sicurezza, meccanismi sicuri e precisi | Modelli |
-| 5 (pp. 123–150) | Bell e LaPadula, il teorema fondamentale e la critica di McLean con il sistema Z | Modelli, livelli e flussi |
+| 5 (pp. 123–150) | Bell e LaPadula, il teorema fondamentale e la critica di McLean con il sistema Z | **Modelli 2** |
 | 6, 7 (pp. 151–186) | Biba, Lipner, Clark e Wilson, muraglia cinese, cartelle cliniche, ruoli | Modelli |
 | 8 (pp. 187–214) | non interferenza, teorema di svolgimento, composizione di politiche | Modelli; Fondamenti 1 |
 | 9–11 (pp. 217–308) | cifrari, scambio di chiavi, certificati | Crittografia, **Protocolli 3** |
@@ -115,6 +127,7 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 51 | il comando per l’ultima cella controlla end in $a[s_i, s_{i+1}]$ | in $a[s_k, s_k]$: il soggetto seguente non esiste ancora |
 | 52 | lo stesso comando non scrive il simbolo vuoto nella cella creata, e riporta «enter end from» | occorre inserire il simbolo vuoto in $a[s_{k+1}, s_{k+1}]$; senza, la simulazione si arresta alla cella nuova. Controllato in `tests/unit/models.test.mjs` |
 | 142 | la dimostrazione del teorema 5-15 conclude che «the get-read rule» conserva la sicurezza | si tratta della regola give-read |
+| 146 | nell’esempio sul sistema Z lo stato iniziale, con $f_c(s)$ basso e $f_o(o)$ alto, contiene $(s, o, w)$ ed è trattato come sicuro | per la definizione 5-2 w comprende la lettura, e lo stato viola già la proprietà semplice; l’esempio torna con a, scrivere senza leggere. Controllato in `tests/unit/levels.test.mjs` |
 | 147 | Nettuno sarebbe stato trovato da Adams e Lavoisier | Adams e Le Verrier |
 | 190 | la chiusura transitiva dell’esempio di Gong e Qian ha sei coppie | ne ha sette: manca (Lilith, Alice), che appartiene all’insieme di partenza; la conclusione dell’esempio non cambia |
 

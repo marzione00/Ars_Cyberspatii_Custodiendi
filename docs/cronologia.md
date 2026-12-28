@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.5.0
+
+Seconda lezione dei Modelli, «Il modello di Bell e LaPadula»: i livelli, le tre proprietà, una dimostrazione di dove può arrivare un’informazione, il teorema fondamentale e la critica di McLean, il sistema Z, e la prova che nessuna condizione sui soli stati caratterizza la riservatezza. Due figure, `reticolo` e `sistema_z`, con i dati calcolati dal nuovo `models/levels.mjs`; un simbolo nuovo, `livelli`.
+
+Sugli schermi stretti le figure si aprono sulla parte centrale del disegno.
+
+Fra le fonti, un passo di Bishop e uno di Anderson sul sistema Z da precisare.
+
 ## 0.4.0
 
 Si apre la parte **Modelli** con la lezione «La matrice degli accessi»: la matrice e i comandi, un caso decidibile con una dimostrazione corretta, il teorema di Harrison, Ruzzo e Ullman, il confine fra i casi decidibili e gli altri, una domanda e un problema. La figura mostra una macchina di Turing e la matrice che la imita, con i momenti calcolati da un nuovo strato del codice, `models/`.

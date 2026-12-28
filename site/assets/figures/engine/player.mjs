@@ -17,11 +17,14 @@ export class Player {
     const at = Math.min(moment, Math.max(0, steps.length - 1));
     Object.assign(this, { steps, show, at, playing: false, frame: 0, timer: 0 });
     this.sentence = el('p', { class: 'moment' });
-    this.node = el(
-      'figure',
-      { class: 'figure' },
-      el('div', { class: 'stage', tabindex: '0' }, scene.frame()),
-    );
+    const stage = el('div', { class: 'stage', tabindex: '0' }, scene.frame());
+    this.node = el('figure', { class: 'figure' }, stage);
+    // In a narrow column the drawing is wider than its frame: it opens on the middle, where the action is.
+    const placed = new ResizeObserver(() => {
+      stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+      placed.disconnect();
+    });
+    placed.observe(stage);
     if (steps.length) this.node.append(this.sentence, this.commands());
     if (caption) this.node.append(el('figcaption', {}, caption));
     if (steps.length) this.arrive(false);

@@ -116,6 +116,18 @@ def tabella():
     return s
 
 
+def livelli():
+    s = Scene(centre=(32, 40))
+    # Three levels, one above the other, and what goes up from one to the next.
+    s.box(-20, -20, -6, 40, 40, 4, top=LOW)
+    s.line((0, 0, -2), (0, 0, 6), stroke_dasharray='2 2.4')
+    s.box(-15, -15, 6, 30, 30, 4, top=MID)
+    s.line((0, 0, 10), (0, 0, 18), stroke_dasharray='2 2.4')
+    s.box(-10, -10, 18, 20, 20, 4, top=HIGH)
+    s.box(-4, -4, 22, 8, 8, 6, top=ICE)
+    return s
+
+
 def scambio():
     s = Scene(centre=(32, 38))
     # Two participants, and a closed message on the way.
@@ -203,6 +215,7 @@ NAMES = [
     'disco',
     'lucchetto',
     'tabella',
+    'livelli',
     'scambio',
     'varco',
     'emissione',

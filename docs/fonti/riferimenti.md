@@ -30,6 +30,27 @@ Le lezioni citano le fonti primarie nell’intestazione. Questa pagina raccoglie
 
 La proposizione sull’ultima versione e la sua dimostrazione sono scritte per la lezione, sul modello delle dimostrazioni di Paulson, che riguardano la versione semplificata. Con due sessioni per ciascun partecipante la ricerca visita 276.417 stati, oltre il limite del laboratorio, e non trova attacchi. Sono scritti per la lezione anche la tabella, il problema della codifica e il primo esercizio. `tests/unit/unread.test.mjs` controlla ogni riga della tabella, l’ultima versione quando ciascuno sostiene entrambe le parti, l’offerta copiata e le due divisioni del problema.
 
+## Fonti della lezione su TLS 1.3
+
+| Affermazione | Fonte |
+|---|---|
+| SSL 3.0 del novembre 1996, con i nomi degli autori | A. Freier, P. Karlton, P. Kocher, [RFC 6101](https://www.rfc-editor.org/info/rfc6101), 2011 |
+| TLS 1.0 nel gennaio 1999 | T. Dierks, C. Allen, [RFC 2246](https://www.rfc-editor.org/info/rfc2246), 1999 |
+| Più di una dozzina di attacchi gravi, le correzioni faticose, il controllo delle banche reso impossibile | Anderson, §§5.7.5.2 e 5.7.5.3 |
+| La stretta di mano, CertificateVerify e Finished, le etichette delle chiavi, la sequenza nel numero casuale del server, i dati anticipati senza segretezza in avanti e senza garanzia contro la ripetizione, le tre difese, le memorie con falsi positivi, i sette giorni dei biglietti, il rinvio a SIGMA, i profili delle applicazioni e i danni della ripetizione | E. Rescorla, [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446), 2018, §§2, 2.3, 4.1.3, 4.4.3, 4.4.4, 4.6.1, 7.1, 8, E.1 ed E.5 |
+| L’approvazione del marzo 2018 e la pubblicazione dell’agosto | [annuncio dell’IESG](https://mailarchive.ietf.org/arch/msg/ietf-announce/IhM9JJHVs_ZeK-_1eaVZrqxbnL8), 21 marzo 2018; [RFC 8446](https://www.rfc-editor.org/info/rfc8446) |
+| La sostituzione con un aggiornamento minore | E. Rescorla, [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html), luglio 2026, §1.2 |
+| Il rinvio dell’elaborazione, il codice 425, l’intestazione Early-Data | M. Thomson, M. Nottingham, W. Tarreau, [RFC 8470](https://www.rfc-editor.org/rfc/rfc8470), 2018, §§3 e 5 |
+| L’analisi della bozza 10 per un numero illimitato di sessioni, e l’attacco all’autenticazione del client dopo una ripresa | C. Cremers, M. Horvat, S. Scott, T. van der Merwe, IEEE S&P 2016, dal sommario; S. Scott, [messaggio alla lista del gruppo di lavoro](https://mailarchive.ietf.org/arch/msg/tls/TugB5ddJu3nYg7chcyeIyUqWSbA/), 31 ottobre 2015 |
+| I modelli ProVerif e la dimostrazione CryptoVerif della bozza 18 | K. Bhargavan, B. Blanchet, N. Kobeissi, IEEE S&P 2017, dal sommario |
+| L’attacco Selfie | N. Drucker, S. Gueron, [eprint 2019/347](https://eprint.iacr.org/2019/347), dal sommario e dall’introduzione; N. Kobeissi, [commento del 2019](https://nadim.computer/posts/2019-04-11-selfie) |
+| L’ipotesi che ogni PSK sia nota a un solo client e a un solo server, il confronto con il nome del server | R. Housley, J. Hoyland, M. Sethi, C. A. Wood, [RFC 9257](https://www.rfc-editor.org/info/rfc9257), 2022 |
+| Il filtro | B. H. Bloom, *Communications of the ACM* 13 (7), 1970, pp. 422–426 |
+
+I programmi riducono TLS 1.3 ai termini che contano per la ricerca: un solo numero casuale per parte, gli elementi del gruppo, la firma su ciò che precede, le chiavi con le etichette dei due versi. Sono scritti per la lezione il problema, con i suoi numeri, e i due esercizi. `tests/unit/tls.test.mjs` controlla i programmi della lezione e degli esercizi, le varianti citate nel testo, i conti del problema e, con un filtro di Bloom riempito a caso, la stima della probabilità d’errore.
+
+**Passi da non riprendere.** Anderson, §5.7.5.3, data l’approvazione di TLS 1.3 al gennaio 2019: l’IESG lo approvò il 21 marzo 2018, e la RFC 8446 è dell’agosto 2018. Al §5.7.5 attribuisce il protocollo del 1995 a Paul Kocher e Taher ElGamal; la versione 3.0, del 1996, porta secondo la RFC 6101 la firma di Alan Freier, Phil Karlton e Paul Kocher.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

@@ -42,6 +42,7 @@ Alcune semplificazioni riducono gli stati senza perdere attacchi:
 
 | Ipotesi | Conseguenza |
 |---|---|
+| Un partecipante anonimo non ha un nome che gli altri possano verificare | le proprietà che lo nominano si verificano soltanto dal suo punto di vista |
 | Ogni partecipante onesto svolge soltanto la propria parte | un attacco in cui A sia insieme iniziatore e destinatario non viene cercato |
 | Il numero delle sessioni è fissato | l’assenza di attacchi vale per quel numero |
 | Nonce, chiavi e nomi non si confondono, e successioni di lunghezza diversa sono diverse | alcuni errori di tipo restano esclusi; fa eccezione una parte che il destinatario non può aprire, che tiene il posto di un termine qualsiasi e mai di una successione |
@@ -60,4 +61,4 @@ Per la verifica di un protocollo reale si usano strumenti sviluppati a questo sc
 
 ## Protocolli di controllo
 
-`tests/unit/protocol.test.mjs` sottopone alla ricerca protocolli il cui esito è noto in letteratura: Needham e Schroeder a chiave pubblica, con l’attacco di Lowe, e la versione corretta; Needham e Schroeder a chiave segreta, anche con una vecchia chiave compromessa, dove si ritrova l’attacco di Denning e Sacco; la loro correzione con l’ora e lo scambio di Kerberos; Otway e Rees; Woo e Lam, dei quali vengono ritrovati l’attacco di Abadi, con due sessioni, quello di Clark e Jacob e quello di Anderson e Needham. `tests/unit/groups.test.mjs` fa lo stesso per lo scambio di Diffie e Hellman: l’avversario nel mezzo, l’attacco descritto da Diffie, van Oorschot e Wiener contro le firme senza nomi, la variante ISO e l’impronta di SIGMA, che resistono.
+`tests/unit/protocol.test.mjs` sottopone alla ricerca protocolli il cui esito è noto in letteratura: Needham e Schroeder a chiave pubblica, con l’attacco di Lowe, e la versione corretta; Needham e Schroeder a chiave segreta, anche con una vecchia chiave compromessa, dove si ritrova l’attacco di Denning e Sacco; la loro correzione con l’ora e lo scambio di Kerberos; Otway e Rees; Woo e Lam, dei quali vengono ritrovati l’attacco di Abadi, con due sessioni, quello di Clark e Jacob e quello di Anderson e Needham. `tests/unit/groups.test.mjs` fa lo stesso per lo scambio di Diffie e Hellman: l’avversario nel mezzo, l’attacco descritto da Diffie, van Oorschot e Wiener contro le firme senza nomi, la variante ISO e l’impronta di SIGMA, che resistono. `tests/unit/tls.test.mjs` controlla la stretta di mano di TLS 1.3 con il client anonimo, il messaggio del server rispedito al server quando i due versi hanno la stessa chiave, e la ripetizione dei dati inviati in anticipo.

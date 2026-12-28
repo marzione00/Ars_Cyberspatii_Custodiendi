@@ -6,6 +6,7 @@ import { MESSAGES } from '../../site/assets/figures/protocols/middle.mjs';
 import { CORNERS, MOMENTS as RAISED, reached } from '../../site/assets/figures/protocols/exponents.mjs';
 import { Knowledge } from '../../site/assets/protocol/knowledge.mjs';
 import { power } from '../../site/assets/protocol/terms.mjs';
+import { MESSAGES as SHAKEN } from '../../site/assets/figures/protocols/handshake.mjs';
 import { MESSAGES as REPLACED } from '../../site/assets/figures/protocols/substitute.mjs';
 import { MESSAGES as RELAYED } from '../../site/assets/figures/protocols/relay.mjs';
 import { MESSAGES as GRANTED } from '../../site/assets/figures/protocols/ticket.mjs';
@@ -63,6 +64,14 @@ test('la figura degli esponenti raggiunge gli stessi elementi che l’avversario
     }
   }
   assert.equal(reachable, 3 + 3 + 5 + 3);
+});
+test('la figura della stretta di mano segue il primo programma della lezione su TLS 1.3', () => {
+  const lesson = readLesson(read('content/it/lessons/1/06-tls.md'));
+  const program = compile(lesson.blocks.find(({ kind }) => kind === 'example').text);
+  assert.deepEqual(
+    SHAKEN,
+    intended(program).arrows.map(({ from, to }) => [from, to]),
+  );
 });
 test('il problema della finestra: quattro codici bastano, tre no', () => {
   // The rule of the lock, on a counter small enough to try every set of codes.

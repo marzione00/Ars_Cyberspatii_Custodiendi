@@ -3,6 +3,7 @@
 //
 //   ['agent', name]  ['nonce', name]  ['key', name]     a name, a fresh number, a fresh key
 //   ['time', name]                                      the present time, that everybody knows
+//   ['label', name]                                     a fixed name, that everybody knows, which tells uses apart
 //   ['pk', agent]  ['sk', agent]                        the public and the private key of somebody
 //   ['shared', agent, agent]                            the key that two of them have always shared
 //   ['tuple', ...terms]  ['crypt', text, key]  ['hash', text]
@@ -66,7 +67,7 @@ export const inverse = key => (key[0] === 'pk' ? ['sk', key[1]] : key[0] === 'sk
 export function fill(term, values) {
   const [kind, ...parts] = term;
   if (kind === 'var') return values[parts[0]] ?? term;
-  if (kind === 'agent' || kind === 'nonce' || kind === 'key' || kind === 'time') return term;
+  if (['agent', 'nonce', 'key', 'time', 'label'].includes(kind)) return term;
   const filled = parts.map(part => fill(part, values));
   if (kind === 'shared') return shared(...filled);
   if (kind === 'exp') return power(filled);

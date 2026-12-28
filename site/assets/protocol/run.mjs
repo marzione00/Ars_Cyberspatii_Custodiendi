@@ -116,6 +116,7 @@ export function deceived({ actors }, { role, values, at }, program) {
   if (!at) return null;
   return (
     program.agents.find(name => {
+      if (program.anonymous.includes(name)) return false;
       const believed = name !== role && values[name] && idOf(values[name]);
       return (
         believed === name &&

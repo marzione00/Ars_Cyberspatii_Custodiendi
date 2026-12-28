@@ -19,7 +19,8 @@ const party = (name, { servers }) => (servers.includes(name) ? agent(name) : var
 function role(name, program) {
   const self = idOf(party(name, program));
   const own = [...program.values].filter(([, { owner }]) => owner === name).map(([value]) => value);
-  const times = [...program.values].filter(([, { type }]) => type === 'time').map(([value]) => value);
+  // The time and the labels are known to everybody.
+  const times = [...program.values].filter(([, { owner }]) => owner === null).map(([value]) => value);
   const events = program.messages
     .map((message, index) => ({ ...message, index }))
     .filter(({ from, to }) => from === name || to === name);

@@ -1,9 +1,11 @@
 // From the words of a program to the protocol: who takes part, what is fresh, the messages, the properties to verify.
 // The language is described in docs/laboratorio/linguaggio.md.
 //
-//   compile(text) → { agents, servers, values, leaked, messages, claims, sessions, roles }
+//   compile(text) → { agents, servers, anonymous, values, leaked, messages, claims, sessions, roles }
 //
-//   values    by name, { type, owner, line }: 'nonce', 'key', or 'time', which has no owner
+//   anonymous the agents whose name nobody can verify: the others never know who they are speaking with
+//
+//   values    by name, { type, owner, line }: 'nonce', 'key', or 'time' and 'label', which have no owner
 //   leaked    the values of a past execution that the adversary has come to know
 //   messages  { from, to, term, line }, as they are written: the agents are variables, because each of them is a part
 //             that somebody plays
@@ -16,7 +18,7 @@ import { ADVERSARY, agent, idOf, power, shared, tuple, variable } from './terms.
 
 /** The words with a meaning of their own, by the colour that the editor gives them. */
 export const RESERVED = {
-  keyword: ['agent', 'server', 'nonce', 'key', 'by', 'time', 'leaked', 'sessions'],
+  keyword: ['agent', 'server', 'anonymous', 'nonce', 'key', 'by', 'time', 'label', 'leaked', 'sessions'],
   claim: ['secret', 'between', 'authenticates', 'on', 'once'],
   function: ['pk', 'sk', 'shared', 'h', 'exp'],
 };
@@ -30,6 +32,7 @@ class ProtocolReader extends Reader {
     super(text);
     this.agents = [];
     this.servers = [];
+    this.anonymous = [];
     this.values = new Map();
     this.leaked = [];
     this.messages = [];
@@ -49,14 +52,20 @@ class ProtocolReader extends Reader {
         it`Il protocollo non contiene alcun messaggio.`,
         it`Un messaggio si scrive così: A -> B : Na;`,
       );
-    const { agents, servers, values, leaked, messages, claims, sessions } = this;
-    const program = { agents, servers, values, leaked, messages, claims, sessions };
+    const { agents, servers, anonymous, values, leaked, messages, claims, sessions } = this;
+    const program = { agents, servers, anonymous, values, leaked, messages, claims, sessions };
     const roles = rolesOf(program);
     for (const claim of claims) this.meaningful(claim, roles);
     return { ...program, roles };
   }
-  /** A property speaks of values that the participants it names get to know. */
+  /** A property speaks of values that the participants it names get to know, and of names that can be verified. */
   meaningful({ kind, value, between, by, with: other, on, line }, roles) {
+    if (kind === 'agreement' && this.anonymous.includes(other))
+      this.fail(
+        it`${other} è anonimo, e nessuno può accertare chi sia: la proprietà non si può verificare.`,
+        '',
+        line,
+      );
     const [who, what] = kind === 'secret' ? [between, [value]] : [[by, other], on];
     for (const name of who)
       for (const one of what)
@@ -70,8 +79,10 @@ class ProtocolReader extends Reader {
   statement(line) {
     if (this.take('agent')) return this.declare(this.agents, 'agents', line);
     if (this.take('server')) return this.declare(this.servers, 'servers', line);
+    if (this.take('anonymous')) return this.hide(line);
     for (const type of ['nonce', 'key']) if (this.take(type)) return this.fresh(type, line);
     if (this.take('time')) return this.clock(line);
+    if (this.take('label')) return this.keep(this.names(), { type: 'label', owner: null, line });
     if (this.take('leaked')) return this.leak();
     if (this.take('sessions')) return this.repeat();
     if (this.take('secret')) return this.secret(line);
@@ -101,6 +112,18 @@ class ProtocolReader extends Reader {
         line,
       );
   }
+  /** Agents already declared, whose name the others cannot verify. */
+  hide(line) {
+    for (const name of this.names()) {
+      if (!this.agents.includes(name))
+        this.fail(
+          it`Soltanto un partecipante dichiarato con agent può essere anonimo.`,
+          it`Per esempio: agent C, S; anonymous C;`,
+          line,
+        );
+      this.anonymous.push(name);
+    }
+  }
   fresh(type, line) {
     const names = this.names();
     this.expect('by', it`Dopo il nome va scritto chi genera il valore: nonce Na by A;`);
@@ -124,6 +147,10 @@ class ProtocolReader extends Reader {
       const name = this.value();
       if (this.values.get(name).type === 'time')
         this.fail(it`${name} è l’ora, che tutti conoscono: con leaked si indica una chiave o un nonce.`);
+      if (this.values.get(name).type === 'label')
+        this.fail(
+          it`${name} è un’etichetta, che tutti conoscono: con leaked si indica una chiave o un nonce.`,
+        );
       this.leaked.push(name);
     } while (this.take(','));
   }

@@ -68,9 +68,11 @@ export const protocols = {
     instructions: [
       ['agent A, B;', it`i partecipanti onesti, ciascuno con una chiave pubblica e una privata`],
       ['server S;', it`un partecipante fidato, conosciuto da tutti`],
+      ['anonymous C;', it`un partecipante il cui nome nessuno può verificare, come il client di un sito`],
       ['nonce Na by A;', it`un numero imprevedibile, generato da A in ogni sessione`],
       ['key K by A;', it`una chiave nuova, generata da A in ogni sessione`],
       ['time T;', it`l’ora corrente, nota a tutti; in un’esecuzione passata aveva un altro valore`],
+      ['label fromC, fromS;', it`nomi fissi, noti a tutti, che distinguono usi diversi della stessa chiave`],
       ['leaked K;', it`l’avversario ha registrato un’esecuzione passata e ne conosce K`],
       ['A -> B : {Na, A}pk(B);', it`un messaggio da A a B`],
       ['secret Na between A, B;', it`il valore resta sconosciuto all’avversario`],

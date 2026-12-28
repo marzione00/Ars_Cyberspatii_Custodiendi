@@ -19,7 +19,9 @@ const MOST_WORK = 3e5; // patterns considered: where the adversary has much to c
 /** The participants of the sessions: for each part, one for each session, played by the agent with the same name. */
 export function actorsOf({ roles, sessions, values }) {
   const mark = (value, session) => (sessions > 1 ? `${value}#${session}` : value);
-  const now = [...values].filter(([, { type }]) => type === 'time').map(([name]) => [name, ['time', name]]);
+  const now = [...values]
+    .filter(([, { owner }]) => owner === null)
+    .map(([name, { type }]) => [name, [type, name]]);
   return Object.values(roles)
     .filter(({ events }) => events.length)
     .flatMap(role =>
@@ -51,12 +53,13 @@ export function atFirst({ agents, servers, values, messages, leaked }) {
     ...all.map(one => shared(one, self)),
     ['nonce', 'Ne'],
     ['key', 'Ke'],
-    ...[...values].filter(([, { type }]) => type === 'time').map(([name]) => ['time', name]),
+    ...[...values].filter(([, { owner }]) => owner === null).map(([name, { type }]) => [type, name]),
   ]);
   if (!leaked.length) return known;
   const past = Object.fromEntries([
     ...agents.map(name => [name, agent(name)]),
-    ...[...values].map(([name, { type }]) => [name, [type, name + '#0']]),
+    // A label is the same in every execution; everything else was different then.
+    ...[...values].map(([name, { type }]) => [name, [type, type === 'label' ? name : name + '#0']]),
   ]);
   for (const { term } of messages) known.add(fill(term, past), { rule: 'past' });
   for (const name of leaked) known.add(past[name], { rule: 'leaked' });
@@ -131,7 +134,7 @@ export function search(
       for (const state of wave) {
         states++;
         for (const result of open())
-          if (broken(result.claim, state, roles))
+          if (broken(result.claim, state, program))
             Object.assign(result, { verdict: 'attack', events: state.events, actors: state.actors });
         stopped = states >= limit;
         if (stopped || !open().length) break;
@@ -152,8 +155,9 @@ function marked(actor) {
   return { ...actor, text: actor.at + ' ' + found.sort().join(';') };
 }
 
-/** Whether a property is false in a state. */
-function broken(claim, { actors, knowledge }, roles) {
+/** Whether a property is false in a state. Who speaks with an anonymous agent expects nothing of it. */
+function broken(claim, { actors, knowledge }, { roles, anonymous }) {
+  const known = (actor, name) => name === actor.role || !anonymous.includes(name);
   const honest = ({ role, values }, name) =>
     name === role || (values[name] && idOf(values[name]) !== ADVERSARY);
   const done = ({ role, at }) => at === roles[role].events.length;
@@ -165,7 +169,9 @@ function broken(claim, { actors, knowledge }, roles) {
         between.includes(actor.role) &&
         actor.values[value] &&
         (roles[actor.role].owns.includes(value) || done(actor)) &&
-        between.every(name => roles[actor.role].knows.has(name) && honest(actor, name)) &&
+        between.every(
+          name => roles[actor.role].knows.has(name) && honest(actor, name) && known(actor, name),
+        ) &&
         knowledge.makes(actor.values[value]),
     );
   }
@@ -174,8 +180,12 @@ function broken(claim, { actors, knowledge }, roles) {
     on.every(name => a.values[name] && b.values[name] && idOf(a.values[name]) === idOf(b.values[name]));
   return actors.some(actor => {
     if (actor.role !== by || !done(actor) || !honest(actor, other)) return false;
+    // The other one has spoken with by, or, if by is anonymous, with somebody whose name it could not verify.
     const partners = actors.filter(
-      one => one.role === other && one.values[by] && idOf(one.values[by]) === by && same(one, actor),
+      one =>
+        one.role === other &&
+        (anonymous.includes(by) || (one.values[by] && idOf(one.values[by]) === by)) &&
+        same(one, actor),
     );
     const twins = actors.filter(
       one => one.role === by && done(one) && honest(one, other) && same(one, actor),

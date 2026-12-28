@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.12.0
+
+Con la lezione «Il protocollo TLS 1.3» il **modulo 1** è completo, con sei lezioni. La lezione riconosce nella stretta di mano gli elementi del modulo, mostra perché ogni verso ha una chiave propria, con l’attacco Selfie, perché la firma deve coprire l’intera conversazione, e che cosa si perde inviando dati prima della fine della stretta di mano. Due programmi, due esercizi, una domanda, un problema. La figura `stretta` mostra i tre messaggi e le chiavi che li chiudono.
+
+Il linguaggio dei protocolli acquista due dichiarazioni. `label` introduce nomi fissi, noti a tutti e uguali in ogni esecuzione, che distinguono usi diversi della stessa chiave. `anonymous` indica un partecipante il cui nome nessuno può verificare, come il client di un sito: le proprietà che lo nominano si verificano soltanto dal suo punto di vista, e nessuno può autenticarlo.
+
+Fra le fonti, due passi di Anderson sulla storia di TLS da correggere.
+
 ## 0.11.0
 
 Quinta lezione del modulo 1, «Lo scambio di Diffie e Hellman»: lo scambio e un esempio numerico, il logaritmo discreto, la forma simbolica della sua difficoltà con una dimostrazione, l’avversario nel mezzo, le firme senza nomi e l’attacco che ne segue, la variante ISO, la segretezza in avanti e ciò che il modello non vede. Tre programmi, due esercizi, una domanda, un problema. La figura `esponenti` mostra sui vertici di un cubo gli elementi che ciascuno sa calcolare.

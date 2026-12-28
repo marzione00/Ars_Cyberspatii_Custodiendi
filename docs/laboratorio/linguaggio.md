@@ -6,9 +6,11 @@ Un programma descrive un protocollo con poche istruzioni, ciascuna chiusa da un 
 |---|---|
 | `agent A, B;` | i partecipanti onesti |
 | `server S;` | un partecipante fidato, conosciuto da tutti; l’avversario non può averne il ruolo |
+| `anonymous C;` | un partecipante già dichiarato con `agent`, il cui nome nessuno può verificare |
 | `nonce Na by A;` | un numero imprevedibile, generato da A in ogni sessione |
 | `key K by S;` | una chiave nuova, generata da S in ogni sessione |
 | `time T;` | l’ora corrente, nota a tutti, avversario compreso |
+| `label fromC, fromS;` | nomi fissi, noti a tutti e uguali in ogni esecuzione, che distinguono usi diversi della stessa chiave |
 | `A -> B : {Na, A}pk(B);` | un messaggio |
 | `secret Na between A, B;` | una proprietà di segretezza |
 | `B authenticates A on Na;` | una proprietà di autenticazione |
@@ -43,13 +45,15 @@ Il compilatore respinge un protocollo che un partecipante onesto non potrebbe es
 
 ## Le proprietà
 
+Chi parla con un partecipante anonimo non si aspetta nulla sul suo conto: una proprietà di segretezza che lo nomina si verifica soltanto dal punto di vista dell’anonimo, e nessuno può autenticarlo, sicché `S authenticates C on M` viene respinta. Un anonimo può invece autenticare gli altri, e la sua proprietà vale se l’altro ha partecipato con gli stessi valori, con chiunque credesse di parlare.
+
 - **`secret V between A, B`** è falsa se l’avversario può ricavare il valore `V` di una sessione i cui interlocutori, secondo il partecipante, sono tutti onesti. Chi ha generato il valore se lo aspetta segreto dall’inizio, gli altri dopo avere concluso.
 - **`B authenticates A on V`** è falsa se B conclude credendo di avere parlato con A, e nessuna sessione di A si è rivolta a B con lo stesso `V`.
 - Con **`once`** è falsa anche se le conclusioni di B sono più numerose delle sessioni corrispondenti di A, come accade quando un messaggio viene ripetuto.
 
 ## Il passato
 
-Con `leaked Kab;` l’avversario comincia con una conoscenza più ampia: tutti i messaggi di un’esecuzione passata fra partecipanti onesti, e il valore che `Kab` aveva allora. I valori del passato sono segnati con `#0`. L’istruzione si può scrivere per una chiave o per un nonce, e per più valori insieme.
+Con `leaked Kab;` l’avversario comincia con una conoscenza più ampia: tutti i messaggi di un’esecuzione passata fra partecipanti onesti, e il valore che `Kab` aveva allora. I valori del passato sono segnati con `#0`, salvo le etichette, che sono le stesse in ogni esecuzione. L’istruzione si può scrivere per una chiave o per un nonce, e per più valori insieme.
 
 `time T;` dichiara l’ora corrente. È uguale per tutte le sessioni della ricerca, tutti la conoscono e un partecipante la riconosce quando la riceve; nell’esecuzione passata valeva `T#0`, sicché un messaggio di allora viene respinto da chi la controlla. Il modello considera quindi due soli istanti, prima e adesso: gli scarti fra gli orologi e la durata della finestra di validità restano fuori.
 

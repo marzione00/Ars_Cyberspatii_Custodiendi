@@ -5,12 +5,19 @@
 import { fill, idOf, inverse } from './terms.mjs';
 
 const UNKNOWN = [];
+/** What the adversary puts where anything will do, and how many closed parts it makes one inside the other. */
+const ANYTHING = ['nonce', 'Ne'];
+const DEEPEST = 2;
+
+/** The adversary has too much to choose from. */
+export class TooMany extends Error {}
 
 export class Knowledge {
   constructor(terms = [], origin = { rule: 'initial' }) {
     /** By text: { term, origin }. origin: the rule that gave it, and the texts of the terms it was applied to. */
     this.known = new Map();
     this.sealed = new Map();
+    this.fillings = new Map();
     for (const term of terms) this.add(term, origin);
   }
   copy() {
@@ -21,6 +28,7 @@ export class Knowledge {
   }
   /** Adds a term and all that can be taken from it. */
   add(term, origin) {
+    this.fillings.clear();
     const queue = [[term, origin]];
     while (queue.length) {
       const [next, from] = queue.shift();
@@ -59,18 +67,24 @@ export class Knowledge {
   }
   /**
    * The ways to give a participant what it expects. A pattern is a term with variables, values are those it already has;
-   * each answer is values with something more, and the same one can come more than once. names(variable): the agents that
-   * can stand for a variable.
+   * each answer is values with something more, and the same one can come more than once. world:
+   *
+   *   names(variable)   the agents that can stand for a variable
+   *   unread            how the parts that a participant cannot open may be read afterwards: see unread.mjs
+   *   work              how many patterns can still be considered: beyond them it throws TooMany
    */
-  answers(pattern, values, names) {
+  answers(pattern, values, world, depth = 0) {
+    if (--world.work < 0) throw new TooMany();
+    const { names } = world;
     const [kind, ...parts] = pattern;
     if (kind === 'var') {
       const [name, type] = parts;
       if (values[name]) return this.makes(values[name]) ? [values] : UNKNOWN;
-      return this.#candidates(name, type, names).map(term => ({ ...values, [name]: term }));
+      return this.#candidates(name, type, world, depth).map(term => ({ ...values, [name]: term }));
     }
-    if (kind === 'tuple')
-      return parts.reduce((all, part) => all.flatMap(one => this.answers(part, one, names)), [values]);
+    const every = () =>
+      parts.reduce((all, part) => all.flatMap(one => this.answers(part, one, world, depth)), [values]);
+    if (kind === 'tuple') return every();
     if (kind === 'crypt' || kind === 'hash') {
       // Something that was heard, sent again as it is; or something new, made of parts.
       const heard = [];
@@ -78,21 +92,33 @@ export class Knowledge {
         const met = term[0] === kind && meet(pattern, term, values);
         if (met) heard.push(met);
       }
-      const made = parts.reduce((all, part) => all.flatMap(one => this.answers(part, one, names)), [values]);
-      return [...heard, ...made];
+      return [...heard, ...every()];
     }
     const whole = fill(pattern, values);
     if (open(whole)) {
       // A key that belongs to somebody not known yet: one answer for each agent.
       const [, name] = whole.slice(1).find(open);
-      return names(name).flatMap(one => this.answers(pattern, { ...values, [name]: one }, names));
+      return names(name).flatMap(one => this.answers(pattern, { ...values, [name]: one }, world, depth));
     }
     return this.makes(whole) ? [values] : UNKNOWN;
   }
-  #candidates(name, type, names) {
-    if (type === 'agent') return names(name);
-    const kinds = type === 'opaque' ? ['crypt', 'hash', 'nonce'] : [type];
-    return [...this.known.values()].map(({ term }) => term).filter(([kind]) => kinds.includes(kind));
+  #candidates(name, type, world, depth) {
+    if (type === 'agent') return world.names(name);
+    if (type !== 'opaque')
+      return [...this.known.values()].map(({ term }) => term).filter(([kind]) => kind === type);
+    if (depth === DEEPEST) return [ANYTHING];
+    const place = `${depth} ${name}`;
+    if (!this.fillings.has(place)) {
+      const { counts = false, readings = [] } = world.unread.get(name) ?? {};
+      const terms = readings.flatMap(reading =>
+        counts
+          ? this.answers(reading, {}, world, depth + 1).map(values => fill(reading, values))
+          : [...this.known.values()].map(({ term }) => term).filter(term => meet(reading, term, {})),
+      );
+      const found = new Map(terms.map(term => [idOf(term), term]));
+      this.fillings.set(place, found.size ? [...found.values()] : [ANYTHING]);
+    }
+    return this.fillings.get(place);
   }
 }
 const open = term => term[0] === 'var' || term.slice(1).some(part => Array.isArray(part) && open(part));
@@ -103,7 +129,8 @@ function meet(pattern, term, values) {
   if (kind === 'var') {
     const [name, type] = parts;
     if (values[name]) return idOf(values[name]) === idOf(term) ? values : null;
-    const fits = type === 'opaque' ? ['crypt', 'hash', 'nonce'].includes(term[0]) : term[0] === type;
+    // A part that cannot be opened holds the place of one term, whatever it is, and never of a sequence.
+    const fits = type === 'opaque' ? term[0] !== 'tuple' : term[0] === type;
     return fits ? { ...values, [name]: term } : null;
   }
   if (kind !== term[0]) return null;

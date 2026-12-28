@@ -51,7 +51,9 @@ test('la spiegazione di un termine arriva fino a ciò che si sapeva', () => {
 test('le risposte a un’attesa comprendono i messaggi ripetuti e quelli composti', () => {
   const known = new Knowledge([A, B, E, pk(A), pk(B), nonce('Ne'), crypt(tuple([nonce('Na'), A]), pk(B))]);
   const expected = crypt(tuple([variable('x', 'nonce'), variable('who', 'agent')]), pk(B));
-  const found = known.answers(expected, {}, () => [A, E]).map(({ x, who }) => `${idOf(x)} ${idOf(who)}`);
+  const found = known
+    .answers(expected, {}, { names: () => [A, E], work: 1000 })
+    .map(({ x, who }) => `${idOf(x)} ${idOf(who)}`);
   assert.deepEqual([...new Set(found)].sort(), ['Na A', 'Ne A', 'Ne E']);
 });
 

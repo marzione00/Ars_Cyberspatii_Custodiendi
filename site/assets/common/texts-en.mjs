@@ -150,6 +150,24 @@ export default {
     'B recognises a correct and recent response. The conclusion that A has taken part is true, and the door opens.',
   'Resta il ritardo. Fra andata e ritorno ogni 100 metri aggiungono almeno 0,67 microsecondi, che B può misurare soltanto se A risponde in un tempo noto.':
     'The delay remains. There and back, every 100 metres add at least 0.67 microseconds, which B can measure only if A answers in a known time.',
+  // figures/protocols/substitute.mjs
+  'L’attacco alla prima correzione del protocollo di Woo e Lam: l’avversario E, il partecipante B e il server S':
+    'The attack on the first correction of the protocol of Woo and Lam: the adversary E, the participant B and the server S',
+  'si presenta A': 'A presents itself',
+  'una parte chiusa da A': 'a part closed by A',
+  'S conferma che è A': 'S confirms it is A',
+  'non riceve nulla': 'receives nothing',
+  'B vuole accertare che dall’altra parte vi sia A, e può chiedere conferma al server S. A non prende parte a ciò che segue.':
+    'B wants to ascertain that A is on the other side, and can ask the server S for confirmation. A takes no part in what follows.',
+  'E si presenta a B con il nome di A.': 'E presents itself to B under the name of A.',
+  'B gli invia il numero Nb, e aspetta di riceverlo chiuso con la chiave che A condivide con S. Non possiede quella chiave, e non potrà controllare ciò che riceve.':
+    'B sends it the number Nb, and waits to receive it closed with the key that A shares with S. It does not hold that key, and will not be able to check what it receives.',
+  'E restituisce Nb così com’è. B lo prende per la parte chiusa da A.':
+    'E returns Nb as it is. B takes it for the part closed by A.',
+  'B vi antepone il nome di A, chiude tutto con la propria chiave e lo invia a S. E trattiene il messaggio.':
+    'B sets the name of A before it, closes everything with its own key and sends it to S. E keeps the message.',
+  'E riconsegna a B la stessa parte. B la apre, vi trova il nome di A e il proprio numero, e la prende per la conferma del server.':
+    'E hands the same part back to B. B opens it, finds in it the name of A and its own number, and takes it for the confirmation of the server.',
   // figures/protocols/ticket.mjs
   'Il protocollo di Kerberos: A riceve da S un biglietto e lo consegna a B':
     'The Kerberos protocol: A receives a ticket from S and delivers it to B',
@@ -666,8 +684,8 @@ export default {
   'Segui l’attacco': 'Follow the attack',
   'Stati esaminati: {0}, tutti quelli raggiungibili con le sessioni dichiarate. Un esito senza attacchi vale entro questi limiti.':
     'States examined: {0}, all those reachable with the declared sessions. An outcome without attacks holds within these limits.',
-  'Stati esaminati: {0}, il massimo ammesso. Le proprietà senza risposta richiedono meno sessioni o meno messaggi.':
-    'States examined: {0}, the most allowed. The properties without an answer need fewer sessions or fewer messages.',
+  'Stati esaminati: {0}. La ricerca ha raggiunto il limite ammesso, e le proprietà senza risposta richiedono meno sessioni o meno messaggi.':
+    'States examined: {0}. The search has reached the limit allowed, and the properties without an answer require fewer sessions or fewer messages.',
   // lab/views/rules.mjs
   'Il programma non contiene assegnamenti.': 'The program contains no assignments.',
   nulla: 'nothing',

@@ -24,7 +24,7 @@ test('nessun testo fa fallire il compilatore in un modo non previsto', () => {
     const text =
       begin + Array.from({ length: 1 + next() * 8 }, () => pick(k % 3 && k % 2 ? parts : WORDS)).join(' ');
     try {
-      search(compile(text), 200);
+      search(compile(text), { limit: 200 });
       good++;
     } catch (error) {
       assert.equal(error.name, 'ProgramError', `${JSON.stringify(text)}\n${error.stack}`);

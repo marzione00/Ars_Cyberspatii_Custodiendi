@@ -60,5 +60,6 @@ Con `leaked Kab;` l’avversario comincia con una conoscenza più ampia: tutti i
 | Parentesi una dentro l’altra | 8 |
 | Sessioni | 3 |
 | Stati visitati da una ricerca | 12.000 |
+| Forme considerate da una ricerca | 300.000 |
 
-Oltre l’ultimo limite la ricerca si ferma, e le proprietà senza un attacco restano senza risposta.
+Oltre gli ultimi due limiti la ricerca si ferma, e le proprietà senza un attacco restano senza risposta.

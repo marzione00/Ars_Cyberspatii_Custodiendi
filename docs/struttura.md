@@ -51,6 +51,7 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri (
 | `compile.mjs` | le parole riservate; dalle parole al protocollo: partecipanti, valori, messaggi, proprietà |
 | `roles.mjs` | lo stesso protocollo visto da ciascun partecipante: che cosa può leggere, che cosa conserva chiuso |
 | `terms.mjs` | i termini di cui sono fatti i messaggi |
+| `unread.mjs` | per ogni parte che un partecipante non può aprire, in quali modi può essere letta altrove |
 | `knowledge.mjs` | ciò che qualcuno conosce e ciò che ne può dedurre |
 | `search.mjs` | la ricerca di uno stato in cui una proprietà è falsa |
 | `run.mjs` | un’esecuzione messaggio per messaggio, prevista o di attacco, con la conoscenza di tutti |

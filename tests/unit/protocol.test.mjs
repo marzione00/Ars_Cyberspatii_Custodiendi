@@ -114,6 +114,20 @@ test('Woo e Lam, 1994: B restituisce ciò che non può aprire, e l’avversario 
   assert.deepEqual(verdicts(protocol('Nb', 'A, Nb, S')), [8], 'il server non sa a chi A si rivolgesse');
   assert.deepEqual(verdicts(protocol('Nb, B', 'A, Nb, S')), [0]);
 });
+test('Woo e Lam: una risposta senza nome vale per chiunque, e l’avversario compone la propria', () => {
+  // The attack of Abadi: B speaks with E and, as it believes, with A. What E closes with its own key B cannot open.
+  const program =
+    compile(`agent A, B; server S; nonce Nb by B; A -> B : A; B -> A : Nb; A -> B : {B, Nb}shared(A, S);
+    B -> S : {A, {B, Nb}shared(A, S)}shared(B, S); S -> B : {Nb}shared(B, S); B authenticates A on Nb; sessions 2;`);
+  const [found] = search(program, { limit: 30000, work: Infinity }).claims;
+  const messages = attack(program, found).arrows.map(describe);
+  assert.equal(messages.length, 9);
+  assert.deepEqual(messages.slice(-3), [
+    'E → B : {B, Nb#1}shared(E, S)',
+    'B → S : {E, {B, Nb#1}shared(E, S)}shared(B, S)',
+    'S → B : {Nb#1}shared(B, S)',
+  ]);
+});
 test('con un server: Needham e Schroeder a chiave segreta, Otway e Rees', () => {
   assert.deepEqual(
     verdicts(`agent A, B; server S; nonce Na by A; nonce Nb by B; key K by S;
@@ -193,7 +207,7 @@ test('nell’esecuzione prevista tutti concludono e nessuno è ingannato', () =>
   assert.equal(last.adversary.makes(['nonce', 'Nb']), false);
 });
 test('una ricerca troppo ampia si ferma e lo dice', () => {
-  const result = search(compile(NSL + 'sessions 2;'), 100);
+  const result = search(compile(NSL + 'sessions 2;'), { limit: 100 });
   assert.equal(result.complete, false);
   assert.deepEqual(new Set(result.claims.map(({ verdict }) => verdict)), new Set(['unknown']));
 });

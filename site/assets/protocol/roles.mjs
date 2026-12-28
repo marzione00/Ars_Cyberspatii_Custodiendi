@@ -26,6 +26,7 @@ function role(name, program) {
   const begins = events[0]?.from === name;
   const bound = new Set([name, ...own, ...times, ...program.servers, ...(begins ? program.agents : [])]);
   const kept = new Map();
+  const unread = id => `§${name} ${id}`;
 
   const makes = term => {
     const [kind, ...parts] = term;
@@ -51,8 +52,8 @@ function role(name, program) {
       return kind === 'crypt' || kind === 'hash' ? [kind, ...parts.map(seen)] : term;
     const id = idOf(term);
     kept.set(id, term);
-    bound.add('§' + id);
-    return variable('§' + id, 'opaque');
+    bound.add(unread(id));
+    return variable(unread(id), 'opaque');
   };
   const missing = term => {
     if (kept.has(idOf(term)) || makes(term)) return null;
@@ -61,7 +62,7 @@ function role(name, program) {
     return parts.map(missing).find(Boolean);
   };
   const sent = term => {
-    if (kept.has(idOf(term))) return variable('§' + idOf(term), 'opaque');
+    if (kept.has(idOf(term))) return variable(unread(idOf(term)), 'opaque');
     const [kind, ...parts] = term;
     return kind === 'tuple' || kind === 'crypt' || kind === 'hash' ? [kind, ...parts.map(sent)] : term;
   };

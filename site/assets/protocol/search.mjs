@@ -5,14 +5,16 @@
 //
 //   search(program) → { claims: [{ claim, verdict, events }], states, complete }
 //
-//   verdict    'attack', 'none' when every state has been visited, 'unknown' when the limit was reached before
+//   verdict    'attack', 'none' when every state has been visited, 'unknown' when a limit was reached before
 //   events     what happens in the attack: { kind, actor, party, term, line, index }, in order
 //
 // Hypotheses and limits are in docs/laboratorio/calcoli.md.
-import { Knowledge } from './knowledge.mjs';
+import { Knowledge, TooMany } from './knowledge.mjs';
 import { ADVERSARY, agent, fill, idOf, shared } from './terms.mjs';
+import { unreadOf } from './unread.mjs';
 
 const MOST_STATES = 12000;
+const MOST_WORK = 3e5; // patterns considered: where the adversary has much to choose from, fewer states are visited
 
 /** The participants of the sessions: for each part, one for each session, played by the agent with the same name. */
 export function actorsOf({ roles, sessions, values }) {
@@ -61,9 +63,14 @@ export function atFirst({ agents, servers, values, messages, leaked }) {
   return known;
 }
 
-export function search(program, limit = MOST_STATES) {
+/** The limits, and the readings of what cannot be opened, change only in the tests. */
+export function search(
+  program,
+  { limit = MOST_STATES, work = MOST_WORK, unread = unreadOf(program.roles) } = {},
+) {
   const { roles, claims, servers } = program;
   const names = name => [agent(name), agent(ADVERSARY)];
+  const world = { names, unread, work };
   const results = claims.map(claim => ({ claim, verdict: 'none', events: null }));
   const seen = new Set();
   let states = 0;
@@ -102,7 +109,7 @@ export function search(program, limit = MOST_STATES) {
       if (event.kind === 'receive') {
         const asked = event.peer[0] === 'var' ? ['tuple', event.peer, event.pattern] : event.pattern;
         return state.knowledge
-          .answers(asked, actor.values, names)
+          .answers(asked, actor.values, world)
           .flatMap(values => advance(state, i, values, fill(event.pattern, values)));
       }
       // Who begins chooses the others, and the choice may fall on the adversary.
@@ -115,22 +122,29 @@ export function search(program, limit = MOST_STATES) {
         .flatMap(values => advance(state, i, values, null));
     });
 
-  while (wave.length && states < limit) {
-    const next = [];
-    for (const state of wave) {
-      states++;
-      for (const result of results)
-        if (!result.events && broken(result.claim, state, roles))
-          Object.assign(result, { verdict: 'attack', events: state.events, actors: state.actors });
-      if (states >= limit || results.every(({ events }) => events)) break;
-      next.push(...following(state));
+  // The search ends when every property has its attack, when nothing is left to visit, or when there is too much of it.
+  const open = () => results.filter(({ events }) => !events);
+  let stopped = false;
+  try {
+    while (wave.length && open().length && !stopped) {
+      const next = [];
+      for (const state of wave) {
+        states++;
+        for (const result of open())
+          if (broken(result.claim, state, roles))
+            Object.assign(result, { verdict: 'attack', events: state.events, actors: state.actors });
+        stopped = states >= limit;
+        if (stopped || !open().length) break;
+        next.push(...following(state));
+      }
+      wave = next;
     }
-    if (results.every(({ events }) => events)) return { claims: results, states, complete: true };
-    wave = next;
+  } catch (error) {
+    if (!(error instanceof TooMany)) throw error;
+    stopped = true;
   }
-  const complete = !wave.length;
-  if (!complete) for (const result of results) if (!result.events) result.verdict = 'unknown';
-  return { claims: results, states, complete };
+  if (stopped) for (const result of open()) result.verdict = 'unknown';
+  return { claims: results, states, complete: !open().length || !stopped };
 }
 /** An actor with its own text: the point it has reached and the values it has. The texts of all of them are the state. */
 function marked(actor) {

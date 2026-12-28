@@ -52,7 +52,7 @@ export function propertyView({ claims, states, complete }, open) {
       { class: 'aside' },
       complete
         ? it`Stati esaminati: ${whole(states)}, tutti quelli raggiungibili con le sessioni dichiarate. Un esito senza attacchi vale entro questi limiti.`
-        : it`Stati esaminati: ${whole(states)}, il massimo ammesso. Le proprietà senza risposta richiedono meno sessioni o meno messaggi.`,
+        : it`Stati esaminati: ${whole(states)}. La ricerca ha raggiunto il limite ammesso, e le proprietà senza risposta richiedono meno sessioni o meno messaggi.`,
     ),
   );
 }

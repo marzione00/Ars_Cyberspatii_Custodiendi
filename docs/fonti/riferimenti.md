@@ -15,6 +15,21 @@ Le lezioni citano le fonti primarie nell’intestazione. Questa pagina raccoglie
 | Indecidibilità con sessioni illimitate | N. Durgin, P. Lincoln, J. Mitchell, A. Scedrov, *Workshop on Formal Methods and Security Protocols*, 1999 |
 | NP-completezza con sessioni limitate | M. Rusinowitch, M. Turuani, *14th IEEE Computer Security Foundations Workshop*, 2001 |
 
+## Fonti della lezione su Woo e Lam
+
+| Affermazione | Fonte |
+|---|---|
+| Il protocollo, e il suo scopo | T. Y. C. Woo, S. S. Lam, *Computer* 25 (1), 1992, pp. 39–52, nella forma riportata da Abadi e Needham, esempio 3.2 |
+| Il difetto segnalato da Abadi, il principio di piena informazione, la versione estesa | T. Y. C. Woo, S. S. Lam, *Operating Systems Review* 28 (3), 1994, pp. 24–37, dal sommario; la versione estesa nella raccolta [SPORE](https://lsv.ens-paris-saclay.fr/Software/spore/wooLamPif.html) |
+| La prima correzione, la chiusura superflua del quarto messaggio, la versione leggera di Otway e Rees, il quinto principio e la raccomandazione X.509 | M. Abadi, R. Needham, *IEEE Transactions on Software Engineering* 22 (1), 1996, pp. 6–15, esempi 3.2, 5.1, 6.1 e 6.2, nella [copia in rete](https://people.mpi-sws.org/~dg/teaching/lis2014/modules/proverif-b1-abadi96.pdf) |
+| L’attacco alla prima correzione da parte di chi viene interpellato da A, l’ultima versione, l’avvertenza sulle sessioni già aperte | R. Anderson, R. Needham, [*Programming Satan’s Computer*](https://www.cl.cam.ac.uk/archive/rja14/Papers/satan.pdf), *Lecture Notes in Computer Science* 1000, 1995, pp. 426–441, §2.4 |
+| L’attacco in cui B restituisce il proprio numero, l’attacco a Otway e Rees con le lunghezze dei campi | J. Clark, J. Jacob, [*A Survey of Authentication Protocol Literature*](https://condor.depaul.edu/dmumaugh/readings/handouts/crypto/ClarkJacob1997SurveyAuthentication.pdf), 1997, §§4.2 e 6.3.10 |
+| La garanzia dimostrata con Isabelle, e ciò che lascia ignoto | L. C. Paulson, *Journal of Computer Security* 6, 1998; i commenti alla teoria [WooLam](https://isabelle.in.tum.de/website-Isabelle2016/dist/library/HOL/HOL-Auth/WooLam.html) |
+| Le etichette bastano a escludere gli scambi di genere | J. Heather, G. Lowe, S. Schneider, *13th IEEE Computer Security Foundations Workshop*, 2000, dal sommario |
+| Il procedimento di unificazione | J. A. Robinson, *Journal of the ACM* 12 (1), 1965, pp. 23–41 |
+
+La proposizione sull’ultima versione e la sua dimostrazione sono scritte per la lezione, sul modello delle dimostrazioni di Paulson, che riguardano la versione semplificata. Con due sessioni per ciascun partecipante la ricerca visita 276.417 stati, oltre il limite del laboratorio, e non trova attacchi. Sono scritti per la lezione anche la tabella, il problema della codifica e il primo esercizio. `tests/unit/unread.test.mjs` controlla ogni riga della tabella, l’ultima versione quando ciascuno sostiene entrambe le parti, l’offerta copiata e le due divisioni del problema.
+
 ## Fonti della lezione su Bell e LaPadula
 
 | Affermazione | Fonte |

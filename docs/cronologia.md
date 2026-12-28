@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.10.0
+
+Quarta lezione del modulo 1, «Messaggi che non si possono aprire»: il protocollo di Woo e Lam, le due correzioni e gli attacchi che ne seguirono, un criterio per stabilire quando due messaggi si possono scambiare, la dimostrazione dell’ultima versione per ogni numero di sessioni. Tre programmi, due esercizi, una domanda, un problema. La figura `sostituzione` mostra il partecipante che compone da sé la risposta che aspetta.
+
+La ricerca degli attacchi è corretta in un punto. Al posto di una parte che il destinatario non può aprire l’avversario provava soltanto termini già ascoltati; ora compone anche quelli che possono essere letti altrove. L’attacco di Abadi, che prima sfuggiva, viene trovato con due sessioni. Gli esiti riportati nelle lezioni già pubblicate non cambiano. Quando le scelte dell’avversario sono troppo numerose la ricerca si ferma prima, e lo dichiara.
+
 ## 0.9.0
 
 Con la lezione «Il flusso dell’informazione nei programmi» la parte **Modelli** è completa. La lezione distingue i flussi espliciti da quelli impliciti, ricava dalla non interferenza le regole con cui un compilatore li controlla, dimostra che bastano e che nessun controllo può essere esatto, e mostra che cosa sfugge a chi osserva una sola esecuzione. Tre programmi, due esercizi, una domanda, un problema.

@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { read } from '../support/files.mjs';
 import { MESSAGES } from '../../site/assets/figures/protocols/middle.mjs';
+import { MESSAGES as REPLACED } from '../../site/assets/figures/protocols/substitute.mjs';
 import { MESSAGES as RELAYED } from '../../site/assets/figures/protocols/relay.mjs';
 import { MESSAGES as GRANTED } from '../../site/assets/figures/protocols/ticket.mjs';
 import { readLesson } from '../../site/assets/lab/lessons/read.mjs';
@@ -34,6 +35,14 @@ test('la figura del biglietto segue lo scambio di Kerberos della lezione', () =>
   assert.deepEqual(
     GRANTED,
     intended(program).arrows.map(({ from, to }) => [from, to]),
+  );
+});
+test('la figura della sostituzione contiene i cinque messaggi dell’attacco alla prima correzione', () => {
+  const lesson = readLesson(read('content/it/lessons/1/04-woo-e-lam.md'));
+  const program = compile(lesson.blocks.find(({ kind }) => kind === 'example').text);
+  assert.deepEqual(
+    REPLACED,
+    attack(program, search(program).claims[0]).arrows.map(({ from, to, term }) => [from, to, idOf(term)]),
   );
 });
 test('il problema della finestra: quattro codici bastano, tre no', () => {

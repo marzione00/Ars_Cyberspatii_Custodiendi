@@ -66,11 +66,11 @@ export function atFirst({ agents, servers, values, messages, leaked }) {
 /** The limits, and the readings of what cannot be opened, change only in the tests. */
 export function search(
   program,
-  { limit = MOST_STATES, work = MOST_WORK, unread = unreadOf(program.roles) } = {},
+  { limit = MOST_STATES, work = MOST_WORK, unread = unreadOf(program.roles), wide = false } = {},
 ) {
   const { roles, claims, servers } = program;
   const names = name => [agent(name), agent(ADVERSARY)];
-  const world = { names, unread, work };
+  const world = { names, unread, work, wide };
   const results = claims.map(claim => ({ claim, verdict: 'none', events: null }));
   const seen = new Set();
   let states = 0;

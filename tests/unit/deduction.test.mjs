@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Knowledge } from '../../site/assets/protocol/knowledge.mjs';
-import { agent, idOf, inverse, shared, tuple, variable } from '../../site/assets/protocol/terms.mjs';
+import { agent, idOf, inverse, power, shared, tuple, variable } from '../../site/assets/protocol/terms.mjs';
 import { random } from '../support/random.mjs';
 
 const nonce = name => ['nonce', name];
@@ -105,4 +105,99 @@ test('scomporre e poi comporre dà le stesse risposte dell’applicazione di tut
     );
   }
   assert.ok(yes > 1500 && yes < 5500, `${yes} risposte affermative`);
+});
+
+/** Every group element whose exponents are some of those of a given one, with g left out. */
+const smaller = ([, ...exponents]) =>
+  Array.from({ length: 2 ** exponents.length - 1 }, (_, mask) =>
+    power(exponents.filter((_one, i) => (mask + 1) & (1 << i))),
+  );
+/** The same question with group elements: the rule that raises is applied to every element of a finite universe. */
+function derivesWithGroups(terms, wanted) {
+  const parts = [...terms, wanted].flatMap(partsOf);
+  const all = new Map(
+    [...parts, ...parts.filter(([kind]) => kind === 'exp').flatMap(smaller)].map(term => [idOf(term), term]),
+  );
+  const have = new Set(terms.map(idOf));
+  const has = term => have.has(idOf(term));
+  const groups = [...all.values()].filter(([kind]) => kind === 'exp');
+  for (let before = -1; before !== have.size;) {
+    before = have.size;
+    for (const [id, term] of all) {
+      const [kind, ...inner] = term;
+      if (['tuple', 'crypt', 'hash'].includes(kind) && inner.every(has)) have.add(id);
+      if (kind === 'exp') {
+        // From g, or from a smaller element, raised to one exponent more.
+        const from =
+          inner.length === 1 ? [] : groups.filter(one => has(one) && one.length === term.length - 1);
+        const raised = (base, exponents) => {
+          const rest = [...exponents];
+          for (const one of base)
+            rest.splice(
+              rest.findIndex(other => idOf(other) === idOf(one)),
+              1,
+            );
+          return rest.length === 1 && has(rest[0]);
+        };
+        if (
+          inner.length === 1
+            ? has(inner[0])
+            : from.some(one => fits(one.slice(1), inner) && raised(one.slice(1), inner))
+        )
+          have.add(id);
+      }
+      if (!has(term)) continue;
+      if (kind === 'tuple') inner.forEach(part => have.add(idOf(part)));
+      if (kind === 'crypt' && has(inverse(inner[1]))) have.add(idOf(inner[0]));
+    }
+  }
+  return has(wanted);
+}
+/** Whether a list of terms is contained in another, one for one. */
+const fits = (some, all) => {
+  const left = all.map(idOf);
+  return some.every(one => {
+    const place = left.indexOf(idOf(one));
+    return place >= 0 && left.splice(place, 1);
+  });
+};
+test('con gli elementi di un gruppo: si eleva a un esponente noto, e nessun esponente si toglie', () => {
+  const [x, y, e] = ['x', 'y', 'Ne'].map(nonce);
+  const known = new Knowledge([power([x]), power([y]), e]);
+  assert.ok(known.makes(power([e, x])) && known.makes(power([y, e])) && known.makes(power([e])));
+  assert.ok(!known.makes(power([x, y])), 'il segreto dello scambio');
+  assert.ok(!known.makes(x), 'il logaritmo');
+  assert.equal(idOf(power([y, x])), idOf(power([x, y])));
+  known.add(['crypt', nonce('N'), power([e, x])], { rule: 'heard', message: 0 });
+  assert.ok(known.makes(nonce('N')), 'una chiave calcolata apre');
+  assert.deepEqual(
+    known.explain(power([x, e])).from.map(({ term }) => idOf(term)),
+    ['exp(x)', 'Ne'],
+  );
+});
+test('con gli elementi di un gruppo, le risposte coincidono con quelle dell’applicazione di tutte le regole', () => {
+  const next = random(1976);
+  const pick = list => list[Math.floor(next() * list.length)];
+  const atoms = [nonce('x'), nonce('y'), nonce('z'), A, B];
+  const group = () =>
+    power(Array.from({ length: 1 + Math.floor(next() * 3) }, () => pick(atoms.slice(0, 3))));
+  const term = depth => {
+    const chance = next();
+    if (!depth || chance < 0.3) return next() < 0.5 ? group() : pick(atoms);
+    if (chance < 0.6) return tuple([term(depth - 1), term(depth - 1)]);
+    return crypt(term(depth - 1), next() < 0.7 ? group() : pk(A));
+  };
+  let yes = 0;
+  for (let k = 0; k < 4000; k++) {
+    const known = Array.from({ length: 1 + Math.floor(next() * 5) }, () => term(2));
+    const wanted = next() < 0.5 ? pick(known.flatMap(partsOf)) : next() < 0.6 ? group() : term(2);
+    const right = derivesWithGroups(known, wanted);
+    yes += right;
+    assert.equal(
+      new Knowledge(known).makes(wanted),
+      right,
+      `${known.map(idOf).join(' | ')} ⊢ ${idOf(wanted)}`,
+    );
+  }
+  assert.ok(yes > 800 && yes < 3200, `${yes} risposte affermative`);
 });

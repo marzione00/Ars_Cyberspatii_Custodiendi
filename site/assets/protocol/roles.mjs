@@ -1,10 +1,11 @@
 // What each participant does in a protocol: the messages it sends and those it expects, seen with its own eyes. What it
 // cannot open is for it an unknown object, that it can only keep and send on; what it does not know yet is a variable, that
-// takes the value it finds in the message. The difference between the protocol as it is written and as a participant sees
+// takes the value it finds in the message. A group element that it receives and cannot compute, g raised to an exponent
+// of somebody else, it keeps, and raises to its own exponents. The difference between the protocol as it is written and as a participant sees
 // it is where most attacks live.
 import { it } from '../common/i18n.mjs';
 import { ProgramError } from '../common/program.mjs';
-import { agent, idOf, inverse, variable } from './terms.mjs';
+import { agent, idOf, inverse, raise, variable, without } from './terms.mjs';
 
 /**
  * By name: { name, owns, begins, events, knows }. An event is { kind: 'send' | 'receive', peer, pattern, line, index };
@@ -27,6 +28,8 @@ function role(name, program) {
   const bound = new Set([name, ...own, ...times, ...program.servers, ...(begins ? program.agents : [])]);
   const kept = new Map();
   const unread = id => `§${name} ${id}`;
+  /** What stands for something kept: a group element, or a part that cannot be opened. */
+  const keptAs = id => variable(unread(id), kept.get(id)[0] === 'exp' ? 'group' : 'opaque');
 
   const makes = term => {
     const [kind, ...parts] = term;
@@ -34,7 +37,18 @@ function role(name, program) {
     if (kind === 'var') return bound.has(parts[0]);
     if (kind === 'sk') return idOf(parts[0]) === self;
     if (kind === 'shared') return parts.some(part => idOf(part) === self) && parts.every(makes);
+    if (kind === 'exp') return Boolean(computed(term));
     return parts.every(makes);
+  };
+  /** How it computes a group element: from g and its own exponents, or raising one that it has kept. */
+  const computed = term => {
+    const exponents = term.slice(1);
+    if (exponents.every(makes)) return term;
+    for (const [id, one] of kept) {
+      const rest = one[0] === 'exp' && without(exponents, one.slice(1));
+      if (rest && rest.every(makes)) return raise(keptAs(id), rest);
+    }
+    return null;
   };
   const opens = ([, text, key]) => makes(inverse(key)) || (makes(text) && makes(key));
   /** Learns what can be read; says whether something new was found. */
@@ -44,16 +58,27 @@ function role(name, program) {
     if (kind === 'tuple') return parts.map(learn).some(Boolean);
     return kind === 'crypt' && opens(term) && learn(parts[0]);
   };
+  /** Keeps the group elements that can be read and not computed; says whether something new was kept. */
+  const remember = term => {
+    const [kind, ...parts] = term;
+    if (kind === 'exp' && !makes(term)) return Boolean(keep(term));
+    if (kind === 'tuple') return parts.map(remember).some(Boolean);
+    return kind === 'crypt' && opens(term) && remember(parts[0]);
+  };
+  const keep = term => {
+    const id = idOf(term);
+    kept.set(id, term);
+    bound.add(unread(id));
+    return keptAs(id);
+  };
   /** The term with an unknown object in the place of each part that cannot be read. */
   const seen = term => {
     const [kind, ...parts] = term;
     if (kind === 'tuple') return [kind, ...parts.map(seen)];
+    if (kind === 'exp') return makes(term) ? computed(term) : keep(term);
     if (kind === 'crypt' ? opens(term) : kind === 'hash' ? makes(parts[0]) : true)
       return kind === 'crypt' || kind === 'hash' ? [kind, ...parts.map(seen)] : term;
-    const id = idOf(term);
-    kept.set(id, term);
-    bound.add(unread(id));
-    return variable(unread(id), 'opaque');
+    return keep(term);
   };
   const missing = term => {
     if (kept.has(idOf(term)) || makes(term)) return null;
@@ -62,8 +87,9 @@ function role(name, program) {
     return parts.map(missing).find(Boolean);
   };
   const sent = term => {
-    if (kept.has(idOf(term))) return variable(unread(idOf(term)), 'opaque');
+    if (kept.has(idOf(term))) return keptAs(idOf(term));
     const [kind, ...parts] = term;
+    if (kind === 'exp') return computed(term);
     return kind === 'tuple' || kind === 'crypt' || kind === 'hash' ? [kind, ...parts.map(sent)] : term;
   };
 
@@ -84,9 +110,9 @@ function role(name, program) {
       return { kind: 'send', peer, pattern: sent(term), line, index };
     }
     if (peer[0] === 'var') bound.add(other);
-    while (learn(term));
+    while ([learn(term), remember(term)].some(Boolean));
     for (const [id, one] of kept)
-      if (one[0] === 'crypt' ? opens(one) : makes(one[1]))
+      if (one[0] === 'exp' ? false : one[0] === 'crypt' ? opens(one) : makes(one[1]))
         throw new ProgramError(
           it`${name} può leggere soltanto ora ${id}, che aveva ricevuto prima: il laboratorio non segue questo caso.`,
           line,

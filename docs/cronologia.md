@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.11.0
+
+Quinta lezione del modulo 1, «Lo scambio di Diffie e Hellman»: lo scambio e un esempio numerico, il logaritmo discreto, la forma simbolica della sua difficoltà con una dimostrazione, l’avversario nel mezzo, le firme senza nomi e l’attacco che ne segue, la variante ISO, la segretezza in avanti e ciò che il modello non vede. Tre programmi, due esercizi, una domanda, un problema. La figura `esponenti` mostra sui vertici di un cubo gli elementi che ciascuno sa calcolare.
+
+Il linguaggio dei protocolli acquista `exp(…)`, l’elevamento a potenza: `exp(x)` si invia, `exp(x, y)` si usa come chiave, e l’ordine degli esponenti non conta. Chi riceve un elemento che non sa calcolare lo conserva e lo eleva ai propri esponenti; l’avversario può elevare a un esponente noto, e non toglierne alcuno. Nella vista delle deduzioni compaiono le due regole nuove.
+
 ## 0.10.0
 
 Quarta lezione del modulo 1, «Messaggi che non si possono aprire»: il protocollo di Woo e Lam, le due correzioni e gli attacchi che ne seguirono, un criterio per stabilire quando due messaggi si possono scambiare, la dimostrazione dell’ultima versione per ogni numero di sessioni. Tre programmi, due esercizi, una domanda, un problema. La figura `sostituzione` mostra il partecipante che compone da sé la risposta che aspetta.

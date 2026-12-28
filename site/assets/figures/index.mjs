@@ -14,6 +14,7 @@ const FIGURES = {
   biglietto: () => import('./protocols/ticket.mjs').then(module => module.figure()),
   ripetitore: () => import('./protocols/relay.mjs').then(module => module.figure()),
   sostituzione: () => import('./protocols/substitute.mjs').then(module => module.figure()),
+  esponenti: () => import('./protocols/exponents.mjs').then(module => module.figure()),
 };
 export const NAMES = Object.keys(FIGURES);
 

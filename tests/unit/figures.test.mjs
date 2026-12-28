@@ -3,6 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { read } from '../support/files.mjs';
 import { MESSAGES } from '../../site/assets/figures/protocols/middle.mjs';
+import { CORNERS, MOMENTS as RAISED, reached } from '../../site/assets/figures/protocols/exponents.mjs';
+import { Knowledge } from '../../site/assets/protocol/knowledge.mjs';
+import { power } from '../../site/assets/protocol/terms.mjs';
 import { MESSAGES as REPLACED } from '../../site/assets/figures/protocols/substitute.mjs';
 import { MESSAGES as RELAYED } from '../../site/assets/figures/protocols/relay.mjs';
 import { MESSAGES as GRANTED } from '../../site/assets/figures/protocols/ticket.mjs';
@@ -44,6 +47,22 @@ test('la figura della sostituzione contiene i cinque messaggi dell’attacco all
     REPLACED,
     attack(program, search(program).claims[0]).arrows.map(({ from, to, term }) => [from, to, idOf(term)]),
   );
+});
+test('la figura degli esponenti raggiunge gli stessi elementi che l’avversario del laboratorio sa calcolare', () => {
+  const nonce = name => ['nonce', name];
+  let reachable = 0;
+  for (const moment of RAISED.slice(1)) {
+    const known = new Knowledge([
+      ...moment.exponents.map(nonce),
+      ...moment.heard.map(group => power(group.map(nonce))),
+    ]);
+    // g itself is not a term of the laboratory: every other corner is.
+    for (const corner of CORNERS.filter(one => one.length)) {
+      assert.equal(reached(moment, corner), known.makes(power(corner.map(nonce))), `${moment.who} ${corner}`);
+      reachable += reached(moment, corner);
+    }
+  }
+  assert.equal(reachable, 3 + 3 + 5 + 3);
 });
 test('il problema della finestra: quattro codici bastano, tre no', () => {
   // The rule of the lock, on a counter small enough to try every set of codes.

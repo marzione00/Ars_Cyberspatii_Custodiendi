@@ -51,8 +51,12 @@ function same(one, other, pairs) {
   // An unread part holds the place of one term, and never of a sequence.
   if (isUnread(one)) return other[0] !== 'tuple' && Boolean(pairs.push([one[1], other]));
   if (isUnread(other)) return one[0] !== 'tuple';
-  const kinds = [one, other].map(([kind, , type]) => (kind === 'var' ? type : kind));
+  // Two group elements may be the same, whatever their exponents.
+  const kinds = [one, other].map(([kind, , type]) =>
+    kind === 'pow' || type === 'group' ? 'exp' : kind === 'var' ? type : kind,
+  );
   if (kinds[0] !== kinds[1]) return false;
+  if (kinds[0] === 'exp') return true;
   if (one[0] === 'var' || other[0] === 'var' || one[0] === 'shared') return true;
   if (!Array.isArray(one[1])) return one[1] === other[1];
   return one.length === other.length && one.slice(1).every((part, i) => same(part, other[i + 1], pairs));

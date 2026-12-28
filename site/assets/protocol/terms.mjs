@@ -6,6 +6,9 @@
 //   ['pk', agent]  ['sk', agent]                        the public and the private key of somebody
 //   ['shared', agent, agent]                            the key that two of them have always shared
 //   ['tuple', ...terms]  ['crypt', text, key]  ['hash', text]
+//   ['exp', ...exponents]                               g raised to the product of the exponents, which are nonces
+//   ['pow', base, ...exponents]                         a group element still unknown, raised: when it is filled it
+//                                                       becomes an 'exp'
 //   ['var', name, type]                                 what a participant cannot know in advance
 //
 // Two terms are the same when their texts are: idOf() is used to compare them and to keep them in a table.
@@ -32,8 +35,30 @@ function textOf([kind, ...parts]) {
   if (kind === 'crypt') return `{${idOf(parts[0])}}${idOf(parts[1])}`;
   if (kind === 'hash') return `h(${idOf(parts[0])})`;
   if (kind === 'pk' || kind === 'sk' || kind === 'shared') return `${kind}(${parts.map(idOf).join(', ')})`;
+  if (kind === 'exp' || kind === 'pow') return `exp(${parts.map(idOf).join(', ')})`;
   return parts[0];
 }
+const byText = (a, b) => (idOf(a) < idOf(b) ? -1 : idOf(a) > idOf(b) ? 1 : 0);
+/** g raised to some exponents. The order in which they are applied does not matter, (g^x)^y = (g^y)^x, and is fixed. */
+export const power = exponents => ['exp', ...[...exponents].sort(byText)];
+/** A group element raised to more exponents. */
+export const raise = (base, exponents) =>
+  base[0] === 'exp'
+    ? power([...base.slice(1), ...exponents])
+    : exponents.length
+      ? ['pow', base, ...exponents]
+      : base;
+/** What is left of a list of terms when some are taken away, one for one; null if some of them is not there. */
+export function without(all, some) {
+  const left = [...all];
+  for (const one of some) {
+    const place = left.findIndex(term => idOf(term) === idOf(one));
+    if (place < 0) return null;
+    left.splice(place, 1);
+  }
+  return left;
+}
+
 /** The key that opens what a key has closed. */
 export const inverse = key => (key[0] === 'pk' ? ['sk', key[1]] : key[0] === 'sk' ? ['pk', key[1]] : key);
 
@@ -44,5 +69,7 @@ export function fill(term, values) {
   if (kind === 'agent' || kind === 'nonce' || kind === 'key' || kind === 'time') return term;
   const filled = parts.map(part => fill(part, values));
   if (kind === 'shared') return shared(...filled);
+  if (kind === 'exp') return power(filled);
+  if (kind === 'pow') return raise(filled[0], filled.slice(1));
   return kind === 'tuple' ? tuple(filled) : [kind, ...filled];
 }

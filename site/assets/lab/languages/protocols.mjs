@@ -87,6 +87,7 @@ export const protocols = {
       ['shared(A, S)', it`la chiave che A e S condividono da sempre`],
       ['{m}k', it`il messaggio m cifrato con la chiave k`],
       ['h(m)', it`l’impronta di m`],
+      ['exp(x, y)', it`g elevato a x e poi a y; exp(x) si invia in chiaro, exp(x, y) si usa come chiave`],
     ],
   },
 };

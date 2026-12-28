@@ -12,15 +12,15 @@
 import { it } from '../common/i18n.mjs';
 import { Reader } from '../common/program.mjs';
 import { rolesOf } from './roles.mjs';
-import { ADVERSARY, agent, idOf, shared, tuple, variable } from './terms.mjs';
+import { ADVERSARY, agent, idOf, power, shared, tuple, variable } from './terms.mjs';
 
 /** The words with a meaning of their own, by the colour that the editor gives them. */
 export const RESERVED = {
   keyword: ['agent', 'server', 'nonce', 'key', 'by', 'time', 'leaked', 'sessions'],
   claim: ['secret', 'between', 'authenticates', 'on', 'once'],
-  function: ['pk', 'sk', 'shared', 'h'],
+  function: ['pk', 'sk', 'shared', 'h', 'exp'],
 };
-const LIMITS = { agents: 4, servers: 2, values: 12, messages: 12, depth: 8, sessions: 3 };
+const LIMITS = { agents: 4, servers: 2, values: 12, messages: 12, depth: 8, sessions: 3, exponents: 4 };
 const WORDS = new Set(Object.values(RESERVED).flat());
 
 export const compile = text => new ProtocolReader(text).program();
@@ -180,6 +180,7 @@ class ProtocolReader extends Reader {
       return ['crypt', text, this.key(depth + 1)];
     }
     if (this.is('h')) return this.hash(depth);
+    if (this.is('exp')) return this.power(depth);
     if (['pk', 'sk', 'shared'].includes(this.word.text)) return this.longTerm();
     const { text: name, kind } = this.word;
     if (kind !== 'name') this.fail(it`Qui serve un nome, una graffa o una funzione.`);
@@ -196,6 +197,27 @@ class ProtocolReader extends Reader {
     const text = this.sequence(depth + 1);
     this.expect(')');
     return ['hash', text];
+  }
+  /** exp(x, y) is g raised to x and then to y; exp(exp(x), y) is the same. The exponents are numbers declared with nonce. */
+  power(depth) {
+    const { line } = this.word;
+    this.at++;
+    this.expect('(');
+    const parts = [this.term(depth + 1)];
+    while (this.take(',')) parts.push(this.term(depth + 1));
+    this.expect(')');
+    const [first, ...rest] = parts;
+    const exponents = first[0] === 'exp' ? [...first.slice(1), ...rest] : parts;
+    const wrong = exponents.find(([kind, , type]) => kind !== 'var' || type !== 'nonce');
+    if (wrong)
+      this.fail(
+        it`In exp(…) gli esponenti sono numeri dichiarati con nonce, e ${idOf(wrong)} non lo è.`,
+        it`Per esempio: nonce x by A; A -> B : exp(x);`,
+        line,
+      );
+    if (exponents.length > LIMITS.exponents)
+      this.fail(it`Il laboratorio ammette al massimo ${LIMITS.exponents} esponenti.`, '', line);
+    return power(exponents);
   }
   longTerm() {
     const kind = this.name();
@@ -217,11 +239,11 @@ class ProtocolReader extends Reader {
   key(depth) {
     const { line } = this.word;
     const term = this.term(depth);
-    if (['pk', 'sk', 'shared', 'hash'].includes(term[0]) || (term[0] === 'var' && term[2] === 'key'))
+    if (['pk', 'sk', 'shared', 'hash', 'exp'].includes(term[0]) || (term[0] === 'var' && term[2] === 'key'))
       return term;
     return this.fail(
       it`${idOf(term)} non è una chiave.`,
-      it`Per cifrare si usano pk(A), sk(A), shared(A, B), una chiave dichiarata con key oppure h(…).`,
+      it`Per cifrare si usano pk(A), sk(A), shared(A, B), una chiave dichiarata con key, h(…) oppure exp(…).`,
       line,
     );
   }

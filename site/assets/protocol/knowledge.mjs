@@ -1,12 +1,15 @@
 // What somebody knows, and what can be deduced from it. The rules are those of Dolev and Yao: a tuple can be divided, a
 // ciphertext is opened by the key that corresponds to it and by nothing else, and whatever is known can be put together,
-// encrypted and hashed. Everything that can be taken apart is taken apart at once, so that the question «can this term be
-// made?» needs only to put pieces together: docs/laboratorio/calcoli.md has the proof.
-import { fill, idOf, inverse } from './terms.mjs';
+// encrypted and hashed. A group element can be raised to an exponent that is known, and no exponent can be taken out of it.
+// Everything that can be taken apart is taken apart at once, so that the question «can this term be made?» needs only to
+// put pieces together: docs/laboratorio/calcoli.md has the proof.
+import { fill, idOf, inverse, power, raise, without } from './terms.mjs';
 
 const UNKNOWN = [];
 /** What the adversary puts where anything will do, and how many closed parts it makes one inside the other. */
 const ANYTHING = ['nonce', 'Ne'];
+/** The group element of the adversary. */
+const OWN = power([ANYTHING]);
 const DEEPEST = 2;
 
 /** The adversary has too much to choose from. */
@@ -18,12 +21,15 @@ export class Knowledge {
     this.known = new Map();
     this.sealed = new Map();
     this.fillings = new Map();
+    /** The group elements known, by text. */
+    this.groups = new Map();
     for (const term of terms) this.add(term, origin);
   }
   copy() {
     const other = new Knowledge();
     other.known = new Map(this.known);
     other.sealed = new Map(this.sealed);
+    other.groups = new Map(this.groups);
     return other;
   }
   /** Adds a term and all that can be taken from it. */
@@ -38,6 +44,7 @@ export class Knowledge {
       if (next[0] === 'tuple')
         for (const part of next.slice(1)) queue.push([part, { rule: 'part', of: [id] }]);
       if (next[0] === 'crypt') this.sealed.set(id, next);
+      if (next[0] === 'exp') this.groups.set(id, next);
       for (const [closed, [, text, key]] of this.sealed) {
         const opener = inverse(key);
         if (!this.makes(opener)) continue;
@@ -54,11 +61,26 @@ export class Knowledge {
   makes(term) {
     if (this.has(term)) return true;
     const [kind, ...parts] = term;
+    if (kind === 'exp') return Boolean(this.#base(parts));
     return (kind === 'tuple' || kind === 'crypt' || kind === 'hash') && parts.every(part => this.makes(part));
+  }
+  /** How g raised to the exponents is computed: { base, rest }, where base is a known element or null for g itself. */
+  #base(exponents) {
+    if (exponents.every(one => this.makes(one))) return { base: null, rest: exponents };
+    for (const base of this.groups.values()) {
+      const rest = without(exponents, base.slice(1));
+      if (rest && rest.every(one => this.makes(one))) return { base, rest };
+    }
+    return null;
   }
   /** How a term is obtained: { term, rule, from }, where from are the terms used, each with its own explanation. */
   explain(term) {
     const found = this.known.get(idOf(term));
+    if (!found && term[0] === 'exp') {
+      const { base, rest } = this.#base(term.slice(1));
+      const from = [...(base ? [base] : []), ...rest].map(part => this.explain(part));
+      return { term, rule: base ? 'raise' : 'power', from };
+    }
     if (!found) return { term, rule: 'compose', from: term.slice(1).map(part => this.explain(part)) };
     const { rule, of = [], key, message } = found.origin;
     const from = of.map(id => this.explain(this.known.get(id).term));
@@ -85,6 +107,19 @@ export class Knowledge {
     const every = () =>
       parts.reduce((all, part) => all.flatMap(one => this.answers(part, one, world, depth)), [values]);
     if (kind === 'tuple') return every();
+    if (kind === 'exp' || kind === 'pow') {
+      // The base and the exponents not known yet take every value they can, and then the whole has to be computed.
+      const loose = parts.filter(([part, name]) => part === 'var' && !values[name]);
+      return loose
+        .reduce(
+          (all, [, name, type]) =>
+            all.flatMap(one =>
+              this.#candidates(name, type, world, depth).map(term => ({ ...one, [name]: term })),
+            ),
+          [values],
+        )
+        .filter(one => this.makes(fill(pattern, one)));
+    }
     if (kind === 'crypt' || kind === 'hash') {
       // Something that was heard, sent again as it is; or something new, made of parts.
       const heard = [];
@@ -104,6 +139,12 @@ export class Knowledge {
   }
   #candidates(name, type, world, depth) {
     if (type === 'agent') return world.names(name);
+    if (type === 'group') {
+      // The elements heard, its own, and, in the tests that ask for it, each of them raised to its own exponent.
+      const all = [...this.groups.values(), OWN];
+      const wide = world.wide ? all.map(one => raise(one, [ANYTHING])) : [];
+      return [...new Map([...all, ...wide].map(term => [idOf(term), term])).values()];
+    }
     if (type !== 'opaque')
       return [...this.known.values()].map(({ term }) => term).filter(([kind]) => kind === type);
     if (depth === DEEPEST) return [ANYTHING];
@@ -130,9 +171,11 @@ function meet(pattern, term, values) {
     const [name, type] = parts;
     if (values[name]) return idOf(values[name]) === idOf(term) ? values : null;
     // A part that cannot be opened holds the place of one term, whatever it is, and never of a sequence.
-    const fits = type === 'opaque' ? term[0] !== 'tuple' : term[0] === type;
+    const fits =
+      type === 'opaque' ? term[0] !== 'tuple' : type === 'group' ? term[0] === 'exp' : term[0] === type;
     return fits ? { ...values, [name]: term } : null;
   }
+  if (kind === 'exp' || kind === 'pow') return raised(pattern, term, values);
   if (kind !== term[0]) return null;
   if (!Array.isArray(parts[0])) return parts[0] === term[1] ? values : null;
   if (pattern.length !== term.length) return null;
@@ -148,4 +191,14 @@ function meet(pattern, term, values) {
     if (!found) return null;
   }
   return found;
+}
+/** The values that make a group element in a pattern equal to a term: an unknown base is what is left of the term. */
+function raised(pattern, term, values) {
+  if (term[0] !== 'exp') return null;
+  const filled = fill(pattern, values);
+  if (!open(filled)) return idOf(filled) === idOf(term) ? values : null;
+  const [kind, base, ...exponents] = filled;
+  if (kind !== 'pow' || base[0] !== 'var' || exponents.some(open)) return null;
+  const rest = without(term.slice(1), exponents);
+  return rest?.length ? { ...values, [base[1]]: power(rest) } : null;
 }

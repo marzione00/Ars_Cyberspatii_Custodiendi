@@ -11,7 +11,7 @@ import { search } from '../../site/assets/protocol/search.mjs';
 import { random } from '../support/random.mjs';
 
 const WORDS =
-  'agent server nonce key by sessions secret between authenticates on once pk sk shared h A B S E Na Nb K -> : ; , { } ( ) 1 2 3 99 // /* */ \n è 量 " # constructor __proto__ toString'.split(
+  'agent server nonce key by sessions secret between authenticates on once pk sk shared h exp A B S E Na Nb K -> : ; , { } ( ) 1 2 3 99 // /* */ \n è 量 " # constructor __proto__ toString'.split(
     ' ',
   );
 test('nessun testo fa fallire il compilatore in un modo non previsto', () => {

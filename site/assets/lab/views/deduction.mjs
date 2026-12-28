@@ -12,6 +12,8 @@ const RULES = {
   part: () => it`è una parte di`,
   open: () => it`si ottiene aprendo`,
   compose: () => it`si compone con`,
+  raise: () => it`si ottiene elevando a potenza`,
+  power: () => it`si ottiene elevando g a`,
 };
 const branch = one =>
   el(

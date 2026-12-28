@@ -112,6 +112,20 @@ export default {
   fatto: 'done',
   chiudere: 'close',
   leggere: 'read',
+  // figures/protocols/exponents.mjs
+  'Gli elementi che si ottengono da g con gli esponenti x, y e Ne, disposti sugli otto vertici di un cubo':
+    'The elements obtained from g with the exponents x, y and Ne, placed on the eight corners of a cube',
+  'con {0}': 'with {0}',
+  'Ogni vertice è g elevato agli esponenti indicati, e lungo ogni spigolo se ne aggiunge uno. Si sale soltanto, con un esponente che si conosce: nessuno sa toglierne uno.':
+    'Every corner is g raised to the exponents shown, and along every edge one more is added. One only goes up, with an exponent that one knows: nobody can take one away.',
+  'A conosce x, e da g raggiunge exp(x), che invia. Ricevuto exp(y), sale lungo x fino a exp(x, y).':
+    'A knows x, and from g reaches exp(x), which it sends. Having received exp(y), it goes up along x as far as exp(x, y).',
+  'B conosce y, e allo stesso modo raggiunge exp(y) e poi, con exp(x), lo stesso vertice exp(x, y): è la chiave comune.':
+    'B knows y, and in the same way reaches exp(y) and then, with exp(x), the same corner exp(x, y): this is the common key.',
+  'E ha ascoltato exp(x) ed exp(y), e conosce soltanto Ne. Sale lungo Ne da ciascuno dei tre punti, e non raggiunge exp(x, y), per il quale servirebbe x oppure y.':
+    'E has heard exp(x) and exp(y), and knows only Ne. It goes up along Ne from each of the three points, and does not reach exp(x, y), for which x or y would be needed.',
+  'Se E consegna ad A exp(Ne) al posto di exp(y), A sale da quel punto lungo x e arriva a exp(x, Ne), che E raggiunge per conto proprio.':
+    'If E delivers exp(Ne) to A in place of exp(y), A goes up from that point along x and arrives at exp(x, Ne), which E reaches on its own.',
   // figures/protocols/middle.mjs
   'L’attacco di Lowe: l’avversario E fra i due partecipanti A e B':
     'Lowe’s attack: the adversary E between the two participants A and B',
@@ -420,6 +434,8 @@ export default {
   'la chiave che A e S condividono da sempre': 'the key that A and S have always shared',
   'il messaggio m cifrato con la chiave k': 'the message m encrypted with the key k',
   'l’impronta di m': 'the hash of m',
+  'g elevato a x e poi a y; exp(x) si invia in chiaro, exp(x, y) si usa come chiave':
+    'g raised to x and then to y; exp(x) is sent in the clear, exp(x, y) is used as a key',
   // lab/languages/story.mjs
   ' e ': ' and ',
   'Il valore {0} doveva restare segreto, e l’avversario può ricavarlo.':
@@ -637,6 +653,8 @@ export default {
   'è una parte di': 'is a part of',
   'si ottiene aprendo': 'is obtained by opening',
   'si compone con': 'is composed with',
+  'si ottiene elevando a potenza': 'is obtained by raising to a power',
+  'si ottiene elevando g a': 'is obtained by raising g to',
   'Nell’esecuzione prevista l’avversario ascolta e non interviene.':
     'In the intended run the adversary listens and does not intervene.',
   'L’avversario non ha ancora ascoltato alcun messaggio.': 'The adversary has not heard any message yet.',
@@ -765,13 +783,17 @@ export default {
   'Il laboratorio ammette al massimo {0} messaggi.': 'The laboratory allows at most {0} messages.',
   'Troppe parentesi una dentro l’altra.': 'Too many brackets one inside the other.',
   'Qui serve un nome, una graffa o una funzione.': 'A name, a brace or a function is needed here.',
+  'In exp(…) gli esponenti sono numeri dichiarati con nonce, e {0} non lo è.':
+    'In exp(…) the exponents are numbers declared with nonce, and {0} is not.',
+  'Per esempio: nonce x by A; A -> B : exp(x);': 'For example: nonce x by A; A -> B : exp(x);',
+  'Il laboratorio ammette al massimo {0} esponenti.': 'The laboratory admits at most {0} exponents.',
   'Una chiave condivisa appartiene a due partecipanti: shared(A, B).':
     'A shared key belongs to two participants: shared(A, B).',
   'Una chiave pubblica o privata appartiene a un solo partecipante: pk(A).':
     'A public or private key belongs to one participant only: pk(A).',
   '{0} non è una chiave.': '{0} is not a key.',
-  'Per cifrare si usano pk(A), sk(A), shared(A, B), una chiave dichiarata con key oppure h(…).':
-    'To encrypt one uses pk(A), sk(A), shared(A, B), a key declared with key, or h(…).',
+  'Per cifrare si usano pk(A), sk(A), shared(A, B), una chiave dichiarata con key, h(…) oppure exp(…).':
+    'To encrypt one uses pk(A), sk(A), shared(A, B), a key declared with key, h(…) or exp(…).',
   'Una proprietà di segretezza si scrive così: secret Na between A, B;':
     'A property of secrecy is written like this: secret Na between A, B;',
   'Un partecipante autentica qualcuno diverso da sé.':

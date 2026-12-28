@@ -30,6 +30,22 @@ Le lezioni citano le fonti primarie nell’intestazione. Questa pagina raccoglie
 
 La proposizione sull’ultima versione e la sua dimostrazione sono scritte per la lezione, sul modello delle dimostrazioni di Paulson, che riguardano la versione semplificata. Con due sessioni per ciascun partecipante la ricerca visita 276.417 stati, oltre il limite del laboratorio, e non trova attacchi. Sono scritti per la lezione anche la tabella, il problema della codifica e il primo esercizio. `tests/unit/unread.test.mjs` controlla ogni riga della tabella, l’ultima versione quando ciascuno sostiene entrambe le parti, l’offerta copiata e le due divisioni del problema.
 
+## Fonti della lezione su Diffie e Hellman
+
+| Affermazione | Fonte |
+|---|---|
+| Lo scambio, la stima di $p^{1/2}$ operazioni per il logaritmo, le $2b$ moltiplicazioni, la sola direzione dimostrata, Merkle e Gill | W. Diffie, M. E. Hellman, *IEEE Transactions on Information Theory* 22 (6), 1976, pp. 644–654, §§III e VI, nella [copia in rete](https://ee.stanford.edu/~hellman/publications/24.pdf) |
+| Williamson nel 1974, i documenti del GCHQ del 1997 | B. Schneier, [*The Secret Story of Non-Secret Encryption*](https://www.schneier.com/essays/archives/1998/04/the_secret_story_of.html), *Dr. Dobb’s Journal*, 1998 |
+| Il primato di 795 bit, i 3072 bit, le curve ellittiche, il telefono STU-2, l’obbligo in TLS 1.3 | Anderson, §§5.7.2, 5.7.5.3 e 5.7.8 |
+| L’attacco contro le firme senza nomi | W. Diffie, P. C. van Oorschot, M. J. Wiener, *Designs, Codes and Cryptography* 2, 1992, pp. 107–125, secondo Krawczyk |
+| BADH, l’esempio della banca, la variante ISO e i suoi inconvenienti, SIGMA e IKE | H. Krawczyk, CRYPTO 2003, nella [versione completa](https://www.cs.bu.edu/~goldbe/teaching/sigma.pdf), §§3.1, 4 e 5.1 |
+| La ricerca resta NP-completa con prodotti negli esponenti | Y. Chevalier, R. Küsters, M. Rusinowitch, M. Turuani, FSTTCS 2003, dal sommario |
+| I valori di ordine piccolo e il controllo del valore ricevuto | R. Zuccherato, [RFC 2785](https://www.rfc-editor.org/rfc/rfc2785), 2000, §§1.2, 2 e 3.1 |
+| L’impronta che impegna prima di vedere, la probabilità di 1 su 65536 | P. Zimmermann, A. Johnston, J. Callas, [RFC 6189](https://www.rfc-editor.org/rfc/rfc6189), 2011, §4.4.1.1 |
+| I primi comuni, la settimana di calcolo, il minuto, i 1024 bit | D. Adrian et al., ACM CCS 2015, dal sommario e dalla [versione del 2019](https://zakird.com/papers/p106-adrian.pdf) |
+
+La proposizione sulle deduzioni e la sua dimostrazione sono scritte per la lezione; il criterio è quello che `knowledge.mjs` applica. Sono scritti per la lezione anche l’esempio numerico, i calcoli della domanda, che suppongono un millesimo di secondo per ogni elevamento a potenza, e il problema. `tests/unit/groups.test.mjs` ritrova gli attacchi della lezione e degli esercizi, controlla il problema e confronta la ricerca con una che offre all’avversario più elementi del gruppo; con due sessioni la variante ISO resiste. Che un’impronta con il nome del mittente basti, nel secondo esercizio, anche quando la scrive soltanto $B$ è un esito della ricerca, coerente con l’analisi di Krawczyk ma non affermato da lui.
+
 ## Fonti della lezione su Bell e LaPadula
 
 | Affermazione | Fonte |

@@ -96,7 +96,7 @@ const snapshot = (actors, adversary) => ({
 export function notable(knowledge) {
   const all = [...knowledge.known.values()].map(({ term }) => term);
   return {
-    values: all.filter(([kind]) => kind === 'nonce' || kind === 'key').map(idOf),
+    values: all.filter(([kind]) => kind === 'nonce' || kind === 'key' || kind === 'exp').map(idOf),
     closed: [...knowledge.sealed.keys()],
   };
 }

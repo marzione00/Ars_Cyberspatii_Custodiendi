@@ -27,6 +27,9 @@ Un nome si dichiara prima di usarlo e una volta sola. `E` è riservato all’avv
 | `pk(A)`, `sk(A)` | la chiave pubblica e la chiave privata di A |
 | `shared(A, S)` | la chiave che A e S condividono da sempre |
 | `h(m)` | l’impronta di `m`, che può essere usata come chiave |
+| `exp(x, y)` | $g$ elevato a `x` e poi a `y`; gli esponenti sono numeri dichiarati con `nonce`, e il loro ordine non conta |
+
+Un elemento `exp(…)` si può usare come chiave, ed è allora la chiave comune di uno scambio di Diffie e Hellman: `exp(x)` si invia, `{m}exp(x, y)` si cifra con $g^{xy}$. Chi riceve `exp(x)` senza conoscere `x` lo conserva e può soltanto elevarlo ai propri esponenti; `exp(exp(x), y)` e `exp(y, x)` sono lo stesso termine di `exp(x, y)`.
 
 `{m}pk(A)` si apre con `sk(A)`. `{m}sk(A)` si apre con `pk(A)`, che tutti possiedono, ed è quindi una firma dalla quale si legge il messaggio. Ogni altra chiave apre ciò che ha chiuso.
 
@@ -58,6 +61,7 @@ Con `leaked Kab;` l’avversario comincia con una conoscenza più ampia: tutti i
 | Partecipanti onesti, server | 4, 2 |
 | Valori, messaggi | 12, 12 |
 | Parentesi una dentro l’altra | 8 |
+| Esponenti in un elemento `exp(…)` | 4 |
 | Sessioni | 3 |
 | Stati visitati da una ricerca | 12.000 |
 | Forme considerate da una ricerca | 300.000 |

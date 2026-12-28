@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.13.0
+
+Seconda lezione dei Fondamenti, «I principi di Saltzer e Schroeder»: gli otto principi del 1975 e i due che gli autori ritenevano applicabili soltanto in parte, l’argomento di Glaser per le impostazioni predefinite sicure, la mediazione completa e il descrittore che sopravvive alla revoca, il privilegio minimo e la separazione dei privilegi, sendmail e il meccanismo comune minimo, il progetto aperto e il fattore di lavoro, i conflitti fra i principi e la loro diversa fortuna. Un programma, un esercizio, una domanda, un problema.
+
+La lezione usa il linguaggio dei permessi, che fino a ora serviva soltanto alla parte Modelli.
+
 ## 0.12.0
 
 Con la lezione «Il protocollo TLS 1.3» il **modulo 1** è completo, con sei lezioni. La lezione riconosce nella stretta di mano gli elementi del modulo, mostra perché ogni verso ha una chiave propria, con l’attacco Selfie, perché la firma deve coprire l’intera conversazione, e che cosa si perde inviando dati prima della fine della stretta di mano. Due programmi, due esercizi, una domanda, un problema. La figura `stretta` mostra i tre messaggi e le chiavi che li chiudono.

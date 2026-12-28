@@ -51,6 +51,23 @@ I programmi riducono TLS 1.3 ai termini che contano per la ricerca: un solo nume
 
 **Passi da non riprendere.** Anderson, §5.7.5.3, data l’approvazione di TLS 1.3 al gennaio 2019: l’IESG lo approvò il 21 marzo 2018, e la RFC 8446 è dell’agosto 2018. Al §5.7.5 attribuisce il protocollo del 1995 a Paul Kocher e Taher ElGamal; la versione 3.0, del 1996, porta secondo la RFC 6101 la firma di Alan Freier, Phil Karlton e Paul Kocher.
 
+## Fonti della lezione sui principi di Saltzer e Schroeder
+
+| Affermazione | Fonte |
+|---|---|
+| L’articolo del settembre 1975, gli otto principi e i due che si applicano soltanto in parte, l’avvertenza che non sono regole assolute; Glaser nel 1965 e Needham nel 1973; la cassetta di sicurezza e il lancio nucleare; i due vantaggi del privilegio minimo e il bisogno di sapere; la procedura di libreria preferita a quella del nucleo; le parole d’ordine di quattro lettere e il milione di prove al secondo | J. H. Saltzer, M. D. Schroeder, *Proceedings of the IEEE* 63 (9), 1975, pp. 1278–1308, §I.A.3, nella [versione in rete](https://www.cs.virginia.edu/~evans/cs551/saltzer/) |
+| Il nome di Glaser, che nell’articolo compare con l’iniziale, e il suo lavoro al Project MAC su Multics | [MIT Museum](https://mitmuseum.mit.edu/collections/person/8729); [multicians.org](https://multicians.org/glaser1967.html) |
+| I cinque principi del 1974, tratti da Multics | J. H. Saltzer, *Communications of the ACM* 17 (7), 1974, pp. 388–402, secondo Smith |
+| Semplicità e restrizione; root e le copie di sicurezza; il descrittore in Unix; sendmail e il numero 0; CSS nel 1999 | Bishop, §§13.1–13.2 |
+| Il file aperto che non si ricontrolla e il controllo a ogni lettura usato raramente; il secondo significato della separazione dei privilegi | Stallings e Brown, §1.4 |
+| I principi entrati nella pratica e quelli rimasti indietro, il Libro arancione, i manuali che riportano l’elenco del 1975 | R. E. Smith, *IEEE Security & Privacy* 10 (6), 2012, pp. 20–25, dal sommario e dal [testo](https://comp97109.doc.ic.ac.uk/reading/look-at-1975.pdf) |
+| Gli sviluppatori che chiedono più permessi del necessario; l’approvazione di tutti i permessi all’installazione, il 17 e il 3 per cento nel 2012, Android 6 nel 2015 | Anderson, §22.4.1.3 |
+| La regola dei cifrari militari | A. Kerckhoffs, *Journal des sciences militaires* 9, 1883; la parte Origini la esaminerà |
+| L’organo di maggioranza a tre ingressi | J. von Neumann, *Automata Studies*, Princeton University Press, 1956 |
+| La divisione di una chiave in $n$ parti con soglia $k$ | A. Shamir, *Communications of the ACM* 22 (11), 1979, pp. 612–613 |
+
+Sono scritti per la lezione l’argomento sulle due liste in termini di insiemi, il programma del descrittore con le sue tre proprietà, l’esercizio, il problema con i suoi numeri e la lettura della domanda alla luce dei principi. `tests/unit/principles.test.mjs` controlla che la lezione usi il linguaggio dei permessi, le varianti del programma citate nel testo, il conto delle parole d’ordine e, su mille valori casuali, la formula del problema contata caso per caso e il segno di $f(x) - x$.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -165,7 +182,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§9.1–9.3 e 12.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§9.1–9.3, 12.2 e 22.4.1.3; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -187,7 +204,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | Canali laterali |
 | 20 (pp. 667–698) | Signal, Tor, moduli hardware, registri distribuiti | Crittografia, Reti |
 | 21 (pp. 699–736) | instradamento, nomi, negazione del servizio, malware, certificati | Reti, Rilevamento |
-| 22 (pp. 737–776) | telefoni, applicazioni | Reti, Accessi |
+| 22 (pp. 737–776) | telefoni, applicazioni | Reti, Accessi, **Fondamenti 2** (§22.4.1.3) |
 | 23 (pp. 777–814) | guerra elettronica e dell’informazione | Conflitto |
 | 25 (pp. 865–908) | apprendimento automatico, elezioni | Rilevamento, Conflitto |
 | 26 (pp. 909–964) | sorveglianza, protezione dei dati | Web, Conflitto |
@@ -218,7 +235,7 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 8 (pp. 187–214) | non interferenza, teorema di svolgimento, composizione di politiche | **Modelli 5**; Fondamenti 1 |
 | 9–11 (pp. 217–308) | cifrari, scambio di chiavi, certificati | Crittografia, **Protocolli 3** |
 | 12 (pp. 309–338) | password, domanda e risposta, biometria | Accessi |
-| 13 (pp. 341–352) | gli otto principi di Saltzer e Schroeder, con esempi | Fondamenti 2 |
+| 13 (pp. 341–352) | gli otto principi di Saltzer e Schroeder, con esempi | **Fondamenti 2** |
 | 14–16 (pp. 353–438) | identità, liste e capacità, flusso dell’informazione nei programmi | Accessi, **Modelli 6** |
 | 17 (pp. 439–474) | confinamento, canali nascosti | Canali laterali |
 | 18–21 (pp. 477–610) | garanzia, metodi formali, valutazione | Fondamenti |
@@ -253,7 +270,7 @@ W. Stallings, L. Brown, 5ª ed., Pearson, 2024. È un panorama aggiornato e desc
 
 | Paragrafi | Argomento | Dove serve |
 |---|---|---|
-| 1.4–1.6 | principi di progetto, superfici e alberi di attacco | Fondamenti |
+| 1.4–1.6 | principi di progetto, superfici e alberi di attacco | **Fondamenti 2** (§1.4), Fondamenti |
 | 2, 20, 21 | cifrari, impronte, chiavi pubbliche | Crittografia |
 | 3 | autenticazione delle persone, biometria | Accessi |
 | 4 | DAC, MAC, ruoli, attributi, identità federate | **Modelli 1**, Accessi |

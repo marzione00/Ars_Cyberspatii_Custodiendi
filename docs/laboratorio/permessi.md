@@ -1,6 +1,6 @@
 # Il linguaggio dei permessi
 
-Un programma descrive chi ha quali diritti, e secondo quali regole i diritti cambiano. È il linguaggio della parte Modelli, e servirà al modulo 2. Le parole sono le stesse nelle due lingue; ogni istruzione è chiusa da un punto e virgola, e due barre `//` introducono un commento.
+Un programma descrive chi ha quali diritti, e secondo quali regole i diritti cambiano. È il linguaggio della parte Modelli e della lezione dei Fondamenti sui principi di Saltzer e Schroeder, e servirà al modulo 2. Le parole sono le stesse nelle due lingue; ogni istruzione è chiusa da un punto e virgola, e due barre `//` introducono un commento.
 
 | Istruzione | Significato |
 |---|---|

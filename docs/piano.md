@@ -12,7 +12,7 @@ Il rilevamento e la misura della riservatezza hanno natura statistica: per quell
 
 | Parte | Lezioni previste | Legame con la teoria della computazione | Strumento |
 |---|---|---|---|
-| **Fondamenti** | **che cosa significa «sicuro»**; i principi di Saltzer e Schroeder; il rischio e i suoi limiti; di chi ci si fida, da Thompson alle autorità di certificazione | che cosa significa decidere se un sistema è sicuro | lettura |
+| **Fondamenti** | **che cosa significa «sicuro»**; **i principi di Saltzer e Schroeder**; il rischio e i suoi limiti; di chi ci si fida, da Thompson alle autorità di certificazione | che cosa significa decidere se un sistema è sicuro | lettura, linguaggio dei permessi |
 | **Origini** | Kerckhoffs e la separazione fra metodo e chiave; Shannon e il segreto; i sistemi condivisi, Multics e il rapporto Anderson; la chiave pubblica; il verme di Morris; da Wiener a Gibson, la parola ciberspazio | informazione, calcolo, automi che si riproducono | lettura |
 | **Crittografia** | cifrari e indistinguibilità; funzioni di impronta; autenticazione dei messaggi; firme; scambio di chiavi; dimostrazioni per riduzione; il divario fra modello simbolico e modello computazionale | funzioni unidirezionali, riduzioni dal caso medio | esperimenti |
 | **Modelli** | **matrice degli accessi e teorema di Harrison, Ruzzo e Ullman**; **Bell e LaPadula**; **Biba**; **Clark e Wilson**; **non interferenza**; **il flusso dell’informazione nei programmi** | indecidibilità della sicurezza, raggiungibilità | linguaggi dei permessi e dei flussi |
@@ -42,7 +42,7 @@ Il sito rinvia, senza ripeterli, agli argomenti già esposti nei siti gemelli.
 - [x] Lezione campione, in italiano e in inglese
 - [x] Prima lezione dei Fondamenti e seconda dei Protocolli, da Anderson
 - [x] Modelli: sei lezioni, il linguaggio dei permessi e quello dei flussi
-- [ ] Rilettura delle prime tredici lezioni da parte dell’autore: registro, lunghezza, equilibrio fra teoria e storia
+- [ ] Rilettura delle prime quattordici lezioni da parte dell’autore: registro, lunghezza, equilibrio fra teoria e storia
 - [x] Modulo 1 completo
 - [ ] Fondamenti e Origini
 - [ ] Modulo 2

@@ -583,6 +583,21 @@ Sono scritti per la lezione la Proposizione 1 con la dimostrazione, l’esperime
 
 **Passi da non riprendere.** Anderson, §11.3, scrive il fattore della definizione come $1 + \varepsilon$; l’articolo del 2006 e la lezione usano $e^{\varepsilon}$, che per $\varepsilon$ piccolo gli è vicino. Anderson riferisce anche una prima stima del Census Bureau, circa il 38% delle variabili ricostruite esattamente per poco meno del 20% della popolazione; la lezione usa il risultato pubblicato da Abowd e dai colleghi.
 
+## Fonti della lezione su tracce di esecuzione e chiamate di sistema
+
+| Affermazione | Fonte |
+|---|---|
+| Il modello del 1987 fondato sui profili del comportamento ordinario | D. E. Denning, *IEEE Transactions on Software Engineering* 13 (2), 1987, pp. 222–232 |
+| Abuso e anomalia; gli antivirus e le firme; Cohen e il problema della terminazione; nessuna soluzione completa | Anderson, §§21.4.2.1 e 21.4.2.2 |
+| Il teorema del 1953 | H. G. Rice, *Transactions of the American Mathematical Society* 74, 1953, pp. 358–366 |
+| Il sé come comportamento normale; le finestre di chiamate; sendmail, 112 messaggi artificiali e più di un milione e mezzo di chiamate; circa 1500 voci con finestre di lunghezza 6; le novità che cessano dopo circa tremila chiamate; le intrusioni fra lo 0,3% e il 5,3% | S. Forrest, S. A. Hofmeyr, A. Somayaji, T. A. Longstaff, [*A Sense of Self for Unix Processes*](https://people.scs.carleton.ca/~soma/pubs/forrest-ieeesp96.pdf), IEEE S&P 1996, figura 1 e tabella 3 |
+| L’attacco per imitazione con chiamate prive di effetto | D. Wagner, P. Soto, [*Mimicry Attacks on Host-Based Intrusion Detection Systems*](https://www.cs.purdue.edu/homes/ninghui/readings/AccessControl/wagner_soto_ccs02.pdf), ACM CCS 2002 |
+| La stima della probabilità delle specie non ancora incontrate, attribuita a Turing | I. J. Good, *Biometrika* 40, 1953, pp. 237–264 |
+
+Sono scritti per la lezione la dimostrazione del teorema di Rice nella forma qui data, il modello delle finestre indipendenti, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/detection.test.mjs` confronta il profilo simulato con la formula, controlla che la stima di Good e Turing superi la probabilità vera al più di $1/N$ e ricalcola i numeri del problema.
+
+**Passi da non riprendere.** Il testo dell’articolo di Forrest dà per le intrusioni con finestre di lunghezza 6 un intervallo che non coincide con la sua tabella 3; la lezione usa la tabella.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

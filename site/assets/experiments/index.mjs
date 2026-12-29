@@ -16,6 +16,7 @@ const EXPERIMENTS = {
   lamport: () => import('./crypto/lamport.mjs').then(module => module.experiment()),
   logaritmo: () => import('./crypto/logarithm.mjs').then(module => module.experiment()),
   lunghezza: () => import('./crypto/length.mjs').then(module => module.experiment()),
+  profilo: () => import('./detection/profile.mjs').then(module => module.experiment()),
   prospettive: () => import('./network/validation.mjs').then(module => module.experiment()),
   scambio: () => import('./crypto/switching.mjs').then(module => module.experiment()),
   speculazione: () => import('./channels/speculation.mjs').then(module => module.experiment()),

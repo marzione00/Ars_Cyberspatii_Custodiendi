@@ -137,6 +137,16 @@ export default {
   'esponente dei tentativi': 'exponent of the attempts',
   'Con il modulo {0} e {1} tentativi, la falsificazione riesce con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
     'With modulus {0} and {1} attempts, forgery succeeds with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
+  // experiments/detection/profile.mjs
+  'Le finestre normali': 'The normal windows',
+  'con coda lunga': 'long-tailed',
+  equiprobabili: 'equally likely',
+  'Tipi di finestra': 'Kinds of window',
+  'Finestre osservate': 'Observed windows',
+  'finestre osservate': 'observed windows',
+  'falsi allarmi': 'false alarms',
+  'Dopo {0} finestre osservate, una finestra normale nuova manca dal profilo con probabilità media {1}, con un errore standard di {2}; la teoria prevede {3}, e la stima di Good e Turing, calcolata sul solo addestramento, dà {4}.':
+    'After {0} observed windows, a new normal window is missing from the profile with mean probability {1}, with a standard error of {2}; the theory predicts {3}, and the estimate of Good and Turing, computed on the training alone, gives {4}.',
   // experiments/engine/bench.mjs
   'Grafico: {0} secondo {1}': 'Chart: {0} against {1}',
   'Altre prove': 'More trials',

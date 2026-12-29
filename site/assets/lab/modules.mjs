@@ -105,6 +105,7 @@ export const MODULES = [
     title: it`Riconoscere un comportamento ostile`,
     use: it`Chiamate di sistema, soglie, errori, spiegazioni.`,
     about: it`Le tracce che un programma lascia mentre viene eseguito e i metodi per riconoscervi un comportamento ostile, con il peso della frequenza di base, la scelta della soglia e la spiegazione delle decisioni.`,
+    ready: true,
   },
   {
     id: '7',

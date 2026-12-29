@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.46.0
+
+Si apre il modulo 6, Rilevamento, con la lezione «Tracce di esecuzione e chiamate di sistema»: abuso e anomalia secondo Denning e Anderson; il teorema di Rice, con la dimostrazione, e il risultato di Cohen sui virus come limite di ogni rilevatore; il profilo di Forrest fatto di finestre di chiamate e l’attacco per imitazione di Wagner e Soto; la dimostrazione della probabilità di falso allarme di un profilo appreso da un campione finito e della stima di Good e Turing, misurate dal nuovo esperimento `profilo`. Una domanda sulle finestre più lunghe e un problema su dodici finestre rare. I calcoli del rilevamento sono in `crypto/detection.mjs`, gli esperimenti in `experiments/detection/`.
+
 ## 0.45.0
 
 Quarta lezione del modulo 5, «La riservatezza differenziale», che completa il modulo: l’unicità dei dati demografici secondo Sweeney e Golle, la ricostruzione di Dinur e Nissim e quella dei dati del censimento del 2010; la definizione, il meccanismo di Laplace e la composizione; la dimostrazione del limite che la definizione impone a ogni attaccante, raggiunto dalla risposta casuale e non dal rumore di Laplace, misurata dal nuovo esperimento `appartenenza`; il bilancio del censimento del 2020. Una domanda sulla ruota di Warner e un problema su dieci domande.

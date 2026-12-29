@@ -3,8 +3,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generator } from '../../site/assets/crypto/random.mjs';
-import { comparison, covert, entropy, normal, phi, rightCharacter } from '../../site/assets/crypto/side.mjs';
+import {
+  cacheAttack,
+  cacheSuccess,
+  comparison,
+  covert,
+  entropy,
+  normal,
+  phi,
+  rightCharacter,
+} from '../../site/assets/crypto/side.mjs';
 import { carried, error, experiment, predicted } from '../../site/assets/experiments/channels/covert.mjs';
+import { bound, experiment as cacheBench } from '../../site/assets/experiments/channels/cache.mjs';
 import {
   experiment as comparisonBench,
   predicted as predictedComparison,
@@ -83,6 +93,36 @@ test('il confronto che si ferma presto: la Proposizione 1 e i numeri del problem
   assert.ok(Math.abs(2 ** 159 / 7.3e47 - 1) < 0.01);
   assert.ok(Math.abs(10 / Math.sqrt(12) - 2.89) < 0.01);
   const made = comparisonBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('la cache: l’attacco sul primo giro segue la probabilità esatta e sta sopra il limite della Proposizione 1', () => {
+  assert.ok(Math.abs(cacheSuccess({ lines: '16', others: 35, encryptions: 0 }) - 1 / 16) < 1e-9);
+  assert.equal(cacheSuccess({ lines: '32', others: 0, encryptions: 1 }), 1);
+  for (const [lines, others, encryptions] of [
+    ['16', 35, 20],
+    ['16', 35, 40],
+    ['32', 35, 10],
+    ['16', 70, 100],
+  ]) {
+    const values = { lines, others, encryptions, trials: 3000 };
+    const p = cacheAttack(values, generator(encryptions + others)) / values.trials;
+    const expected = cacheSuccess(values);
+    assert.ok(Math.abs(p - expected) < 0.03, `${JSON.stringify(values)}: ${p} invece di ${expected}`);
+    assert.ok(expected >= bound(values) - 1e-9);
+  }
+  // Il problema.
+  const q16 = 1 - (15 / 16) ** 35;
+  const q32 = 1 - (31 / 32) ** 35;
+  const enough = (wrong, q) => Math.ceil(Math.log(wrong / 0.01) / -Math.log(q));
+  assert.deepEqual(
+    [enough(15, q16), enough(240, q16), enough(31, q32), enough(16 * 31, q32)],
+    [67, 92, 21, 28],
+  );
+  assert.ok(cacheSuccess({ lines: '16', others: 35, encryptions: 59 }) < 0.99);
+  assert.ok(cacheSuccess({ lines: '16', others: 35, encryptions: 60 }) >= 0.99);
+  const made = cacheBench();
   const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
   assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
 });

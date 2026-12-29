@@ -19,6 +19,17 @@ export default {
   // common/theme-button.mjs
   'Tema scuro': 'Dark theme',
   'Tema chiaro': 'Light theme',
+  // experiments/channels/cache.mjs
+  'La tabella occupa': 'The table takes up',
+  '16 righe': '16 lines',
+  '32 righe': '32 lines',
+  'Altri accessi alla tabella': 'Other accesses to the table',
+  'Cifrature osservate': 'Encryptions observed',
+  'Prove per ogni punto': 'Trials for each point',
+  'cifrature osservate': 'encryptions observed',
+  'probabilità di riuscita': 'probability of success',
+  'Con {0} righe, {1} altri accessi e {2} cifrature, i bit alti del byte della chiave vengono trovati con frequenza {3}, con un errore standard di {4}; la teoria prevede {5}.':
+    'With {0} lines, {1} other accesses and {2} encryptions, the high bits of the key byte are found with frequency {3}, with a standard error of {4}; the theory predicts {5}.',
   // experiments/channels/comparison.mjs
   'Ogni carattere': 'Each character',
   '16 valori': '16 values',
@@ -26,9 +37,7 @@ export default {
   'Caratteri del segreto': 'Characters of the secret',
   'Differenza di tempo': 'Time difference',
   'Misure per candidato': 'Measurements per candidate',
-  'Prove per ogni punto': 'Trials for each point',
   'esponente delle misure': 'exponent of the measurements',
-  'probabilità di riuscita': 'probability of success',
   'Con {0} caratteri, una differenza di {1} deviazioni standard e {2} misure per candidato, il segreto viene ricostruito con frequenza {3}, con un errore standard di {4}; la teoria prevede {5}.':
     'With {0} characters, a difference of {1} standard deviations and {2} measurements per candidate, the secret is recovered with frequency {3}, with a standard error of {4}; the theory predicts {5}.',
   // experiments/channels/covert.mjs

@@ -2,6 +2,7 @@
 import { Bench } from './engine/bench.mjs';
 
 const EXPERIMENTS = {
+  cache: () => import('./channels/cache.mjs').then(module => module.experiment()),
   canale: () => import('./channels/covert.mjs').then(module => module.experiment()),
   chiave: () => import('./crypto/key.mjs').then(module => module.experiment()),
   compleanno: () => import('./crypto/birthday.mjs').then(module => module.experiment()),

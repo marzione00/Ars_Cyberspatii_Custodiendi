@@ -426,6 +426,18 @@ Sono scritti per la lezione la Proposizione 1 con la dimostrazione, il canale co
 
 Sono scritti per la lezione la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/side.test.mjs` controlla l’integrale nei casi noti, con due candidati e senza segnale, confronta l’attacco simulato con la teoria e ricalcola i numeri del problema.
 
+## Fonti della lezione sulla cache
+
+| Affermazione | Fonte |
+|---|---|
+| Le tabelle di sostituzione esposte alle mancanze della cache, previste dal risultato del primo giro | J. Kelsey, B. Schneier, D. Wagner, C. Hall, ESORICS 1998, secondo Anderson, §19.4.1, p. 651 |
+| AES ingenuo rotto osservando qualche centinaio di cifrature | Anderson, §19.4.1, p. 651 |
+| Le quattro tabelle, l’indice $p_i \oplus k_i$ del primo giro, 16 voci per riga e i quattro bit alti di ogni byte; 36 letture per tabella nei giri da 1 a 9; Evict+Time e Prime+Probe; circa 300 cifrature su Athlon 64 con Prime+Probe; dm-crypt con 800 scritture e 65 ms; le contromisure, dalle implementazioni senza tabelle agli accessi indipendenti dai dati | D. A. Osvik, A. Shamir, E. Tromer, CT-RSA 2006; E. Tromer, D. A. Osvik, A. Shamir, *Journal of Cryptology* 23 (1), 2010, nella [versione dell’autore](https://cs-people.bu.edu/tromer/papers/cache.pdf) |
+| La durata complessiva delle cifrature, un lavoro indipendente dello stesso anno | D. J. Bernstein, 2005, secondo Osvik, Shamir e Tromer |
+| Flush+Reload: pagine condivise o fuse, `clflush`, attacco fra nuclei e fra macchine virtuali; GnuPG 1.4.13, il 96,7% dei bit da una sola firma o decifratura | Y. Yarom, K. Falkner, USENIX Security 2014, dal sommario |
+
+Sono scritti per la lezione il modello dell’attacco con letture di disturbo uniformi, la Proposizione 1 con la dimostrazione, il calcolo esatto con il principio di inclusione ed esclusione, l’esperimento, la domanda e il problema. `tests/unit/side.test.mjs` confronta l’attacco simulato con la probabilità esatta, controlla che questa stia sopra il limite e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -559,7 +571,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 13, 14, 16 | serrature, contatori, stampa di sicurezza | esempi |
 | 15 (pp. 529–548) | autenticazione incondizionata, controllo condiviso | Crittografia |
 | 17 (pp. 571–598) | biometria, errori dei due tipi | Accessi, Rilevamento |
-| 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | **Canali laterali 1** (§19.4), **Canali laterali 2** (§§19.4.1, 19.4.2), Canali laterali |
+| 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | **Canali laterali 1** (§19.4), **Canali laterali 2** (§§19.4.1, 19.4.2), **Canali laterali 3** (§19.4.1), Canali laterali |
 | 20 (pp. 667–698) | Signal, Tor, moduli hardware, registri distribuiti | Crittografia, Reti |
 | 21 (pp. 699–736) | instradamento, nomi, negazione del servizio, malware, certificati | Reti, Rilevamento, **Fondamenti 4** (§§21.3.1, 21.6) |
 | 22 (pp. 737–776) | telefoni, applicazioni | Reti, Accessi, **Fondamenti 2** (§22.4.1.3) |

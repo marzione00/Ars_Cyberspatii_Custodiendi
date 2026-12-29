@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.35.0
+
+Terza lezione del modulo 3, «La cache»: la cache condivisa fra processi isolati, l’osservazione di Kelsey, Schneier, Wagner e Hall; le tabelle di AES e i bit alti della chiave rivelati dal primo giro; Evict+Time e Prime+Probe secondo Osvik, Shamir e Tromer, il lavoro di Bernstein, Flush+Reload di Yarom e Falkner; la dimostrazione di quante cifrature bastano, con il limite $1 - (L-1)q^N$, misurata dal nuovo esperimento `cache` contro la probabilità esatta per inclusione ed esclusione. Una domanda sulle pagine condivise e un problema sulle righe della tabella.
+
 ## 0.34.0
 
 Seconda lezione del modulo 3, «Il tempo di calcolo»: l’elevamento a potenza che rivela l’esponente e l’idea di Kocher, l’attacco a distanza di Brumley e Boneh a OpenSSL; il confronto che si ferma al primo errore e la verifica HMAC di Keyczar, con la dimostrazione della probabilità di ricostruire il segreto e del costo lineare nella lunghezza, misurata dal nuovo esperimento `confronto`; il rumore della rete secondo Crosby, Wallach e Riedi e le richieste concorrenti di Van Goethem e colleghi. Una domanda sul ritardo casuale e un problema sull’etichetta di venti byte.

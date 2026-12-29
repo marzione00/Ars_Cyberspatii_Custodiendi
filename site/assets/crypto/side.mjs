@@ -78,3 +78,63 @@ export function comparison({ alphabet, length, signal, measures, trials }, next)
   }
   return whole;
 }
+
+/** The binomial coefficient. */
+function choose(n, k) {
+  let result = 1;
+  for (let i = 1; i <= k; i++) result = (result * (n - k + i)) / i;
+  return result;
+}
+
+/**
+ * The first-round cache attack of lesson 3 of module 3, with Flush+Reload. A table occupies `lines` cache lines; the
+ * victim reads the line given by the high bits of p ⊕ k, with p known and random, plus `others` lines at random. After
+ * each of `encryptions` encryptions the attacker sees which lines were read, counts for every candidate how often its
+ * predicted line was among them and keeps the most frequent, choosing at random among ties. Returns the successes.
+ */
+export function cacheAttack({ lines, others, encryptions, trials }, next) {
+  const size = Number(lines);
+  let found = 0;
+  const counts = new Array(size);
+  for (let trial = 0; trial < trials; trial++) {
+    const key = Math.floor(next() * size);
+    counts.fill(0);
+    for (let e = 0; e < encryptions; e++) {
+      const plain = Math.floor(next() * size);
+      let read = 1 << (plain ^ key);
+      for (let i = 0; i < others; i++) read |= 1 << Math.floor(next() * size);
+      for (let candidate = 0; candidate < size; candidate++)
+        counts[candidate] += (read >>> (plain ^ candidate)) & 1;
+    }
+    const top = Math.max(...counts);
+    const best = [];
+    counts.forEach((count, candidate) => count === top && best.push(candidate));
+    if (best[Math.floor(next() * best.length)] === key) found++;
+  }
+  return found;
+}
+
+/**
+ * The exact probability of success of cacheAttack, by inclusion and exclusion. g(j) is the probability that j given
+ * lines are all among those read at random; a wrong candidate survives an encryption when its line is read, and X wrong
+ * candidates survive them all: the success is the mean of 1/(1 + X).
+ */
+export function cacheSuccess({ lines, others, encryptions }) {
+  const size = Number(lines);
+  const wrong = size - 1;
+  const g = j => {
+    let sum = 0;
+    for (let t = 0; t <= j; t++) sum += (t % 2 ? -1 : 1) * choose(j, t) * (1 - t / size) ** others;
+    return sum;
+  };
+  const surviving = [];
+  for (let j = 0; j <= wrong; j++) surviving.push(g(j) ** encryptions);
+  let success = 0;
+  for (let j = 0; j <= wrong; j++) {
+    let exactly = 0;
+    for (let t = 0; t <= wrong - j; t++)
+      exactly += (t % 2 ? -1 : 1) * choose(wrong - j, t) * surviving[j + t];
+    success += (choose(wrong, j) * exactly) / (1 + j);
+  }
+  return Math.min(1, Math.max(0, success));
+}

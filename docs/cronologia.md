@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.54.0
+
+La lezione «La natura del conflitto nel ciberspazio», quarta e ultima del modulo 7, che con essa è completo: la tesi di Rid, per cui gli attacchi visti finora sono sabotaggio, spionaggio e sovversione, e l’obiezione di Gartzke sulla durata dei danni; Stuxnet e l’attacco alla rete elettrica ucraina del 2015; la dimostrazione, in una versione semplificata del modello di Axelrod e Iliev, che una capacità consumata dall’uso va conservata finché l’occasione supera una soglia che cresce con la persistenza. Una domanda su sabotaggio e guerra e un problema sulla posta e la pazienza.
+
 ## 0.53.0
 
 La lezione «Le norme», terza del modulo 7: la Convenzione di Budapest e la Convenzione delle Nazioni Unite contro il crimine informatico; il Manuale di Tallinn 2.0 come interpretazione del diritto esistente; le undici norme volontarie del 2015 e la risoluzione 70/237; la dimostrazione che la moderazione reciproca, sostenuta dalla regola del grilletto, regge esattamente quando il peso del futuro supera una soglia che cresce al diminuire della probabilità di attribuire un attacco. Una domanda sulle norme che non obbligano e un problema sull’ombra del futuro.

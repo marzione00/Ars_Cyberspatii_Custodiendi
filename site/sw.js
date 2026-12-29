@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '0.53.0';
+const VERSION = '0.54.0';
 const PREFIX = `cyberspatii-custodiendi ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -247,7 +247,8 @@ const SUMS = {
   'content/en/lessons/7/01-forniture.md': 'qVUiSLg2VhxowlNr58X2l09Lo+eGgts8kUZLFlX1vjw=',
   'content/en/lessons/7/02-attribuzione.md': '9owiGaOiEAYJj6RWjDHLechZfl8Q529KfbKB9p1ei0E=',
   'content/en/lessons/7/03-norme.md': 'n0aZPKAeA5tZ+D+BNTTtfIR2X7GVfcLKQJgrMf0DSec=',
-  'content/en/lessons/7/indice.json': 'gqkg8EqLFaKbnGLUveaZJs3/Cse02FxsEbRBWsgcci8=',
+  'content/en/lessons/7/04-conflitto.md': 'jEvB4JBNg61MeKDOaAOkci1vh/Af5DW76zjHdPXvzkk=',
+  'content/en/lessons/7/indice.json': 'wmzQvcdv8U658g+R+lRmwmyyjPasvQHXDx7QOwE5dYc=',
   'content/en/lessons/crittografia/01-indistinguibilita.md': 'OnLJ9Ihy7mUXR1usDWztdy099SMlCmhx0KO4dX1496Y=',
   'content/en/lessons/crittografia/02-impronte.md': 'xgXQXFRs/H5Djb8z6uLI+1JdXrYb0I4vlL6McWNUSOU=',
   'content/en/lessons/crittografia/03-autenticazione.md': '8CL0w52CMYKa3TNXOy8YeBrmAfvselx6NNi+IACP9sM=',
@@ -315,7 +316,8 @@ const SUMS = {
   'content/it/lessons/7/01-forniture.md': '/ASFQxyjEM1OKGgf+hySbtTUwYh4NR0nlPB5DrfhmLM=',
   'content/it/lessons/7/02-attribuzione.md': 'XkEpGXJND1ueCPKoNQiXj5FgETL8tdh+6c1c0AYmBqA=',
   'content/it/lessons/7/03-norme.md': 'Ugbc23eMoYUtRMpGmCsIQL4mDtJgtslExgJWXlFgorw=',
-  'content/it/lessons/7/indice.json': '/qtmkoBo6XLu8qNXw0dCxLnFxF9KnOhaH4VResG1FdU=',
+  'content/it/lessons/7/04-conflitto.md': 'r1iZsPLbrShn/3Ffr03fVdJx+4ucnl7s5pSVTp5DLVc=',
+  'content/it/lessons/7/indice.json': 'Gh9K+W/niyYslHngNXqNkBhfQgvM+Gfg4r5gx+hkXtY=',
   'content/it/lessons/crittografia/01-indistinguibilita.md': 'oxk8PvMlUap80rJC1Au+mLBvx/eHv7A+B18fMvzpTms=',
   'content/it/lessons/crittografia/02-impronte.md': 'wU88/6dLEP4umttAVwW3/pdk2SH6a9OBR1mQnZK3XZk=',
   'content/it/lessons/crittografia/03-autenticazione.md': 'ktJ6gQL3c7j/idR9MgNlHJJr/fgAAuqWg3bhhonmfD8=',
@@ -338,12 +340,12 @@ const SUMS = {
   'content/it/lessons/origini/05-morris.md': '2ZvoUUdoj5RYXKftWrK+WJTIly1kkDSh/GGcJF4m1nw=',
   'content/it/lessons/origini/06-ciberspazio.md': 'Q2+223BKFPtwVrWyk/HwDGcfuVYr324NrHsPd9wX+00=',
   'content/it/lessons/origini/indice.json': 'AgSz4X2czIZm56G7XVVnmP+7Uu3mzimiB+XxRCk9ZDw=',
-  'crediti.html': 'bAuOWVkUahNBJBULRpUyUr3cOLqN7EYkYqIfikSczKA=',
-  'en/credits.html': '8jKTDPJ05pL7/dgETvRmy22Mf28+neWSd0uPgp1Lb5k=',
-  'en/index.html': 'R+NiFrdXZoZR34usf1HNdtjrZkZdst3/sh064xMOoOc=',
+  'crediti.html': '/clSh04nsNDHv0e+F3ab4TrXmwMFtfjHo0u4GtJB43M=',
+  'en/credits.html': 'xXhD3Wkv8+NaUAAnU8rnI4hrQlxQ8CS2yFOPAXr3sR4=',
+  'en/index.html': 'o8wCypRClIUoDaxkwUmh1Y8pmA1yXwB1p/8bysIhqts=',
   'en/lab.html': '4Xa8D26jT3Ge3pHsykY27Zfi3IpXqBBmYLBa6QBGYsA=',
   'en/manifest.webmanifest': 'dsnS3bmjOietCg7Rvk7WeLaZap832kxXmIVkMeViU9Q=',
-  'index.html': 'lQKaIc+bQzb7FLG0mE+xfJ21RKFSMzxutjhcpoY+92c=',
+  'index.html': 'UDVf9+3x9JM4wT09KpLkRnIYDY5VI8GKo7vylDR1b04=',
   'lab.html': 'qdBVZ0RtsANbugwhOHL/4epZPI3BniMOBRyahwpuiR0=',
   'manifest.webmanifest': 'Evr2Kpz+jRoBqT+PYTgdabuMwlwUiQbhgWJq9PQTo78=',
 };

@@ -65,3 +65,25 @@ test('le norme: la soglia della moderazione con attribuzione incerta, e i numeri
   assert.ok(Math.abs(threshold(5, 3, 1, 0.25) - 0.8) < 1e-12);
   assert.ok(Math.abs(threshold(5, 3, 1, 1 / 3) - 0.75) < 1e-12);
 });
+
+test('la natura del conflitto: la soglia di Axelrod e Iliev per una capacità che si consuma, e i numeri del problema', () => {
+  const threshold = p => (1 - Math.sqrt(1 - p * p)) / p;
+  // Value iteration on V = E[max(S, pV)] with S uniform on [0, 1], against the closed form.
+  for (const p of [0.3, 0.5, 0.9, 0.99]) {
+    let value = 0;
+    for (let i = 0; i < 20000; i++) {
+      const t = p * value;
+      value = (1 + t * t) / 2;
+    }
+    assert.ok(Math.abs(p * value - threshold(p)) < 1e-9);
+    assert.ok(Math.abs(value - threshold(p) / p) < 1e-9);
+    assert.ok(Math.abs(threshold(p) - p / (1 + Math.sqrt(1 - p * p))) < 1e-12);
+  }
+  for (let p = 0.05; p < 1; p += 0.05) assert.ok(threshold(p) < threshold(p + 0.01));
+  assert.ok(Math.abs(threshold(0.5) - 0.268) < 0.001 && Math.abs(threshold(0.5) / 0.5 - 0.536) < 0.001);
+  assert.ok(Math.abs(threshold(0.9) - 0.627) < 0.001 && Math.abs(threshold(0.9) / 0.9 - 0.696) < 0.001);
+  assert.ok(Math.abs(threshold(0.99) - 0.868) < 0.001 && Math.abs(threshold(0.99) / 0.99 - 0.876) < 0.001);
+  // The waiting: each period goes on with probability t·p, so the occasions seen are geometric with mean 1/(1 − tp).
+  const occasions = 1 / (1 - threshold(0.9) * 0.9);
+  assert.ok(Math.abs(occasions - 2.3) < 0.05);
+});

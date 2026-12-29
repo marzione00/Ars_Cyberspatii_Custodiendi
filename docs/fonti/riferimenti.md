@@ -693,6 +693,19 @@ Sono scritti per la lezione la Proposizione 1 con la dimostrazione, la discussio
 
 Sono scritti per la lezione il modello del grilletto con attribuzione incerta, la Proposizione 1 con la dimostrazione, la domanda e il problema. `tests/unit/conflict.test.mjs` controlla che alla soglia la deviazione non guadagni né perda, che sotto la soglia convenga e sopra no, e ricalcola i numeri del problema.
 
+## Fonti della lezione sulla natura del conflitto nel ciberspazio
+
+| Affermazione | Fonte |
+|---|---|
+| Le espressioni adottate dal Pentagono nel 1998, 2006 e 2013; l’attribuzione impossibile e la vittoria senza vittime fra le idee abbandonate; i paesi sviluppati più esposti, i criminali di guerra | Anderson, §23.8.4 |
+| Il titolo da Giraudoux; la guerra come atto violento, strumentale e politico; nessun attacco che li possieda insieme; sabotaggio, spionaggio e sovversione | T. Rid, [*Cyber War Will Not Take Place*](https://doi.org/10.1080/01402390.2011.608939), *Journal of Strategic Studies* 35 (1), 2012, pp. 5–32 |
+| I danni temporanei, il bisogno di altri mezzi per un vantaggio durevole, il vantaggio per chi è già forte | E. Gartzke, [*The Myth of Cyberwar*](https://doi.org/10.1162/ISEC_a_00136), *International Security* 38 (2), 2013, pp. 41–73 |
+| La segnalazione di VirusBlokAda del 17 giugno 2010; le vulnerabilità non corrette, il driver firmato, il primo programma capace di nascondersi in un controllore, il software Siemens, le infezioni in Iran | N. Falliere, L. O Murchu, E. Chien, [*W32.Stuxnet Dossier*](https://www.cs.umd.edu/class/fall2023/cmsc614/papers/stuxnet-dossier.pdf), Symantec, versione 1.4, febbraio 2011 |
+| Il 23 dicembre 2015, le tre società, circa 225 000 clienti; la ricognizione, le credenziali rubate, la cancellazione dei dati, il blocco dei centralini | R. M. Lee, M. J. Assante, T. Conway, [*Analysis of the Cyber Attack on the Ukrainian Power Grid*](https://nsarchive.gwu.edu/sites/default/files/documents/3891751/SANS-and-Electricity-Information-Sharing-and.pdf), E-ISAC e SANS, 18 marzo 2016 |
+| La furtività e la persistenza; Stuxnet da usare presto; la pazienza per le occasioni di posta alta | R. Axelrod, R. Iliev, [*Timing of cyber conflict*](https://public.websites.umich.edu/~axe/PNAS-2014-Axelrod-1298-303.pdf), *PNAS* 111 (4), 2014, pp. 1298–1303 |
+
+Sono scritti per la lezione la versione semplificata del modello di Axelrod e Iliev, con le occasioni uniformi e la furtività nulla, la Proposizione 1 con la dimostrazione, la domanda e il problema. `tests/unit/conflict.test.mjs` confronta la soglia con l’iterazione dei valori, controlla che cresca con la persistenza e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

@@ -202,3 +202,37 @@ export function speculativeSuccess({ mitigation, speculation, noise, attempts })
   }
   return Math.min(1, Math.max(0, success));
 }
+
+/**
+ * The test of lesson 5 of module 3, after dudect: 2^measures timings of a fixed input and as many of random inputs,
+ * whose means differ by `signal` standard deviations, compared with Welch’s t statistic. Returns how often |t| exceeds
+ * the threshold among `trials` tests.
+ */
+export function welch({ signal, measures, threshold, trials }, next) {
+  const n = 2 ** measures;
+  const limit = Number(threshold);
+  let detected = 0;
+  for (let trial = 0; trial < trials; trial++) {
+    let [sumA, squaresA, sumB, squaresB] = [0, 0, 0, 0];
+    for (let i = 0; i < n; i++) {
+      const a = signal + normal(next);
+      const b = normal(next);
+      sumA += a;
+      squaresA += a * a;
+      sumB += b;
+      squaresB += b * b;
+    }
+    const [meanA, meanB] = [sumA / n, sumB / n];
+    const varianceA = (squaresA - n * meanA * meanA) / (n - 1);
+    const varianceB = (squaresB - n * meanB * meanB) / (n - 1);
+    if (Math.abs(meanA - meanB) / Math.sqrt((varianceA + varianceB) / n) > limit) detected++;
+  }
+  return detected;
+}
+
+/** The probability that |t| exceeds the threshold, with t approximately normal of mean signal √(n/2) and variance 1. */
+export function detection({ signal, measures, threshold }) {
+  const shift = signal * Math.sqrt(2 ** measures / 2);
+  const limit = Number(threshold);
+  return phi(shift - limit) + phi(-shift - limit);
+}

@@ -450,6 +450,20 @@ Sono scritti per la lezione il modello dell’attacco con letture di disturbo un
 
 Sono scritti per la lezione il modello dei tentativi con speculazione e rumore, la Proposizione 1 con la dimostrazione, il calcolo esatto, l’esperimento, la domanda e il problema. `tests/unit/side.test.mjs` controlla i casi estremi e la barriera, confronta la lettura simulata con la probabilità esatta e con il limite, e ricalcola i numeri del problema.
 
+## Fonti della lezione sul tempo costante
+
+| Affermazione | Fonte |
+|---|---|
+| `hmac.compare_digest` dalla versione 3.3; con lunghezze diverse possono trapelare lunghezze e tipi, non i valori | documentazione di Python, modulo `hmac` |
+| L’accecamento proposto da Kocher | P. C. Kocher, CRYPTO 1996 |
+| La scala di Montgomery | P. L. Montgomery, *Mathematics of Computation* 48 (177), 1987; M. Joye, S.-M. Yen, CHES 2002 |
+| AES a fette di bit: otto blocchi insieme, 7,59 cicli per byte su Core 2, fino al 25% più veloce, resistente agli attacchi alla cache | E. Käsper, P. Schwabe, CHES 2009, dal sommario e dalle diapositive |
+| dudect: ingresso fisso e ingressi casuali, statistica di Welch; oltre 10 la dipendenza è certa | O. Reparaz, J. Balasch, I. Verbauwhede, DATE 2017, e il [README](https://github.com/oreparaz/dudect) dello strumento |
+| La soglia 4,5 per $|t|$ | G. Goodwill, B. Jun, J. Jaffe, P. Rohatgi, NIST NIAT 2011 |
+| Hertzbleed: la frequenza dipende dal consumo e quindi dai dati, su Intel e AMD; la differenza di durata osservabile a distanza; la chiave di SIKE a tempo costante; la programmazione a tempo costante compromessa nelle premesse | Y. Wang et al., USENIX Security 2022, dal sommario e dal [sito](https://www.hertzbleed.com/) |
+
+Sono scritti per la lezione le tre regole, la Proposizione 1 con la dimostrazione, l’approssimazione normale della statistica di Welch, l’esperimento, la domanda e il problema. `tests/unit/side.test.mjs` confronta la frequenza di rilevamento simulata con l’approssimazione e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

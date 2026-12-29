@@ -8,12 +8,14 @@ import {
   cacheSuccess,
   comparison,
   covert,
+  detection,
   entropy,
   normal,
   phi,
   rightCharacter,
   speculativeRead,
   speculativeSuccess,
+  welch,
 } from '../../site/assets/crypto/side.mjs';
 import { carried, error, experiment, predicted } from '../../site/assets/experiments/channels/covert.mjs';
 import { bound, experiment as cacheBench } from '../../site/assets/experiments/channels/cache.mjs';
@@ -22,6 +24,7 @@ import {
   experiment as speculationBench,
   predicted as predictedSpeculation,
 } from '../../site/assets/experiments/channels/speculation.mjs';
+import { experiment as welchBench } from '../../site/assets/experiments/channels/welch.mjs';
 import {
   experiment as comparisonBench,
   predicted as predictedComparison,
@@ -174,6 +177,34 @@ test('la lettura speculativa: la probabilità esatta, il limite di Hoeffding e i
       between < speculativeSuccess({ ...none, attempts: 7 }),
   );
   const made = speculationBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('il test di Welch: la frequenza di rilevamento segue l’approssimazione normale, e i numeri del problema', () => {
+  for (const [signal, measures, threshold] of [
+    [0.1, 11, '4.5'],
+    [0.1, 12, '4.5'],
+    [0.3, 9, '10'],
+    [0, 10, '4.5'],
+  ]) {
+    const values = { signal, measures, threshold, trials: 600 };
+    const p = welch(values, generator(measures * 7 + Number(threshold))) / values.trials;
+    const expected = detection(values);
+    assert.ok(Math.abs(p - expected) < 0.05, `${JSON.stringify(values)}: ${p} invece di ${expected}`);
+  }
+  // Il problema: un centesimo di deviazione standard.
+  const per = shift => 2 * (shift / 0.01) ** 2;
+  assert.equal(Math.round(per(4.5)), 405000);
+  assert.ok(Math.abs(per(4.5 + 1.645) - 755000) < 500);
+  assert.ok(Math.abs(per(10 + 1.645) - 2.71e6) < 1e4);
+  assert.ok(
+    Math.abs(detection({ signal: 0.01, measures: Math.log2(per(6.145)), threshold: '4.5' }) - 0.95) < 0.001,
+  );
+  const alarm = 2 * phi(-4.5);
+  assert.ok(Math.abs(alarm - 6.8e-6) < 0.05e-6);
+  assert.ok(Math.abs(1 / alarm - 147000) < 1000);
+  const made = welchBench();
   const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
   assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
 });

@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.37.0
+
+Quinta lezione del modulo 3, «Il tempo costante», che completa il modulo: le tre regole del codice indipendente dai segreti; il confronto senza uscite anticipate e `hmac.compare_digest`; l’accecamento di RSA con la dimostrazione che l’ingresso dell’elevamento a potenza è uniforme; la scala di Montgomery, Curve25519 e l’AES a fette di bit di Käsper e Schwabe; il controllo con dudect e la statistica di Welch, misurato dal nuovo esperimento `verifica` con le soglie 4,5 e 10; Hertzbleed e il modello della macchina. Una domanda sul compilatore e un problema su una differenza di un centesimo.
+
 ## 0.36.0
 
 Quarta lezione del modulo 3, «L’esecuzione speculativa»: le istruzioni eseguite in anticipo e le righe che restano nella cache; la prima variante di Spectre e la lettura dal JavaScript; Meltdown e KAISER; la dimostrazione, con la disuguaglianza di Hoeffding, di quanti tentativi bastano per leggere un byte, misurata dal nuovo esperimento `speculazione` con e senza barriera; le barriere, i cronometri ridotti dei browser e il punto cieco della verifica dei processori. Una domanda sul cronometro meno preciso e un problema su metà delle speculazioni.

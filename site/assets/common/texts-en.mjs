@@ -64,6 +64,14 @@ export default {
     'With the fence and {0} attempts, the secret byte is found with frequency {1}, with a standard error of {2}; the theory predicts {3}, that is a random choice.',
   'Con il {0}% di speculazioni riuscite, il {1}% di righe calde per rumore e {2} tentativi, il byte segreto viene trovato con frequenza {3}, con un errore standard di {4}; la teoria prevede {5}.':
     'With {0}% of successful speculations, {1}% of lines hot by noise and {2} attempts, the secret byte is found with frequency {3}, with a standard error of {4}; the theory predicts {5}.',
+  // experiments/channels/welch.mjs
+  'Soglia per |t|': 'Threshold for |t|',
+  '4,5': '4.5',
+  'Differenza fra le classi': 'Difference between the classes',
+  'Misure per classe': 'Measurements per class',
+  'probabilità di rilevare': 'probability of detecting',
+  'Con una differenza di {0} deviazioni standard e {1} misure per classe, il test supera la soglia con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
+    'With a difference of {0} standard deviations and {1} measurements per class, the test exceeds the threshold with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
   // experiments/crypto/birthday.mjs
   'Che cosa si cerca': 'What is sought',
   'due impronte uguali': 'two equal digests',

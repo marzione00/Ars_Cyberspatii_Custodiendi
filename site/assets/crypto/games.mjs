@@ -64,3 +64,57 @@ export function firstHits({ bits, trials, mode, limit }, next) {
   }
   return counts;
 }
+
+/** The largest prime below 2^bits: the modulus of the one-time authentication code. */
+export function primeBelow(bits) {
+  const prime = n => {
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) return false;
+    return n > 1;
+  };
+  let n = 2 ** bits - 1;
+  while (!prime(n)) n--;
+  return n;
+}
+const modulo = (a, p) => ((a % p) + p) % p;
+/** The inverse of a modulo the prime p, by Fermat: a^(p − 2). */
+function inverse(a, p) {
+  let [result, base, exponent] = [1, modulo(a, p), p - 2];
+  while (exponent > 0) {
+    if (exponent & 1) result = (result * base) % p;
+    base = (base * base) % p;
+    exponent = Math.floor(exponent / 2);
+  }
+  return result;
+}
+
+/**
+ * The forgery game against the code A = k₁M + k₂ mod p of Gilbert, MacWilliams and Sloane, in the form of Wegman and
+ * Carter. The adversary sees one tagged message, or with mode 'twice' two under the same key, and has 2^tries attempts
+ * at the tag of a new message. With one message it tries distinct tags; with two it solves for the key. Returns the
+ * forgeries that succeed.
+ */
+export function forgery({ bits, tries, trials, mode }, next) {
+  const p = primeBelow(bits);
+  const attempts = Math.min(p, 2 ** tries);
+  let forged = 0;
+  for (let trial = 0; trial < trials; trial++) {
+    const [k1, k2] = [below(next, p), below(next, p)];
+    const tag = m => (k1 * m + k2) % p;
+    const seen = below(next, p);
+    const wanted = (seen + 1 + below(next, p - 1)) % p;
+    if (mode === 'twice') {
+      const other = (seen + 1 + below(next, p - 1)) % p;
+      const slope = modulo((tag(seen) - tag(other)) * inverse(seen - other, p), p);
+      const shift = modulo(tag(seen) - slope * seen, p);
+      if ((slope * wanted + shift) % p === tag(wanted)) forged++;
+      continue;
+    }
+    const start = below(next, p);
+    for (let j = 0; j < attempts; j++)
+      if ((start + j) % p === tag(wanted)) {
+        forged++;
+        break;
+      }
+  }
+  return forged;
+}

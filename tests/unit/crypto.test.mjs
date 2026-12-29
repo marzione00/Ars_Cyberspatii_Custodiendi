@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { firstHits, indistinguishability } from '../../site/assets/crypto/games.mjs';
+import { firstHits, forgery, indistinguishability, primeBelow } from '../../site/assets/crypto/games.mjs';
 import { below, generator, seedOf, word } from '../../site/assets/crypto/random.mjs';
 import { sha256, truncated } from '../../site/assets/crypto/sha256.mjs';
 import { decrypt, encrypt, subkeys } from '../../site/assets/crypto/toy.mjs';
@@ -13,6 +13,10 @@ import {
   reach,
 } from '../../site/assets/experiments/crypto/birthday.mjs';
 import { advantage, experiment, predicted } from '../../site/assets/experiments/crypto/key.mjs';
+import {
+  experiment as tag,
+  predicted as predictedForgery,
+} from '../../site/assets/experiments/crypto/tag.mjs';
 import { ticks } from '../../site/assets/experiments/engine/chart.mjs';
 
 test('il generatore dipende soltanto dal seme, e i suoi valori sono uniformi', () => {
@@ -137,5 +141,32 @@ test('il compleanno: le frequenze misurate seguono la Proposizione 1 e la probab
   assert.ok(
     counts.every(count => count >= 2 && count <= 257),
     'al più 257 impronte di 8 bit senza ripetizioni',
+  );
+});
+
+test('il codice di una volta: la falsificazione riesce con probabilità q/p, e sempre se la chiave è servita due volte', () => {
+  assert.deepEqual([4, 8, 10, 16].map(primeBelow), [13, 251, 1021, 65521]);
+  for (const values of [
+    { mode: 'once', bits: 10, tries: 4, trials: 3000 },
+    { mode: 'once', bits: 10, tries: 8, trials: 3000 },
+    { mode: 'once', bits: 6, tries: 5, trials: 3000 },
+  ]) {
+    const p = forgery(values, generator(seedOf(values))) / values.trials;
+    const error = Math.sqrt((p * (1 - p)) / values.trials);
+    const expected = predictedForgery(values);
+    assert.ok(
+      Math.abs(p - expected) <= 4 * Math.max(error, 0.01),
+      `${JSON.stringify(values)}: ${p} invece di ${expected}`,
+    );
+  }
+  assert.equal(forgery({ mode: 'twice', bits: 12, tries: 0, trials: 500 }, generator(5)), 500);
+  assert.equal(predictedForgery({ mode: 'once', bits: 10, tries: 10 }), 1);
+  const made = tag();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+  assert.ok(
+    made
+      .sentence(values, made.measure(values, 0), made.theory(values))
+      .includes(String(primeBelow(values.bits))),
   );
 });

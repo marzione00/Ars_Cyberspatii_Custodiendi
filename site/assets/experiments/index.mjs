@@ -4,6 +4,7 @@ import { Bench } from './engine/bench.mjs';
 const EXPERIMENTS = {
   chiave: () => import('./crypto/key.mjs').then(module => module.experiment()),
   compleanno: () => import('./crypto/birthday.mjs').then(module => module.experiment()),
+  etichetta: () => import('./crypto/tag.mjs').then(module => module.experiment()),
 };
 export const NAMES = Object.keys(EXPERIMENTS);
 

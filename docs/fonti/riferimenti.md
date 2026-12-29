@@ -300,6 +300,28 @@ Sono scritti per la lezione le due proposizioni con le dimostrazioni, il calcolo
 
 Sono scritti per la lezione le due proposizioni con le dimostrazioni, l’argomento del punto fisso, l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` confronta SHA-256 con quella di Node, la versione accorciata con l’inizio di quella completa, le frequenze dell’esperimento con la teoria, e i limiti della Proposizione 1 con il prodotto esatto.
 
+## Fonti della lezione sull’autenticazione dei messaggi
+
+| Affermazione | Fonte |
+|---|---|
+| I codici che rivelano l’inganno contro un avversario illimitato | E. N. Gilbert, F. J. MacWilliams, N. J. A. Sloane, *Bell System Technical Journal* 53 (3), 1974 |
+| Il codice $k_1 m + k_2 \bmod p$ e la ragione della sua sicurezza; i discendenti nel comando delle armi nucleari | Anderson, §5.2.4, pp. 153–154 |
+| Le famiglie universali e il blocco sommato all’impronta | M. N. Wegman, J. L. Carter, *Journal of Computer and System Sciences* 22 (3), 1981 |
+| La definizione con le etichette ottenute a scelta; il codice a concatenamento sicuro per lunghezza fissa | M. Bellare, J. Kilian, P. Rogaway, CRYPTO 1994; Anderson, §5.5.5, p. 179 |
+| CMAC, la chiave derivata sommata all’ultimo blocco, la proposta di Iwata e Kurosawa; le etichette di mezzo blocco nei sistemi più vecchi | Anderson, §5.5.5, pp. 179–180; NIST SP 800-38B, 2005; T. Iwata, K. Kurosawa, FSE 2003 |
+| GCM, la funzione universale con i polinomi | Anderson, §5.5.6, p. 180 |
+| La chiave dell’impronta ricavata da due messaggi con lo stesso valore iniziale | A. Joux, commento al NIST, 2006 |
+| La falsificazione con le etichette corte e i messaggi lunghi in GCM; le informazioni sulla chiave dopo una falsificazione | N. Ferguson, commento al NIST, 2005 |
+| La proposta di eliminare le etichette più corte di 96 bit | NIST, [revisione di SP 800-38D](https://csrc.nist.gov/pubs/sp/800/38/d/r1/iprd), 2024; [eprint 2024/1111](https://eprint.iacr.org/2024/1111.pdf) |
+| Le richieste di Flickr firmate con MD5 del segreto di otto byte seguito dagli argomenti; l’estensione; settembre 2009 | T. Duong, J. Rizzo, [avviso](https://seclists.org/fulldisclosure/2009/Sep/407) |
+| HMAC | M. Bellare, R. Canetti, H. Krawczyk, CRYPTO 1996; RFC 2104, 1997; NIST FIPS 198-1 |
+| La sicurezza di HMAC senza resistenza alle collisioni | M. Bellare, CRYPTO 2006 |
+| I tre ordini e la sicurezza generale del primo | M. Bellare, C. Namprempre, ASIACRYPT 2000 |
+| Il secondo ordine con le cifrature di SSL | H. Krawczyk, CRYPTO 2001 |
+| L’attacco di Vaudenay del 2002 e le sue varianti fino al 2016 | Anderson, §5.5.2, p. 178 |
+
+Sono scritti per la lezione la dimostrazione della Proposizione 1, l’esperimento, la falsificazione del concatenamento con lunghezze diverse e il problema. `tests/unit/crypto.test.mjs` controlla i moduli primi, la frequenza della falsificazione contro $q/p$ e la falsificazione certa con la chiave usata due volte.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -414,7 +436,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.3, 5.5.1–5.5.3, 5.6.1, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.5.1–5.5.6, 5.6.1, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -422,7 +444,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 2 (pp. 17–62) | gli avversari: Stati, criminalità, dilettanti; attribuzione | Fondamenti, Conflitto |
 | 3 (pp. 63–118) | psicologia, inganno, password | **Accessi 1** (§§3.4.4.6, 3.4.9.1), Accessi |
 | 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
-| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), **Crittografia 2** (§§5.3.1, 5.6.1), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
+| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), **Crittografia 2** (§§5.3.1, 5.6.1), **Crittografia 3** (§§5.2.4, 5.5.2, 5.5.5, 5.5.6), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | **Accessi 2** (§§6.2.2–6.2.4, 6.4.3), **Accessi 3** (§§6.2.12, 6.3) |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |

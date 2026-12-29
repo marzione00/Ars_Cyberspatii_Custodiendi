@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.28.0
+
+Terza lezione della Crittografia, «Autenticazione dei messaggi»: il gioco della falsificazione; il codice di Gilbert, MacWilliams e Sloane con la dimostrazione che resiste a un avversario illimitato, misurato dall’esperimento `etichetta` con la chiave usata una volta o due; Wegman e Carter, GCM e la ripetizione del valore iniziale; il codice a concatenamento, il valore iniziale fisso e CMAC; l’estensione dell’impronta e l’attacco a Flickr del 2009, HMAC e la sua dimostrazione senza resistenza alle collisioni; i tre ordini di cifratura e autenticazione secondo Bellare e Namprempre, Krawczyk, l’attacco di Vaudenay; le ripetizioni e il confronto in tempo costante. Una domanda sul concatenamento con lunghezze diverse e un problema sulle etichette corte.
+
 ## 0.27.0
 
 Seconda lezione della Crittografia, «Funzioni di impronta»: le tre resistenze e le loro relazioni secondo Rogaway e Shrimpton, l’uso per impegnarsi su un valore e per firmare; il limite del compleanno con la dimostrazione dei due estremi, misurato dall’esperimento `compleanno` sulle prime cifre di SHA-256, calcolata nel browser dal nuovo `crypto/sha256.mjs`, per le collisioni e per le controimmagini; la ricerca senza memoria di van Oorschot e Wiener; la costruzione di Merkle e Damgård con la sua dimostrazione, il punto fisso che la lunghezza esclude e l’estensione dell’impronta; l’oracolo casuale come ipotesi e il risultato di Canetti, Goldreich e Halevi; le funzioni che hanno ceduto, i prefissi scelti, l’autorità di certificazione falsa del 2008 e Flame. Una domanda sul sistema biometrico di Anderson e un problema sui minatori di bitcoin.

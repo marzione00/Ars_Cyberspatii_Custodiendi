@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.51.0
+
+Si apre il modulo 7, Conflitto, con la lezione «Le catene di fornitura»: la fiducia estesa a componenti che nessuno controlla per intero; SolarWinds e la compilazione compromessa, xz e la fiducia costruita in due anni, Log4j e la dipendenza che nessuno sapeva di avere; la dimostrazione dei limiti del rischio al crescere dei componenti; le compilazioni riproducibili, la firma e la distinta dei componenti. Una domanda sulla firma del fornitore e un problema su mille dipendenze. Con l’apertura dell’ultimo modulo la prova del menu delle pagine accetta un menu senza moduli in preparazione.
+
 ## 0.50.0
 
 Quinta lezione del modulo 6, «Dati contaminati e validazione», che completa il modulo: i dieci errori di metodo di Arp e dei colleghi e la loro diffusione; le distorsioni spaziale e temporale di Pendlebury e dei colleghi, con i loro vincoli e i punteggi che cadono; la dimostrazione che la valutazione che mescola i mesi sopravvaluta un rilevatore in un mondo che cambia, misurata dal nuovo esperimento `validazione`; la contaminazione dei dati d’addestramento di SpamBayes. Una domanda sulla proporzione nella prova e un problema su diciassette mesi. L’esperimento `spiegazione` ha ora un peso delle interazioni fino a 2,5 e l’asse fino a 2.

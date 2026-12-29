@@ -643,6 +643,25 @@ Sono scritti per la lezione il modello delle cinque caratteristiche, la Proposiz
 
 Sono scritti per la lezione il modello della deriva, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/detection.test.mjs` confronta il rilevamento simulato con le formule, controlla che la valutazione casuale superi quella nel tempo in ogni mese con deriva e coincida senza, e ricalcola i numeri della domanda e del problema.
 
+## Fonti della lezione sulle catene di fornitura
+
+| Affermazione | Fonte |
+|---|---|
+| La definizione dell’attacco alla catena di fornitura; l’attribuzione a Cozy Bear, ritenuto legato al governo russo, che la nega | Stallings e Brown, §8.1 |
+| Il 12 dicembre 2020 e l’avviso di FireEye; gli aggiornamenti di Orion fra marzo e giugno 2020; la compilazione compromessa e l’archivio dei sorgenti pulito | SolarWinds, [Form 8-K del 14 dicembre 2020](https://www.sec.gov/Archives/edgar/data/1739942/000162828020017451/swi-20201214.htm) e [aggiornamento del 17 dicembre](https://www.sec.gov/Archives/edgar/data/1739942/000162828020017620/swi-20201217.htm) |
+| Lo strumento che dal 20 febbraio 2020 inseriva SUNBURST nelle versioni compilate | SolarWinds, [Form 8-K dell’11 gennaio 2021](https://www.sec.gov/Archives/edgar/data/1739942/000173994221000015/swi-20210111.htm) |
+| Fino a 18 000 clienti che scaricarono le versioni colpite, meno di cento violati | SolarWinds, [*An Investigative Update of the Cyberattack*](https://www.solarwinds.com/blog/an-investigative-update-of-the-cyberattack), 2021 |
+| Gli aggiornamenti contaminati firmati digitalmente | FireEye, [*Highly Evasive Attacker Leverages SolarWinds Supply Chain*](https://cloud.google.com/blog/topics/threat-intelligence/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor), 13 dicembre 2020 |
+| Il 29 marzo 2024, la versione instabile di Debian, gli accessi lenti con ssh, liblzma, le versioni 5.6.0 e 5.6.1, l’assenza dalle distribuzioni stabili | A. Freund, [messaggio a oss-security](https://www.openwall.com/lists/oss-security/2024/03/29/4), 29 marzo 2024 |
+| Gli archivi creati e firmati da Jia Tan | dichiarazione di L. Collin, [riportata su oss-security](https://www.openwall.com/lists/oss-security/2024/03/30/27), 30 marzo 2024 |
+| I circa due anni di collaborazione, il diritto di scrivere e poi quello di pubblicare le versioni | S. James, [*xz-utils backdoor situation*](https://gist.github.com/thesamesam/223949d5a074ebc3dce9ee78baad9e27), 2024 |
+| La segnalazione di Chen Zhaojun del 24 novembre 2021, la pubblicazione del 9 dicembre, il punteggio 10, le versioni da 2.0-beta9 a 2.14.1, il difetto presente dal 2013 | Apache Software Foundation, CVE-2021-44228, e le cronologie di CISA e dell’NCSC irlandese |
+| La distinta dei componenti per ogni prodotto | Executive Order 14028, 12 maggio 2021, sezione 4, lettera e, punto vii |
+
+Sono scritti per la lezione la Proposizione 1 con la dimostrazione, il giudizio sulle difese, la domanda e il problema. `tests/unit/conflict.test.mjs` controlla i limiti della proposizione e ricalcola i numeri del problema.
+
+**Passi da non riprendere.** Stallings e Brown scrivono che l’aggiornamento di Orion raggiunse più di 18 000 clienti; SolarWinds parla di fino a 18 000 clienti che scaricarono le versioni colpite, e di meno di cento effettivamente violati.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

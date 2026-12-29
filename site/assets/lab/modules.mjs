@@ -115,6 +115,7 @@ export const MODULES = [
     title: it`Forniture, istituzioni e conflitto`,
     use: it`Catene di fornitura, attribuzione, strategia.`,
     about: it`La sicurezza come rapporto fra organizzazioni e fra Stati: le dipendenze nascoste nelle forniture, il problema dell’attribuzione, le norme, la natura del conflitto nel ciberspazio.`,
+    ready: true,
   },
 ];
 

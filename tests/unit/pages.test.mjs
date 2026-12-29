@@ -211,6 +211,6 @@ test('il menu delle pagine fisse comprende ogni modulo', () => {
       READY.map(one => one.id),
       file,
     );
-    assert.equal(menu.match(/class="soon"/g).length, MODULES.length - READY.length, file);
+    assert.equal((menu.match(/class="soon"/g) ?? []).length, MODULES.length - READY.length, file);
   }
 });

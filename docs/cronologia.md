@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.32.0
+
+Settima lezione della Crittografia, «Modello simbolico e modello computazionale»: le due descrizioni della cifratura e i punti in cui divergono; il teorema di Abadi e Rogaway e la dimostrazione per ibridi della variante con caselle che ricordano chiave e lunghezza, con il ruolo dell’assenza di cicli; la lunghezza, il riconoscimento delle frasi nelle telefonate cifrate e la dimostrazione che a parità di costo il riempimento casuale rivela più di quello a multipli, misurata dal nuovo esperimento `lunghezza`; le chiavi che cifrano sé stesse e la sicurezza KDM; l’attacco di Warinschi e Millen alla versione corretta di Needham e Schroeder con un cifrario malleabile, la sicurezza sotto testo cifrato scelto e i limiti di XOR; le due strade per colmare la distanza. Una domanda su una chiave cifrata con sé stessa e un problema sul riempimento di quaranta risposte. Con questa lezione la Crittografia è completa.
+
 ## 0.31.0
 
 Sesta lezione della Crittografia, «Dimostrazioni per riduzione»: che cosa afferma una dimostrazione di sicurezza e quando una riduzione è stretta; il risultato di Luby e Rackoff; il passaggio fra permutazioni e funzioni casuali con la dimostrazione per evento cattivo, la lacuna trovata da Bellare e Rogaway e i giochi scritti come programmi, misurato dal nuovo esperimento `scambio`; la riduzione completa del modo a contatore con gli ibridi, il prezzo della dimensione del blocco e Sweet32; Koblitz e Menezes, il modello standard e l’oracolo casuale, il caso di OAEP e CryptoVerif. Una domanda su una riduzione inefficiente e un problema sui blocchi di 64 bit.

@@ -10,6 +10,7 @@ import {
   indistinguishability,
   lamport,
   logarithms,
+  lengths,
   primeBelow,
   switching,
 } from '../../site/assets/crypto/games.mjs';
@@ -26,6 +27,10 @@ import {
   experiment as switchingBench,
   predicted as predictedSwitching,
 } from '../../site/assets/experiments/crypto/switching.mjs';
+import {
+  experiment as lengthBench,
+  predicted as predictedLength,
+} from '../../site/assets/experiments/crypto/length.mjs';
 import {
   experiment as logarithmBench,
   predicted as predictedOperations,
@@ -322,4 +327,45 @@ test('lo scambio fra permutazione e funzione: il vantaggio segue il compleanno e
   const q = 785e9 / 8;
   assert.ok(Math.abs((q * q) / 2 ** 65 - 261) < 1);
   assert.ok(Math.abs((1.1774 * 2 ** 32 * 8) / 1e9 - 40.5) < 0.1);
+});
+
+test('la lunghezza: il gioco segue la Proposizione 2, e i numeri del problema sulle quaranta risposte', () => {
+  for (const mode of ['block', 'random'])
+    for (const [messages, bytes] of [
+      [32, 8],
+      [40, 14],
+      [8, 32],
+      [64, 1],
+    ]) {
+      const values = { messages, bytes, trials: 20000, mode };
+      const p = lengths(values, generator(seedOf(values))) / values.trials;
+      const expected = predictedLength(values);
+      assert.ok(Math.abs(p - expected) < 0.012, `${JSON.stringify(values)}: ${p} invece di ${expected}`);
+    }
+  // La Proposizione 2, con N multiplo di b: 1/b e 1/b + (b − 1)/(Nb), con lo stesso riempimento medio.
+  const padding = (N, b) => {
+    let total = 0;
+    for (let m = 1; m <= N; m++) total += Math.ceil(m / b) * b - m;
+    return total / N;
+  };
+  for (const [N, b] of [
+    [32, 8],
+    [40, 8],
+    [64, 16],
+  ]) {
+    assert.ok(Math.abs(predictedLength({ messages: N, bytes: b, mode: 'block' }) - 1 / b) < 1e-12);
+    const random = predictedLength({ messages: N, bytes: b, mode: 'random' });
+    assert.ok(Math.abs(random - (1 / b + (b - 1) / (N * b))) < 1e-12);
+    assert.equal(padding(N, b), (b - 1) / 2);
+  }
+  // Il problema.
+  assert.ok(Math.abs(predictedLength({ messages: 40, bytes: 8, mode: 'random' }) - 47 / 320) < 1e-12);
+  const smallest = [...Array(40).keys()].map(i => i + 1).find(b => Math.ceil(40 / b) / 40 < 0.1);
+  assert.equal(smallest, 14);
+  assert.equal(Math.ceil(40 / 13) / 40, 0.1);
+  assert.equal(padding(40, 14), 6.8);
+  assert.equal(padding(40, 40), 19.5);
+  const made = lengthBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 1), made.measure(values, 1));
 });

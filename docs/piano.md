@@ -14,7 +14,7 @@ Il rilevamento e la misura della riservatezza hanno natura statistica, come il v
 |---|---|---|---|
 | **Fondamenti** | **che cosa significa «sicuro»**; **i principi di Saltzer e Schroeder**; **il rischio e i suoi limiti**; **di chi ci si fida, da Thompson alle autorità di certificazione** | che cosa significa decidere se un sistema è sicuro | lettura, linguaggio dei permessi |
 | **Origini** | **Kerckhoffs e la separazione fra metodo e chiave**; **Shannon e il segreto**; **Multics e il rapporto Anderson**; **La chiave pubblica**; **Il verme di Morris**; **Da Wiener a Gibson, la parola ciberspazio** | informazione, calcolo, automi che si riproducono | lettura |
-| **Crittografia** | **cifrari e indistinguibilità**; **funzioni di impronta**; **autenticazione dei messaggi**; **firme**; **scambio di chiavi**; **dimostrazioni per riduzione**; il divario fra modello simbolico e modello computazionale | funzioni unidirezionali, riduzioni dal caso medio | esperimenti |
+| **Crittografia** | **cifrari e indistinguibilità**; **funzioni di impronta**; **autenticazione dei messaggi**; **firme**; **scambio di chiavi**; **dimostrazioni per riduzione**; **il divario fra modello simbolico e modello computazionale** | funzioni unidirezionali, riduzioni dal caso medio | esperimenti |
 | **Modelli** | **matrice degli accessi e teorema di Harrison, Ruzzo e Ullman**; **Bell e LaPadula**; **Biba**; **Clark e Wilson**; **non interferenza**; **il flusso dell’informazione nei programmi** | indecidibilità della sicurezza, raggiungibilità | linguaggi dei permessi e dei flussi |
 | **1 Protocolli** | **Needham e Schroeder**; **domanda e risposta**; **server fidati e Kerberos**; **Woo e Lam, i messaggi che non si possono aprire**; **Diffie e Hellman**; **TLS 1.3** | NP-completezza e indecidibilità della ricerca; il logaritmo discreto | linguaggio dei protocolli |
 | **2 Accessi** | **identità e autenticazione delle persone**; **liste di accesso e capacità**; **processi, contenitori e macchine virtuali**; **il monitor di riferimento nel sistema reale** | dal modello alla realizzazione | linguaggio dei permessi |
@@ -47,7 +47,8 @@ Il sito rinvia, senza ripeterli, agli argomenti già esposti nei siti gemelli.
 - [x] Fondamenti completi
 - [x] Origini complete
 - [x] Modulo 2
-- [ ] Crittografia, poi moduli 3 e 4
+- [x] Crittografia
+- [ ] Moduli 3 e 4
 - [ ] Moduli 5, 6 e 7
 - [ ] Glossario illustrato, indici e bibliografia ragionata, ricavati dalle lezioni
 - [ ] Ingresso del sito fra i moduli del sito personale dell’autore

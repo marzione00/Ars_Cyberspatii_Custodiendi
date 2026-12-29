@@ -218,3 +218,28 @@ export function switching({ bits, queries, trials }, next) {
   }
   return won;
 }
+
+/**
+ * The length game of lesson Crittografia 7: one of `messages` messages, of lengths 1 to `messages` bytes, is sent
+ * with padding up to a multiple of `bytes` ('block') or with 0 to `bytes` − 1 random bytes ('random'). The adversary
+ * sees the length and guesses among the messages that fit it, all equally likely. Returns the games won.
+ */
+export function lengths({ messages, bytes, trials, mode }, next) {
+  let won = 0;
+  for (let trial = 0; trial < trials; trial++) {
+    const length = 1 + below(next, messages);
+    let low;
+    let high;
+    if (mode === 'block') {
+      const seen = Math.ceil(length / bytes) * bytes;
+      low = seen - bytes + 1;
+      high = Math.min(seen, messages);
+    } else {
+      const seen = length + below(next, bytes);
+      low = Math.max(1, seen - bytes + 1);
+      high = Math.min(messages, seen);
+    }
+    if (low + below(next, high - low + 1) === length) won++;
+  }
+  return won;
+}

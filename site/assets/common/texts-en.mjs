@@ -48,6 +48,18 @@ export default {
   'probabilità di falsificare': 'probability of forging',
   'Dopo {0} firme con impronte di {1} bit, un messaggio nuovo si firma con i valori rivelati con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
     'After {0} signatures with digests of {1} bits, a new message is signed with the revealed values with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
+  // experiments/crypto/length.mjs
+  'Il riempimento': 'The padding',
+  'a multipli': 'to multiples',
+  casuale: 'random',
+  'Messaggi possibili': 'Possible messages',
+  'Byte del blocco': 'Bytes of the block',
+  'byte del blocco': 'bytes of the block',
+  'probabilità di indovinare': 'probability of guessing',
+  'Con {0} messaggi e il riempimento fino a un multiplo di {1} byte, l’avversario riconosce il messaggio con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
+    'With {0} messages and padding up to a multiple of {1} bytes, the adversary recognizes the message with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
+  'Con {0} messaggi e un riempimento casuale da 0 a {1} byte, l’avversario riconosce il messaggio con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
+    'With {0} messages and random padding from 0 to {1} bytes, the adversary recognizes the message with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
   // experiments/crypto/logarithm.mjs
   Metodo: 'Method',
   'ricerca esaustiva': 'exhaustive search',

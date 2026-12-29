@@ -378,6 +378,26 @@ Sono scritti per la lezione le due proposizioni con le dimostrazioni, la descriz
 
 Sono scritti per la lezione le due proposizioni con le dimostrazioni, l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` controlla che il vantaggio misurato dall’esperimento `scambio` segua la previsione e resti sotto il limite della Proposizione 1, e ricalcola i numeri del problema.
 
+## Fonti della lezione su modello simbolico e modello computazionale
+
+| Affermazione | Fonte |
+|---|---|
+| Le regole di deduzione dell’avversario simbolico | D. Dolev, A. C. Yao, *IEEE Transactions on Information Theory* 29 (2), 1983 |
+| La distanza fra le due descrizioni; le forme con le caselle; la sicurezza che nasconde contenuto, chiave, ripetizioni e lunghezza; il teorema per le espressioni senza cicli; la variante sensibile a chiave e lunghezza soltanto accennata; il confronto impossibile fra $\{0\}_K$ e $\{K\}_K$ | M. Abadi, P. Rogaway, IFIP TCS 2000; *Journal of Cryptology* 15 (2), 2002, §§3–5 della [bozza completa](https://www.cs.ucdavis.edu/~rogaway/papers/equiv.htm) |
+| I due messaggi della stessa lunghezza perché i cifrari non la nascondono | Anderson, §5.3, pp. 155–156 |
+| La lingua riconosciuta dalla lunghezza dei pacchetti, 21 lingue | C. V. Wright, L. Ballard, F. Monrose, G. M. Masson, USENIX Security 2007 |
+| Le frasi riconosciute, precisione media del 50% e oltre il 90% per alcune | C. V. Wright, L. Ballard, S. E. Coull, F. Monrose, G. M. Masson, IEEE S&P 2008 |
+| Il riempimento dei record, la scelta lasciata alle applicazioni | RFC 8446, §5.4 |
+| L’indistinguibilità non garantisce nulla per i messaggi che dipendono dalla chiave; la sicurezza KDM | J. Black, P. Rogaway, T. Shrimpton, SAC 2002 |
+| Il teorema di corrispondenza con i cicli, sotto la sicurezza KDM | P. Adão, G. Bana, J. Herzog, A. Scedrov, ESORICS 2005 |
+| La sicurezza circolare nelle credenziali anonime | J. Camenisch, A. Lysyanskaya, EUROCRYPT 2001 |
+| L’attacco alla versione corretta con un cifrario soltanto indistinguibile, da un’idea di Millen; la sicurezza con un cifrario sicuro sotto testo cifrato scelto | B. Warinschi, CSFW 2003; *Journal of Computer Security* 13 (3), 2005 |
+| Il teorema di corrispondenza contro avversari attivi | D. Micciancio, B. Warinschi, TCC 2004 |
+| XOR non si aggiunge con la stessa generalità, salvo contro avversari passivi | M. Backes, B. Pfitzmann, ESORICS 2005 |
+| ProVerif e CryptoVerif per la stessa bozza di TLS 1.3 | K. Bhargavan, B. Blanchet, N. Kobeissi, IEEE S&P 2017 |
+
+Sono scritti per la lezione le due proposizioni con le dimostrazioni, la variante malleabile di ElGamal e il percorso dell’attacco, l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` confronta il gioco della lunghezza con la Proposizione 2 nei due riempimenti, controlla le due formule e il riempimento medio, e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -500,7 +520,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 2 (pp. 17–62) | gli avversari: Stati, criminalità, dilettanti; attribuzione | Fondamenti, Conflitto |
 | 3 (pp. 63–118) | psicologia, inganno, password | **Accessi 1** (§§3.4.4.6, 3.4.9.1), Accessi |
 | 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
-| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), **Crittografia 2** (§§5.3.1, 5.6.1), **Crittografia 3** (§§5.2.4, 5.5.2, 5.5.5, 5.5.6), **Crittografia 4** (§§5.3.5, 5.6.2, 5.7.2.3), **Crittografia 5** (§§5.7.2, 5.7.3), **Crittografia 6** (§§5.3, 5.4.1.1, 5.4.3.1), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
+| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), **Crittografia 2** (§§5.3.1, 5.6.1), **Crittografia 3** (§§5.2.4, 5.5.2, 5.5.5, 5.5.6), **Crittografia 4** (§§5.3.5, 5.6.2, 5.7.2.3), **Crittografia 5** (§§5.7.2, 5.7.3), **Crittografia 6** (§§5.3, 5.4.1.1, 5.4.3.1), **Crittografia 7** (§5.3), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | **Accessi 2** (§§6.2.2–6.2.4, 6.4.3), **Accessi 3** (§§6.2.12, 6.3) |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |

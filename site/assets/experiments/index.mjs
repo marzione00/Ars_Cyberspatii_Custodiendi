@@ -7,6 +7,7 @@ const EXPERIMENTS = {
   etichetta: () => import('./crypto/tag.mjs').then(module => module.experiment()),
   lamport: () => import('./crypto/lamport.mjs').then(module => module.experiment()),
   logaritmo: () => import('./crypto/logarithm.mjs').then(module => module.experiment()),
+  lunghezza: () => import('./crypto/length.mjs').then(module => module.experiment()),
   scambio: () => import('./crypto/switching.mjs').then(module => module.experiment()),
 };
 export const NAMES = Object.keys(EXPERIMENTS);

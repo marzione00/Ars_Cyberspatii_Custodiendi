@@ -70,3 +70,41 @@ export function rejection({ window, delay }) {
   }
   return (sum * width) / 3;
 }
+
+/** The non-corroborations allowed by the quorum table of the Baseline Requirements: one up to five remote perspectives, two from six. */
+export const allowed = remote => (remote >= 6 ? 2 : 1);
+
+/**
+ * The domain validation of lesson 3 of module 4, against an adversary whose hijacked route reaches each vantage point
+ * independently with probability `hijacked` percent. With one perspective the certificate goes to the adversary when
+ * that perspective is hijacked; with corroboration the primary perspective must be hijacked and at most `allowed`
+ * remote ones may see the honest server. Returns the certificates obtained by the adversary among `trials`.
+ */
+export function validation({ rule, remote, hijacked, trials }, next) {
+  const h = hijacked / 100;
+  let issued = 0;
+  for (let trial = 0; trial < trials; trial++) {
+    if (next() >= h) continue;
+    if (rule === 'single') {
+      issued++;
+      continue;
+    }
+    let honest = 0;
+    for (let i = 0; i < remote; i++) if (next() >= h) honest++;
+    if (honest <= allowed(remote)) issued++;
+  }
+  return issued;
+}
+
+/** The probability of Proposition 1: h for one perspective, h ∑_{j ≥ n − f} C(n, j) h^j (1 − h)^(n − j) with corroboration. */
+export function issuance({ rule, remote, hijacked }) {
+  const h = hijacked / 100;
+  if (rule === 'single') return h;
+  let sum = 0;
+  let coefficient = 1;
+  for (let j = 0; j <= remote; j++) {
+    if (j > 0) coefficient = (coefficient * (remote - j + 1)) / j;
+    if (j >= remote - allowed(remote)) sum += coefficient * h ** j * (1 - h) ** (remote - j);
+  }
+  return h * sum;
+}

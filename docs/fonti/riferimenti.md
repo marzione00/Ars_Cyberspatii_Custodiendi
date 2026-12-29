@@ -490,6 +490,19 @@ Sono scritti per la lezione la Proposizione 1 con la dimostrazione, l’ipotesi 
 
 Sono scritti per la lezione la semantica della prima corrispondenza, il modello dei ritardi esponenziali, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/network.test.mjs` confronta il flusso simulato con l’integrale e ricalcola i numeri del problema.
 
+## Fonti della lezione sui certificati
+
+| Affermazione | Fonte |
+|---|---|
+| La prova del controllo del dominio con un valore casuale, in un file o nel DNS | RFC 8555, 2019 |
+| I certificati falsi ottenuti con BGP da Let’s Encrypt, GoDaddy, Comodo, Symantec e GlobalSign; il peso dei risultati sulla decisione di Let’s Encrypt | H. Birge-Lee et al., USENIX Security 2018, nella [versione degli autori](https://www.cs.princeton.edu/~jrex/papers/bamboozle18.pdf) |
+| La convalida da più punti che sventa la grande maggioranza degli attacchi BGP | H. Birge-Lee et al., USENIX Security 2021, dal sommario |
+| SC-067: due prospettive remote dal 15 settembre 2025, tre dal 15 marzo 2026, quattro dal 15 giugno 2026, cinque dal 15 dicembre 2026, due regioni dal 2026; 500 km; un disaccordo con 2–5 prospettive, due da 6 | CA/Browser Forum, ballottaggio SC-067v3, 2024, e il §3.2.2.9 dei *Baseline Requirements*, nella [trascrizione in rete](https://vanbroup.github.io/brofbrs/3.2.2.9) |
+| OCSP e la riservatezza; gli indirizzi OCSP tolti il 7 maggio 2025, il servizio spento il 6 agosto 2025 | Let’s Encrypt, [annuncio](https://letsencrypt.org/2024/12/05/ending-ocsp/) del 5 dicembre 2024 e comunicato del 6 agosto 2025 |
+| SC-081, aprile 2025: 200, 100 e 47 giorni dal 15 marzo 2026, 2027 e 2029; riutilizzo della convalida 200, 100 e 10 giorni | CA/Browser Forum, ballottaggio SC-081v3, e la sintesi di DigiCert |
+
+Sono scritti per la lezione il modello delle prospettive indipendenti, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/network.test.mjs` confronta la convalida simulata con la formula e con il limite, controlla la tabella del quorum e ricalcola i numeri.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

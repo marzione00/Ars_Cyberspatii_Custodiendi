@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.40.0
+
+Terza lezione del modulo 4, «Certificati»: la convalida del dominio con ACME; i certificati falsi ottenuti con BGP da Birge-Lee e colleghi; la conferma da più prospettive e il ballottaggio SC-067, con la dimostrazione della probabilità che l’avversario ottenga il certificato, misurata dal nuovo esperimento `prospettive`; la revoca, l’abbandono di OCSP da parte di Let’s Encrypt e la durata dei certificati secondo SC-081. Una domanda sul disaccordo ammesso e un problema su un dirottamento parziale.
+
 ## 0.39.0
 
 Seconda lezione del modulo 4, «Filtri e reti private»: filtri di pacchetti, gateway di circuito e proxy applicativi secondo Anderson; la semantica della prima corrispondenza e il divieto in mancanza di permesso; ingresso, uscita e RFC 2827; la zona demilitarizzata, le reti piccole e BeyondCorp; IPsec, IKE e la finestra contro le ripetizioni della RFC 4303, con la dimostrazione della probabilità di rifiutare un pacchetto onesto ritardato, misurata dal nuovo esperimento `finestra`. Una domanda sulla regola in fondo e un problema sul raddoppio della finestra.

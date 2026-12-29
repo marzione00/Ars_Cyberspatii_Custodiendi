@@ -3,9 +3,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generator } from '../../site/assets/crypto/random.mjs';
-import { guesses, poisoned, poisoning, rejection, replay } from '../../site/assets/crypto/network.mjs';
+import {
+  allowed,
+  guesses,
+  issuance,
+  poisoned,
+  poisoning,
+  rejection,
+  replay,
+  validation,
+} from '../../site/assets/crypto/network.mjs';
 import { experiment as poisoningBench } from '../../site/assets/experiments/network/poisoning.mjs';
 import { experiment as replayBench } from '../../site/assets/experiments/network/replay.mjs';
+import { experiment as validationBench } from '../../site/assets/experiments/network/validation.mjs';
 
 test('l’avvelenamento della memoria: la Proposizione 1 e i numeri del problema sulle gare di Kaminsky', () => {
   assert.equal(guesses('id'), 65536);
@@ -67,6 +77,38 @@ test('la finestra contro le ripetizioni: la Proposizione 1 e i numeri del proble
   assert.ok(at('64', 14.75) < 0.01 && at('64', 14.85) > 0.01);
   assert.ok(at('32', 16) / at('64', 16) > 7 && at('32', 8) / at('64', 8) > 50);
   const made = replayBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('la convalida da più prospettive: la Proposizione 1, il quorum e i numeri del problema', () => {
+  assert.deepEqual([2, 5, 6, 8].map(allowed), [1, 1, 2, 2]);
+  for (const [rule, remote, hijacked] of [
+    ['single', 5, 30],
+    ['mpic', 2, 30],
+    ['mpic', 5, 50],
+    ['mpic', 6, 30],
+  ]) {
+    const values = { rule, remote, hijacked, trials: 40000 };
+    const p = validation(values, generator(remote + hijacked)) / values.trials;
+    const expected = issuance(values);
+    assert.ok(Math.abs(p - expected) < 0.008, `${JSON.stringify(values)}: ${p} invece di ${expected}`);
+    // Il limite: C(n, f) h^(n − f + 1).
+    if (rule === 'mpic') {
+      const f = allowed(remote);
+      let c = 1;
+      for (let i = 1; i <= f; i++) c = (c * (remote - f + i)) / i;
+      assert.ok(expected <= c * (hijacked / 100) ** (remote - f + 1) + 1e-12);
+    }
+  }
+  // Il problema e la domanda.
+  const at = (remote, hijacked) => issuance({ rule: 'mpic', remote, hijacked });
+  assert.ok(Math.abs(at(2, 30) - 0.153) < 1e-9);
+  assert.ok(Math.abs(at(5, 30) - 0.009234) < 1e-6);
+  assert.ok(Math.abs(5 * 0.3 ** 5 - 0.01215) < 1e-6);
+  assert.ok(Math.abs(at(5, 50) - 0.09375) < 1e-9);
+  assert.ok(Math.abs(at(6, 30) - 0.0211) < 0.0001 && at(6, 30) > at(5, 30));
+  const made = validationBench();
   const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
   assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
 });

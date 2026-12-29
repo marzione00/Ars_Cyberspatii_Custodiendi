@@ -160,6 +160,18 @@ export default {
   'pacchetti onesti rifiutati': 'honest packets rejected',
   'Con una finestra di {0} pacchetti e un ritardo medio di {1} intervalli, il destinatario rifiuta una frazione {2} dei pacchetti onesti, con un errore standard di {3}; la teoria prevede {4}.':
     'With a window of {0} packets and a mean delay of {1} intervals, the receiver rejects a fraction {2} of the honest packets, with a standard error of {3}; the theory predicts {4}.',
+  // experiments/network/validation.mjs
+  'La convalida': 'Validation',
+  'da una prospettiva': 'from one perspective',
+  'con conferma remota': 'with remote corroboration',
+  'Prospettive remote': 'Remote perspectives',
+  'Prospettive dirottate, %': 'Perspectives hijacked, %',
+  'percentuale dirottata': 'percentage hijacked',
+  'certificati all’avversario': 'certificates to the adversary',
+  'Con una sola prospettiva e il {0}% delle vie dirottate, l’avversario ottiene il certificato con frequenza {1}, con un errore standard di {2}; la teoria prevede {3}.':
+    'With a single perspective and {0}% of the routes hijacked, the adversary obtains the certificate with frequency {1}, with a standard error of {2}; the theory predicts {3}.',
+  'Con {0} prospettive remote e il {1}% delle vie dirottate, l’avversario ottiene il certificato con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
+    'With {0} remote perspectives and {1}% of the routes hijacked, the adversary obtains the certificate with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
   // figures/engine/player.mjs
   Indietro: 'Back',
   Passo: 'Step',

@@ -140,6 +140,16 @@ export default {
   // experiments/engine/bench.mjs
   'Grafico: {0} secondo {1}': 'Chart: {0} against {1}',
   'Altre prove': 'More trials',
+  // experiments/network/poisoning.mjs
+  'Da indovinare': 'To be guessed',
+  'l’identificativo': 'the identifier',
+  'identificativo e porta': 'identifier and port',
+  'Risposte false per gara': 'Forged answers per race',
+  Gare: 'Races',
+  'esponente delle gare': 'exponent of the races',
+  'probabilità di avvelenare': 'probability of poisoning',
+  'Con {0} risposte false per gara e {1} gare, la memoria del risolutore viene avvelenata con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
+    'With {0} forged answers per race and {1} races, the resolver’s cache is poisoned with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
   // figures/engine/player.mjs
   Indietro: 'Back',
   Passo: 'Step',

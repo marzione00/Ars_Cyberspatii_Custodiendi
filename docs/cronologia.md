@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.38.0
+
+Si apre il modulo 4, Reti, con la lezione «Nomi e instradamento»: i sistemi autonomi e BGP senza controllo degli annunci, il dirottamento di YouTube del 2008 e la regola del prefisso più lungo, RPKI e i suoi limiti; il risolutore, l’identificativo di 16 bit e l’attacco di Kaminsky con nomi sempre nuovi, con la dimostrazione della durata media delle gare, misurata dal nuovo esperimento `avvelenamento` con e senza porta casuale; DNSSEC. Una domanda sul prefisso più specifico e un problema sulle gare di Kaminsky. I calcoli delle reti sono in `crypto/network.mjs`, gli esperimenti in `experiments/network/`.
+
 ## 0.37.0
 
 Quinta lezione del modulo 3, «Il tempo costante», che completa il modulo: le tre regole del codice indipendente dai segreti; il confronto senza uscite anticipate e `hmac.compare_digest`; l’accecamento di RSA con la dimostrazione che l’ingresso dell’elevamento a potenza è uniforme; la scala di Montgomery, Curve25519 e l’AES a fette di bit di Käsper e Schwabe; il controllo con dudect e la statistica di Welch, misurato dal nuovo esperimento `verifica` con le soglie 4,5 e 10; Hertzbleed e il modello della macchina. Una domanda sul compilatore e un problema su una differenza di un centesimo.

@@ -85,6 +85,7 @@ export const MODULES = [
     title: it`Le reti e la comunicazione protetta`,
     use: it`Indirizzi, nomi, instradamento, TLS.`,
     about: it`Le ipotesi di fiducia su cui si reggono i protocolli di Internet, gli attacchi che le sfruttano e le protezioni aggiunte in seguito: filtri, reti private, certificati, TLS.`,
+    ready: true,
   },
   {
     id: '5',

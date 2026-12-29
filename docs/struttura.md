@@ -35,7 +35,7 @@ Il codice è diviso in dieci parti. Ognuna conosce soltanto quelle elencate dopo
 | `home/` | pagina di ingresso, stile delle pagine di solo testo | `protocol/`, `permissions/`, `figures/`, `common/` |
 | `figures/` | le figure animate delle lezioni | `models/`, `common/` |
 | `experiments/` | gli esperimenti delle lezioni: il banco con i cursori, il grafico, le definizioni | `crypto/`, `common/` |
-| `crypto/` | i calcoli degli esperimenti: il generatore con seme, il cifrario in miniatura, SHA-256, i giochi della crittografia e dei canali laterali | `common/` |
+| `crypto/` | i calcoli degli esperimenti: il generatore con seme, il cifrario in miniatura, SHA-256, i giochi della crittografia, dei canali laterali e delle reti | `common/` |
 | `models/` | la matrice degli accessi, la macchina di Turing che essa imita, i livelli di Bell e LaPadula, le politiche di Biba, le macchine e la non interferenza | `common/` |
 | `protocol/` | il linguaggio dei protocolli: lettura, deduzioni, ricerca, esecuzione, disegno | `common/` |
 | `permissions/` | il linguaggio dei permessi: lettura, ricerca, esecuzione, disegno | `common/` |
@@ -91,11 +91,13 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri (
 | `experiments/index.mjs` | i nomi con cui le lezioni richiamano gli esperimenti, ciascuno caricato quando serve |
 | `experiments/crypto/` | gli esperimenti della parte Crittografia, uno per file: valori, misura, teoria, frase |
 | `experiments/channels/` | gli esperimenti del modulo 3, sui canali laterali, con la stessa forma |
+| `experiments/network/` | gli esperimenti del modulo 4, sulle reti |
 | `crypto/random.mjs` | il generatore Mulberry32 e il seme ricavato dai valori, perché gli stessi valori diano la stessa misura |
 | `crypto/toy.mjs` | il cifrario in miniatura: blocchi di 32 bit, quattro giri di Feistel, chiavi fino a 20 bit |
 | `crypto/sha256.mjs` | SHA-256 secondo FIPS 180-4, con una versione rapida per i messaggi di otto byte degli esperimenti |
 | `crypto/games.mjs` | i giochi delle lezioni, ciascuno giocato molte volte |
 | `crypto/side.mjs` | i numeri normali, l’entropia binaria, la funzione di ripartizione normale e i giochi dei canali laterali |
+| `crypto/network.mjs` | i giochi delle reti |
 
 ### `figures/`
 

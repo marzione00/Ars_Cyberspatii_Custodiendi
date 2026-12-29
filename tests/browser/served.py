@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = ROOT / 'site'
-MODULES = [0, 'origini', 'crittografia', 'modelli', 1, 2, 3]  # le parti che hanno lezioni
+MODULES = [0, 'origini', 'crittografia', 'modelli', 1, 2, 3, 4]  # le parti che hanno lezioni
 DRAWN = [0, 'modelli', 1, 2]  # quelle che hanno esempi, e un disegno nella pagina di ingresso
 # Le viste del laboratorio, oltre alle proprietà: dipendono dal linguaggio dei programmi.
 VIEWS = {

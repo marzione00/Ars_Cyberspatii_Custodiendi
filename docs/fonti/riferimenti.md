@@ -464,6 +464,21 @@ Sono scritti per la lezione il modello dei tentativi con speculazione e rumore, 
 
 Sono scritti per la lezione le tre regole, la Proposizione 1 con la dimostrazione, l’approssimazione normale della statistica di Welch, l’esperimento, la domanda e il problema. `tests/unit/side.test.mjs` confronta la frequenza di rilevamento simulata con l’approssimazione e ricalcola i numeri del problema.
 
+## Fonti della lezione su nomi e instradamento
+
+| Affermazione | Fonte |
+|---|---|
+| I sistemi autonomi, BGP e la mancanza di un controllo della validità delle rotte; China Telecom nel 2010, oltre centomila rotte e il 15% degli indirizzi per diciotto minuti; RPKI che intercetta gli errori e non l’avversario capace | Anderson, §21.2.1, pp. 701–703 |
+| YouTube, 24 febbraio 2008: l’annuncio di 208.65.153.0/24 alle 18:47, PCCW che lo propaga, i /24 e /25 di YouTube alle 20:07 e alle 20:18, il ritiro intorno alle 21; il prefisso più lungo | RIPE NCC, [caso di studio](https://www.ripe.net/publications/news/youtube-hijacking-a-ripe-ncc-ris-case-study/); presentazione di T. Refice a RIPE 56 e di M. Brown a NANOG 43 |
+| L’ordine del governo pachistano di bloccare il sito | Renesys, 24 febbraio 2008; S. M. Bellovin, diario, 24 febbraio 2008 |
+| L’identificativo di 16 bit e i 32 768 tentativi in media; l’avviso dell’8 luglio 2008 con le correzioni di quasi tutti i produttori; le misure che non impediscono del tutto l’avvelenamento; DNSSEC come sola soluzione completa | CERT/CC, [VU#800113](https://kb.cert.org/vuls/id/800113); ISC, CVE-2008-1447; DNS-OARC, cronologia |
+| I nomi sempre nuovi e le gare illimitate | J. Edge, *LWN*, 13 agosto 2008, sulla presentazione di Kaminsky a Black Hat |
+| La porta casuale | RFC 5452, 2009 |
+| RPKI | RFC 6480, 2012 |
+| DNSSEC e la sua diffusione disomogenea; il timore che la crittografia renda il servizio più fragile | RFC 4033, 2005; Anderson, §21.2.2, pp. 703–704 |
+
+Sono scritti per la lezione la Proposizione 1 con la dimostrazione, l’ipotesi di circa $2^{15}$ porte, l’esperimento, la domanda e il problema. `tests/unit/network.test.mjs` confronta le gare simulate con la formula, controlla la media della legge geometrica e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

@@ -36,7 +36,7 @@ In a group of machines that all trust one another, as happened in many laborator
 
 $$q = 1 - (1-p)^n$$
 
-With Klein’s proportion, $p \approx 0.24$, and twenty users, $q \approx 0.996$. The problem shows that trust does not change the probability that the adversary finds a first open door, but changes the number of machines that door hands over.
+With Klein’s proportion, $p \approx 0.24$, and twenty users, $q \approx 0.996$. The problem shows that trust leaves unchanged the probability that the adversary finds a first open door and multiplies the number of machines that door hands over.
 
 The proposition is the simplest case of **attack graphs**, which since 2002, with the work of Oleg Sheyner, Jeannette Wing and others, are built automatically by combining trust relations, vulnerabilities and privileges in order to compute what an adversary can reach. It is the same reachability question that the lesson on the access matrix asks of permissions.
 
@@ -52,7 +52,7 @@ None of the four ways required a new idea: weak passwords had been described in 
 
 The four ways are still the main ones. Memory errors, exposed administration interfaces, implicit trust between the machines of a same network and reused passwords return in the incidents of every year, and the proposition explains why an adversary who enters at any point of a flat network crosses all of it. The defence that follows is structural: reducing the arcs of the graph, by asking every machine for a cryptographic proof of identity instead of the address the request comes from, is more effective than making each door harder.
 
-## Question: Pulling the plug {#spina}
+## Question: Isolating the network {#spina}
 
 During the incident some sites disconnected from the network and some relays stopped forwarding mail. Say why Eichin and Rochlis consider the second choice a mistake, what Ross Anderson concludes from it, under which conditions isolating a network is instead the right choice, and what must have been prepared beforehand for it to be so.
 

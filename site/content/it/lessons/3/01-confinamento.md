@@ -48,7 +48,7 @@ Le contromisure seguono le due strade indicate da Bishop. La prima rende uniform
 
 Nelle lezioni seguenti il mittente non coopera più: è un programma che esegue un calcolo su un segreto e lascia, senza volerlo, una traccia nel tempo o nello stato del processore. Il canale ha la stessa natura, e lo si misura con gli stessi strumenti.
 
-## Domanda: La bolletta {#bolletta}
+## Domanda: L’importo addebitato {#bolletta}
 
 Un servizio confinato addebita a ogni uso un importo che sceglie liberamente fra 1 e 1024 centesimi. Spiega quanta informazione può trasmettere al proprietario a ogni uso, perché limitare il formato della bolletta non basta, e come la regola del mascheramento chiude il canale.
 

@@ -44,12 +44,12 @@ Il rapporto di Mandiant su APT1 concludeva che il gruppo era l’Unità 61398, m
 
 ## Problema: Tre indizi {#tre}
 
-Prima delle indagini un analista assegna probabilità $0.2$ all’ipotesi che un certo attore sia responsabile di un attacco. Trova tre indizi indipendenti con rapporti di verosimiglianza $3$, $4$ e $5$. Calcola la probabilità dopo gli indizi. Se il secondo indizio, un frammento di codice, potrebbe essere stato copiato da altri con probabilità $0.5$, quale limite vale per la probabilità finale?
+Prima delle indagini un analista assegna probabilità $0{,}2$ all’ipotesi che un certo attore sia responsabile di un attacco. Trova tre indizi indipendenti con rapporti di verosimiglianza $3$, $4$ e $5$. Calcola la probabilità dopo gli indizi. Se il secondo indizio, un frammento di codice, potrebbe essere stato copiato da altri con probabilità $0{,}5$, quale limite vale per la probabilità finale?
 
 ```svolgimento
-**La quota iniziale.** Una probabilità di $0.2$ corrisponde alla quota $0.2/0.8 = 0.25$.
+**La quota iniziale.** Una probabilità di $0{,}2$ corrisponde alla quota $0{,}2/0{,}8 = 0{,}25$.
 
-**Dopo i tre indizi.** La quota diventa $0.25 \cdot 3 \cdot 4 \cdot 5 = 15$, cioè una probabilità di $15/16 \approx 0.94$.
+**Dopo i tre indizi.** La quota diventa $0{,}25 \cdot 3 \cdot 4 \cdot 5 = 15$, cioè una probabilità di $15/16 \approx 0{,}94$.
 
-**Il frammento copiabile.** Per la Proposizione 1 il secondo rapporto è al più $1/0.5 = 2$: la quota è al più $0.25 \cdot 3 \cdot 2 \cdot 5 = 7.5$, e la probabilità al più $7.5/8.5 \approx 0.88$. Un indizio che altri possono riprodurre vale al più quanto la difficoltà di riprodurlo.
+**Il frammento copiabile.** Per la Proposizione 1 il secondo rapporto è al più $1/0{,}5 = 2$: la quota è al più $0{,}25 \cdot 3 \cdot 2 \cdot 5 = 7{,}5$, e la probabilità al più $7{,}5/8{,}5 \approx 0{,}88$. Un indizio che altri possono riprodurre vale al più quanto la difficoltà di riprodurlo.
 ```

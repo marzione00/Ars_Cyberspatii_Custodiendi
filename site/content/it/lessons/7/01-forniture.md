@@ -47,7 +47,7 @@ I clienti di SolarWinds verificavano la firma digitale di ogni aggiornamento pri
 Un’applicazione dipende, direttamente o indirettamente, da $1000$ componenti, ciascuno dei quali è compromesso in un anno con probabilità $10^{-4}$, indipendentemente dagli altri. Calcola la probabilità che l’applicazione sia compromessa attraverso almeno un componente e confrontala con i limiti della Proposizione 1. Che cosa accade con $10\,000$ componenti?
 
 ```svolgimento
-**Mille componenti.** $P = 1 - (1 - 10^{-4})^{1000} \approx 0.0952$; i limiti danno $1 - e^{-0.1} \approx 0.0952$ e $np = 0.1$: quasi uno su dieci, e i due limiti quasi coincidono.
+**Mille componenti.** $P = 1 - (1 - 10^{-4})^{1000} \approx 0{,}0952$; i limiti danno $1 - e^{-0{,}1} \approx 0{,}0952$ e $np = 0{,}1$: quasi uno su dieci, e i due limiti quasi coincidono.
 
-**Diecimila componenti.** $P = 1 - (1 - 10^{-4})^{10\,000} \approx 0.632$, molto vicino a $1 - e^{-1}$; il limite superiore $np = 1$ non dice più nulla. Moltiplicare per dieci i componenti ha moltiplicato il rischio per circa sei e mezzo: la crescita proporzionale vale soltanto finché il rischio è piccolo.
+**Diecimila componenti.** $P = 1 - (1 - 10^{-4})^{10\,000} \approx 0{,}632$, molto vicino a $1 - e^{-1}$; il limite superiore $np = 1$ non dice più nulla. Moltiplicare per dieci i componenti ha moltiplicato il rischio per circa sei e mezzo: la crescita proporzionale vale soltanto finché il rischio è piccolo.
 ```

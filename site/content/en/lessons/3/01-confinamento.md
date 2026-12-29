@@ -48,7 +48,7 @@ Countermeasures follow the two routes indicated by Bishop. The first makes the u
 
 In the following lessons the sender no longer cooperates: it is a program that carries out a computation on a secret and leaves, without meaning to, a trace in the time or in the state of the processor. The channel has the same nature, and one measures it with the same tools.
 
-## Question: The bill {#bolletta}
+## Question: The amount charged {#bolletta}
 
 A confined service charges for every use an amount that it chooses freely between 1 and 1024 cents. Explain how much information it can transmit to its owner at every use, why limiting the format of the bill is not enough, and how the masking rule closes the channel.
 

@@ -33,11 +33,14 @@ The second is the one that bears Kerckhoffs’ name; in his words, the system mu
 
 ## The method and the key {#argomento}
 
-The argument of the second requirement can be written in quantitative form. A method used by $N$ devices is a secret shared by $N$ keepers. If each, independently, is captured with probability $p$ in a year, the method stays secret for $t$ years with probability
+The argument of the second requirement can be written in quantitative form. A method used by $N$ devices is a secret shared by $N$ keepers.
 
-$$(1 - p)^{N t} \approx e^{-N p t}$$
+**Proposition.** If each device is captured in a year with probability $p$, independently of the others and of the previous years, the method stays secret for $t$ years with probability $(1 - p)^{N t} \le e^{-N p t}$, and the expected number of years until the first capture, counting the year in which it happens, lies between $1/(Np)$ and $1/(Np) + 1$.
 
-which decreases with the number of devices. A key changed every day and different for every network is instead shared by a few, and its capture exposes one day of one network. The method, once known, can be replaced only by rebuilding or reprogramming all the devices and instructing all the operators; the key is replaced tomorrow morning. Kerckhoffs’ rule therefore asks for the secret to be placed in the part of the system that can be changed quickly, and for the rest to be designed on the assumption that the enemy knows it. In bits: if the method is one of $M$ possible, chosen in secret, its secrecy adds $\log_2 M$ bits to the key as long as it lasts; it is, however, a part of the key that cannot be changed, and the first capture cancels it for all the devices at once. The problem at the bottom of the page applies this form to concrete figures.
+*Proof.* The method stays secret if none of the $Nt$ possible captures happens, and by independence the probability is the product $(1 - p)^{Nt}$; the inequality follows from $1 - p \le e^{-p}$. Each year the method is discovered with probability $q = 1 - (1 - p)^N$, and the year of the first capture has a geometric distribution, with mean $1/q$. Bernoulli’s inequality gives $q \le Np$; from $1 - p \le e^{-p}$ and from $1 - e^{-x} \ge x/(1 + x)$, a consequence of $e^x \ge 1 + x$, follows $q \ge Np/(1 + Np)$. Hence $1/(Np) \le 1/q \le 1/(Np) + 1$.
+∎
+
+The probability decreases with the number of devices, and the expected duration of the secret is inversely proportional to it. A key changed every day and different for every network is instead shared by a few, and its capture exposes one day of one network. The method, once known, can be replaced only by rebuilding or reprogramming all the devices and instructing all the operators; the key is replaced tomorrow morning. Kerckhoffs’ rule therefore asks for the secret to be placed in the part of the system that can be changed quickly, and for the rest to be designed on the assumption that the enemy knows it. In bits: if the method is one of $M$ possible, chosen in secret, its secrecy adds $\log_2 M$ bits to the key as long as it lasts; it is, however, a part of the key that cannot be changed, and the first capture cancels it for all the devices at once. The problem at the bottom of the page applies this form to concrete figures.
 
 The same choice makes it possible to assess the method. A method assumed known to the adversary can be published and submitted to anybody who wants to attack it, and its resistance becomes an observable fact; a secret method is examined only by those who designed it.
 
@@ -84,7 +87,7 @@ An army has $N = 10\,000$ cipher devices, each of which, independently, is captu
 
 $$(1 - 10^{-4})^{10^4} \approx e^{-1} \approx 0.368$$
 
-and therefore at least one capture occurs in a year with probability $0.632$. Approximating the captures by a Poisson process, the devices together suffer on average $Np = 1$ a year, and the expected time until the first is one year.
+and therefore at least one capture occurs in a year with probability $0.632$. Approximating the captures by a Poisson process, the devices together suffer on average $Np = 1$ a year, and the expected time until the first is one year. In the yearly model of the proposition, which counts the year in which the capture happens, the mean is $1/0.632 \approx 1.58$ years, between the bounds $1$ and $2$.
 
 **The traffic exposed.** If security depends on the method, the capture reveals it for all the networks, and the adversary reads all the traffic until the replacement: at least six months of the 100 networks, that is half the traffic of the year, besides what was recorded before the capture. If it depends only on the keys, the capture exposes at most the current day of the network to which the device belonged, that is
 

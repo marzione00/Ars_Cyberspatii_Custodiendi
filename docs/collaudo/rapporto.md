@@ -1,11 +1,11 @@
-# 0.30.0 · Stato delle verifiche
+# 1.0.0 · Stato delle verifiche
 
-Verifica locale del 29 dicembre 2026, in Chromium su Linux. Il controllo completo del sito pubblicato e quello sui dispositivi veri restano da eseguire.
+Verifica locale del 29 dicembre 2026, in Chromium su Linux, e controllo del sito pubblicato in un Chromium remoto. Le prove sui dispositivi veri e tre passi del protocollo manuale restano da eseguire.
 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 219 superate: deduzioni, i tre linguaggi, ricerca, lezioni, figure, traduzioni, pagine, glossario e indici, moduli, robustezza. |
+| Prove unitarie | 222 superate: deduzioni, i tre linguaggi, ricerca, lezioni, figure, traduzioni, pagine, glossario e indici, moduli, robustezza. |
 | Deduzioni | 6.000 casi generati a caso, confrontati con un secondo procedimento scritto a parte. |
 | Elementi di un gruppo | Le deduzioni con l’elevamento a potenza confrontate, su 4.000 casi casuali, con un secondo procedimento che applica la regola a un insieme finito di elementi; su 120 protocolli costruiti attorno a uno scambio di Diffie e Hellman gli esiti non cambiano offrendo all’avversario anche gli elementi ascoltati elevati al suo esponente, e così su altri 494 in un confronto più lungo. |
 | Parti che non si possono aprire | Su 150 protocolli casuali, per ogni proprietà contro la quale la ricerca non trova attacchi, non ne trova neppure una seconda che prova in ogni posizione tutti i termini; la seconda non sempre giunge al termine. In un confronto più ampio, su circa 1.900 protocolli, anche con due sessioni, nessuna differenza. |
@@ -25,7 +25,7 @@ Verifica locale del 29 dicembre 2026, in Chromium su Linux. Il controllo complet
 | Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, programmi oltre i limiti nei tre linguaggi, script modificati, pagina incorniciata. |
 | Uso senza rete | `tests/browser/offline.py`: apertura dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
 | Integrità | SHA-256 di 289 file pubblicati e SRI di 70 risorse locali. |
-| Sito pubblicato | Pubblicato il 29 dicembre 2026; letta la pagina di ingresso. Il resto del [protocollo](protocollo.md) è da eseguire. |
+| Sito pubblicato | 29 dicembre 2026, versione 0.55.0, in un Chromium remoto: pagina di ingresso; lezione «Il protocollo di Needham e Schroeder» con la ricerca, l’attacco al rallentatore nelle viste Conoscenza, Deduzioni e Convinzioni, l’esercizio respinto e poi accettato; passaggio all’inglese e ritorno alla stessa lezione; glossario aperto su una voce. Restano da eseguire i passi 3, 4 e 5 del [protocollo](protocollo.md): collegamento aperto su un altro dispositivo, testo scaricato e reincollato, uso senza rete. La console del browser remoto non è leggibile; gli errori di pagina sono controllati dalle prove locali. |
 | Dispositivi veri | Da eseguire: le misure del telefono sono state emulate. |
 
 ## Limiti noti

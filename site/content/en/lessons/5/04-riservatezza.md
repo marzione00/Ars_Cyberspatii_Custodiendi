@@ -30,7 +30,7 @@ The frequency with which the attacker guesses whether the person is in the data,
 
 Protection is paid for with error: Laplace noise of scale $1/\varepsilon$ has standard deviation $\sqrt{2}/\varepsilon$, and every further query consumes the budget. For the 2020 census the Census Bureau adopted differential privacy and, in June 2021, fixed for the data used in redrawing the districts a total budget $\varepsilon = 19.61$, of which $17.14$ for persons and $2.47$ for housing units, higher than the $12.2$ of the demonstration data published in April. Some counts remain exact by choice, such as the population of every state. The final report of the National Academies on the census observes that with such high values the protection actually obtained is harder to know. Proposition 1 shows the reason: the bound that the definition guarantees against the attacker who knows everything else approaches $1$ as $\varepsilon$ grows, and the protection that remains then depends on what the attacker does not know and on the way the budget is distributed among the queries.
 
-## Question: The embarrassing question {#warner}
+## Question: Warner’s randomized response {#warner}
 
 In 1965 Stanley Warner proposed a method for embarrassing questions, such as membership in a group $A$: the respondent spins, unobserved, a wheel that points to $A$ with probability $3/4$ and to the opposite group otherwise, and says only, truthfully, whether the wheel points to the group to which he belongs. Explain why the method is differentially private, with what parameter, how well an attacker guesses the true answer, and how the share of “yes” in the population can still be estimated.
 

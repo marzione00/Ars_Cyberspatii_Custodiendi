@@ -105,7 +105,14 @@ sessions 2;
 S authenticates C on M once | attacco 4
 ```
 
-L’avversario consegna due volte lo stesso primo messaggio, e il server, che non ha contribuito con nulla di nuovo, lo accoglie due volte. La sezione 8 della RFC 8446 propone tre difese: biglietti utilizzabili una volta sola, la registrazione dei primi messaggi ricevuti in una finestra di tempo, il confronto dell’età dichiarata del biglietto con l’orologio del server. Il problema in fondo alla pagina ne calcola il costo.
+L’avversario consegna due volte lo stesso primo messaggio, e il server, che non ha contribuito con nulla di nuovo, lo accoglie due volte. La sezione 8 della RFC 8446 propone tre difese: biglietti utilizzabili una volta sola, la registrazione dei primi messaggi ricevuti in una finestra di tempo, il confronto dell’età dichiarata del biglietto con l’orologio del server. Le ultime due, insieme, bastano.
+
+**Proposizione.** Il server ricordi i primi messaggi accolti negli ultimi $w$ secondi del proprio orologio, e accolga i dati anticipati di un messaggio soltanto se non lo ricorda e se l’istante di emissione del biglietto, aumentato dell’età dichiarata, dista dall’istante di arrivo al più $w/2$. Allora ogni primo messaggio viene accolto al più una volta.
+
+*Dimostrazione.* L’età dichiarata sta nel primo messaggio, che la RFC 8446 fa autenticare da un codice calcolato con una chiave ricavata dalla PSK, il binder: una copia porta dunque la stessa età $a$ dell’originale. Siano $T$ l’istante di emissione e $t_1 < t_2$ gli istanti in cui due copie sarebbero accolte. Entrambi soddisfano $|t_i - T - a| \le w/2$, quindi $t_2 - t_1 \le w$, e all’istante $t_2$ la copia accolta in $t_1$ è ancora ricordata: la seconda viene respinta.
+∎
+
+La dimostrazione non chiede orologi sincronizzati: un orologio del client sbagliato fa respingere dati legittimi, e non fa accogliere ripetizioni. Il problema in fondo alla pagina calcola il costo delle difese.
 
 ## Significato e limiti del risultato {#limiti}
 

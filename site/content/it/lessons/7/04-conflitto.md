@@ -44,10 +44,10 @@ L’attacco alla rete elettrica ucraina del 2015 tolse la corrente a circa 225 0
 
 ## Problema: La posta e la pazienza {#posta}
 
-Nel modello della Proposizione 1, calcola la soglia e il valore di una capacità con persistenza $0.5$, $0.9$ e $0.99$. Con persistenza $0.9$, quante occasioni passano in media prima che la capacità venga usata o perduta?
+Nel modello della Proposizione 1, calcola la soglia e il valore di una capacità con persistenza $0{,}5$, $0{,}9$ e $0{,}99$. Con persistenza $0{,}9$, quante occasioni passano in media prima che la capacità venga usata o perduta?
 
 ```svolgimento
-**Le soglie.** Con $p = 0.5$, $t = (1 - \sqrt{0.75})/0.5 \approx 0.268$ e il valore è circa $0.536$; con $p = 0.9$, $t = (1 - \sqrt{0.19})/0.9 \approx 0.627$ e il valore è circa $0.696$; con $p = 0.99$, $t \approx 0.868$ e il valore è circa $0.876$.
+**Le soglie.** Con $p = 0{,}5$, $t = (1 - \sqrt{0{,}75})/0{,}5 \approx 0{,}268$ e il valore è circa $0{,}536$; con $p = 0{,}9$, $t = (1 - \sqrt{0{,}19})/0{,}9 \approx 0{,}627$ e il valore è circa $0{,}696$; con $p = 0{,}99$, $t \approx 0{,}868$ e il valore è circa $0{,}876$.
 
-**L’attesa.** Con $p = 0.9$ a ogni periodo l’occasione supera la soglia con probabilità $1 - 0.627 = 0.373$; altrimenti la capacità sopravvive con probabilità $0.9$. La vicenda continua al periodo seguente con probabilità $0.627 \cdot 0.9 \approx 0.564$, e il numero medio di occasioni osservate è $1/(1 - 0.564) \approx 2.3$.
+**L’attesa.** Con $p = 0{,}9$ a ogni periodo l’occasione supera la soglia con probabilità $1 - 0{,}627 = 0{,}373$; altrimenti la capacità sopravvive con probabilità $0{,}9$. La vicenda continua al periodo seguente con probabilità $0{,}627 \cdot 0{,}9 \approx 0{,}564$, e il numero medio di occasioni osservate è $1/(1 - 0{,}564) \approx 2{,}3$.
 ```

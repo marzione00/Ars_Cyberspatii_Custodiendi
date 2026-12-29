@@ -52,12 +52,12 @@ Un’applicazione marca il suo cookie di sessione con gli attributi Secure e Htt
 
 ## Problema: Il prezzo del riempimento {#prezzo}
 
-Il segreto è lungo 32 caratteri esadecimali e il server aggiunge a ogni risposta un riempimento da 0 a 7 byte. Con la Proposizione 1, calcola la probabilità di indovinare un carattere con una richiesta per ciascun carattere possibile e con venti; il numero minimo di richieste per carattere possibile che dà almeno $0.99$, il numero totale di richieste per l’intero segreto e la probabilità di ricavarlo tutto. Confronta con un server senza riempimento e con uno che arriva a 15 byte.
+Il segreto è lungo 32 caratteri esadecimali e il server aggiunge a ogni risposta un riempimento da 0 a 7 byte. Con la Proposizione 1, calcola la probabilità di indovinare un carattere con una richiesta per ciascun carattere possibile e con venti; il numero minimo di richieste per carattere possibile che dà almeno $0{,}99$, il numero totale di richieste per l’intero segreto e la probabilità di ricavarlo tutto. Confronta con un server senza riempimento e con uno che arriva a 15 byte.
 
 ```svolgimento
-**Una e venti richieste.** Con una richiesta la probabilità è circa $0.188$, appena sotto $3/16$; con venti è circa $0.579$.
+**Una e venti richieste.** Con una richiesta la probabilità è circa $0{,}188$, appena sotto $3/16$; con venti è circa $0{,}579$.
 
-**Almeno 0.99.** La probabilità supera $0.99$ per la prima volta con $104$ richieste per carattere possibile, dove vale circa $0.9904$. Per il segreto intero servono $32 \cdot 16 \cdot 104 = 53248$ richieste, e la probabilità di indovinare tutti i caratteri è circa $0.9904^{32} \approx 0.73$.
+**Almeno 0.99.** La probabilità supera $0{,}99$ per la prima volta con $104$ richieste per carattere possibile, dove vale circa $0{,}9904$. Per il segreto intero servono $32 \cdot 16 \cdot 104 = 53248$ richieste, e la probabilità di indovinare tutti i caratteri è circa $0{,}9904^{32} \approx 0{,}73$.
 
-**I confronti.** Senza riempimento basta una richiesta per carattere possibile, $32 \cdot 16 = 512$ in tutto, dello stesso ordine delle circa mille che la nota del CERT stima per un gettone di 32 caratteri esadecimali. Con un riempimento fino a 15 byte servono $419$ richieste per carattere possibile, circa quattro volte di più, come prevede il rapporto delle varianze $255/63 \approx 4.05$: il riempimento moltiplica il costo, e l’attacco resta possibile.
+**I confronti.** Senza riempimento basta una richiesta per carattere possibile, $32 \cdot 16 = 512$ in tutto, dello stesso ordine delle circa mille che la nota del CERT stima per un gettone di 32 caratteri esadecimali. Con un riempimento fino a 15 byte servono $419$ richieste per carattere possibile, circa quattro volte di più, come prevede il rapporto delle varianze $255/63 \approx 4{,}05$: il riempimento moltiplica il costo, e l’attacco resta possibile.
 ```

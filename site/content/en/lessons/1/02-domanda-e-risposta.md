@@ -52,6 +52,15 @@ B authenticates A on Nb once | nessuno
 
 The outcome can be justified in three steps. $B$ concludes only if it receives $\{A, N_b\}_{k_{AB}}$; the key belongs to $A$ and to $B$, and $B$ in this protocol composes no messages of that form, so that the message is the work of $A$; the value $N_b$ did not exist before $B$ generated it, and therefore $A$ composed the message after the challenge. $B$ has nothing to remember beyond the session in progress, and the challenge can travel in the clear, because knowing it does not help to answer. The procedure is found in ignition-blocking devices, in telephone cards and in the code generators of banks.
 
+In the symbolic model the nonce is new by definition. A real value has $n$ bits, and the same guarantee becomes a probability.
+
+**Proposition.** If $B$ chooses the challenge uniformly among $2^n$ values, independently of everything that happened before, an adversary who cannot compose answers and has recorded $q$ of them succeeds in getting one accepted with probability at most $q/2^n$.
+
+*Proof.* A recorded answer contains the challenge it answered, and is accepted only if the new challenge coincides with that one. The challenges of the $q$ recorded answers are at most $q$ values, fixed before $B$ chooses, and a uniform challenge falls on one of them with probability at most $q/2^n$.
+∎
+
+With $n = 64$ and a billion recorded answers the probability is about $5.4 \cdot 10^{-11}$.
+
 ## The reflection {#riflessione}
 
 The second of the three steps contains a condition that is easily lost. Suppose that $A$ too wishes to ascertain the identity of $B$, and that two exchanges like the previous one are joined, one in each direction:

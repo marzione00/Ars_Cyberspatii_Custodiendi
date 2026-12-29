@@ -6,8 +6,8 @@ type: software
 authors:
   - family-names: De Corato
     given-names: Marzio
-version: 0.55.0
-date-released: 2026-12-28
+version: 1.0.0
+date-released: 2026-12-29
 license: CC-BY-NC-SA-4.0
 url: https://marzione00.github.io/Ars_Cyberspatii_Custodiendi/
 repository-code: https://github.com/marzione00/Ars_Cyberspatii_Custodiendi

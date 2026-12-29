@@ -46,8 +46,9 @@ La proposizione sull’ultima versione e la sua dimostrazione sono scritte per l
 | L’attacco Selfie | N. Drucker, S. Gueron, [eprint 2019/347](https://eprint.iacr.org/2019/347), dal sommario e dall’introduzione; N. Kobeissi, [commento del 2019](https://nadim.computer/posts/2019-04-11-selfie) |
 | L’ipotesi che ogni PSK sia nota a un solo client e a un solo server, il confronto con il nome del server | R. Housley, J. Hoyland, M. Sethi, C. A. Wood, [RFC 9257](https://www.rfc-editor.org/info/rfc9257), 2022 |
 | Il filtro | B. H. Bloom, *Communications of the ACM* 13 (7), 1970, pp. 422–426 |
+| L’età dichiarata del biglietto dentro la parte del primo messaggio autenticata dal binder, calcolato con una chiave ricavata dalla PSK | RFC 8446, §§4.2.11 e 4.2.11.2 |
 
-I programmi riducono TLS 1.3 ai termini che contano per la ricerca: un solo numero casuale per parte, gli elementi del gruppo, la firma su ciò che precede, le chiavi con le etichette dei due versi. Sono scritti per la lezione il problema, con i suoi numeri, e i due esercizi. `tests/unit/tls.test.mjs` controlla i programmi della lezione e degli esercizi, le varianti citate nel testo, i conti del problema e, con un filtro di Bloom riempito a caso, la stima della probabilità d’errore.
+I programmi riducono TLS 1.3 ai termini che contano per la ricerca: un solo numero casuale per parte, gli elementi del gruppo, la firma su ciò che precede, le chiavi con le etichette dei due versi. Sono scritti per la lezione la proposizione sui dati anticipati con la dimostrazione, il problema, con i suoi numeri, e i due esercizi. `tests/unit/tls.test.mjs` controlla i programmi della lezione e degli esercizi, le varianti citate nel testo, i conti del problema e, con un filtro di Bloom riempito a caso, la stima della probabilità d’errore.
 
 **Passi da non riprendere.** Anderson, §5.7.5.3, data l’approvazione di TLS 1.3 al gennaio 2019: l’IESG lo approvò il 21 marzo 2018, e la RFC 8446 è dell’agosto 2018. Al §5.7.5 attribuisce il protocollo del 1995 a Paul Kocher e Taher ElGamal; la versione 3.0, del 1996, porta secondo la RFC 6101 la firma di Alan Freier, Phil Karlton e Paul Kocher.
 
@@ -118,7 +119,7 @@ Sono scritti per la lezione la proposizione sulla doppia compilazione nella form
 | La macchina della EFF: 15 luglio 1998, meno di 250 000 dollari, 56 ore, 88 miliardi di chiavi al secondo | Electronic Frontier Foundation, [comunicato del 17 luglio 1998](https://www.eff.org/node/92585) e *Cracking DES*, O’Reilly, 1998 |
 | La gara per l’AES: 2 gennaio 1997, quindici candidati nell’agosto 1998, Rijndael il 2 ottobre 2000, FIPS 197 il 26 novembre 2001 | NIST, [AES Development](https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines/archived-crypto-projects/aes-development) |
 
-Sono scritti per la lezione la forma quantitativa dell’argomento, il conto in bit del segreto del metodo, la spiegazione dell’analisi delle frequenze, la domanda e il problema con i suoi numeri. Al-Kindi nel IX secolo è un dato comune alle storie della crittografia, non ricontrollato su una fonte primaria. `tests/unit/kerckhoffs.test.mjs` controlla $26!$ e i suoi bit, la ricerca del DES, i numeri del problema e, con una simulazione, la frazione degli anni senza catture.
+Sono scritti per la lezione la forma quantitativa dell’argomento, con la proposizione sulla durata del segreto e la sua dimostrazione, il conto in bit del segreto del metodo, la spiegazione dell’analisi delle frequenze, la domanda e il problema con i suoi numeri. Al-Kindi nel IX secolo è un dato comune alle storie della crittografia, non ricontrollato su una fonte primaria. `tests/unit/kerckhoffs.test.mjs` controlla $26!$ e i suoi bit, la ricerca del DES, i numeri del problema e, con una simulazione, la frazione degli anni senza catture.
 
 ## Fonti della lezione su Shannon
 

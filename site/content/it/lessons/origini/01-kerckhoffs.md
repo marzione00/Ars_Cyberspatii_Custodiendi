@@ -33,11 +33,14 @@ Il secondo è quello che porta il nome di Kerckhoffs: «Il faut qu’il n’exig
 
 ## Il metodo e la chiave {#argomento}
 
-L’argomento del secondo requisito si può scrivere in forma quantitativa. Un metodo usato da $N$ apparati è un segreto condiviso da $N$ custodi. Se ciascuno, indipendentemente, viene catturato con probabilità $p$ in un anno, il metodo resta segreto per $t$ anni con probabilità
+L’argomento del secondo requisito si può scrivere in forma quantitativa. Un metodo usato da $N$ apparati è un segreto condiviso da $N$ custodi.
 
-$$(1 - p)^{N t} \approx e^{-N p t}$$
+**Proposizione.** Se ciascun apparato viene catturato in un anno con probabilità $p$, indipendentemente dagli altri e dagli anni precedenti, il metodo resta segreto per $t$ anni con probabilità $(1 - p)^{N t} \le e^{-N p t}$, e il numero atteso di anni fino alla prima cattura, contato l’anno in cui avviene, è compreso fra $1/(Np)$ e $1/(Np) + 1$.
 
-che decresce con il numero degli apparati. Una chiave cambiata ogni giorno e diversa per ogni rete è invece condivisa da pochi, e la sua cattura espone un giorno di una rete. Il metodo, una volta noto, si sostituisce soltanto rifacendo o riprogrammando tutti gli apparati e istruendo tutti gli operatori; la chiave si sostituisce domani mattina. La regola di Kerckhoffs chiede dunque di mettere il segreto nella parte del sistema che si può cambiare in fretta, e di progettare il resto supponendo che il nemico lo conosca. Detto in bit: se il metodo è uno di $M$ possibili, scelti in segreto, il suo segreto aggiunge $\log_2 M$ bit alla chiave finché dura; è però una parte della chiave che non si può cambiare, e la prima cattura la azzera per tutti gli apparati insieme. Il problema in fondo alla pagina applica questa forma a numeri concreti.
+*Dimostrazione.* Il metodo resta segreto se nessuna delle $Nt$ catture possibili avviene, e per l’indipendenza la probabilità è il prodotto $(1 - p)^{Nt}$; la disuguaglianza segue da $1 - p \le e^{-p}$. Ogni anno il metodo viene scoperto con probabilità $q = 1 - (1 - p)^N$, e l’anno della prima cattura ha distribuzione geometrica, con media $1/q$. La disuguaglianza di Bernoulli dà $q \le Np$; da $1 - p \le e^{-p}$ e da $1 - e^{-x} \ge x/(1 + x)$, conseguenza di $e^x \ge 1 + x$, segue $q \ge Np/(1 + Np)$. Dunque $1/(Np) \le 1/q \le 1/(Np) + 1$.
+∎
+
+La probabilità decresce con il numero degli apparati, e la durata attesa del segreto è inversamente proporzionale a esso. Una chiave cambiata ogni giorno e diversa per ogni rete è invece condivisa da pochi, e la sua cattura espone un giorno di una rete. Il metodo, una volta noto, si sostituisce soltanto rifacendo o riprogrammando tutti gli apparati e istruendo tutti gli operatori; la chiave si sostituisce domani mattina. La regola di Kerckhoffs chiede dunque di mettere il segreto nella parte del sistema che si può cambiare in fretta, e di progettare il resto supponendo che il nemico lo conosca. Detto in bit: se il metodo è uno di $M$ possibili, scelti in segreto, il suo segreto aggiunge $\log_2 M$ bit alla chiave finché dura; è però una parte della chiave che non si può cambiare, e la prima cattura la azzera per tutti gli apparati insieme. Il problema in fondo alla pagina applica questa forma a numeri concreti.
 
 La stessa scelta permette di valutare il metodo. Un metodo che si suppone noto all’avversario si può pubblicare e sottoporre a chiunque voglia attaccarlo, e la sua resistenza diventa un fatto osservabile; un metodo segreto viene esaminato soltanto da chi lo ha progettato.
 
@@ -84,7 +87,7 @@ Un esercito dispone di $N = 10\,000$ apparati cifranti, ciascuno dei quali, indi
 
 $$(1 - 10^{-4})^{10^4} \approx e^{-1} \approx 0{,}368$$
 
-e quindi in un anno avviene almeno una cattura con probabilità $0{,}632$. Approssimando le catture con un processo di Poisson, gli apparati insieme ne subiscono in media $Np = 1$ all’anno, e il tempo atteso fino alla prima è di un anno.
+e quindi in un anno avviene almeno una cattura con probabilità $0{,}632$. Approssimando le catture con un processo di Poisson, gli apparati insieme ne subiscono in media $Np = 1$ all’anno, e il tempo atteso fino alla prima è di un anno. Nel modello per anni della proposizione, che conta l’anno in cui la cattura avviene, la media è $1/0{,}632 \approx 1{,}58$ anni, fra i limiti $1$ e $2$.
 
 **Il traffico esposto.** Se la sicurezza dipende dal metodo, la cattura lo rivela per tutte le reti, e l’avversario legge tutto il traffico fino alla sostituzione: almeno sei mesi delle 100 reti, cioè metà del traffico dell’anno, oltre a quello registrato prima della cattura. Se dipende soltanto dalle chiavi, la cattura espone al più il giorno corrente della rete a cui l’apparato apparteneva, cioè
 

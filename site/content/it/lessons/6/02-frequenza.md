@@ -26,7 +26,7 @@ La frazione degli allarmi che segnalano un evento ostile, al crescere dell’esp
 
 ## I numeri di Axelsson {#axelsson}
 
-Stefan Axelsson applicò il calcolo al rilevamento delle intrusioni nel 2000, partendo anch’egli da un esempio clinico: un esame corretto nel 99% dei casi, per una malattia che colpisce una persona su diecimila, dà un risultato positivo che corrisponde alla malattia soltanto in circa l’1% dei casi. Suppose un sistema che produce circa un milione di registrazioni di controllo al giorno, una o due intrusioni al giorno, che contò come due, e dieci registrazioni toccate da ciascuna intrusione: la frequenza di base è allora $\pi = 2 \cdot 10^{-5}$. Con un rilevatore perfetto sulle intrusioni e un falso allarme ogni centomila registrazioni normali, circa due allarmi su tre sono veri; con un tasso di rilevamento di $0.7$, circa il 58%. Ne concluse che il fattore che limita le prestazioni di un rilevatore è il tasso di falsi allarmi, che deve scendere all’ordine di uno ogni centomila eventi, un valore che forse non si può raggiungere; supponeva che l’operatore tollerasse una metà circa di allarmi falsi, e osservava che già a quel livello un operatore rischia di perdere fiducia nel sistema.
+Stefan Axelsson applicò il calcolo al rilevamento delle intrusioni nel 2000, partendo anch’egli da un esempio clinico: un esame corretto nel 99% dei casi, per una malattia che colpisce una persona su diecimila, dà un risultato positivo che corrisponde alla malattia soltanto in circa l’1% dei casi. Suppose un sistema che produce circa un milione di registrazioni di controllo al giorno, una o due intrusioni al giorno, che contò come due, e dieci registrazioni toccate da ciascuna intrusione: la frequenza di base è allora $\pi = 2 \cdot 10^{-5}$. Con un rilevatore perfetto sulle intrusioni e un falso allarme ogni centomila registrazioni normali, circa due allarmi su tre sono veri; con un tasso di rilevamento di $0{,}7$, circa il 58%. Ne concluse che il fattore che limita le prestazioni di un rilevatore è il tasso di falsi allarmi, che deve scendere all’ordine di uno ogni centomila eventi, un valore che forse non si può raggiungere; supponeva che l’operatore tollerasse una metà circa di allarmi falsi, e osservava che già a quel livello un operatore rischia di perdere fiducia nel sistema.
 
 La frequenza di base dipende anche da ciò che si sceglie di chiamare evento. Lo stesso rilevatore, applicato alle sessioni invece che alle singole registrazioni, vede un evento ostile su un numero minore di eventi, e una frequenza di base più alta; il rilevatore di Forrest della lezione precedente contava le finestre anomale sull’intera traccia, e ragionava dunque per tracce. Il guadagno è reale, ma si paga con la perdita del dettaglio: un allarme sulla sessione non dice quale registrazione guardare.
 
@@ -35,21 +35,21 @@ La frequenza di base dipende anche da ciò che si sceglie di chiamare evento. Lo
 Gli eventi ostili sono uno ogni centomila. Il rilevatore A riconosce il 99% degli eventi ostili e dà un falso allarme ogni mille eventi normali; il rilevatore B ne riconosce soltanto il 60%, con un falso allarme ogni milione. Quale dei due conviene a chi deve esaminare gli allarmi?
 
 ```risposta
-**Il rilevatore A.** Con la Proposizione 1, la frazione di allarmi veri è $0.99 \cdot 10^{-5} / (0.99 \cdot 10^{-5} + 10^{-3}(1 - 10^{-5})) \approx 0.0098$: su un milione di eventi suonano circa 10 allarmi veri e circa mille falsi.
+**Il rilevatore A.** Con la Proposizione 1, la frazione di allarmi veri è $0{,}99 \cdot 10^{-5} / (0{,}99 \cdot 10^{-5} + 10^{-3}(1 - 10^{-5})) \approx 0{,}0098$: su un milione di eventi suonano circa 10 allarmi veri e circa mille falsi.
 
-**Il rilevatore B.** La frazione è $0.6 \cdot 10^{-5} / (0.6 \cdot 10^{-5} + 10^{-6}(1 - 10^{-5})) \approx 0.857$: su un milione di eventi suonano circa 6 allarmi veri e uno falso.
+**Il rilevatore B.** La frazione è $0{,}6 \cdot 10^{-5} / (0{,}6 \cdot 10^{-5} + 10^{-6}(1 - 10^{-5})) \approx 0{,}857$: su un milione di eventi suonano circa 6 allarmi veri e uno falso.
 
 **La scelta.** B perde quattro eventi ostili su dieci, ma i suoi allarmi sono veri sei volte su sette; quelli di A sono veri meno di una volta su cento, e un operatore che ne riceve mille al giorno smette di leggerli, perdendo anche i dieci veri. Il confronto dipende dal costo dei due errori, che è l’argomento della lezione seguente.
 ```
 
 ## Problema: Il registro di Axelsson {#registro}
 
-Con i numeri di Axelsson, un milione di registrazioni al giorno e una frequenza di base di $2 \cdot 10^{-5}$, calcola la frazione di allarmi veri con un tasso di falsi allarmi di $10^{-5}$ e un tasso di rilevamento di $1$ e di $0.7$, e il numero medio di falsi allarmi al giorno. Quale tasso di falsi allarmi serve, con un rilevamento di $0.7$, perché il 90% degli allarmi sia vero?
+Con i numeri di Axelsson, un milione di registrazioni al giorno e una frequenza di base di $2 \cdot 10^{-5}$, calcola la frazione di allarmi veri con un tasso di falsi allarmi di $10^{-5}$ e un tasso di rilevamento di $1$ e di $0{,}7$, e il numero medio di falsi allarmi al giorno. Quale tasso di falsi allarmi serve, con un rilevamento di $0{,}7$, perché il 90% degli allarmi sia vero?
 
 ```svolgimento
-**Le due frazioni.** Con $d = 1$ la frazione è $2 \cdot 10^{-5} / (2 \cdot 10^{-5} + 10^{-5} \cdot 0.99998) \approx 0.667$; con $d = 0.7$ è $1.4 \cdot 10^{-5} / (1.4 \cdot 10^{-5} + 10^{-5} \cdot 0.99998) \approx 0.583$, i due terzi e il 58% di Axelsson.
+**Le due frazioni.** Con $d = 1$ la frazione è $2 \cdot 10^{-5} / (2 \cdot 10^{-5} + 10^{-5} \cdot 0{,}99998) \approx 0{,}667$; con $d = 0{,}7$ è $1{,}4 \cdot 10^{-5} / (1{,}4 \cdot 10^{-5} + 10^{-5} \cdot 0{,}99998) \approx 0{,}583$, i due terzi e il 58% di Axelsson.
 
 **I falsi allarmi.** Le registrazioni normali sono $999\,980$ al giorno, e producono in media circa $10$ falsi allarmi, contro $20$ o $14$ allarmi veri.
 
-**Il 90%.** Dalla Proposizione 1, $P \ge 0.9$ quando $f \le d\pi(1 - P)/(P(1 - \pi)) = 0.7 \cdot 2 \cdot 10^{-5} \cdot 0.1 / (0.9 \cdot 0.99998) \approx 1.56 \cdot 10^{-6}$: circa un falso allarme ogni 640 000 registrazioni normali, cioè un falso allarme e mezzo al giorno contro 14 allarmi veri.
+**Il 90%.** Dalla Proposizione 1, $P \ge 0{,}9$ quando $f \le d\pi(1 - P)/(P(1 - \pi)) = 0{,}7 \cdot 2 \cdot 10^{-5} \cdot 0{,}1 / (0{,}9 \cdot 0{,}99998) \approx 1{,}56 \cdot 10^{-6}$: circa un falso allarme ogni 640 000 registrazioni normali, cioè un falso allarme e mezzo al giorno contro 14 allarmi veri.
 ```

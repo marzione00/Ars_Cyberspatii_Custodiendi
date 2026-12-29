@@ -36,7 +36,7 @@ In un gruppo di macchine che si fidano tutte l’una dell’altra, come accadeva
 
 $$q = 1 - (1-p)^n$$
 
-Con la proporzione di Klein, $p \approx 0{,}24$, e venti utenti, $q \approx 0{,}996$. Il problema mostra che la fiducia non cambia la probabilità che l’avversario trovi una prima porta aperta, ma cambia il numero delle macchine che quella porta gli consegna.
+Con la proporzione di Klein, $p \approx 0{,}24$, e venti utenti, $q \approx 0{,}996$. Il problema mostra che la fiducia lascia invariata la probabilità che l’avversario trovi una prima porta aperta e moltiplica il numero delle macchine che quella porta gli consegna.
 
 La proposizione è il caso più semplice dei **grafi di attacco**, che dal 2002, con il lavoro di Oleg Sheyner, Jeannette Wing e altri, si costruiscono automaticamente combinando relazioni di fiducia, vulnerabilità e privilegi per calcolare ciò che un avversario può raggiungere. È la stessa domanda di raggiungibilità che la lezione sulla matrice degli accessi pone per i permessi.
 
@@ -52,7 +52,7 @@ Nessuna delle quattro vie richiedeva un’idea nuova: le password deboli erano s
 
 Le quattro vie sono ancora le principali. Gli errori di memoria, le interfacce di amministrazione esposte, la fiducia implicita fra le macchine di una stessa rete e le password riusate tornano negli incidenti di ogni anno, e la proposizione spiega perché un avversario che entra in un punto qualsiasi di una rete piatta la percorre tutta. La difesa che ne segue è strutturale: ridurre gli archi del grafo, chiedendo a ogni macchina una prova di identità crittografica al posto dell’indirizzo da cui arriva la richiesta, è più efficace che rendere più difficile ciascuna porta.
 
-## Domanda: Staccare la spina {#spina}
+## Domanda: L’isolamento della rete {#spina}
 
 Durante l’incidente alcune sedi si scollegarono dalla rete e alcuni nodi fermarono l’inoltro della posta. Si dica perché Eichin e Rochlis considerano un errore la seconda scelta, che cosa ne conclude Ross Anderson, in quali condizioni l’isolamento di una rete è invece la scelta giusta, e che cosa occorre aver preparato prima perché lo sia.
 

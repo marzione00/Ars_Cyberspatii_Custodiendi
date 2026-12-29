@@ -52,6 +52,15 @@ B authenticates A on Nb once | nessuno
 
 L’esito si può giustificare in tre passaggi. $B$ conclude soltanto se riceve $\{A, N_b\}_{k_{AB}}$; la chiave appartiene ad $A$ e a $B$, e $B$ in questo protocollo non compone messaggi di tale forma, sicché il messaggio è opera di $A$; il valore $N_b$ non esisteva prima che $B$ lo generasse, e quindi $A$ lo ha composto dopo la domanda. $B$ non deve ricordare nulla oltre alla sessione in corso, e la domanda può viaggiare in chiaro, perché conoscerla non aiuta a rispondere. Il procedimento si trova nei dispositivi di blocco dell’accensione, nelle carte telefoniche e nei generatori di codici delle banche.
 
+Nel modello simbolico il nonce è nuovo per definizione. Un valore reale ha $n$ bit, e la stessa garanzia diventa una probabilità.
+
+**Proposizione.** Se $B$ sceglie la domanda uniformemente fra $2^n$ valori, indipendentemente da tutto ciò che è accaduto prima, un avversario che non sa comporre risposte e ne ha registrate $q$ riesce a farne accettare una con probabilità al più $q/2^n$.
+
+*Dimostrazione.* Una risposta registrata contiene la domanda a cui rispondeva, e viene accettata soltanto se la nuova domanda coincide con quella. Le domande delle $q$ risposte registrate sono al più $q$ valori, fissati prima che $B$ scelga, e una domanda uniforme cade su uno di essi con probabilità al più $q/2^n$.
+∎
+
+Con $n = 64$ e un miliardo di risposte registrate la probabilità è circa $5{,}4 \cdot 10^{-11}$.
+
 ## La riflessione {#riflessione}
 
 Il secondo dei tre passaggi contiene una condizione che è facile perdere. Si supponga che anche $A$ voglia accertarsi dell’identità di $B$, e che si uniscano due scambi come il precedente, uno per verso:

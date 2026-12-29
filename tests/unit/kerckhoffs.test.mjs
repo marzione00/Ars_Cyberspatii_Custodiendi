@@ -37,3 +37,17 @@ test('gli apparati catturati: la probabilità di un anno, il traffico esposto e 
   }
   near(calm / years, 0.368, 0.035, 'anni senza catture');
 });
+
+test('la proposizione: il segreto del metodo dura in media fra 1/(Np) e 1/(Np) + 1 anni', () => {
+  for (const [N, p] of [
+    [10, 0.01],
+    [1e4, 1e-4],
+    [500, 0.003],
+    [3, 0.4],
+  ]) {
+    for (const t of [1, 5, 20]) assert.ok((1 - p) ** (N * t) <= Math.exp(-N * p * t) + 1e-15);
+    const mean = 1 / (1 - (1 - p) ** N);
+    assert.ok(1 / (N * p) <= mean + 1e-12 && mean <= 1 / (N * p) + 1 + 1e-12, `${N}, ${p}`);
+  }
+  near(1 / (1 - (1 - 1e-4) ** 1e4), 1.58, 0.005, 'media per anni');
+});

@@ -8,7 +8,7 @@ Un rilevatore appreso dai dati eredita i difetti dei dati, e una valutazione che
 
 ## Il tempo nei dati {#tempo}
 
-Feargus Pendlebury, Fabio Pierazzi, Roberto Jordaney, Johannes Kinder e Lorenzo Cavallaro si chiesero nel 2019 se il riconoscimento dei programmi ostili per Android fosse un problema risolto, come suggerivano punteggi pubblicati fino a $0.99$. Trovarono due distorsioni. Quella **spaziale** nasce da una proporzione irrealistica di programmi ostili nei dati di prova, che fuori dal laboratorio stimarono intorno al 10%. Quella **temporale** nasce da divisioni fra addestramento e prova che ignorano il tempo, e lasciano al rilevatore la conoscenza di programmi venuti dopo quelli che deve giudicare. Ne trassero tre vincoli: ogni oggetto di addestramento deve precedere strettamente quelli di prova; in ogni intervallo di prova programmi leciti e ostili devono venire dallo stesso periodo; la proporzione di programmi ostili nella prova deve essere realistica. Su 129 728 applicazioni raccolte dal gennaio 2014 al dicembre 2016, il rilevatore DREBIN aveva un punteggio F1 di circa $0.91$ con la consueta validazione incrociata, e di $0.58$ come media sui ventiquattro mesi seguenti all’addestramento; MaMaDroid scendeva da circa $0.83$ a $0.32$.
+Feargus Pendlebury, Fabio Pierazzi, Roberto Jordaney, Johannes Kinder e Lorenzo Cavallaro si chiesero nel 2019 se il riconoscimento dei programmi ostili per Android fosse un problema risolto, come suggerivano punteggi pubblicati fino a $0{,}99$. Trovarono due distorsioni. Quella **spaziale** nasce da una proporzione irrealistica di programmi ostili nei dati di prova, che fuori dal laboratorio stimarono intorno al 10%. Quella **temporale** nasce da divisioni fra addestramento e prova che ignorano il tempo, e lasciano al rilevatore la conoscenza di programmi venuti dopo quelli che deve giudicare. Ne trassero tre vincoli: ogni oggetto di addestramento deve precedere strettamente quelli di prova; in ogni intervallo di prova programmi leciti e ostili devono venire dallo stesso periodo; la proporzione di programmi ostili nella prova deve essere realistica. Su 129 728 applicazioni raccolte dal gennaio 2014 al dicembre 2016, il rilevatore DREBIN aveva un punteggio F1 di circa $0{,}91$ con la consueta validazione incrociata, e di $0{,}58$ come media sui ventiquattro mesi seguenti all’addestramento; MaMaDroid scendeva da circa $0{,}83$ a $0{,}32$.
 
 Il modello della lezione isola la distorsione temporale. Il punteggio di un campione normale è normale con media $0$, quello di un campione ostile raccolto nel mese $s$ è normale con media $\delta - v s$, perché gli autori di programmi ostili imparano a somigliare ai programmi leciti, e la soglia $\tau$ dà un falso allarme ogni cento campioni normali. La valutazione **nel tempo** misura il rilevamento sui campioni del mese $t$, quelli che il rilevatore incontrerà; la valutazione **casuale** mescola i campioni dei mesi da $0$ a $t$.
 
@@ -33,21 +33,21 @@ Il campione d’addestramento può anche avere un autore ostile. Blaine Nelson e
 Un rilevatore riconosce il 90% dei programmi ostili e scambia per ostile l’1% di quelli leciti. Gli autori lo valutano su un insieme di prova con metà programmi ostili e riportano il punteggio F1, la media armonica di precisione e rilevamento. Spiega che cosa cambia con il 10% e con l’1% di programmi ostili.
 
 ```risposta
-**La precisione.** Per la lezione sulla frequenza di base, la frazione degli allarmi veri è $0.9\pi/(0.9\pi + 0.01(1 - \pi))$: circa $0.989$ con metà programmi ostili, $0.909$ con il 10%, $0.476$ con l’1%.
+**La precisione.** Per la lezione sulla frequenza di base, la frazione degli allarmi veri è $0{,}9\pi/(0{,}9\pi + 0{,}01(1 - \pi))$: circa $0{,}989$ con metà programmi ostili, $0{,}909$ con il 10%, $0{,}476$ con l’1%.
 
-**Il punteggio F1.** Con un rilevamento di $0.9$ il punteggio vale circa $0.942$, $0.905$ e $0.623$: lo stesso rilevatore, con gli stessi tassi di errore, sembra quasi perfetto o mediocre secondo la proporzione scelta per la prova.
+**Il punteggio F1.** Con un rilevamento di $0{,}9$ il punteggio vale circa $0{,}942$, $0{,}905$ e $0{,}623$: lo stesso rilevatore, con gli stessi tassi di errore, sembra quasi perfetto o mediocre secondo la proporzione scelta per la prova.
 
 **La conseguenza.** È la distorsione spaziale di Pendlebury e dei colleghi: il tasso di rilevamento e quello di falsi allarmi non dipendono dalla proporzione, la precisione e il punteggio F1 sì, e vanno misurati con la proporzione del luogo in cui il rilevatore lavorerà.
 ```
 
 ## Problema: Diciassette mesi {#mesi}
 
-Nel modello della lezione $\delta = 4$, $v = 0.1$ e la soglia dà un falso allarme ogni cento campioni normali, cioè $\tau \approx 2.326$. Calcola il rilevamento nei mesi $0$, $12$ e $24$, la stima della valutazione casuale sui mesi da $0$ a $24$, e il primo mese in cui il rilevamento scende sotto la metà.
+Nel modello della lezione $\delta = 4$, $v = 0{,}1$ e la soglia dà un falso allarme ogni cento campioni normali, cioè $\tau \approx 2{,}326$. Calcola il rilevamento nei mesi $0$, $12$ e $24$, la stima della valutazione casuale sui mesi da $0$ a $24$, e il primo mese in cui il rilevamento scende sotto la metà.
 
 ```svolgimento
-**I tre mesi.** $D(0) = 1 - \Phi(-1.674) \approx 0.953$, $D(12) = 1 - \Phi(-0.474) \approx 0.682$, $D(24) = 1 - \Phi(0.726) \approx 0.234$.
+**I tre mesi.** $D(0) = 1 - \Phi(-1{,}674) \approx 0{,}953$, $D(12) = 1 - \Phi(-0{,}474) \approx 0{,}682$, $D(24) = 1 - \Phi(0{,}726) \approx 0{,}234$.
 
-**La valutazione casuale.** La media dei venticinque valori $D(0), \dots, D(24)$ è circa $0.646$: quasi il triplo del rilevamento che il rilevatore avrà nel mese $24$.
+**La valutazione casuale.** La media dei venticinque valori $D(0), \dots, D(24)$ è circa $0{,}646$: quasi il triplo del rilevamento che il rilevatore avrà nel mese $24$.
 
-**La metà.** $D(s) < 0.5$ quando $\tau - \delta + vs > 0$, cioè $s > (4 - 2.326)/0.1 \approx 16.7$: dal mese $17$, dove il rilevamento è circa $0.489$, contro $0.529$ nel mese $16$.
+**La metà.** $D(s) < 0{,}5$ quando $\tau - \delta + vs > 0$, cioè $s > (4 - 2{,}326)/0{,}1 \approx 16{,}7$: dal mese $17$, dove il rilevamento è circa $0{,}489$, contro $0{,}529$ nel mese $16$.
 ```

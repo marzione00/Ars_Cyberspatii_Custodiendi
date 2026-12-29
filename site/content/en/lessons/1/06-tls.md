@@ -105,7 +105,14 @@ sessions 2;
 S authenticates C on M once | attacco 4
 ```
 
-The adversary delivers the same first message twice, and the server, which has contributed nothing new, accepts it twice. Section 8 of RFC 8446 proposes three defences: tickets usable only once, the recording of the first messages received within a window of time, the comparison of the declared age of the ticket with the clock of the server. The problem at the bottom of the page computes their cost.
+The adversary delivers the same first message twice, and the server, which has contributed nothing new, accepts it twice. Section 8 of RFC 8446 proposes three defences: tickets usable only once, the recording of the first messages received within a window of time, the comparison of the declared age of the ticket with the clock of the server. The last two, together, are enough.
+
+**Proposition.** Let the server remember the first messages accepted in the last $w$ seconds of its own clock, and accept the early data of a message only if it does not remember it and if the instant of issue of the ticket, increased by the declared age, lies at most $w/2$ from the instant of arrival. Then every first message is accepted at most once.
+
+*Proof.* The declared age lies in the first message, which RFC 8446 has authenticated by a code computed with a key derived from the PSK, the binder: a copy therefore carries the same age $a$ as the original. Let $T$ be the instant of issue and $t_1 < t_2$ the instants at which two copies would be accepted. Both satisfy $|t_i - T - a| \le w/2$, hence $t_2 - t_1 \le w$, and at the instant $t_2$ the copy accepted at $t_1$ is still remembered: the second is rejected.
+∎
+
+The proof does not require synchronized clocks: a wrong client clock makes legitimate data rejected, and does not make repetitions accepted. The problem at the bottom of the page computes the cost of the defences.
 
 ## Meaning and limits of the result {#limiti}
 

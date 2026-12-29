@@ -121,3 +121,42 @@ test('il problema della memoria: i conti, e un filtro di Bloom senza falsi negat
   for (let i = 0; i < 1e5; i++) wrong += places().every(place => bits[place]);
   assert.ok(wrong > 120 && wrong < 250, `${wrong} falsi positivi su centomila`);
 });
+
+test('la proposizione sui dati anticipati: con la memoria di w secondi e l’età entro w/2, nessuna copia passa due volte', () => {
+  const next = random(8446);
+  const w = 10;
+  for (let trial = 0; trial < 300; trial++) {
+    // Tickets issued at random instants; each first message declares an age, and the adversary replays copies at any time.
+    const issued = next() * 100;
+    const age = next() * 50;
+    const deliveries = Array.from({ length: 12 }, () => issued + age + (next() - 0.5) * 4 * w).sort(
+      (a, b) => a - b,
+    );
+    const remembered = [];
+    let accepted = 0;
+    for (const at of deliveries) {
+      while (remembered.length && remembered[0] < at - w) remembered.shift();
+      const fresh = Math.abs(at - issued - age) <= w / 2;
+      if (fresh && !remembered.length) {
+        accepted++;
+        remembered.push(at);
+      }
+    }
+    assert.ok(accepted <= 1, `prova ${trial}`);
+  }
+});
+
+test('la proposizione sulla domanda: con q risposte registrate la ripetizione riesce al più con probabilità q/2^n', () => {
+  const next = random(1978);
+  const n = 8;
+  for (const q of [1, 5, 40]) {
+    const recorded = new Set();
+    while (recorded.size < q) recorded.add(Math.floor(next() * 2 ** n));
+    let hits = 0;
+    const trials = 40000;
+    for (let i = 0; i < trials; i++) if (recorded.has(Math.floor(next() * 2 ** n))) hits++;
+    const bound = q / 2 ** n;
+    assert.ok(hits / trials <= bound + 4 * Math.sqrt(bound / trials) + 1e-3, `q = ${q}`);
+  }
+  assert.ok(Math.abs(1e9 / 2 ** 64 - 5.4e-11) < 0.05e-11);
+});

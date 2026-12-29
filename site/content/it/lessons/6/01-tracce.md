@@ -8,7 +8,7 @@ Proteggere un sistema significa anche accorgersi di quando le protezioni hanno c
 
 ## Il limite di Rice {#rice}
 
-Nel 1953 Henry Rice dimostrò che ogni proprietà non banale della funzione calcolata da un programma è indecidibile. Supponiamo che un programma $D$ riconosca una tale proprietà, posseduta da un programma $T$ e non da quello che non termina mai. Dati un programma $Q$ e un ingresso $x$, si costruisce il programma che prima esegue $Q$ su $x$ e poi si comporta come $T$: la sua funzione ha la proprietà esattamente quando $Q$ termina su $x$, e $D$ deciderebbe il problema della terminazione, che Turing aveva dimostrato indecidibile. Fred Cohen applicò l’argomento ai virus nel 1987: nessun programma decide, per ogni programma, se è un virus, e Anderson ne trae la conseguenza che dal rilevamento non ci si può aspettare una soluzione completa. Ogni rilevatore decide dunque su un’approssimazione, una firma sintattica o un campione di comportamento, e sbaglia in entrambe le direzioni: lascia passare qualche intrusione e scambia per intrusione qualche comportamento lecito. La domanda diventa quanto spesso, e a quale prezzo.
+Nel 1953 Henry Rice dimostrò che ogni proprietà non banale della funzione calcolata da un programma è indecidibile. Si supponga che un programma $D$ riconosca una tale proprietà, posseduta da un programma $T$ e non da quello che non termina mai. Dati un programma $Q$ e un ingresso $x$, si costruisce il programma che prima esegue $Q$ su $x$ e poi si comporta come $T$: la sua funzione ha la proprietà esattamente quando $Q$ termina su $x$, e $D$ deciderebbe il problema della terminazione, che Turing aveva dimostrato indecidibile. Fred Cohen applicò l’argomento ai virus nel 1987: nessun programma decide, per ogni programma, se è un virus, e Anderson ne trae la conseguenza che dal rilevamento non ci si può aspettare una soluzione completa. Ogni rilevatore decide dunque su un’approssimazione, una firma sintattica o un campione di comportamento, e sbaglia in entrambe le direzioni: lascia passare qualche intrusione e scambia per intrusione qualche comportamento lecito. La domanda diventa quanto spesso, e a quale prezzo.
 
 ## Il senso di sé {#se}
 
@@ -47,11 +47,11 @@ Un rilevatore come quello di Forrest usa finestre di lunghezza 6, e un attaccant
 Un profilo ha osservato 3000 finestre, e 12 tipi vi compaiono una volta sola. Stima con la Proposizione 1 la probabilità che una finestra normale nuova produca un falso allarme e il numero medio di falsi allarmi in una traccia normale di 10 000 finestre; di quanto può sbagliare in media la stima? Se le finestre normali fossero di 200 tipi equiprobabili, quante finestre servirebbero perché la probabilità di falso allarme scenda sotto l’1%?
 
 ```svolgimento
-**La stima.** La frazione delle finestre il cui tipo compare una volta è $12/3000 = 0.004$: circa quattro falsi allarmi ogni mille finestre normali.
+**La stima.** La frazione delle finestre il cui tipo compare una volta è $12/3000 = 0{,}004$: circa quattro falsi allarmi ogni mille finestre normali.
 
-**La traccia.** Per la linearità della media, una traccia di $10\,000$ finestre produce in media circa $10\,000 \cdot 0.004 = 40$ falsi allarmi: un rilevatore che segnala ogni finestra assente dal profilo non è usabile, e occorre una soglia sul numero o sulla frazione delle finestre anomale, come la percentuale usata da Forrest.
+**La traccia.** Per la linearità della media, una traccia di $10\,000$ finestre produce in media circa $10\,000 \cdot 0{,}004 = 40$ falsi allarmi: un rilevatore che segnala ogni finestra assente dal profilo non è usabile, e occorre una soglia sul numero o sulla frazione delle finestre anomale, come la percentuale usata da Forrest.
 
-**L’errore.** In media la stima supera la probabilità vera al più di $1/3000 \approx 0.00033$.
+**L’errore.** In media la stima supera la probabilità vera al più di $1/3000 \approx 0{,}00033$.
 
-**Duecento tipi.** La probabilità è $(1 - 1/200)^N$, e scende sotto $0.01$ quando $N \ge \ln 0.01 / \ln 0.995 \approx 918.7$: servono 919 finestre.
+**Duecento tipi.** La probabilità è $(1 - 1/200)^N$, e scende sotto $0{,}01$ quando $N \ge \ln 0{,}01 / \ln 0{,}995 \approx 918{,}7$: servono 919 finestre.
 ```

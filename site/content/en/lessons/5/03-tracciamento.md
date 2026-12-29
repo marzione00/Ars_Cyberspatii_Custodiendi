@@ -32,7 +32,7 @@ European law takes up the question from the side of storage. The directive on pr
 
 The banners that collect this consent have been measured. Célestin Matte, Nataliia Bielova and Cristiana Santos examined 1426 sites with the banners of IAB Europe’s Transparency and Consent Framework, found among 28,257 European sites: 141 registered a positive consent before the user had chosen; of the 508 examined more closely, 236 presented choices already selected, and 27 registered a positive consent even after an explicit refusal. Midas Nouwens and his colleagues collected the banners of the five most widespread platforms on the ten thousand most visited sites of the United Kingdom, 680 in all, and found that only 11.8% met the minimal requirements drawn from European law; in an experiment with 40 participants, removing the refusal button from the first page increased consent by 22 or 23 percentage points, and placing separate controls for every purpose there reduced it by 8 to 20 points. Consent is a boundary that the law draws, and the form it takes on the page decides to a large extent on which side the user will find himself.
 
-## Question: The banner that goes on {#prosegue}
+## Question: Consent by continued browsing {#prosegue}
 
 A site shows a banner with the sentence “By continuing to browse you accept the profiling cookies”, and before any choice it has already set the cookies of three trackers. Explain which rules it violates and why.
 

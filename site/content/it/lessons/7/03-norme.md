@@ -48,12 +48,12 @@ Le undici norme del 2015 sono volontarie e non vincolanti, e nessun tribunale ne
 
 ## Problema: L’ombra del futuro {#futuro}
 
-Con i pagamenti dei tornei di Axelrod, $T = 5$, $R = 3$ e $P = 1$, calcola il fattore $\delta$ minimo che rende stabile la moderazione quando gli attacchi sono attribuiti sempre, una volta su due e una volta su quattro. Quale probabilità di attribuzione serve se $\delta = 0.75$?
+Con i pagamenti dei tornei di Axelrod, $T = 5$, $R = 3$ e $P = 1$, calcola il fattore $\delta$ minimo che rende stabile la moderazione quando gli attacchi sono attribuiti sempre, una volta su due e una volta su quattro. Quale probabilità di attribuzione serve se $\delta = 0{,}75$?
 
 ```svolgimento
 **La soglia.** Con $T - R = 2$ e $R - P = 2$ la condizione è $\delta \ge 2/(2 + 2a) = 1/(1 + a)$.
 
-**Tre probabilità.** Con $a = 1$ la soglia è $0.5$; con $a = 0.5$ è $1/1.5 \approx 0.667$; con $a = 0.25$ è $1/1.25 = 0.8$.
+**Tre probabilità.** Con $a = 1$ la soglia è $0{,}5$; con $a = 0{,}5$ è $1/1{,}5 \approx 0{,}667$; con $a = 0{,}25$ è $1/1{,}25 = 0{,}8$.
 
-**Con δ = 0.75.** Serve $1/(1 + a) \le 0.75$, cioè $a \ge 1/3$: almeno un attacco su tre deve essere attribuito al suo autore.
+**Con δ = 0.75.** Serve $1/(1 + a) \le 0{,}75$, cioè $a \ge 1/3$: almeno un attacco su tre deve essere attribuito al suo autore.
 ```

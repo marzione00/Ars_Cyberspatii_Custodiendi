@@ -20,7 +20,7 @@ Con molte caratteristiche gli ordini sono troppi, ed Erik Štrumbelj e Igor Kono
 
 ∎
 
-Il costo della spiegazione nasce dunque dalle **interazioni**, dalle parti del punteggio che dipendono da più caratteristiche insieme. Nel modello della lezione un evento ha cinque caratteristiche, la connessione verso l’esterno, la scrittura di un file eseguibile, la creazione di un processo figlio, l’uso di chiamate privilegiate e l’attività in un orario insolito, con pesi $1$, $1$, $0.5$, $0.5$ e $0.25$. Il modello con interazioni aggiunge $\lambda$ quando compaiono insieme le prime due, il programma che scarica e scrive un eseguibile, $\lambda$ quando compaiono insieme la terza e la quarta, e $\lambda$ quando compaiono insieme la prima, la seconda e la quarta.
+Il costo della spiegazione nasce dunque dalle **interazioni**, dalle parti del punteggio che dipendono da più caratteristiche insieme. Nel modello della lezione un evento ha cinque caratteristiche, la connessione verso l’esterno, la scrittura di un file eseguibile, la creazione di un processo figlio, l’uso di chiamate privilegiate e l’attività in un orario insolito, con pesi $1$, $1$, $0{,}5$, $0{,}5$ e $0{,}25$. Il modello con interazioni aggiunge $\lambda$ quando compaiono insieme le prime due, il programma che scarica e scrive un eseguibile, $\lambda$ quando compaiono insieme la terza e la quarta, e $\lambda$ quando compaiono insieme la prima, la seconda e la quarta.
 
 ```esperimento nome=spiegazione
 La radice dell’errore quadratico medio della spiegazione stimata, media sulle cinque caratteristiche, al crescere degli ordini estratti. Con il modello additivo l’errore è nullo fin dal primo ordine.
@@ -44,14 +44,14 @@ Si considerino soltanto le prime due caratteristiche del rilevatore della lezion
 
 ## Problema: La varianza di una caratteristica {#varianza}
 
-Nel modello con interazioni della lezione, calcola il valore di Shapley di ciascuna caratteristica, verifica che la loro somma sia il punteggio dell’evento completo e calcola la varianza del contributo della terza caratteristica. La media delle cinque varianze è $\lambda^2/2$: quanti ordini servono, con $\lambda = 2$, perché la radice dell’errore quadratico medio scenda sotto $0.1$?
+Nel modello con interazioni della lezione, calcola il valore di Shapley di ciascuna caratteristica, verifica che la loro somma sia il punteggio dell’evento completo e calcola la varianza del contributo della terza caratteristica. La media delle cinque varianze è $\lambda^2/2$: quanti ordini servono, con $\lambda = 2$, perché la radice dell’errore quadratico medio scenda sotto $0{,}1$?
 
 ```svolgimento
-**I valori.** Un’interazione fra $k$ caratteristiche si divide in parti uguali fra loro, perché ciascuna è l’ultima ad arrivare in un ordine su $k$. Quindi $\phi_1 = \phi_2 = 1 + \lambda/2 + \lambda/3$, $\phi_3 = 0.5 + \lambda/2$, $\phi_4 = 0.5 + \lambda/2 + \lambda/3$, $\phi_5 = 0.25$.
+**I valori.** Un’interazione fra $k$ caratteristiche si divide in parti uguali fra loro, perché ciascuna è l’ultima ad arrivare in un ordine su $k$. Quindi $\phi_1 = \phi_2 = 1 + \lambda/2 + \lambda/3$, $\phi_3 = 0{,}5 + \lambda/2$, $\phi_4 = 0{,}5 + \lambda/2 + \lambda/3$, $\phi_5 = 0{,}25$.
 
-**La somma.** $\sum_i \phi_i = 3.25 + 3\lambda$, che è il punteggio dell’evento completo, con le cinque caratteristiche e le tre interazioni.
+**La somma.** $\sum_i \phi_i = 3{,}25 + 3\lambda$, che è il punteggio dell’evento completo, con le cinque caratteristiche e le tre interazioni.
 
-**La terza caratteristica.** Il suo contributo vale $0.5 + \lambda$ se la quarta la precede e $0.5$ altrimenti, ciascuno con probabilità un mezzo: la varianza è $\lambda^2/4$.
+**La terza caratteristica.** Il suo contributo vale $0{,}5 + \lambda$ se la quarta la precede e $0{,}5$ altrimenti, ciascuno con probabilità un mezzo: la varianza è $\lambda^2/4$.
 
-**Gli ordini.** L’errore è $\sqrt{\lambda^2/(2m)} = \lambda/\sqrt{2m}$; con $\lambda = 2$ serve $2/\sqrt{2m} < 0.1$, cioè $m > 200$: 201 ordini, contro uno solo per il modello additivo.
+**Gli ordini.** L’errore è $\sqrt{\lambda^2/(2m)} = \lambda/\sqrt{2m}$; con $\lambda = 2$ serve $2/\sqrt{2m} < 0{,}1$, cioè $m > 200$: 201 ordini, contro uno solo per il modello additivo.
 ```

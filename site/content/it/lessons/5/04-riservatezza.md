@@ -28,14 +28,14 @@ La frequenza con cui l’attaccante indovina se la persona è nei dati, al cresc
 
 ## Il bilancio del censimento {#bilancio}
 
-La protezione si paga con l’errore: il rumore di Laplace di scala $1/\varepsilon$ ha deviazione standard $\sqrt{2}/\varepsilon$, e ogni domanda in più consuma il bilancio. Per il censimento del 2020 il Census Bureau ha adottato la riservatezza differenziale e, nel giugno 2021, ha fissato per i dati usati nel ridisegno dei collegi un bilancio complessivo $\varepsilon = 19.61$, di cui $17.14$ per le persone e $2.47$ per le abitazioni, più alto dei $12.2$ dei dati di prova pubblicati in aprile. Alcuni conteggi restano esatti per scelta, come la popolazione di ogni stato. Il rapporto finale delle National Academies sul censimento osserva che con valori così alti la protezione effettivamente ottenuta è più difficile da conoscere. La Proposizione 1 ne mostra la ragione: il limite che la definizione garantisce contro l’attaccante che sa tutto il resto si avvicina a $1$ quando $\varepsilon$ cresce, e la protezione che resta dipende allora da ciò che l’attaccante non sa e dal modo in cui il bilancio è distribuito fra le domande.
+La protezione si paga con l’errore: il rumore di Laplace di scala $1/\varepsilon$ ha deviazione standard $\sqrt{2}/\varepsilon$, e ogni domanda in più consuma il bilancio. Per il censimento del 2020 il Census Bureau ha adottato la riservatezza differenziale e, nel giugno 2021, ha fissato per i dati usati nel ridisegno dei collegi un bilancio complessivo $\varepsilon = 19{,}61$, di cui $17{,}14$ per le persone e $2{,}47$ per le abitazioni, più alto dei $12{,}2$ dei dati di prova pubblicati in aprile. Alcuni conteggi restano esatti per scelta, come la popolazione di ogni stato. Il rapporto finale delle National Academies sul censimento osserva che con valori così alti la protezione effettivamente ottenuta è più difficile da conoscere. La Proposizione 1 ne mostra la ragione: il limite che la definizione garantisce contro l’attaccante che sa tutto il resto si avvicina a $1$ quando $\varepsilon$ cresce, e la protezione che resta dipende allora da ciò che l’attaccante non sa e dal modo in cui il bilancio è distribuito fra le domande.
 
-## Domanda: La domanda imbarazzante {#warner}
+## Domanda: La risposta casuale di Warner {#warner}
 
 Nel 1965 Stanley Warner propose un metodo per le domande imbarazzanti, come l’appartenenza a un gruppo $A$: chi risponde fa girare di nascosto una ruota che indica $A$ con probabilità $3/4$ e il gruppo opposto altrimenti, e dice soltanto, sinceramente, se la ruota indica il gruppo a cui appartiene. Spiega perché il metodo è differenzialmente riservato, con quale parametro, quanto bene un attaccante indovina la risposta vera, e come si stima ugualmente la frazione dei «sì» nella popolazione.
 
 ```risposta
-**Il parametro.** Chi appartiene ad $A$ dice «sì» con probabilità $3/4$, chi non vi appartiene con probabilità $1/4$: ogni risposta osservata coincide con la verità con probabilità $3/4$. Il rapporto fra le probabilità di una stessa risposta, per le due verità possibili, vale al più $3$, e il parametro è $\varepsilon = \ln 3 \approx 1.10$.
+**Il parametro.** Chi appartiene ad $A$ dice «sì» con probabilità $3/4$, chi non vi appartiene con probabilità $1/4$: ogni risposta osservata coincide con la verità con probabilità $3/4$. Il rapporto fra le probabilità di una stessa risposta, per le due verità possibili, vale al più $3$, e il parametro è $\varepsilon = \ln 3 \approx 1{,}10$.
 
 **L’attaccante.** Chi crede alla risposta indovina con probabilità $3/4$, che è proprio $e^{\varepsilon}/(1 + e^{\varepsilon})$ con $e^{\varepsilon} = 3$: per la Proposizione 1 nessuno fa meglio.
 
@@ -44,14 +44,14 @@ Nel 1965 Stanley Warner propose un metodo per le domande imbarazzanti, come l’
 
 ## Problema: Dieci domande {#dieci}
 
-Una base di dati risponde alle domande di conteggio con il rumore di Laplace. Calcola, per $\varepsilon = 0.1$ e per $\varepsilon = 1$, la probabilità che l’attaccante della Proposizione 1 indovini, il limite della definizione e la deviazione standard del rumore. Un analista pone dieci domande sulla stessa persona, ciascuna con $\varepsilon = 0.1$: quale limite vale? Che cosa dice il limite con $\varepsilon = 17.14$?
+Una base di dati risponde alle domande di conteggio con il rumore di Laplace. Calcola, per $\varepsilon = 0{,}1$ e per $\varepsilon = 1$, la probabilità che l’attaccante della Proposizione 1 indovini, il limite della definizione e la deviazione standard del rumore. Un analista pone dieci domande sulla stessa persona, ciascuna con $\varepsilon = 0{,}1$: quale limite vale? Che cosa dice il limite con $\varepsilon = 17{,}14$?
 
 ```svolgimento
-**ε = 0.1.** L’attaccante indovina con probabilità $1 - \frac{1}{2}e^{-0.05} \approx 0.524$, il limite è $e^{0.1}/(1 + e^{0.1}) \approx 0.525$, e la deviazione standard del rumore è $\sqrt{2}/0.1 \approx 14.1$.
+**ε = 0.1.** L’attaccante indovina con probabilità $1 - \frac{1}{2}e^{-0{,}05} \approx 0{,}524$, il limite è $e^{0{,}1}/(1 + e^{0{,}1}) \approx 0{,}525$, e la deviazione standard del rumore è $\sqrt{2}/0{,}1 \approx 14{,}1$.
 
-**ε = 1.** L’attaccante indovina con probabilità $1 - \frac{1}{2}e^{-0.5} \approx 0.697$, il limite è $e/(1 + e) \approx 0.731$, e la deviazione standard è $\sqrt{2} \approx 1.41$: meno rumore, meno protezione.
+**ε = 1.** L’attaccante indovina con probabilità $1 - \frac{1}{2}e^{-0{,}5} \approx 0{,}697$, il limite è $e/(1 + e) \approx 0{,}731$, e la deviazione standard è $\sqrt{2} \approx 1{,}41$: meno rumore, meno protezione.
 
-**Dieci domande.** Per la composizione le dieci risposte insieme hanno parametro $10 \cdot 0.1 = 1$, e il limite è di nuovo $0.731$: dieci domande caute proteggono quanto una sola domanda meno cauta.
+**Dieci domande.** Per la composizione le dieci risposte insieme hanno parametro $10 \cdot 0{,}1 = 1$, e il limite è di nuovo $0{,}731$: dieci domande caute proteggono quanto una sola domanda meno cauta.
 
-**ε = 17.14.** Il limite è $1/(1 + e^{-17.14})$, che differisce da $1$ per circa $3.6 \cdot 10^{-8}$: da solo, contro un attaccante che conosce tutti gli altri dati, non esclude quasi nulla. La protezione dei dati pubblicati, se c’è, viene da ciò che il limite non considera.
+**ε = 17.14.** Il limite è $1/(1 + e^{-17{,}14})$, che differisce da $1$ per circa $3{,}6 \cdot 10^{-8}$: da solo, contro un attaccante che conosce tutti gli altri dati, non esclude quasi nulla. La protezione dei dati pubblicati, se c’è, viene da ciò che il limite non considera.
 ```

@@ -2,6 +2,14 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.0.0
+
+Prima versione completa. Le undici parti hanno le loro cinquantacinque lezioni, in italiano e in inglese, con tre linguaggi, venticinque esperimenti, undici figure animate e la pagina del glossario, degli indici e della bibliografia.
+
+La rilettura delle prime ventidue lezioni ha portato tre proposizioni dimostrate dove la teoria era soltanto accennata: la durata attesa del segreto di un metodo custodito da molti apparati, nella lezione su Kerckhoffs; la probabilità che una risposta registrata superi una domanda casuale, in quella su domanda e risposta; la memoria e il controllo dell’età che insieme impediscono di accogliere due volte i dati anticipati di TLS 1.3, con la verifica sulla RFC 8446. Ogni proposizione ha la sua prova automatica. In tutte le lezioni italiane i decimali nelle formule hanno la virgola, quattro titoli di domande colloquiali sono sostituiti, una contrapposizione ornamentale e una prima persona plurale sono riscritte. Il testo delle lezioni, domande e problemi esclusi, va da circa settecento a circa duemila parole; le lezioni più lunghe sono fra le prime, e la loro lunghezza è stata lasciata, perché accorciarle avrebbe tolto argomenti verificati.
+
+Il sito pubblicato è stato controllato in un browser remoto: lezione, ricerca, attacco al rallentatore nelle viste, esercizio, cambio di lingua, glossario. La pagina di ingresso dichiara il contenuto del sito in luogo della scritta «in costruzione». L’ingresso fra i moduli del sito personale dell’autore è pronto in un ramo di quel sito.
+
 ## 0.55.0
 
 La pagina «Glossario, indici e bibliografia», in italiano e in inglese, ricavata dalle lezioni da `tools/indices.mjs` e scritta nella cornice della pagina dei crediti. Il glossario raccoglie le parole che le lezioni scrivono in grassetto dove le introducono, ciascuna con la frase che la introduce, il disegno della lezione e il collegamento al paragrafo; `tools/glossario.json` dà la voce completa dove il grassetto copre una parte del nome. L’indice elenca le lezioni modulo per modulo con il loro obiettivo. La bibliografia riunisce le opere delle righe delle fonti: prima i manuali citati da almeno tre lezioni, con le parti usate da ciascuna, poi le fonti primarie secondo il modulo in cui compaiono la prima volta. La pagina di ingresso e i piè di pagina vi conducono; le prove delle pagine, dell’accessibilità, degli attacchi e del telefono la comprendono, e `tests/unit/indices.test.mjs` controlla che sia aggiornata, che comprenda ogni parola, ogni lezione e ogni fonte, e che ogni collegamento porti a una lezione e a un paragrafo esistenti.

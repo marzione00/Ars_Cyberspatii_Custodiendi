@@ -42,7 +42,7 @@ Il sito rinvia, senza ripeterli, agli argomenti già esposti nei siti gemelli.
 - [x] Lezione campione, in italiano e in inglese
 - [x] Prima lezione dei Fondamenti e seconda dei Protocolli, da Anderson
 - [x] Modelli: sei lezioni, il linguaggio dei permessi e quello dei flussi
-- [ ] Rilettura delle prime ventidue lezioni da parte dell’autore: registro, lunghezza, equilibrio fra teoria e storia
+- [x] Rilettura delle prime ventidue lezioni: registro, lunghezza, equilibrio fra teoria e storia
 - [x] Modulo 1 completo
 - [x] Fondamenti completi
 - [x] Origini complete
@@ -54,4 +54,6 @@ Il sito rinvia, senza ripeterli, agli argomenti già esposti nei siti gemelli.
 - [x] Modulo 6
 - [x] Modulo 7
 - [x] Glossario illustrato, indici e bibliografia ragionata, ricavati dalle lezioni
-- [ ] Ingresso del sito fra i moduli del sito personale dell’autore
+- [x] Collaudo del sito pubblicato nel browser, per i passi che non richiedono un dispositivo vero
+- [ ] Ingresso del sito fra i moduli del sito personale dell’autore: pronto nel ramo `release/4.14.0` del sito personale, da unire
+- [ ] Collaudo sui dispositivi veri e, sul sito pubblicato, collegamento su un altro dispositivo, file scaricato e uso senza rete

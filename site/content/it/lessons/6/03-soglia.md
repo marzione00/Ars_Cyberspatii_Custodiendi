@@ -18,7 +18,7 @@ Siano $p_0$ e $p_1$ le densità del punteggio $x$ per gli eventi normali e per q
 
 È il lemma che Jerzy Neyman ed Egon Pearson dimostrarono nel 1933. Quando i punteggi degli eventi normali e di quelli ostili sono normali con la stessa deviazione standard e medie distanti $\delta$ deviazioni, il rapporto vale $e^{\delta x - \delta^2/2}$ e cresce con $x$: la regola migliore è proprio una soglia sul punteggio. L’area sotto la curva ROC vale allora $\Phi(\delta/\sqrt{2})$, e James Hanley e Barbara McNeil mostrarono nel 1982 che essa è in generale la probabilità che un evento ostile scelto a caso abbia un punteggio più alto di un evento normale scelto a caso.
 
-Con la stessa ipotesi la curva ha una forma esplicita: al tasso di falsi allarmi $f$ corrisponde la soglia $t = \Phi^{-1}(1 - f)$, e il tasso di rilevamento è $1 - \Phi(t - \delta)$. La separazione conta più della soglia. Con un falso allarme ogni cento eventi il rilevamento è circa $0.37$ per $\delta = 2$ e circa $0.95$ per $\delta = 4$; con uno ogni mille scende a circa $0.14$ e $0.82$. Nessuna scelta della soglia restituisce ciò che manca alla separazione, che dipende da quali caratteristiche dell’evento il rilevatore sa misurare: la scelta delle caratteristiche, più della soglia, decide la qualità di un rilevatore.
+Con la stessa ipotesi la curva ha una forma esplicita: al tasso di falsi allarmi $f$ corrisponde la soglia $t = \Phi^{-1}(1 - f)$, e il tasso di rilevamento è $1 - \Phi(t - \delta)$. La separazione conta più della soglia. Con un falso allarme ogni cento eventi il rilevamento è circa $0{,}37$ per $\delta = 2$ e circa $0{,}95$ per $\delta = 4$; con uno ogni mille scende a circa $0{,}14$ e $0{,}82$. Nessuna scelta della soglia restituisce ciò che manca alla separazione, che dipende da quali caratteristiche dell’evento il rilevatore sa misurare: la scelta delle caratteristiche, più della soglia, decide la qualità di un rilevatore.
 
 ## Il costo atteso {#costo}
 
@@ -56,11 +56,11 @@ Due rilevatori hanno curve ROC che si incrociano: A rileva di più quando i fals
 I punteggi hanno $\delta = 2$, gli eventi ostili sono dieci su mille, un falso allarme costa $1$ e un evento ostile mancato costa $50$. Calcola la soglia di costo minimo, i tassi di falsi allarmi e di rilevamento che le corrispondono e il costo atteso per evento, e confrontalo con la soglia a metà fra le due medie. Dove va la soglia se una mancanza costa $500$? Qual è l’area sotto la curva ROC?
 
 ```svolgimento
-**La soglia.** $t^\ast = 1 + \frac{1}{2}\ln\frac{0.99}{0.5} \approx 1.342$; i falsi allarmi sono $1 - \Phi(1.342) \approx 0.090$, il rilevamento $1 - \Phi(-0.658) \approx 0.745$.
+**La soglia.** $t^\ast = 1 + \frac{1}{2}\ln\frac{0{,}99}{0{,}5} \approx 1{,}342$; i falsi allarmi sono $1 - \Phi(1{,}342) \approx 0{,}090$, il rilevamento $1 - \Phi(-0{,}658) \approx 0{,}745$.
 
-**Il costo.** $C(t^\ast) \approx 0.99 \cdot 0.090 + 0.5 \cdot 0.255 \approx 0.217$ per evento, contro $0.99 \cdot 0.159 + 0.5 \cdot 0.159 \approx 0.236$ con la soglia a $1$, dove i due errori hanno la stessa probabilità: circa il 9% in più.
+**Il costo.** $C(t^\ast) \approx 0{,}99 \cdot 0{,}090 + 0{,}5 \cdot 0{,}255 \approx 0{,}217$ per evento, contro $0{,}99 \cdot 0{,}159 + 0{,}5 \cdot 0{,}159 \approx 0{,}236$ con la soglia a $1$, dove i due errori hanno la stessa probabilità: circa il 9% in più.
 
-**Una mancanza da 500.** $t^\ast = 1 + \frac{1}{2}\ln\frac{0.99}{5} \approx 0.190$: la soglia scende, i falsi allarmi salgono a circa $0.42$ e il rilevamento a circa $0.965$.
+**Una mancanza da 500.** $t^\ast = 1 + \frac{1}{2}\ln\frac{0{,}99}{5} \approx 0{,}190$: la soglia scende, i falsi allarmi salgono a circa $0{,}42$ e il rilevamento a circa $0{,}965$.
 
-**L’area.** $\Phi(2/\sqrt{2}) = \Phi(1.414) \approx 0.921$: la stessa in entrambi i casi, perché non dipende dai costi.
+**L’area.** $\Phi(2/\sqrt{2}) = \Phi(1{,}414) \approx 0{,}921$: la stessa in entrambi i casi, perché non dipende dai costi.
 ```

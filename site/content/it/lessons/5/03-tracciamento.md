@@ -32,7 +32,7 @@ La legge europea prende la questione dal lato della memoria. La direttiva sulla 
 
 I banner che raccolgono questo consenso sono stati misurati. Célestin Matte, Nataliia Bielova e Cristiana Santos esaminarono 1426 siti con i banner del quadro di trasparenza e consenso di IAB Europe, trovati fra 28 257 siti europei: 141 registravano un consenso positivo prima che l’utente avesse scelto; dei 508 esaminati più a fondo, 236 presentavano scelte già selezionate, e 27 registravano un consenso positivo anche dopo un rifiuto esplicito. Midas Nouwens e i suoi colleghi raccolsero i banner delle cinque piattaforme più diffuse sui diecimila siti più visitati del Regno Unito, 680 in tutto, e trovarono che soltanto l’11,8% soddisfaceva i requisiti minimi tratti dalla legge europea; in un esperimento con 40 partecipanti, togliere dalla prima pagina il pulsante del rifiuto aumentava il consenso di 22 o 23 punti percentuali, e mettervi controlli separati per ogni scopo lo riduceva da 8 a 20 punti. Il consenso è un confine che la legge traccia, e la forma che prende sulla pagina decide in buona parte da quale lato l’utente si troverà.
 
-## Domanda: Il banner che prosegue {#prosegue}
+## Domanda: Il consenso per prosecuzione {#prosegue}
 
 Un sito mostra un banner con la frase «Proseguendo la navigazione accetti i cookie di profilazione», e prima di qualunque scelta ha già impostato i cookie di tre tracciatori. Spiega quali regole viola e perché.
 
@@ -49,13 +49,13 @@ Un sito mostra un banner con la frase «Proseguendo la navigazione accetti i coo
 Ogni tracciatore alleato è presente sul 10% dei siti, indipendentemente dagli altri, e l’utente visita 50 siti. Con la Proposizione 1, calcola la frazione media della navigazione riunita da una coalizione di uno, cinque e venti tracciatori, e quanti ne servono per il 90%. Se le sei organizzazioni presenti su più del 10% dei siti si sincronizzassero, quale frazione raccoglierebbero almeno? Quanti tracciatori servono per arrivare al 62% di Englehardt e dei suoi colleghi? Che cosa cambia con i cookie divisi per sito?
 
 ```svolgimento
-**Uno, cinque, venti.** La frazione è $1 - 0.9^c$: $0.1$ con un tracciatore, $1 - 0.9^5 \approx 0.410$ con cinque, $1 - 0.9^{20} \approx 0.878$ con venti.
+**Uno, cinque, venti.** La frazione è $1 - 0{,}9^c$: $0{,}1$ con un tracciatore, $1 - 0{,}9^5 \approx 0{,}410$ con cinque, $1 - 0{,}9^{20} \approx 0{,}878$ con venti.
 
-**Il 90%.** Serve $0.9^c \le 0.1$, cioè $c \ge \ln 0.1 / \ln 0.9 \approx 21.85$: bastano 22 tracciatori, con cui la frazione è circa $0.902$.
+**Il 90%.** Serve $0{,}9^c \le 0{,}1$, cioè $c \ge \ln 0{,}1 / \ln 0{,}9 \approx 21{,}85$: bastano 22 tracciatori, con cui la frazione è circa $0{,}902$.
 
-**Le sei organizzazioni.** Con presenza esattamente del 10% la frazione sarebbe $1 - 0.9^6 \approx 0.469$; poiché ciascuna è presente su più del 10% dei siti e la frazione cresce con la presenza, è un valore minimo.
+**Le sei organizzazioni.** Con presenza esattamente del 10% la frazione sarebbe $1 - 0{,}9^6 \approx 0{,}469$; poiché ciascuna è presente su più del 10% dei siti e la frazione cresce con la presenza, è un valore minimo.
 
-**Il 62%.** Serve $0.9^c \le 0.38$, cioè $c \ge \ln 0.38 / \ln 0.9 \approx 9.18$: con 9 tracciatori la frazione è circa $0.613$, con 10 circa $0.651$.
+**Il 62%.** Serve $0{,}9^c \le 0{,}38$, cioè $c \ge \ln 0{,}38 / \ln 0{,}9 \approx 9{,}18$: con 9 tracciatori la frazione è circa $0{,}613$, con 10 circa $0{,}651$.
 
-**I cookie divisi.** Nessun profilo copre più di un sito su 50, cioè una frazione di $0.02$, per quanti tracciatori si alleino.
+**I cookie divisi.** Nessun profilo copre più di un sito su 50, cioè una frazione di $0{,}02$, per quanti tracciatori si alleino.
 ```

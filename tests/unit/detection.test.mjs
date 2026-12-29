@@ -17,9 +17,12 @@ import {
   thresholdCost,
   thresholding,
   trueShare,
+  validated,
+  validating,
   windows,
 } from '../../site/assets/crypto/detection.mjs';
 import { experiment as explanationBench } from '../../site/assets/experiments/detection/explanation.mjs';
+import { experiment as validationBench } from '../../site/assets/experiments/detection/validation.mjs';
 import { experiment as thresholdBench } from '../../site/assets/experiments/detection/threshold.mjs';
 import { experiment as baseBench } from '../../site/assets/experiments/detection/base.mjs';
 import { experiment as profileBench } from '../../site/assets/experiments/detection/profile.mjs';
@@ -206,6 +209,63 @@ test('la spiegazione: i valori di Shapley, la Proposizione 1 e i numeri del prob
   const error = orders => explained({ model: 'interactions', interaction: 2, orders });
   assert.ok(error(200) >= 0.1 - 1e-12 && error(201) < 0.1);
   const made = explanationBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('la validazione nel tempo: la Proposizione 1, la domanda e i numeri del problema', () => {
+  for (const [evaluation, month] of [
+    ['time', 0],
+    ['time', 12],
+    ['time', 24],
+    ['random', 12],
+    ['random', 24],
+  ]) {
+    const values = { evaluation, separation: 4, drift: 0.1, month, samples: 40000 };
+    const p = validating(values, generator(month + 3)) / values.samples;
+    assert.ok(
+      Math.abs(p - validated(values)) < 0.01,
+      `${JSON.stringify(values)}: ${p} invece di ${validated(values)}`,
+    );
+  }
+  // La valutazione casuale supera quella nel tempo appena c’è deriva.
+  for (let month = 1; month <= 24; month++) {
+    const time = validated({ evaluation: 'time', separation: 4, drift: 0.1, month });
+    const random = validated({ evaluation: 'random', separation: 4, drift: 0.1, month });
+    assert.ok(random > time);
+    assert.ok(
+      Math.abs(
+        validated({ evaluation: 'random', separation: 4, drift: 0, month }) -
+          validated({ evaluation: 'time', separation: 4, drift: 0, month }),
+      ) < 1e-12,
+    );
+  }
+  // Il problema.
+  const at = month => validated({ evaluation: 'time', separation: 4, drift: 0.1, month });
+  assert.ok(
+    Math.abs(at(0) - 0.953) < 0.001 && Math.abs(at(12) - 0.682) < 0.001 && Math.abs(at(24) - 0.234) < 0.001,
+  );
+  const random = validated({ evaluation: 'random', separation: 4, drift: 0.1, month: 24 });
+  assert.ok(Math.abs(random - 0.646) < 0.001 && Math.abs(random / at(24) - 2.76) < 0.01);
+  assert.ok(
+    at(16) > 0.5 && at(17) < 0.5 && Math.abs(at(16) - 0.529) < 0.001 && Math.abs(at(17) - 0.489) < 0.001,
+  );
+  assert.ok(Math.abs((4 - 2.3263478740408408) / 0.1 - 16.7) < 0.05);
+  // La domanda: precisione e punteggio F1 con metà, il 10% e l’1% di programmi ostili.
+  const f1 = base => {
+    const precision = (0.9 * base) / (0.9 * base + 0.01 * (1 - base));
+    return [precision, (2 * precision * 0.9) / (precision + 0.9)];
+  };
+  const expected = [
+    [0.5, 0.989, 0.942],
+    [0.1, 0.909, 0.905],
+    [0.01, 0.476, 0.623],
+  ];
+  for (const [base, precision, score] of expected) {
+    const [p, f] = f1(base);
+    assert.ok(Math.abs(p - precision) < 0.001 && Math.abs(f - score) < 0.001);
+  }
+  const made = validationBench();
   const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
   assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
 });

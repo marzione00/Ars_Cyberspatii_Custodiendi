@@ -21,7 +21,7 @@ Il rilevamento e la misura della riservatezza hanno natura statistica, come il v
 | **3 Canali laterali** | **il confinamento di Lampson**; **attacchi al tempo di calcolo**; **cache**; **esecuzione speculativa**; **contromisure a tempo costante** | che cosa l’astrazione trascura | esperimenti |
 | **4 Reti** | **nomi e instradamento**; **filtri e reti private**; **certificati**; **negazione del servizio** | fiducia fra sistemi autonomi | esperimenti |
 | **5 Web** | **la stessa origine**; **sessioni e richieste falsificate**; **tracciamento e consenso**; **riservatezza differenziale** | grafi del tracciamento, bilancio della riservatezza | esperimenti |
-| **6 Rilevamento** | **tracce di esecuzione e chiamate di sistema**; **frequenza di base**; **scelta della soglia**; **spiegazione delle decisioni**; dati contaminati e validazione | il teorema di Rice e i limiti del riconoscimento | esperimenti |
+| **6 Rilevamento** | **tracce di esecuzione e chiamate di sistema**; **frequenza di base**; **scelta della soglia**; **spiegazione delle decisioni**; **dati contaminati e validazione** | il teorema di Rice e i limiti del riconoscimento | esperimenti |
 | **7 Conflitto** | catene di fornitura; attribuzione; norme; la natura del conflitto nel ciberspazio | sistemi di cui nessuno conosce tutte le parti | lettura |
 
 ## Argomenti trattati altrove
@@ -51,6 +51,7 @@ Il sito rinvia, senza ripeterli, agli argomenti già esposti nei siti gemelli.
 - [x] Modulo 3
 - [x] Modulo 4
 - [x] Modulo 5
-- [ ] Moduli 6 e 7
+- [x] Modulo 6
+- [ ] Modulo 7
 - [ ] Glossario illustrato, indici e bibliografia ragionata, ricavati dalle lezioni
 - [ ] Ingresso del sito fra i moduli del sito personale dell’autore

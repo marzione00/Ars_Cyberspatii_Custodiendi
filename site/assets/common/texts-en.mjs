@@ -178,6 +178,19 @@ export default {
   'costo relativo': 'relative cost',
   'Con la soglia a {0}, il costo medio per evento è una frazione {1} di quello di sbagliare sempre, con un errore standard di {2}; la teoria prevede {3}, e la soglia di costo minimo è {4}.':
     'With the threshold at {0}, the mean cost per event is a share {1} of that of always being wrong, with a standard error of {2}; the theory predicts {3}, and the threshold of minimum cost is {4}.',
+  // experiments/detection/validation.mjs
+  'La valutazione': 'The evaluation',
+  'nel tempo': 'in time',
+  'Separazione iniziale': 'Initial separation',
+  'Deriva al mese': 'Drift per month',
+  Mese: 'Month',
+  'Campioni per ogni punto': 'Samples for each point',
+  mese: 'month',
+  rilevamento: 'detection',
+  'Mescolando i campioni dei mesi da 0 a {0}, la valutazione casuale stima un rilevamento di {1}, con un errore standard di {2}; la teoria prevede {3}, mentre sui campioni del mese {4} il rilevamento è {5}.':
+    'Mixing the samples of the months from 0 to {0}, the random evaluation estimates a detection of {1}, with a standard error of {2}; the theory predicts {3}, while on the samples of month {4} the detection is {5}.',
+  'Nel mese {0} il rilevatore riconosce una frazione {1} dei campioni ostili, con un errore standard di {2}; la teoria prevede {3}.':
+    'In month {0} the detector recognizes a share {1} of the hostile samples, with a standard error of {2}; the theory predicts {3}.',
   // experiments/engine/bench.mjs
   'Grafico: {0} secondo {1}': 'Chart: {0} against {1}',
   'Altre prove': 'More trials',

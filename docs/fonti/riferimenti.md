@@ -633,6 +633,16 @@ Sono scritti per la lezione la dimostrazione del lemma nella forma qui data, il 
 
 Sono scritti per la lezione il modello delle cinque caratteristiche, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/detection.test.mjs` calcola i valori di Shapley su tutti i 120 ordini, li confronta con le formule del problema, controlla la ripartizione esatta e le varianze, e confronta la stima simulata con la Proposizione 1.
 
+## Fonti della lezione su dati contaminati e validazione
+
+| Affermazione | Fonte |
+|---|---|
+| I dieci errori di metodo; i trenta articoli di dieci anni nelle quattro conferenze maggiori; il campione distorto nel 60%, le informazioni non disponibili nella pratica nel 57%, la valutazione soltanto in laboratorio nel 47%; almeno tre errori in ogni articolo | D. Arp e altri, [*Dos and Don’ts of Machine Learning in Computer Security*](https://www.usenix.org/system/files/sec22-arp.pdf), USENIX Security 2022 |
+| I punteggi fino a 0,99; le distorsioni spaziale e temporale; il 10% di programmi ostili fuori dal laboratorio; i vincoli C1, C2 e C3; le 129 728 applicazioni dal gennaio 2014 al dicembre 2016; DREBIN da circa 0,91 a 0,58 e MaMaDroid da circa 0,83 a 0,32; l’apprendimento attivo fra i rimedi al decadimento | F. Pendlebury, F. Pierazzi, R. Jordaney, J. Kinder, L. Cavallaro, [*TESSERACT*](https://arxiv.org/abs/1807.07838), USENIX Security 2019 |
+| SpamBayes reso inservibile con l’1% dei messaggi d’addestramento; il messaggio mirato tolto dalla casella nel 90% dei casi | B. Nelson e altri, [*Exploiting Machine Learning to Subvert Your Spam Filter*](https://www.usenix.org/legacy/event/leet08/tech/full_papers/nelson/nelson_html/), USENIX LEET 2008 |
+
+Sono scritti per la lezione il modello della deriva, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/detection.test.mjs` confronta il rilevamento simulato con le formule, controlla che la valutazione casuale superi quella nel tempo in ogni mese con deriva e coincida senza, e ricalcola i numeri della domanda e del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

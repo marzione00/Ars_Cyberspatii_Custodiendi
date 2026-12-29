@@ -217,3 +217,41 @@ export function explained({ model, interaction, orders }) {
   const mean = variances.reduce((a, b) => a + b, 0) / variances.length;
   return Math.sqrt(Math.max(0, mean) / orders);
 }
+
+/** The threshold that gives one false alarm in a hundred normal samples, Φ⁻¹(0.99). */
+const PERCENTILE = 2.3263478740408408;
+
+/**
+ * Validation, lesson 5 of module 6, after Pendlebury and his colleagues. The score of a hostile sample collected in
+ * month s is normal with mean `separation` − `drift` · s, that of a normal sample normal with mean 0, and the detector
+ * raises an alarm above the threshold that gives one false alarm in a hundred normal samples. With `evaluation` set to
+ * `time` the test samples come from month `month`, the one the detector will meet; with `random` they are drawn
+ * from all the months from 0 to `month`, mixed. Returns the hostile samples detected among the `samples` tested.
+ */
+export function validating({ evaluation, separation, drift, month, samples }, next) {
+  let detected = 0;
+  for (let i = 0; i < samples; i++) {
+    const collected = evaluation === 'random' ? Math.floor(next() * (month + 1)) : month;
+    if (separation - drift * collected + normal(next) > PERCENTILE) detected++;
+  }
+  return detected;
+}
+
+/** The detection of the hostile samples of month s. */
+const detectedIn = (separation, drift, s) => 1 - phi(PERCENTILE - separation + drift * s);
+
+/**
+ * Proposition 1: the detection in month t, or the mean of the detections of the months from 0 to t for the random
+ * evaluation, interpolated between whole months for the curve.
+ */
+export function validated({ evaluation, separation, drift, month }) {
+  if (evaluation !== 'random') return detectedIn(separation, drift, month);
+  const mean = t => {
+    let sum = 0;
+    for (let s = 0; s <= t; s++) sum += detectedIn(separation, drift, s);
+    return sum / (t + 1);
+  };
+  const low = Math.floor(month);
+  const share = month - low;
+  return share === 0 ? mean(low) : mean(low) * (1 - share) + mean(low + 1) * share;
+}

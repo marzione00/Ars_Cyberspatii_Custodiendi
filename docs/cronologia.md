@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.50.0
+
+Quinta lezione del modulo 6, «Dati contaminati e validazione», che completa il modulo: i dieci errori di metodo di Arp e dei colleghi e la loro diffusione; le distorsioni spaziale e temporale di Pendlebury e dei colleghi, con i loro vincoli e i punteggi che cadono; la dimostrazione che la valutazione che mescola i mesi sopravvaluta un rilevatore in un mondo che cambia, misurata dal nuovo esperimento `validazione`; la contaminazione dei dati d’addestramento di SpamBayes. Una domanda sulla proporzione nella prova e un problema su diciassette mesi. L’esperimento `spiegazione` ha ora un peso delle interazioni fino a 2,5 e l’asse fino a 2.
+
 ## 0.49.0
 
 Quarta lezione del modulo 6, «La spiegazione delle decisioni»: perché un allarme deve dire su che cosa si fonda; LIME e i valori di Shapley, con le quattro proprietà e il riferimento da cui dipendono; la dimostrazione dell’errore della stima su ordini casuali, nullo per un punteggio additivo, misurata dal nuovo esperimento `spiegazione`; le spiegazioni manipolabili secondo Slack e i colleghi e i criteri di Warnecke e dei colleghi. Una domanda sulla spiegazione più semplice e un problema sulla varianza di una caratteristica.

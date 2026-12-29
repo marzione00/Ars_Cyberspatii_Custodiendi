@@ -25,6 +25,7 @@ const EXPERIMENTS = {
   spiegazione: () => import('./detection/explanation.mjs').then(module => module.experiment()),
   storia: () => import('./web/history.mjs').then(module => module.experiment()),
   tracciamento: () => import('./web/tracking.mjs').then(module => module.experiment()),
+  validazione: () => import('./detection/validation.mjs').then(module => module.experiment()),
   verifica: () => import('./channels/welch.mjs').then(module => module.experiment()),
 };
 export const NAMES = Object.keys(EXPERIMENTS);

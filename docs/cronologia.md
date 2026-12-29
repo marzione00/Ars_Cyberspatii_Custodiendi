@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.23.0
+
+Seconda lezione del modulo 2, «Liste di accesso e capacità»: le due forme della matrice viste da un programma in esecuzione, i permessi di Unix, il bit *setuid* e il descrittore di file come capacità; il vice confuso di Hardy, con il compilatore della Tymshare scritto nel linguaggio dei permessi; una proposizione sul vice che usa soltanto capacità ricevute, con la sua dimostrazione per induzione; l’esempio di Boebert sulla proprietà stella e i rimedi riportati da Bishop; la revoca per indirezione di Redell e Fabry; Capsicum. Un esercizio chiede di riscrivere il compilatore con le capacità; una domanda sulla regola ospedaliera descritta da Anderson e un problema sulla revoca di una capacità ceduta di mano in mano.
+
 ## 0.22.0
 
 Si apre il modulo 2, «Controllo degli accessi e isolamento», con la lezione «Identità e autenticazione delle persone»: identificazione e autenticazione, i quattro tipi di prova, una proposizione sull’ordine ottimo dei tentativi con la sua dimostrazione per scambio, l’entropia minima e i dati di Bonneau sulle password di Yahoo!, le linee guida del NIST del 2025, la soglia delle caratteristiche fisiche, il sito contraffatto che inoltra password e codice monouso, scritto nel linguaggio dei permessi, e la firma legata al nome del sito della Web Authentication; l’argomento di Anderson contro l’addestramento come rimedio. Un esercizio chiede di correggere l’accesso alla banca senza far riconoscere il sito alla banca; una domanda sulla scadenza periodica delle password e un problema che confronta i tentativi in rete con quelli sul proprio calcolatore. Il modulo ha la sua scheda e il suo disegno nella pagina d’ingresso.

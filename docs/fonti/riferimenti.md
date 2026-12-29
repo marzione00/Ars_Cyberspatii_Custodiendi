@@ -227,6 +227,22 @@ Sono scritti per la lezione la dimostrazione nella forma data, la lettura del pr
 
 Sono scritti per la lezione la proposizione sull’ordine ottimo dei tentativi e la sua dimostrazione per scambio, il modello del sito contraffatto nel linguaggio dei permessi, l’esercizio, la domanda e il problema. `tests/unit/authentication.test.mjs` confronta la proposizione con la ricerca esaustiva su distribuzioni casuali, controlla i numeri del problema e verifica che togliendo alla soluzione il nome del sito, o lasciando che la firma raggiunga un sito diverso, il sito contraffatto torni ad aprire la sessione.
 
+## Fonti della lezione su liste di accesso e capacità
+
+| Affermazione | Fonte |
+|---|---|
+| La capacità come riga della matrice, che racchiude l’identità dell’oggetto; senza capacità il processo non sa nominare l’oggetto in modo utile; il descrittore di file come capacità, legato al file anche dopo la cancellazione; Dennis e Van Horn come primi a proporre le capacità | Bishop, §15.2, pp. 390–391 |
+| Il termine nel 1966 | J. B. Dennis, E. C. Van Horn, *Communications of the ACM* 9 (3), 1966, pp. 143–155, secondo Bishop |
+| Le liste contengono nomi di utenti e non di programmi; i problemi a tre dimensioni; *setuid* e i programmi resi *setuid root*; i descrittori che concedono l’accesso anche dopo un cambio della lista | Anderson, §§6.2.2–6.2.4, pp. 211–215 |
+| Il vice confuso come programma che agisce per altri con un’autorità che eccede quella del chiamante | Anderson, §6.4.3, p. 236 |
+| Tymshare, circa undici anni prima; il compilatore, il file delle statistiche e la licenza sulla cartella; il file delle fatture sovrascritto; nessuna riga sbagliata; il controllo sul nome che non basta; i quattordici operatori logici; i due padroni; la soluzione con le capacità | N. Hardy, *ACM Operating Systems Review* 22 (4), 1988, pp. 36–38, nella [copia](https://css.csail.mit.edu/6.566/2011/readings/confused-deputy.html) del MIT |
+| L’esempio di Heidi e Lou; i tre rimedi, fra cui la distinzione fra leggere e prendere una capacità nel modello *take-grant* | Bishop, §15.2.4, pp. 394–395; W. E. Boebert, 7th DoD/NBS Computer Security Conference, 1984, pp. 291–293 |
+| La revoca per indirezione attraverso una tabella | Bishop, §15.2.3, pp. 393–394, che cita D. D. Redell, R. S. Fabry, International Workshop on Protection in Operating Systems, 1974, con il titolo «Selective Revocation and Capabilities» |
+| Le capacità accanto alle liste in Windows, FreeBSD e iOS; la regola dell’ospedale, i due archivi amministrativi diventati critici, le tessere con certificati per reparto | Anderson, §6.2.4, p. 215 |
+| La modalità a capacità di Capsicum | R. N. M. Watson, J. Anderson, B. Laurie, K. Kennaway, USENIX Security Symposium, 2010 |
+
+Sono scritti per la lezione i due programmi, la proposizione sul vice e la sua dimostrazione, l’esercizio, la risposta alla domanda nella parte sul costo e il problema. `tests/unit/capabilities.test.mjs` confronta su esecuzioni casuali un vice che usa soltanto le capacità ricevute con uno che apre con l’unione delle due autorità, controlla i due esempi, il rimedio di *take-grant* e la soluzione dell’esercizio, e ricostruisce l’albero delle cessioni del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -341,7 +357,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 6.2.2–6.2.4, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -350,7 +366,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 3 (pp. 63–118) | psicologia, inganno, password | **Accessi 1** (§§3.4.4.6, 3.4.9.1), Accessi |
 | 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
 | 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
-| 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | Accessi |
+| 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | **Accessi 2** (§§6.2.2–6.2.4, 6.4.3), Accessi |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |
 | 9 (pp. 315–340) | rapporto Anderson, Bell e LaPadula, Biba, canali nascosti | **Modelli 2**, Origini |
@@ -386,7 +402,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 
 ## Bishop, *Computer Security: Art and Science*
 
-M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, i capitoli 5 e 6, i §§8.1–8.3, i §§10.1–10.2, i §§16.1, 16.3 e 16.4 e il capitolo 13; degli altri è stato consultato l’indice.
+M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, i capitoli 5 e 6, i §§8.1–8.3, i §§10.1–10.2, il §15.2, i §§16.1, 16.3 e 16.4 e il capitolo 13; degli altri è stato consultato l’indice.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -400,7 +416,7 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 9–11 (pp. 217–308) | cifrari, scambio di chiavi, certificati | Crittografia, **Protocolli 3** |
 | 12 (pp. 309–338) | password, domanda e risposta, biometria | Accessi |
 | 13 (pp. 341–352) | gli otto principi di Saltzer e Schroeder, con esempi | **Fondamenti 2** |
-| 14–16 (pp. 353–438) | identità, liste e capacità, flusso dell’informazione nei programmi | Accessi, **Modelli 6** |
+| 14–16 (pp. 353–438) | identità, liste e capacità, flusso dell’informazione nei programmi | **Accessi 2** (§15.2), Accessi, **Modelli 6** |
 | 17 (pp. 439–474) | confinamento, canali nascosti | Canali laterali |
 | 18–21 (pp. 477–610) | garanzia, metodi formali, valutazione | Fondamenti |
 | 22 (pp. 613–643) | programmi ostili, teoria | Rilevamento; Ars Cybernetica |

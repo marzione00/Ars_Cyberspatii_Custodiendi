@@ -6,8 +6,10 @@ import { createHash } from 'node:crypto';
 import {
   firstHits,
   forgery,
+  generatorOf,
   indistinguishability,
   lamport,
+  logarithms,
   primeBelow,
 } from '../../site/assets/crypto/games.mjs';
 import { below, generator, seedOf, word } from '../../site/assets/crypto/random.mjs';
@@ -19,6 +21,10 @@ import {
   reach,
 } from '../../site/assets/experiments/crypto/birthday.mjs';
 import { advantage, experiment, predicted } from '../../site/assets/experiments/crypto/key.mjs';
+import {
+  experiment as logarithmBench,
+  predicted as predictedOperations,
+} from '../../site/assets/experiments/crypto/logarithm.mjs';
 import {
   experiment as lamportBench,
   predicted as predictedLamport,
@@ -232,4 +238,59 @@ test('la firma DSA con lo stesso valore casuale: la chiave si ricava come nella 
     assert.equal(found, k);
     assert.equal(mod((h1 - s1 * found) * inverse(r)), x);
   }
+});
+
+test('il logaritmo discreto: generatori, passi piccoli e grandi, costi misurati', () => {
+  // Il generatore trovato ha ordine p − 1: le sue potenze toccano tutti gli elementi.
+  for (const bits of [8, 10]) {
+    const p = primeBelow(bits);
+    const g = generatorOf(p);
+    const seen = new Set();
+    for (let k = 0, value = 1; k < p - 1; k++, value = (value * g) % p) seen.add(value);
+    assert.equal(seen.size, p - 1, `${p}, ${g}`);
+  }
+  assert.equal(generatorOf(2039), 7);
+  // I costi: la ricerca esaustiva circa n/2, i passi piccoli e grandi circa 1,5 √n.
+  for (const values of [
+    { method: 'search', bits: 14, trials: 250 },
+    { method: 'giant', bits: 20, trials: 250 },
+    { method: 'giant', bits: 26, trials: 100 },
+  ]) {
+    const counts = logarithms(values, generator(seedOf(values)));
+    const mean = counts.reduce((a, b) => a + b, 0) / counts.length;
+    assert.ok(
+      Math.abs(Math.log2(mean) - predictedOperations(values)) < 0.2,
+      `${JSON.stringify(values)}: ${Math.log2(mean)}`,
+    );
+    const m = Math.ceil(Math.sqrt(primeBelow(values.bits) - 1));
+    if (values.method === 'giant') assert.ok(counts.every(c => c >= m + 1 && c <= 2 * m + 1));
+  }
+  const made = logarithmBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('la Proposizione 1: nel gruppo intero la parità degli esponenti si legge, e il problema decisionale si vince con vantaggio 1/2', () => {
+  const p = 2039;
+  const g = generatorOf(p);
+  const power = (base, exponent) => {
+    let result = 1;
+    for (let b = base, e = exponent; e > 0; e = Math.floor(e / 2), b = (b * b) % p)
+      if (e % 2) result = (result * b) % p;
+    return result;
+  };
+  const square = y => power(y, (p - 1) / 2) === 1;
+  const next = generator(42);
+  let won = 0;
+  const games = 20000;
+  for (let game = 0; game < games; game++) {
+    const [a, b, c] = [below(next, p - 1), below(next, p - 1), below(next, p - 1)];
+    const real = below(next, 2);
+    const third = power(g, real ? (a * b) % (p - 1) : c);
+    const expected = !square(power(g, a)) && !square(power(g, b)) ? false : true;
+    const guess = square(third) === expected ? 1 : 0;
+    if (guess === real) won++;
+  }
+  const advantage = (2 * won) / games - 1;
+  assert.ok(Math.abs(advantage - 0.5) < 0.03, String(advantage));
 });

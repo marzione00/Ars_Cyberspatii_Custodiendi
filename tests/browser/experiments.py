@@ -16,10 +16,10 @@ def finished(figure):
 
 
 def exercise(figure, where):
-    """The chart has a point for every value of the sweep; a slider, a choice and the button change the sentence."""
+    """The chart has a point for every value of the sweep; its slider, a choice and the button change the sentence."""
     first = finished(figure)
     assert first, where
-    slider = figure.locator('input[type=range]').nth(1)
+    slider = figure.locator('input[data-sweep]')
     low, high = int(slider.get_attribute('min')), int(slider.get_attribute('max'))
     expect(figure.locator('.chart .point')).to_have_count(
         (high - low) // int(slider.get_attribute('step')) + 1
@@ -32,9 +32,10 @@ def exercise(figure, where):
     choice = figure.locator('select')
     if choice.count():
         values = choice.locator('option').evaluate_all('options => options.map(one => one.value)')
-        choice.select_option(values[-1])
+        current = choice.input_value()
+        choice.select_option(next(value for value in values if value != current))
         assert finished(figure) != second, (where, 'scelta')
-        choice.select_option(values[0])
+        choice.select_option(current)
         finished(figure)
     before = figure.locator('.moment').inner_text()
     figure.locator('.tools button').click()

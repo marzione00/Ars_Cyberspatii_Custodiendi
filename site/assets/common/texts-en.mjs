@@ -48,6 +48,16 @@ export default {
   'probabilità di falsificare': 'probability of forging',
   'Dopo {0} firme con impronte di {1} bit, un messaggio nuovo si firma con i valori rivelati con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
     'After {0} signatures with digests of {1} bits, a new message is signed with the revealed values with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
+  // experiments/crypto/logarithm.mjs
+  Metodo: 'Method',
+  'ricerca esaustiva': 'exhaustive search',
+  'passi piccoli e passi grandi': 'baby steps and giant steps',
+  'Bit del modulo': 'Modulus bits',
+  'Logaritmi per ogni punto': 'Logarithms for each point',
+  'bit del modulo': 'modulus bits',
+  'esponente delle operazioni': 'exponent of the operations',
+  'Con un modulo di {0} bit servono in media {1} operazioni del gruppo, cioè 2 elevato a {2}, con un errore standard di {3} nell’esponente; la teoria prevede circa {4}.':
+    'With a modulus of {0} bits it takes on average {1} group operations, that is 2 to the power {2}, with a standard error of {3} in the exponent; the theory predicts about {4}.',
   // experiments/crypto/tag.mjs
   'La chiave è servita': 'The key has served',
   'per un solo messaggio': 'for one message only',

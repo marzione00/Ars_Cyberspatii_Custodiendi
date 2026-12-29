@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.30.0
+
+Quinta lezione della Crittografia, «Lo scambio di chiavi e il logaritmo discreto»: le tre ipotesi e il loro ordine, ElGamal e la segretezza in avanti; la dimostrazione che nel gruppo intero dei numeri modulo un primo il problema decisionale si vince con vantaggio un mezzo, e il sottogruppo di ordine primo; i passi piccoli e grandi di Shanks con la dimostrazione, misurati dall’esperimento `logaritmo` contro la ricerca esaustiva; Pollard, Pohlig e Hellman, il limite di Shoup; il calcolo dell’indice e Logjam, le curve ellittiche, ML-KEM; il significato delle ipotesi e la scelta dei parametri. Una domanda sull’attacco con gli elementi di ordine piccolo e un problema sulle tabelle impossibili.
+
 ## 0.29.0
 
 Quarta lezione della Crittografia, «Firme digitali»: la definizione di Goldwasser, Micali e Rivest; le due falsificazioni della firma RSA dei libri di testo, con la dimostrazione, l’impronta che copre tutto il modulo e PSS; la firma di Lamport, la dimostrazione che con un solo messaggio la falsificazione richiede una controimmagine e la probabilità di firmare dopo più firme, misurata dall’esperimento `lamport`; gli alberi di Merkle, LMS, XMSS e SLH-DSA; DSA, la dimostrazione che due firme con lo stesso valore rivelano la chiave, il caso della PlayStation 3 e i valori deterministici; la firma di Schnorr e l’argomento della biforcazione; i limiti, l’impronta e il regolamento eIDAS. Una domanda sul confronto fra firma e codice di autenticazione davanti a un giudice e un problema sulle firme di troppo.

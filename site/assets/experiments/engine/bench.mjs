@@ -53,7 +53,14 @@ export class Bench {
       return el('label', { class: 'control' }, name, field);
     }
     const shown = el('output', {});
-    const field = el('input', { type: 'range', min: param.min, step: param.step, value: param.value });
+    const sweep = param.id === this.experiment.sweep;
+    const field = el('input', {
+      type: 'range',
+      min: param.min,
+      step: param.step,
+      value: param.value,
+      data: sweep ? { sweep: 'true' } : null,
+    });
     field.oninput = () => (shown.textContent = this.show(param, Number(field.value)));
     field.onchange = () => this.change(param.id, Number(field.value));
     param.field = field;

@@ -342,6 +342,24 @@ Sono scritti per la lezione la dimostrazione della Proposizione 1, l’esperimen
 
 Sono scritti per la lezione le tre proposizioni con le dimostrazioni, il calcolo della probabilità dopo più firme, l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` confronta la frequenza dell’esperimento con $(1 - 2^{-s})^n$, ricalcola i numeri del problema e ricava la chiave di una firma DSA in un gruppo piccolo.
 
+## Fonti della lezione sul logaritmo discreto
+
+| Affermazione | Fonte |
+|---|---|
+| I passi piccoli e grandi | D. Shanks, 1971 |
+| Il metodo rho per i logaritmi | J. M. Pollard, *Mathematics of Computation* 32, 1978 |
+| La scomposizione dell’ordine | S. C. Pohlig, M. E. Hellman, *IEEE Transactions on Information Theory* 24 (1), 1978 |
+| Il limite inferiore per gli algoritmi generici | V. Shoup, EUROCRYPT 1997 |
+| La cifratura di ElGamal | T. ElGamal, *IEEE Transactions on Information Theory* 31 (4), 1985 |
+| L’attacco con gli elementi di ordine piccolo | C. H. Lim, P. J. Lee, CRYPTO 1997 |
+| Logjam: una settimana per un gruppo di 512 bit, poi un logaritmo in circa un minuto; l’82% dei server con un solo gruppo; il gruppo di 1024 bit alla portata di uno Stato e il 18% dei siti più visitati | D. Adrian et al., ACM CCS 2015; *Communications of the ACM* 62 (1), 2019, [sommario](https://cacm.acm.org/magazines/2019/1/233523-imperfect-forward-secrecy/abstract) |
+| I 3072 bit per 128 bit di sicurezza | NIST SP 800-57 Part 1, Rev. 5, 2020, tabella 2 |
+| Le curve ellittiche per le prestazioni e le variabili più corte, dalle carte EMV a Bitcoin | Anderson, §5.7.3, p. 193 |
+| ML-KEM | NIST FIPS 203, 2024 |
+| Curve25519 | D. J. Bernstein, PKC 2006 |
+
+Sono scritti per la lezione le due proposizioni con le dimostrazioni, la descrizione del metodo rho, l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` controlla che il generatore trovato abbia ordine $p - 1$, che i costi misurati seguano le due rette, che i passi grandi restino fra $m + 1$ e $2m + 1$ operazioni, e gioca ventimila partite del problema decisionale nel gruppo intero, con vantaggio vicino a $1/2$.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -456,7 +474,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2, 5.7.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -464,7 +482,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 2 (pp. 17–62) | gli avversari: Stati, criminalità, dilettanti; attribuzione | Fondamenti, Conflitto |
 | 3 (pp. 63–118) | psicologia, inganno, password | **Accessi 1** (§§3.4.4.6, 3.4.9.1), Accessi |
 | 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
-| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), **Crittografia 2** (§§5.3.1, 5.6.1), **Crittografia 3** (§§5.2.4, 5.5.2, 5.5.5, 5.5.6), **Crittografia 4** (§§5.3.5, 5.6.2, 5.7.2.3), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
+| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), **Crittografia 2** (§§5.3.1, 5.6.1), **Crittografia 3** (§§5.2.4, 5.5.2, 5.5.5, 5.5.6), **Crittografia 4** (§§5.3.5, 5.6.2, 5.7.2.3), **Crittografia 5** (§§5.7.2, 5.7.3), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | **Accessi 2** (§§6.2.2–6.2.4, 6.4.3), **Accessi 3** (§§6.2.12, 6.3) |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |

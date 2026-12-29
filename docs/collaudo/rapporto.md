@@ -1,11 +1,11 @@
-# 0.20.0 · Stato delle verifiche
+# 0.21.0 · Stato delle verifiche
 
 Verifica locale del 28 dicembre 2026, in Chromium su Linux. Il controllo completo del sito pubblicato e quello sui dispositivi veri restano da eseguire.
 
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 157 superate: deduzioni, i tre linguaggi, ricerca, lezioni, figure, traduzioni, pagine, moduli, robustezza. |
+| Prove unitarie | 161 superate: deduzioni, i tre linguaggi, ricerca, lezioni, figure, traduzioni, pagine, moduli, robustezza. |
 | Deduzioni | 6.000 casi generati a caso, confrontati con un secondo procedimento scritto a parte. |
 | Elementi di un gruppo | Le deduzioni con l’elevamento a potenza confrontate, su 4.000 casi casuali, con un secondo procedimento che applica la regola a un insieme finito di elementi; su 120 protocolli costruiti attorno a uno scambio di Diffie e Hellman gli esiti non cambiano offrendo all’avversario anche gli elementi ascoltati elevati al suo esponente, e così su altri 494 in un confronto più lungo. |
 | Parti che non si possono aprire | Su 150 protocolli casuali, per ogni proprietà contro la quale la ricerca non trova attacchi, non ne trova neppure una seconda che prova in ogni posizione tutti i termini; la seconda non sempre giunge al termine. In un confronto più ampio, su circa 1.900 protocolli, anche con due sessioni, nessuna differenza. |
@@ -16,14 +16,14 @@ Verifica locale del 28 dicembre 2026, in Chromium su Linux. Il controllo complet
 | Livelli | Le tre proposizioni della lezione provate su 4.000 esecuzioni casuali del modello e 1.000 del sistema Z. |
 | Integrità | Le tre politiche di Biba su 1.000 esecuzioni casuali ciascuna, la corrispondenza con la proprietà stella su tutti i livelli di un reticolo di dodici, le etichette del problema per esaurimento. |
 | Non interferenza | L’esame delle coppie di stati confrontato con la definizione su 400 macchine casuali, provando tutte le successioni di comandi abbastanza lunghe da distinguere due stati; il sistema della Proposizione 3 costruito per 300 esecuzioni; il problema del contatore per ogni N fino a 12. |
-| Lezioni | 21 lezioni, 24 programmi, 15 esercizi, 21 domande e 20 problemi per ciascuna lingua. Gli esiti scritti nel testo coincidono con quelli calcolati; il problema della finestra è controllato per esaurimento su un contatore ridotto, quello delle due chiavi su tre su mille valori casuali, contando i casi uno per uno; il limite di Gordon e Loeb su 800 funzioni casuali con logaritmo convesso, e lo scarto delle perdite correlate anche con una simulazione; la doppia compilazione su un modello di compilatori, e gli alberi della RFC 6962 fino a 200 elementi; gli apparati catturati del problema su Kerckhoffs, anche con una simulazione; la proposizione su Shannon, per enumerazione su una sostituzione di tre simboli; il limite di Bishop e Bloomfield, su intensità scelte e casuali e con una simulazione delle prove; il lavoro atteso negli enigmi di Merkle, esattamente su piccoli casi e con una simulazione; RSA e il sistema di Cocks su ogni messaggio dell’esempio; la fiducia fra macchine come raggiungibilità, su grafi casuali e con una simulazione. |
+| Lezioni | 22 lezioni, 24 programmi, 15 esercizi, 22 domande e 21 problemi per ciascuna lingua. Gli esiti scritti nel testo coincidono con quelli calcolati; il problema della finestra è controllato per esaurimento su un contatore ridotto, quello delle due chiavi su tre su mille valori casuali, contando i casi uno per uno; il limite di Gordon e Loeb su 800 funzioni casuali con logaritmo convesso, e lo scarto delle perdite correlate anche con una simulazione; la doppia compilazione su un modello di compilatori, e gli alberi della RFC 6962 fino a 200 elementi; gli apparati catturati del problema su Kerckhoffs, anche con una simulazione; la proposizione su Shannon, per enumerazione su una sostituzione di tre simboli; il limite di Bishop e Bloomfield, su intensità scelte e casuali e con una simulazione delle prove; il lavoro atteso negli enigmi di Merkle, esattamente su piccoli casi e con una simulazione; RSA e il sistema di Cocks su ogni messaggio dell’esempio; la fiducia fra macchine come raggiungibilità, su grafi casuali e con una simulazione; la costruzione del teorema di Kleene, eseguita in un piccolo linguaggio interpretato dalla prova. |
 | Laboratorio | `tests/browser/laboratory.py`: ingresso, lezioni, attacco seguito in tre viste, violazione seguita nella matrice, comandi scelti a mano, due esecuzioni a confronto con i valori iniziali cambiati, editor, file, collegamento, esercizi, lettura, larghezza di telefono, guida compresa. |
 | Figure | `tests/browser/figures.py`: 11 figure e 63 momenti per ciascuna lingua; avvio, pausa e ripresa. |
 | Inglese | `tests/browser/english.py`: nessuna parola italiana in pagine, lezioni, viste, esercizi e guida. |
 | Accessibilità | `tests/browser/accessibility.py`: axe-core in 23 situazioni, due temi e due larghezze, senza violazioni; comandi con la tastiera. |
 | Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, programmi oltre i limiti nei tre linguaggi, script modificati, pagina incorniciata. |
 | Uso senza rete | `tests/browser/offline.py`: apertura dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
-| Integrità | SHA-256 di 169 file pubblicati e SRI di 54 risorse locali. |
+| Integrità | SHA-256 di 171 file pubblicati e SRI di 54 risorse locali. |
 | Sito pubblicato | Pubblicato il 28 dicembre 2026; letta la pagina di ingresso. Il resto del [protocollo](protocollo.md) è da eseguire. |
 | Dispositivi veri | Da eseguire: le misure del telefono sono state emulate. |
 

@@ -194,6 +194,25 @@ Sono scritti per la lezione la proposizione sugli enigmi nella forma data e la s
 
 Sono scritti per la lezione la lettura degli elenchi di fiducia come mappa, la proposizione sulla raggiungibilità e la sua dimostrazione, la probabilità che una macchina cada per le password, la domanda e il problema. `tests/unit/morris.test.mjs` confronta su grafi casuali l’insieme raggiungibile con un avversario che procede un arco alla volta, simula il dipartimento del problema e ne controlla i numeri.
 
+## Fonti della lezione sulla parola ciberspazio
+
+| Affermazione | Fonte |
+|---|---|
+| Il titolo di Wiener dal greco *kybernetes*, il regolatore di Maxwell; la conferenza di von Neumann a Pasadena nel settembre 1948 e la descrizione usata due volte; l’esperimento e l’argomento di Cohen; Adleman che suggerisce il nome di virus | Ars Cybernetica, capitoli «Correggere dopo l’errore», «Il gioco della vita» e «Proprio ed estraneo» |
+| Il secondo teorema di ricorsione nella forma $e(x) = t(e, x)$ | S. C. Kleene, *Journal of Symbolic Logic* 3 (4), 1938, pp. 150–155; l’enunciato nella forma della lezione in N. Gladychev, «Computer Viruses: The Abstract Theory Revisited», 2020, [arXiv:1912.06510](https://arxiv.org/pdf/1912.06510) |
+| La definizione astratta dei virus | L. M. Adleman, CRYPTO 1988, LNCS 403, pp. 354–374, secondo [CryptoDB](https://www.iacr.org/cryptodb/data/paper.php?pubkey=945) |
+| I punti fissi infiniti e i virus con discendenti tutti diversi | J.-Y. Marion, [«Viruses in Turing’s Garden»](https://ercim-news.ercim.eu/en91/special/viruses-in-turings-garden), *ERCIM News* 91 |
+| Condivisione, transitività dei flussi, generalità dell’interpretazione | F. Cohen, [*Computer Viruses: Theory and Experiments*](https://web.eecs.umich.edu/%7Eaprakash/eecs588/handouts/cohen-viruses.html), 1984, sommario |
+| «Burning Chrome» su *Omni*, luglio 1982; la parola come nome di un terminale; la matrice come nome prevalente della rete; *Neuromancer* del 1984 e la «consensual hallucination»; il giudizio di Gibson nel documentario del 2000 | [historyofinformation.com](https://historyofinformation.com/detail.php?id=984); [Fancyclopedia](https://fancyclopedia.org/Cyberspace); voce «Cyberspace» della *SAGE Encyclopedia of New Media*; *Wired*, 23 maggio 2008 |
+| 1024 macchine nell’ottobre 1984 e 56 000 nell’ottobre 1988 | M. Lottor, [RFC 1296](https://www.rfc-editor.org/rfc/rfc1296), 1992 |
+| La dichiarazione di Barlow dell’8 febbraio 1996 e la legge sulle telecomunicazioni | testo nell’[archivio](https://w2.eff.org/Misc/Publications/John_Perry_Barlow/barlow_0296.declaration.txt) della Electronic Frontier Foundation |
+| Il promemoria di Gordon England del 12 maggio 2008 e la sua definizione | N. Shachtman, *Wired*, 23 maggio 2008, nella [copia](https://attrition.org/pipermail/infowarrior/2008-May/003061.html) della lista Infowarrior; Congressional Research Service, RL31787 |
+| Il comando del maggio 2010, il dominio della guerra secondo Lynn nell’ottobre 2010, il dominio posseduto soprattutto da privati | American Forces Press Service, [«Cyberspace is the new domain of warfare»](https://www.af.mil/News/Article-Display/Article/115277/cyberspace-is-the-new-domain-of-warfare/) e [«Deputy defense secretary outlines protections for information»](https://www.af.mil/News/Article-Display/Article/118367/deputy-defense-secretary-outlines-protections-for-information) |
+| La NATO a Varsavia, 8 luglio 2016 | [NATO](https://www.nato.int/cps/en/natohq/news_133280.htm) |
+| Il decreto-legge 14 giugno 2021, n. 82, l’Agenzia per la cybersicurezza nazionale e la forma *cibersicurezza* | [Gazzetta Ufficiale](https://www.gazzettaufficiale.it/eli/id/2021/08/04/21A04841); Camera dei deputati, [dossier AC0537](https://documenti.camera.it/Leg18/Dossier/Pdf/AC0537.Pdf) |
+
+Sono scritti per la lezione la dimostrazione nella forma data, la lettura del programma Python come nastro letto due volte, i casi di $t$, l’argomento sui punti fissi infiniti, il confronto fra le definizioni, la domanda e il problema. `tests/unit/recursion.test.mjs` esegue la costruzione della dimostrazione in un piccolo linguaggio di espressioni interpretato dalla prova, per tre scelte di $t$, e controlla che la riga di Python stampi sé stessa.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

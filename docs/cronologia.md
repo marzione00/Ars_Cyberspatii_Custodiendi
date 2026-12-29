@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.21.0
+
+Sesta lezione delle Origini, «Da Wiener a Gibson, la parola ciberspazio», che completa il modulo: la cibernetica di Wiener e gli automi di von Neumann, con rinvio ad Ars Cybernetica; il secondo teorema di ricorsione di Kleene con la sua dimostrazione e i casi del programma che stampa sé stesso, del virus, dell’argomento di Cohen e del compilatore di Thompson; i punti fissi infiniti e le varianti dei virus; le restrizioni indicate da Cohen; la parola di Gibson, la dichiarazione di Barlow, le definizioni del Dipartimento della Difesa statunitense, la NATO a Varsavia e il decreto-legge italiano del 2021. Una domanda su un linguaggio senza virus e un problema su un rilevatore impossibile.
+
 ## 0.20.0
 
 Quinta lezione delle Origini, «Il verme di Morris»: la ricerca dei bersagli e le quattro vie d’ingresso secondo Eichin e Rochlis, il precedente di Morris e Thompson e lo studio di Klein sulle password, una proposizione sulla fiducia fra macchine come raggiungibilità in un grafo orientato, la risposta del novembre 1988, il CERT Coordination Center e la condanna in base al Computer Fraud and Abuse Act. Il conteggio delle macchine colpite e i modelli del contagio restano in Ars Cybernetica, alla quale la lezione rinvia. Una domanda sull’isolamento della rete durante un incidente e un problema su un dipartimento di macchine che si fidano l’una dell’altra.

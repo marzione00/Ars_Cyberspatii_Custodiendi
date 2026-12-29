@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.20.0
+
+Quinta lezione delle Origini, «Il verme di Morris»: la ricerca dei bersagli e le quattro vie d’ingresso secondo Eichin e Rochlis, il precedente di Morris e Thompson e lo studio di Klein sulle password, una proposizione sulla fiducia fra macchine come raggiungibilità in un grafo orientato, la risposta del novembre 1988, il CERT Coordination Center e la condanna in base al Computer Fraud and Abuse Act. Il conteggio delle macchine colpite e i modelli del contagio restano in Ars Cybernetica, alla quale la lezione rinvia. Una domanda sull’isolamento della rete durante un incidente e un problema su un dipartimento di macchine che si fidano l’una dell’altra.
+
 ## 0.19.0
 
 Quarta lezione delle Origini, «La chiave pubblica»: la cifratura non segreta di Ellis, Cocks e Williamson nel GCHQ, gli enigmi di Merkle con una proposizione sul lavoro atteso di chi ascolta e i risultati di Impagliazzo e Rudich e di Barak e Mahmoody sul limite quadratico, i concetti di Diffie e Hellman, la costruzione di RSA con la ragione per cui la decifrazione funziona e l’esempio dell’articolo, la sfida di Gardner e la fattorizzazione di RSA-129, la lettera di Meyer. Una domanda sulla stima del 1977 e un problema sul costo degli enigmi.

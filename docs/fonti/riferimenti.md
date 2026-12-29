@@ -177,6 +177,23 @@ Sono scritti per la lezione la lettura delle tre condizioni come risposta a tre 
 
 Sono scritti per la lezione la proposizione sugli enigmi nella forma data e la sua dimostrazione, la lettura della botola nei due sensi, la ragione della correttezza di RSA, il sistema di Cocks come caso $e = n$, l’equivalenza fra $(p-1)(q-1)$ e i fattori, la domanda con il confronto fra la stima divulgata e la tabella dell’articolo, e il problema. `tests/unit/publickey.test.mjs` controlla la proposizione esattamente su piccoli casi e con una simulazione, l’esempio di RSA e il sistema di Cocks su ogni messaggio minore di 2773, i fattori di RSA-129 e tutti i numeri della domanda e del problema.
 
+## Fonti della lezione sul verme di Morris
+
+| Affermazione | Fonte |
+|---|---|
+| Circa 60 000 macchine; la scelta del nome virus; la ricerca dei bersagli; sendmail con il debug attivo nelle distribuzioni di Berkeley e di Sun; fingerd attaccato soltanto sui VAX con 4.3BSD; la fiducia di una macchina in un’altra e non in una proprietà dell’utente; le fasi della ricerca delle password, il dizionario di 432 parole e le 24 474 parole di sistema; il programma di aggancio; nessun dato distrutto, quasi mai l’amministratore; una volta su sette senza controllo e il controllo scritto male; le 17:01:59 nei registri di Cornell e l’avvio dal MIT secondo altri; la correzione di Bostic alle 5:58 di giovedì, la lista *phage* di Spafford; i nodi di posta fermati come grave errore; minimo privilegio, diversità, «chi chiamare», il rimedio e il male secondo Chuck Cole | M. W. Eichin, J. A. Rochlis, IEEE Symposium on Security and Privacy, 1989, nella [copia](https://www.dcs.ed.ac.uk/home/rah/Resources/Security/microscope.pdf) dell’Università di Edimburgo e nelle [pagine](https://web.mit.edu/eichin/www/virus/main.html) del MIT |
+| Il nome di interprete dei comandi, le stringhe cifrate, le sedi rimaste collegate che si ripresero prima | Anderson, §21.3.2, pp. 710–711 |
+| I file letti per cercare i bersagli; il riuso delle password su altre macchine | Stallings e Brown, §6.4 |
+| `gets` e la sovrascrittura dell’indirizzo di ritorno di fingerd | Bishop, §23.3.1, pp. 661–662 |
+| Lo studio di Morris e Thompson del 1979 | R. Morris, K. Thompson, *Communications of the ACM* 22 (11), 1979, pp. 594–597, secondo Bishop e Stallings e Brown |
+| Quasi 14 000 password e quasi un quarto indovinate | D. V. Klein, 1990, secondo Stallings e Brown, §3.2; Bishop, §12.2.2.3, figura 12-1, parla di 15 000 password da circa 50 sedi, con percentuali per lunghezza che sommano al 24% |
+| Morris dottorando al primo anno a Cornell; il costo da 200 a più di 53 000 dollari per installazione; la decisione del 7 marzo 1991 sull’intenzione | *United States v. Morris*, 928 F.2d 504 (2nd Cir. 1991), nella [copia](https://web.mst.edu/canisr/computersandthelaw/cases/morris.pdf) della Missouri University of Science and Technology |
+| La condanna nel gennaio 1990, la prima in base alla legge del 1986; la pena del maggio 1990 | *Roanoke Times*, 5 maggio 1990, nell’[archivio](https://scholar.lib.vt.edu/VA-news/ROA-Times/issues/1990/rt9005/900505/05050105.htm) del Virginia Tech |
+| Il CERT Coordination Center voluto dalla DARPA nel novembre 1988 | Software Engineering Institute, [storia](https://www.sei.cmu.edu/history-of-innovation/fostering-growth-in-professional-cyber-incident-management/) |
+| I grafi di attacco | O. Sheyner, J. Haines, S. Jha, R. Lippmann, J. M. Wing, IEEE Symposium on Security and Privacy, 2002 |
+
+Sono scritti per la lezione la lettura degli elenchi di fiducia come mappa, la proposizione sulla raggiungibilità e la sua dimostrazione, la probabilità che una macchina cada per le password, la domanda e il problema. `tests/unit/morris.test.mjs` confronta su grafi casuali l’insieme raggiungibile con un avversario che procede un arco alla volta, simula il dipartimento del problema e ne controlla i numeri.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -332,6 +349,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 321 | nel sistema Z un utente chiederebbe all’amministratore di declassificare per un certo tempo un documento | nell’articolo di McLean del 1987 (§4) non vi è amministratore: ogni richiesta di accesso porta tutti i soggetti e tutti gli oggetti al livello più basso |
 | 1038 | il difensore, con $10^8$ ore di prova, troverebbe $100\,000$ difetti | il valore atteso è $10^6(1 - e^{-0{,}1}) \approx 95\,163$: è un arrotondamento, e la lezione Origini 3 riporta entrambi i numeri |
 | 1080 | la conferenza di Corbató è citata in *Communications of the ACM* «v 4 no 9» | il volume è il 34, settembre 1991 |
+| 711 | il verme «should have recognised machines that were already infected», ma la funzione non avrebbe funzionato; colpì il 10% delle 60 000 macchine | secondo Eichin e Rochlis il programma saltava il controllo una volta su sette, e il controllo era scritto in modo da funzionare raramente; la quota del 10% era una congettura applicata a tutta la rete, come ricostruisce il capitolo «La soglia del contagio» di Ars Cybernetica |
 
 ## Bishop, *Computer Security: Art and Science*
 

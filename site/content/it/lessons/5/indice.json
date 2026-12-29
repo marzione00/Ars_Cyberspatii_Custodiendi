@@ -1,0 +1,3 @@
+[
+  {"file":"01-origine.md","titolo":"La stessa origine","obiettivo":"Definire l’origine e la politica che la usa come confine, riconoscere le eccezioni dell’incorporamento e dei cookie, dimostrare quanto una pagina può sapere della storia di chi la visita misurando la cache, e perché la cache divisa per sito chiude il canale.","simbolo":"finestre","fonti":["A. Barth, RFC 6454, The Web Origin Concept, 2011","A. Barth, RFC 6265, HTTP State Management Mechanism, 2011","WHATWG, Fetch Standard, HTTP cache partitions","E. W. Felten, M. A. Schneider, Timing Attacks on Web Privacy, ACM CCS, 2000","E. Kitamura, Gaining security and privacy by partitioning the cache, Chrome for Developers, 2020"]}
+]

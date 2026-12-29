@@ -17,6 +17,7 @@ const EXPERIMENTS = {
   prospettive: () => import('./network/validation.mjs').then(module => module.experiment()),
   scambio: () => import('./crypto/switching.mjs').then(module => module.experiment()),
   speculazione: () => import('./channels/speculation.mjs').then(module => module.experiment()),
+  storia: () => import('./web/history.mjs').then(module => module.experiment()),
   verifica: () => import('./channels/welch.mjs').then(module => module.experiment()),
 };
 export const NAMES = Object.keys(EXPERIMENTS);

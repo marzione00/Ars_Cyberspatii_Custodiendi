@@ -95,6 +95,7 @@ export const MODULES = [
     title: it`Il web e il tracciamento`,
     use: it`Origini, sessioni, consenso, riservatezza.`,
     about: it`La politica della stessa origine e le sue eccezioni, le sessioni, il tracciamento attraverso i siti, il consenso ai cookie e gli strumenti per misurare e limitare ciò che viene rivelato di una persona.`,
+    ready: true,
   },
   {
     id: '6',

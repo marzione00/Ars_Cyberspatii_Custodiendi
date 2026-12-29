@@ -185,6 +185,16 @@ export default {
     'With a single perspective and {0}% of the routes hijacked, the adversary obtains the certificate with frequency {1}, with a standard error of {2}; the theory predicts {3}.',
   'Con {0} prospettive remote e il {1}% delle vie dirottate, l’avversario ottiene il certificato con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
     'With {0} remote perspectives and {1}% of the routes hijacked, the adversary obtains the certificate with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
+  // experiments/web/history.mjs
+  'La cache del browser': 'The browser cache',
+  'è comune a tutti i siti': 'is common to all sites',
+  'è divisa per sito': 'is divided by site',
+  'Vantaggio della cache': 'Advantage of the cache',
+  'Risorse misurate': 'Resources measured',
+  'risorse misurate': 'resources measured',
+  'risposte giuste': 'right answers',
+  'Misurando {0} risorse con un vantaggio della cache di {1} deviazioni standard, la pagina indovina se il sito è stato visitato con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
+    'Measuring {0} resources with an advantage of the cache of {1} standard deviations, the page guesses whether the site was visited with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
   // figures/engine/player.mjs
   Indietro: 'Back',
   Passo: 'Step',

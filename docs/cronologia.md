@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.42.0
+
+Si apre il modulo 5, Web, con la lezione «La stessa origine»: l’origine secondo la RFC 6454 e la politica che la usa come confine; l’incorporamento, CORS e il confine più largo dei cookie della RFC 6265; la storia rivelata dal tempo della cache secondo Felten e Schneider, con la dimostrazione dell’accuratezza della regola migliore e dell’inutilità di ogni regola con la cache divisa, misurata dal nuovo esperimento `storia`; la divisione della cache in Safari, Chrome e Firefox. Una domanda su due porte dello stesso host e un problema su quante risorse servono. I calcoli del web sono in `crypto/web.mjs`, gli esperimenti in `experiments/web/`.
+
 ## 0.41.0
 
 Quarta lezione del modulo 4, «La negazione del servizio», che completa il modulo: la regola di Anderson sul lavoro dell’onesto; l’inondazione di SYN, Panix e l’avviso del 1996; la formula di Erlang con la dimostrazione per catene di nascita e morte e l’insensibilità di Sevast’janov, misurata dal nuovo esperimento `inondazione` con e senza SYN cookie; riflessione e amplificazione secondo Rossow e l’avviso TA14-017A; Mirai e l’attacco a Dyn. Una domanda sul lavoro dell’onesto e un problema su un server con 1024 posti. `tests/browser/experiments.py` prova ora ogni scelta di un esperimento, non soltanto la prima.

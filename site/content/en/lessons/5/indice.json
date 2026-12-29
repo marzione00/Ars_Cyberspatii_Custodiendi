@@ -1,0 +1,3 @@
+[
+  {"file":"01-origine.md","titolo":"The same origin","obiettivo":"Define the origin and the policy that uses it as a boundary, recognize the exceptions of embedding and of cookies, prove how much a page can know about the history of whoever visits it by measuring the cache, and why the cache divided by site closes the channel.","simbolo":"finestre","fonti":["A. Barth, RFC 6454, The Web Origin Concept, 2011","A. Barth, RFC 6265, HTTP State Management Mechanism, 2011","WHATWG, Fetch Standard, HTTP cache partitions","E. W. Felten, M. A. Schneider, Timing Attacks on Web Privacy, ACM CCS, 2000","E. Kitamura, Gaining security and privacy by partitioning the cache, Chrome for Developers, 2020"]}
+]

@@ -517,6 +517,19 @@ Sono scritti per la lezione il modello delle prospettive indipendenti, la Propos
 
 Sono scritti per la lezione il modello della coda, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/network.test.mjs` controlla la ricorrenza contro la definizione, confronta la coda simulata con la formula e ricalcola i numeri del problema.
 
+## Fonti della lezione sulla stessa origine
+
+| Affermazione | Fonte |
+|---|---|
+| L’origine come terna di schema, host e porta | RFC 6454, 2011 |
+| I cookie non isolano per porta né per schema, non sempre per percorso; i sottodomini fratelli | RFC 6265, 2011, §§8.5–8.6 |
+| CORS e le partizioni della cache | WHATWG, standard Fetch |
+| La storia della navigazione rivelata dal tempo della cache; i servizi anonimi che non impediscono l’attacco e spesso lo peggiorano | E. W. Felten, M. A. Schneider, ACM CCS 2000, nella [copia degli autori](https://www.gwern.net/doc/cs/security/2000-felten.pdf) |
+| Chrome 86, 6 ottobre 2020, chiave con il sito principale e quello della cornice; Safari nel 2013 | E. Kitamura, Chrome for Developers, 2020; *The Daily Swig*, ottobre 2020 |
+| La divisione dello stato di rete in Firefox, dalle connessioni al DNS | Mozilla, *Intent to ship: Network Partitioning*, lista dev-platform |
+
+Sono scritti per la lezione il modello delle misure normali, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/web.test.mjs` confronta la pagina simulata con la formula, controlla la cache divisa e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

@@ -503,6 +503,20 @@ Sono scritti per la lezione la semantica della prima corrispondenza, il modello 
 
 Sono scritti per la lezione il modello delle prospettive indipendenti, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/network.test.mjs` confronta la convalida simulata con la formula e con il limite, controlla la tabella del quorum e ricalcola i numeri.
 
+## Fonti della lezione sulla negazione del servizio
+
+| Affermazione | Fonte |
+|---|---|
+| La regola di non far lavorare l’onesto per l’ostile; la stretta di mano TCP; Panix nel 1996 per alcuni giorni; il SYN cookie come versione cifrata del numero; fino a cinque risposte per SYN; ICMP e gli amplificatori NTP e DNS; il filtro dei mittenti falsi dalla metà degli anni Duemila e i server affittati; l’azione della polizia contro i servizi a pagamento; Mirai e le oltre mille varianti | Anderson, §§21.2.3–21.2.5, pp. 704–706 |
+| Dyn, ottobre 2016, Twitter irraggiungibile sulla costa orientale per cinque ore | Anderson, §21.2.2, p. 703 |
+| L’avviso sull’inondazione di SYN, settembre 1996 | CERT/CC, CA-1996-21 |
+| I SYN cookie di Bernstein e le mitigazioni | RFC 4987, 2007 |
+| La formula di Erlang | A. K. Erlang, 1917 |
+| L’insensibilità della probabilità di blocco alla forma delle durate | B. A. Sevast’janov, *Teoriya Veroyatnostei i ee Primeneniya* 2, 1957 |
+| Il fattore di amplificazione come rapporto fra byte; DNS da 28 a 54, NTP 556,9, memcached aggiunto il 27 febbraio 2018 con fattori fino a 51 000 | C. Rossow, NDSS 2014; CISA, [TA14-017A](https://www.cisa.gov/ncas/alerts/TA14-017A) e la revisione del 27 febbraio 2018 |
+
+Sono scritti per la lezione il modello della coda, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/network.test.mjs` controlla la ricorrenza contro la definizione, confronta la coda simulata con la formula e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -617,7 +631,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.4.1.1, 5.4.3.1, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2, 5.7.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 9.6.3, 12.2, 12.4.3, 19.4–19.4.2, 19.4.5, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.4.1.1, 5.4.3.1, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2, 5.7.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 9.6.3, 12.2, 12.4.3, 19.4–19.4.2, 19.4.5, 21.2.1–21.2.5, 21.3.1, 21.4.1, 21.5.2.4, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -638,7 +652,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 17 (pp. 571–598) | biometria, errori dei due tipi | Accessi, Rilevamento |
 | 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | **Canali laterali 1** (§19.4), **Canali laterali 2** (§§19.4.1, 19.4.2), **Canali laterali 3** (§19.4.1), **Canali laterali 4** (§19.4.5), Canali laterali |
 | 20 (pp. 667–698) | Signal, Tor, moduli hardware, registri distribuiti | Crittografia, Reti |
-| 21 (pp. 699–736) | instradamento, nomi, negazione del servizio, malware, certificati | Reti, Rilevamento, **Fondamenti 4** (§§21.3.1, 21.6) |
+| 21 (pp. 699–736) | instradamento, nomi, negazione del servizio, malware, certificati | **Reti 1** (§§21.2.1, 21.2.2), **Reti 2** (§§21.4.1, 21.5.2.4), **Reti 4** (§§21.2.2–21.2.5), Rilevamento, **Fondamenti 4** (§§21.3.1, 21.6) |
 | 22 (pp. 737–776) | telefoni, applicazioni | Reti, Accessi, **Fondamenti 2** (§22.4.1.3) |
 | 23 (pp. 777–814) | guerra elettronica e dell’informazione | Conflitto |
 | 25 (pp. 865–908) | apprendimento automatico, elezioni | Rilevamento, Conflitto |

@@ -140,6 +140,19 @@ export default {
   // experiments/engine/bench.mjs
   'Grafico: {0} secondo {1}': 'Chart: {0} against {1}',
   'Altre prove': 'More trials',
+  // experiments/network/flood.mjs
+  'Il server': 'The server',
+  'conserva lo stato': 'keeps the state',
+  'usa i SYN cookie': 'uses SYN cookies',
+  'Posti nella coda': 'Places in the queue',
+  'SYN falsi per posto e per attesa': 'Forged SYNs per place and timeout',
+  'Clienti onesti per ogni punto': 'Honest clients for each point',
+  'carico dell’attacco': 'load of the attack',
+  'clienti onesti respinti': 'honest clients refused',
+  'Con i SYN cookie il server non conserva nulla per le connessioni aperte a metà, e respinge una frazione {0} dei clienti onesti; la teoria prevede {1}.':
+    'With SYN cookies the server keeps nothing for half-open connections, and refuses a fraction {0} of the honest clients; the theory predicts {1}.',
+  'Con {0} posti e un carico di {1} SYN falsi per posto e per attesa, il server respinge una frazione {2} dei clienti onesti, con un errore standard di {3}; la teoria prevede {4}.':
+    'With {0} places and a load of {1} forged SYNs per place and timeout, the server refuses a fraction {2} of the honest clients, with a standard error of {3}; the theory predicts {4}.',
   // experiments/network/poisoning.mjs
   'Da indovinare': 'To be guessed',
   'l’identificativo': 'the identifier',

@@ -27,12 +27,13 @@ def exercise(figure, where):
     slider.dispatch_event('change')
     second = finished(figure)
     assert second != first, (where, 'cursore')
-    choice = figure.locator('select')
-    if choice.count():
+    for index in range(figure.locator('select').count()):
+        choice = figure.locator('select').nth(index)
         values = choice.locator('option').evaluate_all('options => options.map(one => one.value)')
         current = choice.input_value()
+        before = figure.locator('.moment').inner_text()
         choice.select_option(next(value for value in values if value != current))
-        assert finished(figure) != second, (where, 'scelta')
+        assert finished(figure) != before, (where, 'scelta', index)
         choice.select_option(current)
         finished(figure)
     before = figure.locator('.moment').inner_text()

@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.41.0
+
+Quarta lezione del modulo 4, «La negazione del servizio», che completa il modulo: la regola di Anderson sul lavoro dell’onesto; l’inondazione di SYN, Panix e l’avviso del 1996; la formula di Erlang con la dimostrazione per catene di nascita e morte e l’insensibilità di Sevast’janov, misurata dal nuovo esperimento `inondazione` con e senza SYN cookie; riflessione e amplificazione secondo Rossow e l’avviso TA14-017A; Mirai e l’attacco a Dyn. Una domanda sul lavoro dell’onesto e un problema su un server con 1024 posti. `tests/browser/experiments.py` prova ora ogni scelta di un esperimento, non soltanto la prima.
+
 ## 0.40.0
 
 Terza lezione del modulo 4, «Certificati»: la convalida del dominio con ACME; i certificati falsi ottenuti con BGP da Birge-Lee e colleghi; la conferma da più prospettive e il ballottaggio SC-067, con la dimostrazione della probabilità che l’avversario ottenga il certificato, misurata dal nuovo esperimento `prospettive`; la revoca, l’abbandono di OCSP da parte di Let’s Encrypt e la durata dei certificati secondo SC-081. Una domanda sul disaccordo ammesso e un problema su un dirottamento parziale.

@@ -108,3 +108,52 @@ export function issuance({ rule, remote, hijacked }) {
   }
   return h * sum;
 }
+
+/**
+ * The SYN flood of lesson 4 of module 4. Forged SYN packets arrive at random, `load` · `backlog` of them on average in
+ * each timeout, and each one holds a place among the half-open connections for one timeout; with SYN cookies no place
+ * is held. Honest clients arrive at random moments, one per timeout on average, and are refused when every place is
+ * taken. Returns the honest clients refused among `clients`, after a start of five timeouts.
+ */
+export function synFlood({ defence, backlog, load, clients }, next) {
+  if (defence === 'cookie') return { refused: 0, counted: clients };
+  const size = Number(backlog);
+  const rate = load * size;
+  const releases = [];
+  let head = 0;
+  let time;
+  let nextAttack = rate > 0 ? -Math.log(1 - next()) / rate : Infinity;
+  let nextClient = 5 - Math.log(1 - next());
+  let refused = 0;
+  let counted = 0;
+  while (counted < clients) {
+    if (nextAttack < nextClient) {
+      time = nextAttack;
+      while (head < releases.length && releases[head] <= time) head++;
+      if (releases.length - head < size) releases.push(time + 1);
+      nextAttack = time - Math.log(1 - next()) / rate;
+    } else {
+      time = nextClient;
+      while (head < releases.length && releases[head] <= time) head++;
+      if (releases.length - head >= size) refused++;
+      counted++;
+      nextClient = time - Math.log(1 - next());
+    }
+    if (head > 100000) {
+      releases.splice(0, head);
+      head = 0;
+    }
+  }
+  return { refused, counted };
+}
+
+/** Erlang’s formula: the probability that all B places are taken under an offered load A, by the stable recurrence. */
+export function erlang(places, offered) {
+  let blocked = 1;
+  for (let k = 1; k <= places; k++) blocked = (offered * blocked) / (k + offered * blocked);
+  return blocked;
+}
+
+/** What the theory predicts for synFlood. */
+export const refusal = ({ defence, backlog, load }) =>
+  defence === 'cookie' ? 0 : erlang(Number(backlog), load * Number(backlog));

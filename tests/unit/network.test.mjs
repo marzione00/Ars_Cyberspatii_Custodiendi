@@ -5,17 +5,21 @@ import assert from 'node:assert/strict';
 import { generator } from '../../site/assets/crypto/random.mjs';
 import {
   allowed,
+  erlang,
   guesses,
   issuance,
   poisoned,
   poisoning,
+  refusal,
   rejection,
   replay,
+  synFlood,
   validation,
 } from '../../site/assets/crypto/network.mjs';
 import { experiment as poisoningBench } from '../../site/assets/experiments/network/poisoning.mjs';
 import { experiment as replayBench } from '../../site/assets/experiments/network/replay.mjs';
 import { experiment as validationBench } from '../../site/assets/experiments/network/validation.mjs';
+import { experiment as floodBench } from '../../site/assets/experiments/network/flood.mjs';
 
 test('l’avvelenamento della memoria: la Proposizione 1 e i numeri del problema sulle gare di Kaminsky', () => {
   assert.equal(guesses('id'), 65536);
@@ -109,6 +113,51 @@ test('la convalida da più prospettive: la Proposizione 1, il quorum e i numeri 
   assert.ok(Math.abs(at(5, 50) - 0.09375) < 1e-9);
   assert.ok(Math.abs(at(6, 30) - 0.0211) < 0.0001 && at(6, 30) > at(5, 30));
   const made = validationBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('l’inondazione di SYN: la formula di Erlang, i SYN cookie e i numeri del problema', () => {
+  // La ricorrenza coincide con la definizione per pochi posti.
+  const direct = (B, A) => {
+    let [term, sum] = [1, 1];
+    for (let k = 1; k <= B; k++) {
+      term = (term * A) / k;
+      sum += term;
+    }
+    return term / sum;
+  };
+  for (const [B, A] of [
+    [1, 0.5],
+    [5, 3],
+    [20, 25],
+  ])
+    assert.ok(Math.abs(erlang(B, A) - direct(B, A)) < 1e-12);
+  for (const [backlog, load] of [
+    ['128', 1],
+    ['128', 1.5],
+    ['128', 0.8],
+  ]) {
+    const values = { defence: 'backlog', backlog, load, clients: 8000 };
+    const { refused, counted } = synFlood(values, generator(load * 10));
+    const expected = refusal(values);
+    assert.ok(
+      Math.abs(refused / counted - expected) < 0.025,
+      `${backlog} ${load}: ${refused / counted} invece di ${expected}`,
+    );
+  }
+  assert.equal(refusal({ defence: 'cookie', backlog: '128', load: 2 }), 0);
+  assert.equal(
+    synFlood({ defence: 'cookie', backlog: '128', load: 2, clients: 10 }, generator(1)).refused,
+    0,
+  );
+  // Il problema.
+  assert.ok(Math.abs(erlang(1024, 1024) - 0.0245) < 0.0001);
+  assert.ok(erlang(1024, 994) < 0.01 && erlang(1024, 996) > 0.01);
+  assert.ok(erlang(1024, 2045) < 0.5 && erlang(1024, 2047) > 0.5);
+  assert.equal(Math.round(995 / 30), 33);
+  assert.equal(Math.round(2046 / 30), 68);
+  const made = floodBench();
   const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
   assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
 });

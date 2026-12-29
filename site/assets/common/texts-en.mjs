@@ -206,6 +206,19 @@ export default {
   'risposte giuste': 'right answers',
   'Misurando {0} risorse con un vantaggio della cache di {1} deviazioni standard, la pagina indovina se il sito è stato visitato con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
     'Measuring {0} resources with an advantage of the cache of {1} standard deviations, the page guesses whether the site was visited with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
+  // experiments/web/tracking.mjs
+  'I cookie di terze parti': 'Third-party cookies',
+  'sono comuni': 'are shared',
+  'sono divisi per sito': 'are partitioned by site',
+  'Presenza per sito': 'Presence per site',
+  'Siti visitati': 'Sites visited',
+  'Tracciatori alleati': 'Allied trackers',
+  'tracciatori alleati': 'allied trackers',
+  'storia collegata': 'history linked',
+  'Con i cookie divisi per sito, {0} tracciatori alleati, ciascuno presente su un sito con probabilità {1}, raccolgono nel profilo più grande in media una frazione {2} delle {3} visite, con un errore standard di {4}; la teoria prevede {5}.':
+    'With cookies partitioned by site, {0} allied trackers, each present on a site with probability {1}, gather in the largest profile on average a share {2} of the {3} visits, with a standard error of {4}; the theory predicts {5}.',
+  'Con i cookie comuni e gli identificativi sincronizzati, {0} tracciatori alleati, ciascuno presente su un sito con probabilità {1}, raccolgono nel profilo più grande in media una frazione {2} delle {3} visite, con un errore standard di {4}; la teoria prevede {5}.':
+    'With shared cookies and synchronized identifiers, {0} allied trackers, each present on a site with probability {1}, gather in the largest profile on average a share {2} of the {3} visits, with a standard error of {4}; the theory predicts {5}.',
   // figures/engine/player.mjs
   Indietro: 'Back',
   Passo: 'Step',

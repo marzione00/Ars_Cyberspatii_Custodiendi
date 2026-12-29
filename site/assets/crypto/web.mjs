@@ -110,3 +110,34 @@ export function compressed({ defence, padding, requests, candidates = 16 }) {
   const pLow = rightChoice(padding, low, candidates);
   return high === low ? pLow : pLow * (1 - share) + rightChoice(padding, high, candidates) * share;
 }
+
+/**
+ * Tracking by a coalition of trackers, lesson 3 of module 5. The user visits `visits` sites; each of `trackers`
+ * trackers is present on each site with probability `presence`, independently. With shared third-party cookies the
+ * trackers synchronize their identifiers and join in a single profile every visit to a site where at least one of them
+ * is present; with cookies partitioned by top-level site the identifier changes from site to site, and a profile covers
+ * one site at most. Returns the sum and the sum of squares, over the trials, of the share of visits in the largest
+ * profile.
+ */
+export function tracking({ cookies, trackers, presence, visits, trials }, next) {
+  let sum = 0;
+  let squares = 0;
+  for (let trial = 0; trial < trials; trial++) {
+    let seen = 0;
+    for (let site = 0; site < visits; site++) {
+      let present = false;
+      for (let t = 0; t < trackers; t++) if (next() < presence) present = true;
+      if (present) seen++;
+    }
+    const share = cookies === 'partitioned' ? Math.min(seen, 1) / visits : seen / visits;
+    sum += share;
+    squares += share * share;
+  }
+  return { sum, squares };
+}
+
+/** Proposition 1: 1 − (1 − q)^c with shared cookies, and with partitioned cookies the chance of one site out of k. */
+export function tracked({ cookies, trackers, presence, visits }) {
+  const missed = (1 - presence) ** trackers;
+  return cookies === 'partitioned' ? (1 - missed ** visits) / visits : 1 - missed;
+}

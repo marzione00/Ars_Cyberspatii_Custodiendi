@@ -4,7 +4,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generator } from '../../site/assets/crypto/random.mjs';
 import { phi } from '../../site/assets/crypto/side.mjs';
-import { compressed, compression, sniffed, sniffing } from '../../site/assets/crypto/web.mjs';
+import {
+  compressed,
+  compression,
+  sniffed,
+  sniffing,
+  tracked,
+  tracking,
+} from '../../site/assets/crypto/web.mjs';
+import { experiment as trackingBench } from '../../site/assets/experiments/web/tracking.mjs';
 import { experiment as compressionBench } from '../../site/assets/experiments/web/compression.mjs';
 import { experiment as historyBench } from '../../site/assets/experiments/web/history.mjs';
 
@@ -65,6 +73,43 @@ test('l’oracolo della compressione: la Proposizione 1, la maschera e i numeri 
   assert.ok(at(15, 418) < 0.99 && at(15, 419) >= 0.99);
   assert.ok(Math.abs(255 / 63 - 4.05) < 0.005);
   const made = compressionBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('il tracciamento: la Proposizione 1, i cookie divisi e i numeri del problema', () => {
+  for (const [cookies, trackers, presence, visits] of [
+    ['shared', 1, 0.1, 50],
+    ['shared', 5, 0.1, 50],
+    ['shared', 20, 0.1, 50],
+    ['shared', 3, 0.3, 10],
+    ['partitioned', 5, 0.1, 50],
+    ['partitioned', 1, 0.02, 10],
+  ]) {
+    const values = { cookies, trackers, presence, visits, trials: 5000 };
+    const { sum } = tracking(values, generator(trackers * 7 + visits));
+    const share = sum / values.trials;
+    assert.ok(
+      Math.abs(share - tracked(values)) < 0.01,
+      `${JSON.stringify(values)}: ${share} invece di ${tracked(values)}`,
+    );
+  }
+  // Il problema.
+  const at = trackers => tracked({ cookies: 'shared', trackers, presence: 0.1, visits: 50 });
+  assert.ok(
+    Math.abs(at(1) - 0.1) < 1e-12 && Math.abs(at(5) - 0.41) < 0.001 && Math.abs(at(20) - 0.878) < 0.001,
+  );
+  assert.ok(at(21) < 0.9 && at(22) >= 0.9 && Math.abs(at(22) - 0.902) < 0.001);
+  assert.ok(Math.abs(Math.log(0.1) / Math.log(0.9) - 21.85) < 0.01);
+  assert.ok(Math.abs(at(6) - 0.469) < 0.001);
+  assert.ok(
+    at(9) < 0.62 && at(10) >= 0.62 && Math.abs(at(9) - 0.613) < 0.001 && Math.abs(at(10) - 0.651) < 0.001,
+  );
+  assert.ok(Math.abs(Math.log(0.38) / Math.log(0.9) - 9.18) < 0.01);
+  for (const trackers of [1, 10, 30]) {
+    assert.ok(tracked({ cookies: 'partitioned', trackers, presence: 0.1, visits: 50 }) <= 0.02);
+  }
+  const made = trackingBench();
   const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
   assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
 });

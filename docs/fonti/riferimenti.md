@@ -546,6 +546,25 @@ Sono scritti per la lezione il modello dell’oracolo, la Proposizione 1 con la 
 
 **Passi da non riprendere.** Anderson, §6.2.10.2, descrive la politica della stessa origine come comunicazione con l’indirizzo IP da cui il codice proviene: l’origine è la terna di schema, host e porta della RFC 6454.
 
+## Fonti della lezione su tracciamento e consenso
+
+| Affermazione | Fonte |
+|---|---|
+| Il gennaio 2016, il milione di siti; più di 81 000 terzi su almeno due siti, 123 su più dell’1%, sei organizzazioni su più del 10%; la sincronizzazione di 45 dei primi 50, 85 dei primi 100, 157 dei primi 200 e 460 dei primi 1000; il cookie passato a 82 terzi presenti su 752 dei primi mille siti; l’impronta della tela su 14 371 siti, l’1,6%, il 98,2% da programmi di terzi | S. Englehardt, A. Narayanan, [*Online Tracking: A 1-million-site Measurement and Analysis*](https://www.cs.princeton.edu/~arvindn/publications/OpenWPM_1_million_site_tracking_measurement.pdf), versione estesa dell’articolo di ACM CCS 2016 |
+| L’osservatore passivo che collega i cookie e ricostruisce dal 62 al 73% della navigazione | S. Englehardt e altri, [*Cookies that give you away*](https://www.cs.princeton.edu/~arvindn/publications/cookie-surveillance-v2.pdf), WWW 2015 |
+| Safari 13.1, 24 marzo 2020, il blocco di tutti i cookie di terza parte | J. Wilander, [*Full Third-Party Cookie Blocking and More*](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/), WebKit, 2020 |
+| La protezione totale dei cookie di Firefox, predefinita per tutti gli utenti dei computer dal 14 giugno 2022 | Mozilla, [*Firefox rolls out Total Cookie Protection by default*](https://blog.mozilla.org/en/products/firefox/firefox-rolls-out-total-cookie-protection-by-default-to-all-users/), 2022 |
+| L’articolo 5, paragrafo 3, modificato nel 2009 | Direttiva 2002/58/CE, modificata dalla direttiva 2009/136/CE |
+| La definizione del consenso e il considerando 32 | Regolamento (UE) 2016/679, art. 4, punto 11, e considerando 32 |
+| La casella già spuntata, la durata dei cookie e l’accesso dei terzi | Corte di giustizia, causa C-673/17, Planet49, sentenza del 1° ottobre 2019, nel [comunicato 125/19](https://curia.europa.eu/jcms/upload/docs/application/pdf/2019-10/cp190125en.pdf) |
+| Lo scorrimento della pagina e i muri di cookie, maggio 2020 | Comitato europeo per la protezione dei dati, linee guida 05/2020, adottate il 4 maggio 2020 |
+| 1426 siti con i banner del quadro di IAB Europe fra 28 257; 141, 236 su 508, 27 su 508 | C. Matte, N. Bielova, C. Santos, [*Do Cookie Banners Respect my Choice?*](https://arxiv.org/abs/1911.09964), IEEE S&P 2020 |
+| Le cinque piattaforme, i primi diecimila siti del Regno Unito, 680 siti, l’11,8%; i 40 partecipanti, i 22–23 punti, gli 8–20 punti | M. Nouwens, I. Liccardi, M. Veale, D. Karger, L. Kagal, [*Dark Patterns after the GDPR*](https://arxiv.org/abs/2001.02479), CHI 2020 |
+
+Sono scritti per la lezione il modello della coalizione, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/web.test.mjs` confronta la coalizione simulata con la formula, controlla i cookie divisi e ricalcola i numeri del problema.
+
+**Passi da non riprendere.** L’articolo di Englehardt e Narayanan scrive «AdNexus» fra le sei organizzazioni; la lezione nomina soltanto le prime quattro.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

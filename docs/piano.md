@@ -20,7 +20,7 @@ Il rilevamento e la misura della riservatezza hanno natura statistica, come il v
 | **2 Accessi** | **identità e autenticazione delle persone**; **liste di accesso e capacità**; **processi, contenitori e macchine virtuali**; **il monitor di riferimento nel sistema reale** | dal modello alla realizzazione | linguaggio dei permessi |
 | **3 Canali laterali** | **il confinamento di Lampson**; **attacchi al tempo di calcolo**; **cache**; **esecuzione speculativa**; **contromisure a tempo costante** | che cosa l’astrazione trascura | esperimenti |
 | **4 Reti** | **nomi e instradamento**; **filtri e reti private**; **certificati**; **negazione del servizio** | fiducia fra sistemi autonomi | esperimenti |
-| **5 Web** | **la stessa origine**; **sessioni e richieste falsificate**; tracciamento e consenso; riservatezza differenziale | grafi del tracciamento, bilancio della riservatezza | esperimenti |
+| **5 Web** | **la stessa origine**; **sessioni e richieste falsificate**; **tracciamento e consenso**; riservatezza differenziale | grafi del tracciamento, bilancio della riservatezza | esperimenti |
 | **6 Rilevamento** | tracce di esecuzione e chiamate di sistema; frequenza di base; scelta della soglia; spiegazione delle decisioni; dati contaminati e validazione | il teorema di Rice e i limiti del riconoscimento | esperimenti |
 | **7 Conflitto** | catene di fornitura; attribuzione; norme; la natura del conflitto nel ciberspazio | sistemi di cui nessuno conosce tutte le parti | lettura |
 

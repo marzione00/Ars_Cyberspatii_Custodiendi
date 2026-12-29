@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.44.0
+
+Terza lezione del modulo 5, «Tracciamento e consenso»: il tracciatore e il cookie di terza parte, la sincronizzazione degli identificativi e l’osservatore passivo che ricostruisce la navigazione; la dimostrazione della frazione della navigazione che una coalizione riunisce e del limite di un sito con i cookie divisi, misurata dal nuovo esperimento `tracciamento`; il blocco di Safari, la protezione di Firefox e l’impronta che attraversa la divisione; la direttiva, il regolamento, la sentenza Planet49, le linee guida del 2020 e le misure dei banner. Una domanda su un banner che vale la navigazione come consenso e un problema sulle sei organizzazioni.
+
 ## 0.43.0
 
 Seconda lezione del modulo 5, «Sessioni e richieste falsificate»: la sessione come gettone al portatore, l’entropia, gli attributi Secure e HttpOnly e la fissazione; la richiesta falsificata, il gettone legato alla sessione, le intestazioni Origin e Referer e l’attributo SameSite; CRIME e BREACH, con la dimostrazione della probabilità con cui l’attaccante indovina un carattere attraverso il riempimento casuale e dell’inutilità di ogni strategia con il segreto mascherato, misurata dal nuovo esperimento `compressione`. Una domanda sugli attributi Secure e HttpOnly e un problema sul prezzo del riempimento. I titoli di due problemi diventano «Il numero delle risorse» e «La formula di Erlang».

@@ -662,6 +662,23 @@ Sono scritti per la lezione la Proposizione 1 con la dimostrazione, il giudizio 
 
 **Passi da non riprendere.** Stallings e Brown scrivono che l’aggiornamento di Orion raggiunse più di 18 000 clienti; SolarWinds parla di fino a 18 000 clienti che scaricarono le versioni colpite, e di meno di cento effettivamente violati.
 
+## Fonti della lezione sull’attribuzione
+
+| Affermazione | Fonte |
+|---|---|
+| Princip, il 28 giugno 1914 e lo Stato serbo; l’attribuzione come problema tecnico intrattabile e come vantaggio dell’attaccante debole; un’arte quanto una scienza, un processo graduato; l’attribuzione è ciò che gli Stati ne fanno; il modello Q con i livelli tattico, operativo e strategico e la comunicazione | T. Rid, B. Buchanan, [*Attributing Cyber Attacks*](https://doi.org/10.1080/01402390.2014.977382), *Journal of Strategic Studies* 38 (1–2), 2015, pp. 4–37 |
+| L’anonimato più difficile di quanto si creda, gli errori di sicurezza operativa, le aziende che attribuiscono con probabilità ragionevole anche molte operazioni sotto falsa bandiera | Anderson, §2.2.5 |
+| Il febbraio 2013, il 2006, le 141 organizzazioni di venti settori, l’Unità 61398 nella stessa zona di Shanghai, i circa tremila indicatori, l’ipotesi alternativa giudicata improbabile | Mandiant, *APT1: Exposing One of China’s Cyber Espionage Units*, 2013, e [l’annuncio della pubblicazione](https://cloud.google.com/blog/topics/threat-intelligence/mandiant-exposes-apt1-chinas-cyber-espionage-units/) |
+| Le tattiche con cui alcuni gruppi seminano indizi falsi | B. Bartholomew, J. A. Guerrero-Saade, [*Wave your false flags!*](https://virusbulletin.com/blog/2016/november/vb2016-paper-wave-your-false-flags-deception-tactics-muddying-attribution-targeted-attacks), Virus Bulletin 2016 |
+| L’intestazione Rich identica a quella di campioni di Bluenoroff, attribuiti a Lazarus, e incompatibile con il file che la contiene | Kaspersky GReAT, [*The devil’s in the Rich header*](https://securelist.com/the-devils-in-the-rich-header/84348/), Securelist, 2018 |
+| Igor Soumenkov e l’intestazione contraffatta | [*Olympic Destroyer’s False Flag Changes the Game*](https://www.darkreading.com/attacks-breaches/olympic-destroyers-false-flag-changes-the-game/d/d-id/1331222), Dark Reading, 8 marzo 2018 |
+| L’accusa contro sei ufficiali dell’Unità 74455 del GRU, annunciata il 19 ottobre 2020, anche per Olympic Destroyer e i Giochi di PyeongChang | U.S. Department of Justice, [comunicato del 19 ottobre 2020](https://www.justice.gov/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and) |
+| L’attribuzione britannica allo stesso reparto e il tentativo di farsi passare per nordcoreani e cinesi | UK Foreign, Commonwealth and Development Office, [comunicato del 19 ottobre 2020](https://www.gov.uk/government/news/uk-exposes-series-of-russian-cyber-attacks-against-olympic-and-paralympic-games) |
+
+Sono scritti per la lezione la Proposizione 1 con la dimostrazione, la discussione sull’indipendenza degli indizi, la domanda e il problema. `tests/unit/conflict.test.mjs` confronta la probabilità calcolata dalla legge congiunta con il prodotto dei rapporti, controlla il limite $1/q$ e ricalcola i numeri del problema.
+
+**Passi da non riprendere.** L’articolo di Dark Reading riferisce soltanto che un’intestazione era stata contraffatta; la corrispondenza esatta con i campioni di Lazarus viene dall’analisi pubblicata da Kaspersky.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

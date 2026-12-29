@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.52.0
+
+La lezione «L’attribuzione», seconda del modulo 7: il modello Q di Rid e Buchanan con i livelli tattico, operativo e strategico e la comunicazione; APT1 e l’ipotesi alternativa che Mandiant nominava; la dimostrazione che le quote si moltiplicano per i rapporti di verosimiglianza e che un indizio falsificabile con probabilità $q$ pesa al più $1/q$; Olympic Destroyer, l’intestazione contraffatta e le attribuzioni dei governi statunitense e britannico. Una domanda sull’ipotesi improbabile e un problema su tre indizi.
+
 ## 0.51.0
 
 Si apre il modulo 7, Conflitto, con la lezione «Le catene di fornitura»: la fiducia estesa a componenti che nessuno controlla per intero; SolarWinds e la compilazione compromessa, xz e la fiducia costruita in due anni, Log4j e la dipendenza che nessuno sapeva di avere; la dimostrazione dei limiti del rischio al crescere dei componenti; le compilazioni riproducibili, la firma e la distinta dei componenti. Una domanda sulla firma del fornitore e un problema su mille dipendenze. Con l’apertura dell’ultimo modulo la prova del menu delle pagine accetta un menu senza moduli in preparazione.

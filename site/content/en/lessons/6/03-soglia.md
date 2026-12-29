@@ -4,6 +4,8 @@ obiettivo: Describe the curve that links the detection rate to the false alarm r
 simbolo: scambio
 fonti: J. Neyman, E. S. Pearson, On the Problem of the Most Efficient Tests of Statistical Hypotheses, Philosophical Transactions of the Royal Society A 231, 1933 | W. W. Peterson, T. G. Birdsall, W. C. Fox, The Theory of Signal Detectability, Transactions of the IRE Professional Group on Information Theory 4, 1954 | J. A. Hanley, B. J. McNeil, The Meaning and Use of the Area under a Receiver Operating Characteristic (ROC) Curve, Radiology 143, 1982 | J. W. Ulvila, J. E. Gaffney, Evaluation of Intrusion Detection Systems, Journal of Research of the National Institute of Standards and Technology 108, 2003 | A. A. Cárdenas, J. S. Baras, K. Seamon, A Framework for the Evaluation of Intrusion Detection Systems, IEEE S&P, 2006
 ---
+The smoke detector hanging in the kitchen goes off every time the toast is a little too brown, and whoever puts up with it for a few weeks ends up taking out its battery. A less sensitive detector would stay silent before the toast and respond later to a real fire. Between the two there is a knob, and no position of it removes both errors at once: the knob decides in what proportion to commit them. This lesson asks where to set it, and answers with the price of the two errors.
+
 Almost every detector assigns each event a score, and the decision is born of a threshold: above, alarm; below, silence. Lowering the threshold makes the detection rate and the false alarm rate grow together, raising it makes them fall together, and every threshold corresponds to a pair of values. The set of these pairs is the **ROC curve**, from *receiver operating characteristic*, born in the 1950s in the theory of signal detection, which Wesley Peterson, Theodore Birdsall and William Fox formulated in 1954 for the detection of signals in noise. In the evaluation of intrusion detectors carried out in 1998 by the Lincoln Laboratory of MIT, as Jacob Ulvila and John Gaffney recall, ROC curves were used to compare the systems, looking at which curve lay above the other.
 
 ## The best rule {#neyman}
@@ -53,7 +55,7 @@ Two detectors have ROC curves that cross: A detects more when false alarms are f
 
 ## Problem: The price of a miss {#mancanza}
 
-The scores have $\delta = 2$, hostile events are ten in a thousand, a false alarm costs $1$ and a missed hostile event costs $50$. Compute the threshold of minimum cost, the false alarm and detection rates corresponding to it and the expected cost per event, and compare it with the threshold halfway between the two means. Where does the threshold go if a miss costs $500$? What is the area under the ROC curve?
+The scores have $\delta = 2$, hostile events are ten in a thousand, a false alarm costs $1$ and a missed hostile event costs $50$. Let the reader compute the threshold of minimum cost, the false alarm and detection rates corresponding to it and the expected cost per event, and compare it with the threshold halfway between the two means. Where does the threshold go if a miss costs $500$? What is the area under the ROC curve?
 
 ```svolgimento
 **The threshold.** $t^\ast = 1 + \frac{1}{2}\ln\frac{0.99}{0.5} \approx 1.342$; the false alarms are $1 - \Phi(1.342) \approx 0.090$, the detection $1 - \Phi(-0.658) \approx 0.745$.

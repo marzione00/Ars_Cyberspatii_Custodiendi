@@ -4,6 +4,8 @@ obiettivo: Show why a detector must say on what it founds an alarm, define the S
 simbolo: tabella
 fonti: L. S. Shapley, A Value for n-Person Games, Contributions to the Theory of Games II, Annals of Mathematics Studies 28, 1953 | E. Štrumbelj, I. Kononenko, Explaining Prediction Models and Individual Predictions with Feature Contributions, Knowledge and Information Systems 41, 2014 | M. T. Ribeiro, S. Singh, C. Guestrin, “Why Should I Trust You?”: Explaining the Predictions of Any Classifier, ACM KDD, 2016 | S. M. Lundberg, S.-I. Lee, A Unified Approach to Interpreting Model Predictions, NeurIPS, 2017 | A. Warnecke, D. Arp, C. Wressnegger, K. Rieck, Evaluating Explanation Methods for Deep Learning in Security, IEEE EuroS&P, 2020 | D. Slack, S. Hilgard, E. Jia, S. Singh, H. Lakkaraju, Fooling LIME and SHAP: Adversarial Attacks on Post hoc Explanation Methods, AAAI/ACM AIES, 2020
 ---
+Three friends go home in the same taxi. Anna lives five kilometres away, Bruno ten, Carla fifteen, along the same road, and the ride costs as much as the longest journey. How should the price be divided? Let the reader try to propose a rule before going on. Dividing into three equal parts makes Anna pay for a stretch of road she did not need; making each pay for her or his own journey counts the first five kilometres three times and the next five twice. A reasonable rule divides each stretch among those who travel it: the first five kilometres among all three, the next five between Bruno and Carla, the last to Carla alone. The rule has a name, and it comes back when one wants to divide an alarm among its causes.
+
 An alarm that does not say why it rang costs twice: the time of whoever must reconstruct its reason, and the trust of whoever, after many obscure alarms, stops listening to them. The neural networks used to recognize hostile programs are hard to read, and Alexander Warnecke, Daniel Arp, Christian Wressnegger and Konrad Rieck observed in 2020 that a system that cannot be interpreted is hard to audit and to protect. An **explanation** attributes the score of an event to its characteristics: the connection to the outside, the executable file written, the privileged call. Marco Tulio Ribeiro, Sameer Singh and Carlos Guestrin proposed in 2016 the LIME method, which approximates the model near the event with a linear model; Scott Lundberg and Su-In Lee unified in 2017 several methods around a quantity of game theory.
 
 ## The Shapley value {#shapley}
@@ -32,7 +34,7 @@ An explanation also has an adversary. LIME and the methods founded on Shapley qu
 
 ## Question: The simplest explanation {#semplice}
 
-Consider only the first two characteristics of the detector of the lesson, the connection to the outside and the writing of an executable, with weights $1$ and $1$ and the interaction $\lambda$ when they appear together. An analyst proposes to explain every alarm by showing, for each characteristic, the change of the score when it is removed leaving the other. Explain what this method shows for the two characteristics and why it does not respect the exact division of the score.
+Let us consider only the first two characteristics of the detector of the lesson, the connection to the outside and the writing of an executable, with weights $1$ and $1$ and the interaction $\lambda$ when they appear together. An analyst proposes to explain every alarm by showing, for each characteristic, the change of the score when it is removed leaving the other. Let the reader explain what this method shows for the two characteristics and why it does not respect the exact division of the score.
 
 ```risposta
 **The analyst’s method.** Removing the connection with the writing present the score falls by $1 + \lambda$, because the interaction also disappears; the same happens removing the writing. The method therefore attributes $1 + \lambda$ to each of the two.
@@ -44,7 +46,7 @@ Consider only the first two characteristics of the detector of the lesson, the c
 
 ## Problem: The variance of a characteristic {#varianza}
 
-In the model with interactions of the lesson, compute the Shapley value of each characteristic, verify that their sum is the score of the complete event and compute the variance of the contribution of the third characteristic. The mean of the five variances is $\lambda^2/2$: how many orders are needed, with $\lambda = 2$, for the square root of the mean squared error to fall below $0.1$?
+In the model with interactions of the lesson, let the reader compute the Shapley value of each characteristic, verify that their sum is the score of the complete event and compute the variance of the contribution of the third characteristic. The mean of the five variances is $\lambda^2/2$: how many orders are needed, with $\lambda = 2$, for the square root of the mean squared error to fall below $0.1$?
 
 ```svolgimento
 **The values.** An interaction among $k$ characteristics is divided in equal parts among them, because each is the last to arrive in one order out of $k$. Hence $\phi_1 = \phi_2 = 1 + \lambda/2 + \lambda/3$, $\phi_3 = 0.5 + \lambda/2$, $\phi_4 = 0.5 + \lambda/2 + \lambda/3$, $\phi_5 = 0.25$.

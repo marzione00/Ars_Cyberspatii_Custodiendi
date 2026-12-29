@@ -28,11 +28,11 @@ La seconda parte spiega perché gli analisti pesano gli indizi secondo quanto co
 
 ## Una falsa bandiera {#bandiera}
 
-Il 9 febbraio 2018 un programma distruttivo, poi chiamato Olympic Destroyer, colpì i sistemi informatici della cerimonia di apertura dei Giochi invernali di PyeongChang. Alcuni indizi tecnici indicavano il gruppo nordcoreano detto Lazarus, e fra questi l’intestazione Rich di un file, che registra gli strumenti usati per compilarlo ed era identica a quella di campioni attribuiti a quel gruppo. Igor Soumenkov, di Kaspersky, si accorse che l’intestazione non corrispondeva al file in cui stava: era stata contraffatta. Il 19 ottobre 2020 il Dipartimento della Giustizia statunitense annunciò un’accusa contro sei ufficiali dell’Unità 74455 del servizio di informazioni militari russo, il GRU, anche per Olympic Destroyer, e lo stesso giorno il governo britannico attribuì l’attacco alla stessa unità, osservando che aveva cercato di farsi passare per nordcoreana e cinese. Due governi, più di due anni e mezzo dopo, scelsero il momento e il modo di rendere pubblica l’attribuzione: il livello strategico del modello di Rid e Buchanan.
+Il 9 febbraio 2018 un programma distruttivo, poi chiamato Olympic Destroyer, colpì i sistemi informatici della cerimonia di apertura dei Giochi invernali di PyeongChang. Alcuni indizi tecnici indicavano il gruppo nordcoreano detto Lazarus, e fra questi l’intestazione Rich di un file, che registra gli strumenti usati per compilarlo ed era identica a quella di campioni attribuiti a quel gruppo. Igor Soumenkov, di Kaspersky, si accorse che l’intestazione non corrispondeva al file in cui stava: era stata contraffatta. Un indizio falso è un enunciato scritto per un lettore preciso, l’analista, e Soumenkov lo smascherò confrontandolo con il testo che lo conteneva, come si scopre una citazione inventata cercandola nel libro da cui pretende di venire. Il 19 ottobre 2020 il Dipartimento della Giustizia statunitense annunciò un’accusa contro sei ufficiali dell’Unità 74455 del servizio di informazioni militari russo, il GRU, anche per Olympic Destroyer, e lo stesso giorno il governo britannico attribuì l’attacco alla stessa unità, osservando che aveva cercato di farsi passare per nordcoreana e cinese. Due governi, più di due anni e mezzo dopo, scelsero il momento e il modo di rendere pubblica l’attribuzione: il livello strategico del modello di Rid e Buchanan.
 
 ## Domanda: L’ipotesi improbabile {#improbabile}
 
-Il rapporto di Mandiant su APT1 concludeva che il gruppo era l’Unità 61398, ma nominava un’ipotesi alternativa improbabile. Spiega perché un’attribuzione deve nominare le proprie alternative, e quali indizi distinguerebbero le due ipotesi.
+Il rapporto di Mandiant su APT1 concludeva che il gruppo era l’Unità 61398, ma nominava un’ipotesi alternativa improbabile. Il lettore spieghi perché un’attribuzione deve nominare le proprie alternative, e quali indizi distinguerebbero le due ipotesi.
 
 ```risposta
 **Perché nominarle.** Per la Proposizione 1 il peso di un indizio è il rapporto fra la sua probabilità sotto l’ipotesi e sotto l’alternativa: senza un’alternativa esplicita non si può dire quanto un indizio la sostenga. La provenienza dallo stesso quartiere di Shanghai, per esempio, è probabile sotto entrambe le ipotesi di Mandiant, e da sola le distingue poco.
@@ -44,7 +44,7 @@ Il rapporto di Mandiant su APT1 concludeva che il gruppo era l’Unità 61398, m
 
 ## Problema: Tre indizi {#tre}
 
-Prima delle indagini un analista assegna probabilità $0{,}2$ all’ipotesi che un certo attore sia responsabile di un attacco. Trova tre indizi indipendenti con rapporti di verosimiglianza $3$, $4$ e $5$. Calcola la probabilità dopo gli indizi. Se il secondo indizio, un frammento di codice, potrebbe essere stato copiato da altri con probabilità $0{,}5$, quale limite vale per la probabilità finale?
+Prima delle indagini un analista assegna probabilità $0{,}2$ all’ipotesi che un certo attore sia responsabile di un attacco. Trova tre indizi indipendenti con rapporti di verosimiglianza $3$, $4$ e $5$. Il lettore calcoli la probabilità dopo gli indizi. Se il secondo indizio, un frammento di codice, potrebbe essere stato copiato da altri con probabilità $0{,}5$, quale limite vale per la probabilità finale?
 
 ```svolgimento
 **La quota iniziale.** Una probabilità di $0{,}2$ corrisponde alla quota $0{,}2/0{,}8 = 0{,}25$.

@@ -4,6 +4,8 @@ obiettivo: Riconoscere nella catena di fornitura del software il luogo in cui la
 simbolo: catena
 fonti: SolarWinds Corporation, Form 8-K, 14 and 17 December 2020 and 11 January 2021 | FireEye, Highly Evasive Attacker Leverages SolarWinds Supply Chain to Compromise Multiple Global Victims With SUNBURST Backdoor, 2020 | W. Stallings, L. Brown, Computer Security: Principles and Practice, 5th ed., §8.1 | A. Freund, backdoor in upstream xz/liblzma leading to ssh server compromise, oss-security, 29 March 2024 | L. Collin, xz-utils backdoor, oss-security, 30 March 2024 | Apache Software Foundation, CVE-2021-44228, 2021 | Executive Order 14028, Improving the Nation’s Cybersecurity, 2021
 ---
+Nel 1958 Leonard Read scrisse un breve saggio in cui una matita racconta la propria genealogia: il cedro del fusto, la grafite della mina, la gomma, la vernice, il metallo della ghiera, e nessuna persona al mondo capace di fabbricarla da sola. Read ne traeva una lode della cooperazione spontanea. Chi si occupa di sicurezza può leggere la stessa genealogia in un altro modo: se nessuno conosce tutte le parti, nessuno può garantire che nessuna sia stata manomessa. Un programma moderno è una matita di questo genere, con migliaia di fornitori.
+
 La lezione su Thompson aveva mostrato che chi esegue un programma si fida anche di chi ha scritto il compilatore. Il software di oggi estende quella fiducia a migliaia di componenti: librerie scritte da altri, strumenti che le compilano, servizi che distribuiscono gli aggiornamenti, persone che li firmano. Nessuno conosce tutte le parti di un sistema così costruito, ed è il fondamento di quest’ultimo modulo: la sicurezza diventa un rapporto fra organizzazioni, e talvolta fra Stati, che dipendono l’una dall’altra senza potersi ispezionare. Stallings e Brown definiscono l’**attacco alla catena di fornitura** come quello che colpisce prima un’organizzazione che fornisce software o servizi a molte altre, e poi raggiunge queste attraverso ciò che hanno ricevuto. Tre casi recenti ne mostrano tre punti deboli.
 
 ## La compilazione {#compilazione}
@@ -32,7 +34,7 @@ Le difese rispondono ai tre punti deboli. Le **compilazioni riproducibili**, in 
 
 ## Domanda: La firma del fornitore {#firma}
 
-I clienti di SolarWinds verificavano la firma digitale di ogni aggiornamento prima di installarlo. Spiega da che cosa li proteggeva la verifica, perché non li protesse da SUNBURST, e quale controllo avrebbe potuto farlo.
+I clienti di SolarWinds verificavano la firma digitale di ogni aggiornamento prima di installarlo. Il lettore spieghi da che cosa li proteggeva la verifica, perché non li protesse da SUNBURST, e quale controllo avrebbe potuto farlo.
 
 ```risposta
 **Che cosa protegge la firma.** La verifica garantisce che il file viene da chi possiede la chiave di firma e che non è stato alterato dopo la firma: protegge dalla manomissione lungo il percorso, per esempio su un server di distribuzione o in rete.
@@ -44,7 +46,7 @@ I clienti di SolarWinds verificavano la firma digitale di ogni aggiornamento pri
 
 ## Problema: Mille dipendenze {#dipendenze}
 
-Un’applicazione dipende, direttamente o indirettamente, da $1000$ componenti, ciascuno dei quali è compromesso in un anno con probabilità $10^{-4}$, indipendentemente dagli altri. Calcola la probabilità che l’applicazione sia compromessa attraverso almeno un componente e confrontala con i limiti della Proposizione 1. Che cosa accade con $10\,000$ componenti?
+Un’applicazione dipende, direttamente o indirettamente, da $1000$ componenti, ciascuno dei quali è compromesso in un anno con probabilità $10^{-4}$, indipendentemente dagli altri. Il lettore calcoli la probabilità che l’applicazione sia compromessa attraverso almeno un componente e la confronti con i limiti della Proposizione 1. Che cosa accade con $10\,000$ componenti?
 
 ```svolgimento
 **Mille componenti.** $P = 1 - (1 - 10^{-4})^{1000} \approx 0{,}0952$; i limiti danno $1 - e^{-0{,}1} \approx 0{,}0952$ e $np = 0{,}1$: quasi uno su dieci, e i due limiti quasi coincidono.

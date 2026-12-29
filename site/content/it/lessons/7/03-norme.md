@@ -4,6 +4,8 @@ obiettivo: Distinguere i tre generi di regole che gli Stati hanno dato al cibers
 simbolo: livelli
 fonti: Council of Europe, Convention on Cybercrime, ETS No. 185, 2001 | United Nations, Convention against Cybercrime, General Assembly resolution 79/243, 2024 | M. N. Schmitt (ed.), Tallinn Manual 2.0 on the International Law Applicable to Cyber Operations, 2017 | United Nations, Report of the Group of Governmental Experts, A/70/174, 2015 | United Nations, General Assembly resolution 70/237, 2015 | R. Axelrod, The Evolution of Cooperation, 1984 | R. Anderson, Security Engineering, 3rd ed., 2020, §23.8.4
 ---
+Due vicini di casa condividono un muro sottile. Ciascuno potrebbe ascoltare la musica ad alto volume quando gli fa comodo, e godersela a spese dell’altro; ciascuno sa che l’altro potrebbe fare lo stesso. Di solito nessuno dei due lo fa, senza che alcuna legge glielo imponga, per due ragioni che il lettore riconoscerà facilmente: i due si incontreranno ancora per anni, e ciascuno sa da dove viene la musica. Se uno dei due dovesse traslocare domani, o se il rumore potesse venire da qualunque appartamento del palazzo, la cortesia diventerebbe fragile. Fra gli Stati, nel ciberspazio, valgono le stesse due ragioni, e la seconda è la più difficile da garantire.
+
 Le regole del ciberspazio non sono state scritte da un solo legislatore. Gli Stati ne hanno prodotte di tre generi, con forza diversa: trattati che li obbligano a perseguire il crimine informatico e a collaborare nelle indagini; interpretazioni del diritto internazionale che già esisteva, applicato a un dominio che chi lo scrisse non poteva immaginare; norme di comportamento che gli Stati dichiarano di voler seguire senza esservi obbligati. La loro efficacia dipende da ciò di cui parlano le due lezioni precedenti: dalle dipendenze che legano gli Stati, e dalla possibilità di sapere chi ha violato la regola.
 
 ## I trattati {#trattati}
@@ -36,7 +38,7 @@ La proposizione lega le tre lezioni del modulo. Le norme reggono dove il futuro 
 
 ## Domanda: Norme che non obbligano {#obbligo}
 
-Le undici norme del 2015 sono volontarie e non vincolanti, e nessun tribunale ne punisce la violazione. Spiega a che cosa possono servire, alla luce della Proposizione 1.
+Le undici norme del 2015 sono volontarie e non vincolanti, e nessun tribunale ne punisce la violazione. Il lettore spieghi a che cosa possono servire, alla luce della Proposizione 1.
 
 ```risposta
 **Le aspettative.** Una norma dichiarata stabilisce che cosa conta come moderazione e che cosa come attacco: senza questa intesa ciascuno Stato potrebbe ritenere moderato ciò che l’altro considera un attacco, e la regola del grilletto scatenerebbe ritorsioni per equivoco.
@@ -48,7 +50,7 @@ Le undici norme del 2015 sono volontarie e non vincolanti, e nessun tribunale ne
 
 ## Problema: L’ombra del futuro {#futuro}
 
-Con i pagamenti dei tornei di Axelrod, $T = 5$, $R = 3$ e $P = 1$, calcola il fattore $\delta$ minimo che rende stabile la moderazione quando gli attacchi sono attribuiti sempre, una volta su due e una volta su quattro. Quale probabilità di attribuzione serve se $\delta = 0{,}75$?
+Con i pagamenti dei tornei di Axelrod, $T = 5$, $R = 3$ e $P = 1$, il lettore calcoli il fattore $\delta$ minimo che rende stabile la moderazione quando gli attacchi sono attribuiti sempre, una volta su due e una volta su quattro. Quale probabilità di attribuzione serve se $\delta = 0{,}75$?
 
 ```svolgimento
 **La soglia.** Con $T - R = 2$ e $R - P = 2$ la condizione è $\delta \ge 2/(2 + 2a) = 1/(1 + a)$.

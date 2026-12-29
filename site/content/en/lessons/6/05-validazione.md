@@ -4,6 +4,8 @@ obiettivo: Recognize the errors of method that make optimistic the evaluation of
 simbolo: flusso
 fonti: D. Arp, E. Quiring, F. Pendlebury, A. Warnecke, F. Pierazzi, C. Wressnegger, L. Cavallaro, K. Rieck, Dos and Don’ts of Machine Learning in Computer Security, USENIX Security, 2022 | F. Pendlebury, F. Pierazzi, R. Jordaney, J. Kinder, L. Cavallaro, TESSERACT: Eliminating Experimental Bias in Malware Classification across Space and Time, USENIX Security, 2019 | B. Nelson, M. Barreno, F. J. Chi, A. D. Joseph, B. I. P. Rubinstein, U. Saini, C. Sutton, J. D. Tygar, K. Xia, Exploiting Machine Learning to Subvert Your Spam Filter, USENIX LEET, 2008
 ---
+A coach evaluates a new method for predicting the results of matches. He tests it on all the matches of the past season, shuffled at random, and finds it right nine times out of ten. Let the reader look for the error before going on. The method was able to learn from the May matches the form the teams would have in April: the shuffled test let it know the future of what it had to predict. Put to work in the following season, the method meets teams that have changed in the meantime. This lesson measures how much an error of this kind inflates the evaluation of a detector.
+
 A detector learned from data inherits the defects of the data, and an evaluation that does not consider them promises what the detector will not keep. In 2022 Daniel Arp and his colleagues listed ten errors of method in the use of machine learning for security, from the sample that does not represent the real world to the information of the future that seeps into training, from the base-rate fallacy to the evaluation carried out only in the laboratory. They then examined thirty papers published in ten years at the four major conferences of the discipline: sampling bias was fully present in 60% of the cases, the use in training of information that in practice would not be available in 57%, the evaluation only in the laboratory in 47%, and every paper contained at least three of these errors.
 
 ## Time in the data {#tempo}
@@ -30,7 +32,7 @@ The training sample can also have a hostile author. Blaine Nelson and his collea
 
 ## Question: The proportion in the test {#proporzione}
 
-A detector recognizes 90% of hostile programs and mistakes for hostile 1% of lawful ones. The authors evaluate it on a test set with half hostile programs and report the F1 score, the harmonic mean of precision and detection. Explain what changes with 10% and with 1% of hostile programs.
+A detector recognizes 90% of hostile programs and mistakes for hostile 1% of lawful ones. The authors evaluate it on a test set with half hostile programs and report the F1 score, the harmonic mean of precision and detection. Let the reader explain what changes with 10% and with 1% of hostile programs.
 
 ```risposta
 **Precision.** By the lesson on the base rate, the share of true alarms is $0.9\pi/(0.9\pi + 0.01(1 - \pi))$: about $0.989$ with half hostile programs, $0.909$ with 10%, $0.476$ with 1%.
@@ -42,7 +44,7 @@ A detector recognizes 90% of hostile programs and mistakes for hostile 1% of law
 
 ## Problem: Seventeen months {#mesi}
 
-In the model of the lesson $\delta = 4$, $v = 0.1$ and the threshold gives one false alarm every hundred normal samples, that is $\tau \approx 2.326$. Compute the detection in months $0$, $12$ and $24$, the estimate of the random evaluation over the months from $0$ to $24$, and the first month in which the detection falls below one half.
+In the model of the lesson $\delta = 4$, $v = 0.1$ and the threshold gives one false alarm every hundred normal samples, that is $\tau \approx 2.326$. Let the reader compute the detection in months $0$, $12$ and $24$, the estimate of the random evaluation over the months from $0$ to $24$, and the first month in which the detection falls below one half.
 
 ```svolgimento
 **The three months.** $D(0) = 1 - \Phi(-1.674) \approx 0.953$, $D(12) = 1 - \Phi(-0.474) \approx 0.682$, $D(24) = 1 - \Phi(0.726) \approx 0.234$.

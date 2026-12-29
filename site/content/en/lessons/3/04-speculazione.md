@@ -4,7 +4,9 @@ obiettivo: Understand how a processor that executes instructions ahead of time l
 simbolo: flusso
 fonti: P. Kocher, J. Horn, A. Fogh, D. Genkin, D. Gruss, W. Haas, M. Hamburg, M. Lipp, S. Mangard, T. Prescher, M. Schwarz, Y. Yarom, Spectre Attacks: Exploiting Speculative Execution, IEEE Symposium on Security and Privacy, 2019 | M. Lipp, M. Schwarz, D. Gruss, T. Prescher, W. Haas, A. Fogh, J. Horn, S. Mangard, P. Kocher, D. Genkin, Y. Yarom, M. Hamburg, Meltdown: Reading Kernel Memory from User Space, USENIX Security Symposium, 2018 | W. Hoeffding, Probability Inequalities for Sums of Bounded Random Variables, Journal of the American Statistical Association 58, 1963 | Mozilla Foundation Security Advisory 2018-01, Speculative execution side-channel attack (Spectre), 2018 | R. Anderson, Security Engineering, 3rd ed., 2020, §19.4.5
 ---
-A modern processor does not wait. When an instruction must wait for data from memory, it goes on with the following ones; when it meets a conditional jump whose outcome it does not yet know, it guesses the direction and continues along it. If the guess turns out wrong, it discards the results and restores the registers: the state described by the manual, the one that programs see, remains exactly that of an execution in order. The lines brought into the cache by the discarded instructions, however, stay where they are.
+Whoever reads a gamebook, one of those books in which at the end of each paragraph one chooses which page to go on to, knows a small fraud. Faced with a choice, one keeps a finger on the page, reads ahead where one of the paths leads and, if the path ends badly, goes back as if nothing had happened. According to the rules of the game that reading never took place. The book nevertheless keeps a trace of it: the page that was read is easier to find again, because the spine has bent at that point. Modern processors practise the same fraud to save time, and this lesson shows what remains of the page that was read.
+
+A modern processor does not wait. When an instruction must wait for data from memory, it goes on with the following ones; when it meets a conditional jump whose outcome it does not yet know, it guesses the direction and continues along it. If the guess turns out wrong, it discards the results and restores the registers: the state described by the manual, the one that programs see, remains exactly that of an execution in order. The lines brought into the cache by the discarded instructions, however, stay where they are. We meet again two levels of description: that of the architecture, which the manual defines, and that of the microarchitecture, on which the manual is silent. Speculation is invisible at the first and leaves marks at the second.
 
 Anderson reconstructs the prehistory of the idea: in 2005 Colin Percival observed the cache misses produced by AES in another thread of execution on the same core, and two years later Onur Acıiçmez, Çetin Kaya Koç and Jean-Pierre Seifert extracted a key from the state of the branch predictor. At the beginning of 2018 Meltdown and Spectre were made public, discovered independently by several groups, among them that of Jann Horn at Google Project Zero, who had communicated them in advance to the manufacturers.
 
@@ -23,7 +25,7 @@ The output channel is that of the previous lesson, with one more source of noise
 **Proposition 1.** After $R$ attempts the adversary gets the byte wrong with probability at most
 $$255\, e^{-R\, s^2 (1-f)^2 / 2}.$$
 
-*Proof.* Fix a wrong value $v$, and let $D = \sum_{i=1}^{R} (X_i - Y_i)$, where $X_i$ is one if in attempt $i$ the right line is hot and $Y_i$ if that of $v$ is. The terms are independent and lie between $-1$ and $1$, with mean $\left(s + (1-s)f\right) - f = s(1-f) = \mu$. The adversary can err in favour of $v$ only if $D \le 0$, that is if the sum falls $R\mu$ below its own mean. By Hoeffding’s inequality, with terms in an interval of width 2, this happens with probability at most $\exp\left(-2(R\mu)^2 / (4R)\right) = e^{-R\mu^2/2}$. Summing over the 255 wrong values gives the bound.
+*Proof.* Let us fix a wrong value $v$, and let $D = \sum_{i=1}^{R} (X_i - Y_i)$, where $X_i$ is one if in attempt $i$ the right line is hot and $Y_i$ if that of $v$ is. The terms are independent and lie between $-1$ and $1$, with mean $\left(s + (1-s)f\right) - f = s(1-f) = \mu$. The adversary can err in favour of $v$ only if $D \le 0$, that is if the sum falls $R\mu$ below its own mean. By Hoeffding’s inequality, with terms in an interval of width 2, this happens with probability at most $\exp\left(-2(R\mu)^2 / (4R)\right) = e^{-R\mu^2/2}$. Summing over the 255 wrong values gives the bound.
 
 ∎
 
@@ -43,7 +45,7 @@ Anderson observes that the tools with which manufacturers verify processor desig
 
 ## Question: The less precise clock {#cronometro}
 
-After the publication of Spectre, browsers reduced the precision of the clocks available to pages. Explain why this measure does not close the channel, why it was also necessary to disable `SharedArrayBuffer`, and which defences act on the cause.
+After the publication of Spectre, browsers reduced the precision of the clocks available to pages. Let the reader explain why this measure does not close the channel, why it was also necessary to disable `SharedArrayBuffer`, and which defences act on the cause.
 
 ```risposta
 **Why it is not enough.** A less precise clock makes it harder to tell a hot line from a cold one in a single measurement: it increases the probability of error of every reading, that is the noise. By Proposition 1 noise reduces the mean gap between the right line and the others without cancelling it, and the adversary compensates by repeating the attempts, in a number proportional to $1/\mu^2$.
@@ -55,7 +57,7 @@ After the publication of Spectre, browsers reduced the precision of the clocks a
 
 ## Problem: Half the speculations {#meta}
 
-With 40% of successful speculations and 10% of lines hot by noise, use Proposition 1 to establish how many attempts guarantee reading a byte with probability at least $0.99$. Repeat the computation if a change to the processor halves the successful speculations, and compare the two bounds with the exact values, 38 and 125 attempts.
+With 40% of successful speculations and 10% of lines hot by noise, let the reader use Proposition 1 to establish how many attempts guarantee reading a byte with probability at least $0.99$. Then let the reader repeat the computation if a change to the processor halves the successful speculations, and compare the two bounds with the exact values, 38 and 125 attempts.
 
 ```svolgimento
 **The first case.** The mean gap is $\mu = 0.4 \cdot 0.9 = 0.36$. One needs $255\,e^{-R\mu^2/2} \le 0.01$, that is $R \ge 2 \ln 25\,500 / \mu^2 \approx 2 \cdot 10.15 / 0.1296 \approx 156.6$: 157 attempts suffice.

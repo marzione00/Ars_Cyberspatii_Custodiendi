@@ -4,6 +4,8 @@ obiettivo: Follow how an authority decides to whom to issue a certificate, see h
 simbolo: lucchetto
 fonti: R. Barnes, J. Hoffman-Andrews, D. McCarney, J. Kasten, RFC 8555, Automatic Certificate Management Environment (ACME), 2019 | H. Birge-Lee, Y. Sun, A. Edmundson, J. Rexford, P. Mittal, Bamboozling Certificate Authorities with BGP, USENIX Security Symposium, 2018 | H. Birge-Lee, L. Wang, D. McCarney, R. Shoemaker, J. Rexford, P. Mittal, Experiences Deploying Multi-Vantage-Point Domain Validation at Let’s Encrypt, USENIX Security Symposium, 2021 | CA/Browser Forum, Ballot SC-067v3, Require domain validation and CAA checks to be performed from multiple Network Perspectives, 2024 | CA/Browser Forum, Ballot SC-081v3, Introduce Schedule of Reducing Validity and Data Reuse Periods, 2025 | Let’s Encrypt, Ending OCSP Support in 2025, 2024
 ---
+An office that issues certificates of residence follows an economical procedure: it sends a letter with a code to the declared address, and recognises as a resident whoever sends the code back. The procedure proves only that the applicant receives the mail of that address. It is enough for someone to persuade the local post office to deliver another person's mail to him, and the certificate goes to him. The office would discover the deception by sending the same code from several post offices far from one another, since it is hard to bribe the postmen of half the country. The certificate authorities of the web follow exactly this procedure, and the remedy they have adopted is that of the multiple sendings.
+
 The lesson on trust in the Foundations asked which certificate authorities deserve trust. This one looks at their daily work: how an authority decides that whoever asks for a certificate for a name really controls that name, and what happens when the decision turns out wrong. The answer leads back to the network, because the check passes through the same routes and the same names as the lesson on routing.
 
 ## Domain validation {#convalida}
@@ -16,7 +18,7 @@ The reading takes place across the Internet. In 2018 Henry Birge-Lee and his col
 
 A hijack with an announcement as specific as the legitimate one reaches only part of the Internet, the part closest to the adversary. If the authority reads the value from several **perspectives**, far from each other, some of them see the honest server and the deception is discovered. In 2021 Birge-Lee and his colleagues, describing its deployment at Let’s Encrypt, reported that validation from several points thwarts the vast majority of BGP attacks. The CA/Browser Forum made it a rule with ballot SC-067: from 15 September 2025 every authority must corroborate validation from at least two remote perspectives, at least 500 km apart, three from March 2026, four from June 2026 and five from 15 December 2026, and from 2026 in at least two regions of different registries. The quorum table allows one disagreement with two to five remote perspectives, two from six upwards.
 
-Suppose that the hijack reaches each perspective with probability $h$, independently, and that the authority issues the certificate to the adversary if the primary perspective is hijacked and at most $f$ of the $n$ remote perspectives see the honest server.
+Let us suppose that the hijack reaches each perspective with probability $h$, independently, and that the authority issues the certificate to the adversary if the primary perspective is hijacked and at most $f$ of the $n$ remote perspectives see the honest server.
 
 **Proposition 1.** The probability that the adversary obtains the certificate is $h$ with a single perspective, and with remote corroboration
 $$P = h \sum_{j=n-f}^{n} \mathrm{C}(n, j)\, h^j (1-h)^{n-j} \le \mathrm{C}(n, f)\, h^{\,n-f+1},$$
@@ -40,7 +42,7 @@ The other way reduces the time in which a wrong certificate can do harm. With ba
 
 ## Question: The disagreement allowed {#disaccordo}
 
-The quorum table allows one remote perspective out of five not to corroborate the validation. Explain why the rule allows a disagreement, what it concedes to the adversary according to Proposition 1, and why with six perspectives and two disagreements allowed the probability can be higher than with five and one.
+The quorum table allows one remote perspective out of five not to corroborate the validation. Let the reader explain why the rule allows a disagreement, what it concedes to the adversary according to Proposition 1, and why with six perspectives and two disagreements allowed the probability can be higher than with five and one.
 
 ```risposta
 **Why allow it.** A perspective can fail for harmless reasons: a fault, a delay, a network that filters the authority’s traffic. Demanding the agreement of all would make validation fragile, and an honest site would not receive its certificate because of a problem on a single route. The disagreement allowed buys availability.
@@ -52,7 +54,7 @@ The quorum table allows one remote perspective out of five not to corroborate th
 
 ## Problem: A partial hijack {#parziale}
 
-An adversary hijacks a route that reaches 30% of the perspectives, independently. Compute the probability that it obtains a certificate from an authority with a single perspective, with two remote perspectives and one disagreement allowed, and with five and one disagreement, and compare the last value with the bound of Proposition 1. Finally compute the probability with five perspectives if the hijack reaches half of the network.
+An adversary hijacks a route that reaches 30% of the perspectives, independently. Let the reader compute the probability that it obtains a certificate from an authority with a single perspective, with two remote perspectives and one disagreement allowed, and with five and one disagreement, and compare the last value with the bound of Proposition 1, and finally the probability with five perspectives if the hijack reaches half of the network.
 
 ```svolgimento
 **One perspective.** The probability is $h = 0.3$.

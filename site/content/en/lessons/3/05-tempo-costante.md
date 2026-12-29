@@ -4,6 +4,8 @@ obiettivo: Know the rules of code whose duration does not depend on secrets, pro
 simbolo: livelli
 fonti: P. C. Kocher, Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems, CRYPTO, 1996 | P. L. Montgomery, Speeding the Pollard and Elliptic Curve Methods of Factorization, Mathematics of Computation 48 (177), 1987 | M. Joye, S.-M. Yen, The Montgomery Powering Ladder, CHES, 2002 | E. Käsper, P. Schwabe, Faster and Timing-Attack Resistant AES-GCM, CHES, 2009 | G. Goodwill, B. Jun, J. Jaffe, P. Rohatgi, A Testing Methodology for Side-Channel Resistance Validation, NIST Non-Invasive Attack Testing Workshop, 2011 | O. Reparaz, J. Balasch, I. Verbauwhede, Dude, is my code constant time?, DATE, 2017 | Y. Wang, R. Paccagnella, E. T. He, H. Shacham, C. W. Fletcher, D. Kohlbrenner, Hertzbleed: Turning Power Side-Channel Attacks Into Remote Timing Attacks on x86, USENIX Security Symposium, 2022 | Python Software Foundation, hmac: Keyed-Hashing for Message Authentication, Python documentation
 ---
+An experienced poker player learns to bet always with the same gesture and the same duration, whatever card is in his hand. One thing alone is asked of the player: that the gesture, slow or quick, should not depend on the hand. The discipline has something of metre about it. A sonnet has fourteen lines whatever it tells, and its form says nothing about the content; the rules of this lesson impose on code a metre of the same kind, in which the shape of the execution stays the same for every secret.
+
 The lessons of this module have shown three ways by which a secret reaches the adversary: the duration of a computation, the cache lines the computation touches, the instructions the processor executes ahead of time. The defence they share has an imprecise name, **constant time**: the duration may vary, provided it does not depend on secrets. Three rules follow for whoever writes the code. No conditional jump depends on a secret; no memory address read or written depends on a secret; no instruction whose duration varies with its operands receives a secret.
 
 ## The comparison without early exits {#confronto}
@@ -46,7 +48,7 @@ The module closes where it opened, with Lampson: a program communicates through 
 
 ## Question: The compiler {#compilatore}
 
-A programmer writes the comparison with the OR of the XORs, but a later version of the compiler, noticing that the final result is only compared with zero, ends the loop at the first difference. Explain why the transformation is legitimate for the language and harmful for security, and how one can notice it.
+A programmer writes the comparison with the OR of the XORs, but a later version of the compiler, noticing that the final result is only compared with zero, ends the loop at the first difference. Let the reader explain why the transformation is legitimate for the language and harmful for security, and how one can notice it.
 
 ```risposta
 **Legitimate for the language.** The rules of the language fix only the result of the program, not its duration: if the result is already different from zero after a difference, the final value is decided, and leaving the loop does not change what the program returns. For the compiler it is a correct optimization.
@@ -58,7 +60,7 @@ A programmer writes the comparison with the OR of the XORs, but a later version 
 
 ## Problem: A difference of one hundredth {#centesimo}
 
-A function has, between fixed input and random inputs, a difference in duration equal to one hundredth of the standard deviation of the measurements. Compute how many measurements per class are needed for the mean of $t$ to reach 4.5, how many for the test to exceed 4.5 with probability 0.95, and how many with the threshold 10. Finally compute the probability of a false alarm with the threshold 4.5 for a function independent of secrets.
+A function has, between fixed input and random inputs, a difference in duration equal to one hundredth of the standard deviation of the measurements. Let the reader compute how many measurements per class are needed for the mean of $t$ to reach 4.5, how many for the test to exceed 4.5 with probability 0.95, and how many with the threshold 10, and finally the probability of a false alarm with the threshold 4.5 for a function independent of secrets.
 
 ```svolgimento
 **The mean of $t$.** The mean is $\delta\sqrt{n/2}/\sigma = 0.01\sqrt{n/2}$, and it reaches 4.5 for $n = 2 \cdot 450^2 = 405\,000$ measurements per class.

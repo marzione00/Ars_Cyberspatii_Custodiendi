@@ -4,6 +4,8 @@ obiettivo: Distinguish the three kinds of rules that States have given cyberspac
 simbolo: livelli
 fonti: Council of Europe, Convention on Cybercrime, ETS No. 185, 2001 | United Nations, Convention against Cybercrime, General Assembly resolution 79/243, 2024 | M. N. Schmitt (ed.), Tallinn Manual 2.0 on the International Law Applicable to Cyber Operations, 2017 | United Nations, Report of the Group of Governmental Experts, A/70/174, 2015 | United Nations, General Assembly resolution 70/237, 2015 | R. Axelrod, The Evolution of Cooperation, 1984 | R. Anderson, Security Engineering, 3rd ed., 2020, §23.8.4
 ---
+Two neighbours share a thin wall. Each could play music loudly whenever it suits him, and enjoy it at the other's expense; each knows that the other could do the same. Usually neither does, although no law compels them, for two reasons the reader will easily recognise: the two will meet again for years, and each knows where the music comes from. If one of them were to move out tomorrow, or if the noise could come from any flat in the building, courtesy would become fragile. Between States, in cyberspace, the same two reasons hold, and the second is the harder to guarantee.
+
 The rules of cyberspace were not written by a single legislator. States have produced three kinds of them, with different force: treaties that oblige them to prosecute cybercrime and to cooperate in investigations; interpretations of the international law that already existed, applied to a domain that those who wrote it could not imagine; norms of behaviour that States declare they want to follow without being obliged to. Their effectiveness depends on what the two previous lessons speak of: on the dependences that bind States, and on the possibility of knowing who has violated the rule.
 
 ## The treaties {#trattati}
@@ -36,7 +38,7 @@ The proposition links the three lessons of the module. Norms hold where the futu
 
 ## Question: Norms that do not oblige {#obbligo}
 
-The eleven norms of 2015 are voluntary and non-binding, and no court punishes their violation. Explain what they can serve for, in the light of Proposition 1.
+The eleven norms of 2015 are voluntary and non-binding, and no court punishes their violation. Let the reader explain what they can serve for, in the light of Proposition 1.
 
 ```risposta
 **Expectations.** A declared norm establishes what counts as restraint and what as attack: without this understanding each State could consider restrained what the other considers an attack, and the trigger rule would unleash retaliation by misunderstanding.
@@ -48,7 +50,7 @@ The eleven norms of 2015 are voluntary and non-binding, and no court punishes th
 
 ## Problem: The shadow of the future {#futuro}
 
-With the payoffs of Axelrod’s tournaments, $T = 5$, $R = 3$ and $P = 1$, compute the minimum factor $\delta$ that makes restraint stable when attacks are attributed always, once in two and once in four. What probability of attribution is needed if $\delta = 0.75$?
+With the payoffs of Axelrod’s tournaments, $T = 5$, $R = 3$ and $P = 1$, let the reader compute the minimum factor $\delta$ that makes restraint stable when attacks are attributed always, once in two and once in four. What probability of attribution is needed if $\delta = 0.75$?
 
 ```svolgimento
 **The threshold.** With $T - R = 2$ and $R - P = 2$ the condition is $\delta \ge 2/(2 + 2a) = 1/(1 + a)$.

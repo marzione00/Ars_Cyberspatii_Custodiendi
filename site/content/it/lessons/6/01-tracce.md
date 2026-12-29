@@ -4,11 +4,13 @@ obiettivo: Distinguere il rilevamento dell’abuso da quello dell’anomalia, ri
 simbolo: traccia
 fonti: D. E. Denning, An Intrusion-Detection Model, IEEE Transactions on Software Engineering 13 (2), 1987 | H. G. Rice, Classes of Recursively Enumerable Sets and Their Decision Problems, Transactions of the American Mathematical Society 74, 1953 | F. Cohen, Computer Viruses: Theory and Experiments, Computers & Security 6, 1987 | R. Anderson, Security Engineering, 3rd ed., 2020, §§21.4.2.1–21.4.2.2 | S. Forrest, S. A. Hofmeyr, A. Somayaji, T. A. Longstaff, A Sense of Self for Unix Processes, IEEE S&P, 1996 | D. Wagner, P. Soto, Mimicry Attacks on Host-Based Intrusion Detection Systems, ACM CCS, 2002 | I. J. Good, The Population Frequencies of Species and the Estimation of Population Parameters, Biometrika 40, 1953
 ---
+Chi abita a lungo in una casa ne conosce i rumori: il frigorifero che riparte, la caldaia che si accende, le tubature d’inverno. Di notte un rumore nuovo sveglia, benché nessuno saprebbe descrivere in anticipo tutti i rumori sospetti. Chi sorveglia così possiede un elenco dei suoni consueti e tratta come allarme tutto il resto, senza bisogno di un elenco dei ladri. Il metodo ha due difetti, che questa lezione misura: un ladro che imita i rumori della casa passa inosservato, e la prima notte di vento produce un allarme che nessun ladro ha causato.
+
 Proteggere un sistema significa anche accorgersi di quando le protezioni hanno ceduto. Dorothy Denning propose nel 1987 un modello di rilevamento delle intrusioni fondato su profili del comportamento ordinario di utenti e programmi, rispetto ai quali misurare le deviazioni. Anderson distingue due famiglie. I sistemi che cercano l’**abuso** lavorano con un modello dell’attaccante, come gli antivirus che cercano la firma di un programma noto; quelli che cercano l’**anomalia** lavorano con un modello del comportamento normale e segnalano ciò che se ne allontana, nella speranza di riconoscere anche gli attacchi che nessuno ha ancora catalogato.
 
 ## Il limite di Rice {#rice}
 
-Nel 1953 Henry Rice dimostrò che ogni proprietà non banale della funzione calcolata da un programma è indecidibile. Si supponga che un programma $D$ riconosca una tale proprietà, posseduta da un programma $T$ e non da quello che non termina mai. Dati un programma $Q$ e un ingresso $x$, si costruisce il programma che prima esegue $Q$ su $x$ e poi si comporta come $T$: la sua funzione ha la proprietà esattamente quando $Q$ termina su $x$, e $D$ deciderebbe il problema della terminazione, che Turing aveva dimostrato indecidibile. Fred Cohen applicò l’argomento ai virus nel 1987: nessun programma decide, per ogni programma, se è un virus, e Anderson ne trae la conseguenza che dal rilevamento non ci si può aspettare una soluzione completa. Ogni rilevatore decide dunque su un’approssimazione, una firma sintattica o un campione di comportamento, e sbaglia in entrambe le direzioni: lascia passare qualche intrusione e scambia per intrusione qualche comportamento lecito. La domanda diventa quanto spesso, e a quale prezzo.
+Nel 1953 Henry Rice dimostrò che ogni proprietà non banale della funzione calcolata da un programma è indecidibile. Supponiamo che un programma $D$ riconosca una tale proprietà, posseduta da un programma $T$ e non da quello che non termina mai. Dati un programma $Q$ e un ingresso $x$, costruiamo il programma che prima esegue $Q$ su $x$ e poi si comporta come $T$: la sua funzione ha la proprietà esattamente quando $Q$ termina su $x$, e $D$ deciderebbe il problema della terminazione, che Turing aveva dimostrato indecidibile. Fred Cohen applicò l’argomento ai virus nel 1987: nessun programma decide, per ogni programma, se è un virus, e Anderson ne trae la conseguenza che dal rilevamento non ci si può aspettare una soluzione completa. Ogni rilevatore decide dunque su un’approssimazione, una firma sintattica o un campione di comportamento, e sbaglia in entrambe le direzioni: lascia passare qualche intrusione e scambia per intrusione qualche comportamento lecito. La domanda diventa quanto spesso, e a quale prezzo.
 
 ## Il senso di sé {#se}
 
@@ -34,7 +36,7 @@ La stima $N_1/N$ è quella che Irving John Good pubblicò nel 1953 attribuendola
 
 ## Domanda: Finestre più lunghe {#lunghe}
 
-Un rilevatore come quello di Forrest usa finestre di lunghezza 6, e un attaccante che conosce il profilo lo aggira per imitazione. Il gestore propone di passare a finestre più lunghe. Spiega che cosa guadagna e che cosa paga.
+Un rilevatore come quello di Forrest usa finestre di lunghezza 6, e un attaccante che conosce il profilo lo aggira per imitazione. Il gestore propone di passare a finestre più lunghe. Il lettore spieghi che cosa guadagna e che cosa paga.
 
 ```risposta
 **Il guadagno.** Una finestra più lunga prescrive un tratto più lungo di comportamento: meno sequenze sono ammesse, e l’imitazione richiede di trovare chiamate innocue che rispettino vincoli più stretti. L’attacco diventa più difficile, ma resta possibile finché esiste una sequenza di finestre del profilo che realizza lo stesso effetto; il limite di Rice resta dov’era.
@@ -44,7 +46,7 @@ Un rilevatore come quello di Forrest usa finestre di lunghezza 6, e un attaccant
 
 ## Problema: Dodici finestre rare {#rare}
 
-Un profilo ha osservato 3000 finestre, e 12 tipi vi compaiono una volta sola. Stima con la Proposizione 1 la probabilità che una finestra normale nuova produca un falso allarme e il numero medio di falsi allarmi in una traccia normale di 10 000 finestre; di quanto può sbagliare in media la stima? Se le finestre normali fossero di 200 tipi equiprobabili, quante finestre servirebbero perché la probabilità di falso allarme scenda sotto l’1%?
+Un profilo ha osservato 3000 finestre, e 12 tipi vi compaiono una volta sola. Il lettore stimi con la Proposizione 1 la probabilità che una finestra normale nuova produca un falso allarme e il numero medio di falsi allarmi in una traccia normale di 10 000 finestre; di quanto può sbagliare in media la stima? Se le finestre normali fossero di 200 tipi equiprobabili, quante finestre servirebbero perché la probabilità di falso allarme scenda sotto l’1%?
 
 ```svolgimento
 **La stima.** La frazione delle finestre il cui tipo compare una volta è $12/3000 = 0{,}004$: circa quattro falsi allarmi ogni mille finestre normali.

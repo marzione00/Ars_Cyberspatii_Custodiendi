@@ -1,4 +1,4 @@
-# Ars Cyberspatii Custodiendi 1.4.0
+# Ars Cyberspatii Custodiendi 1.5.0
 
 *Quis custodiet ipsos custodes?*
 
@@ -16,7 +16,7 @@ Libro online sulla sicurezza informatica, con un laboratorio nel browser. Chi lo
 | Teoria | Crittografia · Modelli |
 | Sistemi | **1 Protocolli** · 2 Accessi · 3 Canali laterali · 4 Reti · 5 Web · 6 Rilevamento · 7 Conflitto |
 
-- **Lezioni.** Prosa di livello universitario, con definizioni, dimostrazioni, storia delle idee e confronto con la teoria della computazione. Ogni programma ha un commento per ogni istruzione.
+- **Lezioni.** Prosa di livello universitario, con definizioni, dimostrazioni, storia delle idee e confronto con la teoria della computazione. Ogni lezione comincia da un enigma, un gioco o una piccola scena, e ogni programma ha un commento per ogni istruzione.
 - **Ricerca degli attacchi.** Per ogni proprietà dichiarata il laboratorio visita tutti gli stati raggiungibili con le sessioni previste, e restituisce un attacco fra i più brevi oppure l’assenza di attacchi entro quei limiti.
 - **Quattro viste.** Le proprietà, la conoscenza di ciascuno, le deduzioni dell’avversario, la distanza fra ciò che un partecipante crede e ciò che accade.
 - **Figure animate.** Scene isometriche che seguono un meccanismo un momento alla volta.

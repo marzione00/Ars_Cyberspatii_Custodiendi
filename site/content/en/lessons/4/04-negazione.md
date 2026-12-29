@@ -4,13 +4,15 @@ obiettivo: Understand how an attack exhausts a resource that honest users need, 
 simbolo: varco
 fonti: CERT/CC, Advisory CA-1996-21, TCP SYN Flooding and IP Spoofing Attacks, 1996 | W. Eddy, RFC 4987, TCP SYN Flooding Attacks and Common Mitigations, 2007 | A. K. Erlang, Solution of some Problems in the Theory of Probabilities of Significance in Automatic Telephone Exchanges, Elektroteknikeren 13, 1917 | C. Rossow, Amplification Hell: Revisiting Network Protocols for DDoS Abuse, NDSS, 2014 | CISA, Alert TA14-017A, UDP-Based Amplification Attacks, 2014, revised 2018 | R. Anderson, Security Engineering, 3rd ed., 2020, §§21.2.2–21.2.5
 ---
+A restaurant with twenty tables takes bookings by telephone and holds every booked table for half an hour. A prankster calls twenty times with invented names and never turns up: for half an hour the restaurant is full and empty at once, and whoever really arrives finds all the tables taken by nobody. The prankster has spent twenty phone calls, the restaurant has lost half an hour of takings. The disproportion between the cost of the one and the damage of the other is the heart of attacks on availability, and its mathematical form was found in telephone exchanges more than a century ago.
+
 Availability, the third of the properties of the first lesson, is attacked without reading or changing anything: it is enough to consume what others need. Anderson draws from it a design rule that runs through the whole lesson: in a protocol that anyone can start, the hostile user must not be able to force the honest one to work for him.
 
 ## The SYN flood {#syn}
 
 A TCP connection begins with three messages: the client sends a SYN with a number of its own, the server answers with a SYN-ACK that confirms the number and proposes another, the client confirms in turn. Between the second and the third message the server keeps the state of the **half-open** connection in a queue of limited places, until the confirmation or the expiry of a timeout. Whoever sends many SYNs, with false senders, and never confirms, fills the queue; honest clients find all the places taken. Anderson recalls that in 1996 an attack of this kind kept Panix, a New York provider, out of service for several days, and CERT published a dedicated advisory in September.
 
-Computing how many clients are refused is a problem of telephone exchanges, solved by Agner Krarup Erlang in 1917. Suppose that forged SYNs arrive at random, on average $A$ per timeout, and that each occupies a place for one timeout; the queue has $B$ places, and SYNs that find it full are lost.
+Computing how many clients are refused is a problem of telephone exchanges, solved by Agner Krarup Erlang in 1917. Let us suppose that forged SYNs arrive at random, on average $A$ per timeout, and that each occupies a place for one timeout; the queue has $B$ places, and SYNs that find it full are lost.
 
 **Proposition 1.** With Poisson arrivals and exponential durations of mean one, the probability that an honest client finds the queue full is
 $$E(B, A) = \frac{A^B / B!}{\sum_{k=0}^{B} A^k / k!}.$$
@@ -35,7 +37,7 @@ Brute force remains. Since 2016 the networks of compromised devices most used ar
 
 ## Question: The work of the honest {#lavoro}
 
-Explain why the queue of half-open connections violates Anderson’s rule, why increasing the number of places does not solve the problem according to Proposition 1, and in what way SYN cookies respect it.
+Let the reader explain why the queue of half-open connections violates Anderson’s rule, why increasing the number of places does not solve the problem according to Proposition 1, and in what way SYN cookies respect it.
 
 ```risposta
 **The violation.** The server spends memory for every SYN received, before knowing whether the client exists and will complete the connection: a packet of a few bytes, with any sender, forces the server to reserve a place for a whole timeout. The work falls on the honest party and the adversary’s cost remains minimal.
@@ -47,7 +49,7 @@ Explain why the queue of half-open connections violates Anderson’s rule, why i
 
 ## Problem: Erlang’s formula {#posti}
 
-A server keeps half-open connections in 1024 places, each for a timeout of 30 seconds. Compute, with Erlang’s formula, the fraction of honest clients refused when forged SYNs are on average 1024 per timeout; how many SYNs per second suffice to refuse 1% of them and how many to refuse half.
+A server keeps half-open connections in 1024 places, each for a timeout of 30 seconds. Let the reader compute, with Erlang’s formula, the fraction of honest clients refused when forged SYNs are on average 1024 per timeout; how many SYNs per second suffice to refuse 1% of them and how many to refuse half.
 
 ```svolgimento
 **Load equal to the places.** With $A = B = 1024$ the formula gives $E(1024, 1024) \approx 0.0245$: about one client in forty is refused, although on average the forged SYNs are barely enough to take all the places.

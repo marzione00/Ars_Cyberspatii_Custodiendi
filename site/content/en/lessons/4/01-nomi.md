@@ -4,6 +4,8 @@ obiettivo: See on which assumptions of trust routing between autonomous systems 
 simbolo: rete
 fonti: RIPE NCC, YouTube Hijacking: A RIPE NCC RIS case study, 2008 | CERT/CC, Vulnerability Note VU#800113, Multiple DNS implementations vulnerable to cache poisoning, 2008 | ISC, CVE-2008-1447: DNS Cache Poisoning Issue, 2008 | A. Hubert, R. van Mook, RFC 5452, Measures for Making DNS More Resilient against Forged Answers, 2009 | M. Lepinski, S. Kent, RFC 6480, An Infrastructure to Support Secure Internet Routing, 2012 | R. Arends, R. Austein, M. Larson, D. Massey, S. Rose, RFC 4033, DNS Security Introduction and Requirements, 2005 | R. Anderson, Security Engineering, 3rd ed., 2020, §§21.2.1, 21.2.2
 ---
+Let us imagine a country in which road signs are put up by anyone, and nobody checks where they lead. Travellers follow a reasonable rule: between two signs they prefer the more precise, and “12 High Street” wins over “Town centre”. An unscrupulous resident, or merely a careless one, puts up at the motorway exit a sign with the exact address of the town hall and an arrow towards his own house, and from that moment whoever looks for the town hall ends up at his door. The country works as long as everyone puts up honest signs, and the rule of the more precise sign, meant to guide travellers better, becomes the tool of whoever diverts them. The Internet has a country of this kind at its centre.
+
 The Internet is a federation of networks, each under a different administration, and two services hold it together: routing, which tells every network through which neighbour to go to reach an address, and name resolution, which translates a name into an address. Both were designed among participants who knew each other, and they ask everyone to believe what the neighbours announce. This lesson follows the consequences of that trust, which the protocol does not verify.
 
 ## Routing between autonomous systems {#bgp}
@@ -34,7 +36,7 @@ The first defence, distributed by almost all vendors together with the advisory,
 
 ## Question: The more specific prefix {#prefisso}
 
-A company that owns the block 203.0.113.0/24 receives the alert that another autonomous system announces 203.0.113.0/25 and 203.0.113.128/25. Explain why traffic follows the foreign announcement, what the company can do at once, and what would have stopped the announcement with RPKI.
+A company that owns the block 203.0.113.0/24 receives the alert that another autonomous system announces 203.0.113.0/25 and 203.0.113.128/25. Let the reader explain why traffic follows the foreign announcement, what the company can do at once, and what would have stopped the announcement with RPKI.
 
 ```risposta
 **Why traffic follows it.** The two /25s together cover the whole /24 and are more specific: by the rule of the longest prefix every router that receives them prefers them to the company’s announcement, whatever the length of the path. It is what happened to YouTube in 2008 with a /24 against a /22.
@@ -46,7 +48,7 @@ A company that owns the block 203.0.113.0/24 receives the alert that another aut
 
 ## Problem: Kaminsky’s races {#gare}
 
-An adversary sends 100 false answers in every race. Compute the probability of poisoning a resolver within 512 races when only the 16-bit identifier counts, the number of races and of packets needed for a probability of one half, and the same numbers with the random port, that is with $2^{31}$ combinations.
+An adversary sends 100 false answers in every race. Let the reader compute the probability of poisoning a resolver within 512 races when only the 16-bit identifier counts, the number of races and of packets needed for a probability of one half, and the same numbers with the random port, that is with $2^{31}$ combinations.
 
 ```svolgimento
 **Only the identifier.** The probability of winning a race is $p = 100/65\,536 \approx 0.00153$, and by Proposition 1 the probability within 512 races is $1 - (1-p)^{512} \approx 0.54$.

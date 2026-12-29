@@ -4,6 +4,8 @@ obiettivo: See how the state of the cache, shared between isolated processes, re
 simbolo: tabella
 fonti: J. Kelsey, B. Schneier, D. Wagner, C. Hall, Side Channel Cryptanalysis of Product Ciphers, ESORICS, 1998 | D. J. Bernstein, Cache-timing attacks on AES, 2005 | D. A. Osvik, A. Shamir, E. Tromer, Cache Attacks and Countermeasures: the Case of AES, CT-RSA, 2006 | E. Tromer, D. A. Osvik, A. Shamir, Efficient Cache Attacks on AES, and Countermeasures, Journal of Cryptology 23 (1), 2010 | Y. Yarom, K. Falkner, FLUSH+RELOAD: a High Resolution, Low Noise, L3 Cache Side-Channel Attack, USENIX Security Symposium, 2014 | R. Anderson, Security Engineering, 3rd ed., 2020, §19.4.1
 ---
+In a library the books requested recently stay on the counter, and the librarian hands them over at once; the others have to be fetched from the stacks, and the wait is a few minutes. The rules forbid asking which books another patron has read, and the librarian respects them. A curious person can, however, request a book in turn and look at the clock: if it arrives at once, someone asked for it shortly before. The curious person has broken no rule, and has merely measured a service meant to make everyone faster. In the processor that counter really exists.
+
 A processor reads memory through the **cache**, a small and fast memory that keeps recently used data, divided into lines, usually of 64 bytes. A read that finds the line in the cache is much faster than one that must fetch it from main memory. The cache is shared: between the processes that take turns on a core and, at its outermost level, among all the cores of the processor. Memory protection prevents a process from reading the data of another; it does not prevent it from noticing which lines the other has used, because those lines have evicted its own or have made their reading faster.
 
 In 1998 John Kelsey, Bruce Schneier, David Wagner and Chris Hall observed that ciphers with substitution tables are exposed to this channel: whoever guesses the result of the first round can predict whether a read of the table will miss the cache and compare the prediction with the timings. Anderson reports that, with the later improvements, a naive implementation of AES is broken by observing a few hundred encryptions.
@@ -18,7 +20,7 @@ In 2014 Yuval Yarom and Katrina Falkner proposed **Flush+Reload**, which require
 
 ## How many encryptions {#quante}
 
-Consider the attack on the first round with Flush+Reload. The table occupies $L$ lines; at every encryption, with a known and random plaintext, the victim reads the line that depends on the key and $m$ other lines, uniform and independent. The adversary sees the set of lines read and, for each of the $L$ possible values of the high bits of the key, counts in how many encryptions the line predicted by that value was read; it chooses the value with the highest count.
+Let us consider the attack on the first round with Flush+Reload. The table occupies $L$ lines; at every encryption, with a known and random plaintext, the victim reads the line that depends on the key and $m$ other lines, uniform and independent. The adversary sees the set of lines read and, for each of the $L$ possible values of the high bits of the key, counts in how many encryptions the line predicted by that value was read; it chooses the value with the highest count.
 
 **Proposition 1.** Let $q = 1 - (1 - 1/L)^m$. After $N$ encryptions the adversary finds the high bits of the key with probability at least
 $$1 - (L-1)\, q^N.$$
@@ -37,7 +39,7 @@ Smaller lines help the adversary twice: every line holds fewer entries and revea
 
 ## Question: Shared pages {#pagine}
 
-A provider of virtual machines merges identical memory pages of different customers, including those of cryptographic libraries. Explain why this choice makes Flush+Reload possible between customers, what the adversary observes and which remedy removes this condition.
+A provider of virtual machines merges identical memory pages of different customers, including those of cryptographic libraries. Let the reader explain why this choice makes Flush+Reload possible between customers, what the adversary observes and which remedy removes this condition.
 
 ```risposta
 **The condition.** Flush+Reload requires adversary and victim to read the same physical line: the adversary evicts it with `clflush` and then measures its re-reading. By merging identical pages, the system makes the AES table or the exponentiation code of the victim’s library the same physical bytes that the adversary can read in its own copy, read only.
@@ -49,7 +51,7 @@ A provider of virtual machines merges identical memory pages of different custom
 
 ## Problem: The lines of the table {#righe}
 
-With tables in 64-byte lines and 35 disturbing reads per encryption, use Proposition 1 to establish how many encryptions suffice for the high bits of one key byte to be right with probability at least $0.99$, and how many for those of all sixteen bytes. Repeat the computation for 32-byte lines, and say how many key bits one obtains in that case.
+With tables in 64-byte lines and 35 disturbing reads per encryption, let the reader use Proposition 1 to establish how many encryptions suffice for the high bits of one key byte to be right with probability at least $0.99$, and how many for those of all sixteen bytes. Then let the reader repeat the computation for 32-byte lines, and say how many key bits one obtains in that case.
 
 ```svolgimento
 **64-byte lines.** The table occupies $L = 16$ lines and $q = 1 - (15/16)^{35} \approx 0.896$. For one byte one needs $15\,q^N \le 0.01$, that is $N \ge \ln 1500 / \ln(1/q) \approx 66.3$: 67 encryptions suffice. For all sixteen bytes, observed in the same encryptions, the union bound extends to $16 \cdot 15 = 240$ wrong values and requires $N \ge \ln 24\,000 / \ln(1/q)$, that is 92 encryptions. The exact computation of the experiment shows that for one byte 60 already suffice: the bound is cautious.

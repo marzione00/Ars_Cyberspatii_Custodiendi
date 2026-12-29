@@ -18,6 +18,8 @@ Il 23 dicembre 2015 tre società di distribuzione elettrica ucraine furono attac
 
 ## Il momento giusto {#momento}
 
+Chi possiede una bottiglia di vino pregiato conosce il problema in piccolo. Aprirla per una cena qualunque spreca anni di attesa; conservarla troppo a lungo espone al rischio che il tappo ceda e il vino vada perduto. La decisione dipende da due grandezze: quanto valgono le occasioni che si presentano, e quanto è probabile che la bottiglia arrivi intatta all’occasione successiva.
+
 Robert Axelrod e Rumen Iliev studiarono nel 2014 quando conviene usare una capacità offensiva, come una vulnerabilità che solo l’attaccante conosce. Distinsero la **furtività**, la probabilità che l’uso non la faccia scoprire, e la **persistenza**, la probabilità che resti utilizzabile se non viene usata. In una versione semplificata del loro modello l’uso la rivela e la consuma sempre, cioè la furtività è nulla; a ogni periodo si presenta un’occasione di valore $S$, distribuito uniformemente fra $0$ e $1$, e chi possiede la capacità può usarla, guadagnando $S$, oppure attendere, conservandola con probabilità $p$.
 
 **Proposizione 1.** La strategia migliore usa la capacità alla prima occasione con $S \ge t$, dove
@@ -32,7 +34,7 @@ La proposizione spiega perché la calma non rassicura: un avversario razionale c
 
 ## Domanda: Sabotaggio o guerra {#sabotaggio}
 
-L’attacco alla rete elettrica ucraina del 2015 tolse la corrente a circa 225 000 clienti. Secondo i criteri di Rid, fu un atto di guerra? Spiega che cosa obietterebbe Gartzke.
+L’attacco alla rete elettrica ucraina del 2015 tolse la corrente a circa 225 000 clienti. Secondo i criteri di Rid, fu un atto di guerra? Il lettore spieghi che cosa obietterebbe Gartzke.
 
 ```risposta
 **I criteri di Rid.** L’attacco fu strumentale, perché usava l’interruzione della corrente come mezzo, e probabilmente politico, dati il bersaglio e il momento; non fu violento nel senso di Clausewitz, perché non uccise né ferì nessuno e la corrente tornò in poche ore. Rid lo classificherebbe come sabotaggio, con una componente di sovversione nella pressione sulla popolazione.
@@ -44,7 +46,7 @@ L’attacco alla rete elettrica ucraina del 2015 tolse la corrente a circa 225 0
 
 ## Problema: La posta e la pazienza {#posta}
 
-Nel modello della Proposizione 1, calcola la soglia e il valore di una capacità con persistenza $0{,}5$, $0{,}9$ e $0{,}99$. Con persistenza $0{,}9$, quante occasioni passano in media prima che la capacità venga usata o perduta?
+Nel modello della Proposizione 1, il lettore calcoli la soglia e il valore di una capacità con persistenza $0{,}5$, $0{,}9$ e $0{,}99$. Con persistenza $0{,}9$, quante occasioni passano in media prima che la capacità venga usata o perduta?
 
 ```svolgimento
 **Le soglie.** Con $p = 0{,}5$, $t = (1 - \sqrt{0{,}75})/0{,}5 \approx 0{,}268$ e il valore è circa $0{,}536$; con $p = 0{,}9$, $t = (1 - \sqrt{0{,}19})/0{,}9 \approx 0{,}627$ e il valore è circa $0{,}696$; con $p = 0{,}99$, $t \approx 0{,}868$ e il valore è circa $0{,}876$.

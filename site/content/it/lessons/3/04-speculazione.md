@@ -4,7 +4,9 @@ obiettivo: Capire come un processore che esegue istruzioni in anticipo lasci nel
 simbolo: flusso
 fonti: P. Kocher, J. Horn, A. Fogh, D. Genkin, D. Gruss, W. Haas, M. Hamburg, M. Lipp, S. Mangard, T. Prescher, M. Schwarz, Y. Yarom, Spectre Attacks: Exploiting Speculative Execution, IEEE Symposium on Security and Privacy, 2019 | M. Lipp, M. Schwarz, D. Gruss, T. Prescher, W. Haas, A. Fogh, J. Horn, S. Mangard, P. Kocher, D. Genkin, Y. Yarom, M. Hamburg, Meltdown: Reading Kernel Memory from User Space, USENIX Security Symposium, 2018 | W. Hoeffding, Probability Inequalities for Sums of Bounded Random Variables, Journal of the American Statistical Association 58, 1963 | Mozilla Foundation Security Advisory 2018-01, Speculative execution side-channel attack (Spectre), 2018 | R. Anderson, Security Engineering, 3rd ed., 2020, §19.4.5
 ---
-Un processore moderno non attende. Quando un’istruzione deve aspettare un dato dalla memoria, prosegue con le successive; quando incontra un salto condizionato di cui non conosce ancora l’esito, indovina la direzione e continua lungo quella. Se l’ipotesi si rivela sbagliata, scarta i risultati e ripristina i registri: lo stato descritto dal manuale, quello che i programmi vedono, resta esattamente quello di un’esecuzione in ordine. Le righe portate nella cache dalle istruzioni scartate, però, restano dove sono.
+Chi legge un librogame, uno di quei libri in cui alla fine di ogni paragrafo si sceglie a quale pagina proseguire, conosce una piccola frode. Davanti a una scelta si tiene un dito sulla pagina, si legge in anticipo dove porta una delle strade e, se la strada finisce male, si torna indietro come se nulla fosse. Secondo le regole del gioco quella lettura non è mai avvenuta. Il libro ne conserva tuttavia la traccia: la pagina letta si ritrova più facilmente, perché il dorso si è piegato in quel punto. I processori moderni praticano la stessa frode per guadagnare tempo, e questa lezione mostra che cosa resta della pagina letta.
+
+Un processore moderno non attende. Quando un’istruzione deve aspettare un dato dalla memoria, prosegue con le successive; quando incontra un salto condizionato di cui non conosce ancora l’esito, indovina la direzione e continua lungo quella. Se l’ipotesi si rivela sbagliata, scarta i risultati e ripristina i registri: lo stato descritto dal manuale, quello che i programmi vedono, resta esattamente quello di un’esecuzione in ordine. Le righe portate nella cache dalle istruzioni scartate, però, restano dove sono. Ritroviamo due livelli di descrizione: quello dell’architettura, che il manuale definisce, e quello della microarchitettura, sul quale il manuale tace. La speculazione è invisibile al primo e lascia segni nel secondo.
 
 Anderson ricostruisce la preistoria dell’idea: nel 2005 Colin Percival osservò le mancanze della cache prodotte da AES in un altro filo d’esecuzione dello stesso nucleo, e due anni dopo Onur Acıiçmez, Çetin Kaya Koç e Jean-Pierre Seifert ricavarono una chiave dallo stato del predittore dei salti. All’inizio del 2018 furono rese pubbliche Meltdown e Spectre, scoperte in modo indipendente da più gruppi, fra cui quello di Jann Horn a Google Project Zero, che le avevano comunicate in anticipo ai produttori.
 
@@ -23,7 +25,7 @@ Il canale di uscita è quello della lezione precedente, con un rumore in più: l
 **Proposizione 1.** Dopo $R$ tentativi l’avversario sbaglia il byte con probabilità al più
 $$255\, e^{-R\, s^2 (1-f)^2 / 2}.$$
 
-*Dimostrazione.* Si fissi un valore sbagliato $v$, e sia $D = \sum_{i=1}^{R} (X_i - Y_i)$, dove $X_i$ vale uno se nel tentativo $i$ la riga giusta è calda e $Y_i$ se lo è quella di $v$. I termini sono indipendenti e compresi fra $-1$ e $1$, con media $\left(s + (1-s)f\right) - f = s(1-f) = \mu$. L’avversario può sbagliare a favore di $v$ soltanto se $D \le 0$, cioè se la somma scende di $R\mu$ sotto la propria media. Per la disuguaglianza di Hoeffding, con termini in un intervallo di ampiezza 2, questo accade con probabilità al più $\exp\left(-2(R\mu)^2 / (4R)\right) = e^{-R\mu^2/2}$. La somma sui 255 valori sbagliati dà il limite.
+*Dimostrazione.* Fissiamo un valore sbagliato $v$, e sia $D = \sum_{i=1}^{R} (X_i - Y_i)$, dove $X_i$ vale uno se nel tentativo $i$ la riga giusta è calda e $Y_i$ se lo è quella di $v$. I termini sono indipendenti e compresi fra $-1$ e $1$, con media $\left(s + (1-s)f\right) - f = s(1-f) = \mu$. L’avversario può sbagliare a favore di $v$ soltanto se $D \le 0$, cioè se la somma scende di $R\mu$ sotto la propria media. Per la disuguaglianza di Hoeffding, con termini in un intervallo di ampiezza 2, questo accade con probabilità al più $\exp\left(-2(R\mu)^2 / (4R)\right) = e^{-R\mu^2/2}$. La somma sui 255 valori sbagliati dà il limite.
 
 ∎
 
@@ -43,7 +45,7 @@ Anderson osserva che gli strumenti con cui i produttori verificano i progetti de
 
 ## Domanda: Il cronometro meno preciso {#cronometro}
 
-Dopo la pubblicazione di Spectre i browser ridussero la precisione dei cronometri disponibili alle pagine. Spiega perché questa misura non chiude il canale, perché fu necessario disattivare anche `SharedArrayBuffer`, e quali difese agiscono sulla causa.
+Dopo la pubblicazione di Spectre i browser ridussero la precisione dei cronometri disponibili alle pagine. Il lettore spieghi perché questa misura non chiude il canale, perché fu necessario disattivare anche `SharedArrayBuffer`, e quali difese agiscono sulla causa.
 
 ```risposta
 **Perché non basta.** Un cronometro meno preciso rende più difficile distinguere una riga calda da una fredda in una singola misura: aumenta la probabilità di errore di ogni lettura, cioè il rumore. Per la Proposizione 1 il rumore riduce lo scarto medio fra la riga giusta e le altre senza annullarlo, e l’avversario compensa ripetendo i tentativi, in numero proporzionale a $1/\mu^2$.
@@ -55,7 +57,7 @@ Dopo la pubblicazione di Spectre i browser ridussero la precisione dei cronometr
 
 ## Problema: Metà delle speculazioni {#meta}
 
-Con il 40% di speculazioni riuscite e il 10% di righe calde per rumore, usa la Proposizione 1 per stabilire quanti tentativi garantiscono di leggere un byte con probabilità almeno $0{,}99$. Ripeti il calcolo se una modifica del processore dimezza le speculazioni riuscite, e confronta i due limiti con i valori esatti, 38 e 125 tentativi.
+Con il 40% di speculazioni riuscite e il 10% di righe calde per rumore, il lettore usi la Proposizione 1 per stabilire quanti tentativi garantiscono di leggere un byte con probabilità almeno $0{,}99$. Ripeta poi il calcolo se una modifica del processore dimezza le speculazioni riuscite, e confronti i due limiti con i valori esatti, 38 e 125 tentativi.
 
 ```svolgimento
 **Il primo caso.** Lo scarto medio è $\mu = 0{,}4 \cdot 0{,}9 = 0{,}36$. Occorre $255\,e^{-R\mu^2/2} \le 0{,}01$, cioè $R \ge 2 \ln 25\,500 / \mu^2 \approx 2 \cdot 10{,}15 / 0{,}1296 \approx 156{,}6$: bastano 157 tentativi.

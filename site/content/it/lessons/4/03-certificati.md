@@ -4,6 +4,8 @@ obiettivo: Seguire come un’autorità decide a chi rilasciare un certificato, v
 simbolo: lucchetto
 fonti: R. Barnes, J. Hoffman-Andrews, D. McCarney, J. Kasten, RFC 8555, Automatic Certificate Management Environment (ACME), 2019 | H. Birge-Lee, Y. Sun, A. Edmundson, J. Rexford, P. Mittal, Bamboozling Certificate Authorities with BGP, USENIX Security Symposium, 2018 | H. Birge-Lee, L. Wang, D. McCarney, R. Shoemaker, J. Rexford, P. Mittal, Experiences Deploying Multi-Vantage-Point Domain Validation at Let’s Encrypt, USENIX Security Symposium, 2021 | CA/Browser Forum, Ballot SC-067v3, Require domain validation and CAA checks to be performed from multiple Network Perspectives, 2024 | CA/Browser Forum, Ballot SC-081v3, Introduce Schedule of Reducing Validity and Data Reuse Periods, 2025 | Let’s Encrypt, Ending OCSP Support in 2025, 2024
 ---
+Un ufficio che rilascia attestati di residenza segue una procedura economica: spedisce una lettera con un codice all’indirizzo dichiarato, e riconosce come residente chi gli rimanda il codice. La procedura prova soltanto che il richiedente riceve la posta di quell’indirizzo. Basta che qualcuno convinca l’ufficio postale del quartiere a consegnargli la posta di un altro, e l’attestato va a lui. L’ufficio scoprirebbe l’inganno spedendo lo stesso codice da più uffici postali lontani fra loro, perché è difficile corrompere i portalettere di mezzo paese. Le autorità di certificazione del web seguono proprio questa procedura, e il rimedio che hanno adottato è quello delle spedizioni multiple.
+
 La lezione sulla fiducia dei Fondamenti chiedeva quali autorità di certificazione meritino fiducia. Questa ne guarda il lavoro quotidiano: come un’autorità decide che chi chiede un certificato per un nome controlla davvero quel nome, e che cosa accade quando la decisione si rivela sbagliata. La risposta porta di nuovo alla rete, perché la verifica passa per le stesse rotte e gli stessi nomi della lezione sull’instradamento.
 
 ## La convalida del dominio {#convalida}
@@ -16,7 +18,7 @@ La lettura avviene attraverso Internet. Nel 2018 Henry Birge-Lee e i suoi colleg
 
 Un dirottamento con un annuncio della stessa specificità di quello legittimo raggiunge soltanto una parte di Internet, quella più vicina all’avversario. Se l’autorità legge il valore da più **prospettive**, lontane fra loro, una parte di esse vede il server onesto e l’inganno si scopre. Nel 2021 Birge-Lee e i suoi colleghi, descrivendone la messa in opera presso Let’s Encrypt, riferirono che la convalida da più punti sventa la grande maggioranza degli attacchi BGP. Il CA/Browser Forum ne ha fatto una regola con il ballottaggio SC-067: dal 15 settembre 2025 ogni autorità deve confermare la convalida da almeno due prospettive remote, distanti almeno 500 km, tre dal marzo 2026, quattro dal giugno 2026 e cinque dal 15 dicembre 2026, e dal 2026 in almeno due regioni di registri diversi. La tabella del quorum ammette un disaccordo con due-cinque prospettive remote, due da sei in su.
 
-Si supponga che il dirottamento raggiunga ciascuna prospettiva con probabilità $h$, in modo indipendente, e che l’autorità rilasci il certificato all’avversario se la prospettiva principale è dirottata e al più $f$ delle $n$ prospettive remote vedono il server onesto.
+Supponiamo che il dirottamento raggiunga ciascuna prospettiva con probabilità $h$, in modo indipendente, e che l’autorità rilasci il certificato all’avversario se la prospettiva principale è dirottata e al più $f$ delle $n$ prospettive remote vedono il server onesto.
 
 **Proposizione 1.** La probabilità che l’avversario ottenga il certificato è $h$ con una sola prospettiva, e con la conferma remota
 $$P = h \sum_{j=n-f}^{n} \mathrm{C}(n, j)\, h^j (1-h)^{n-j} \le \mathrm{C}(n, f)\, h^{\,n-f+1},$$
@@ -40,7 +42,7 @@ L’altra strada riduce il tempo in cui un certificato sbagliato può nuocere. C
 
 ## Domanda: Il disaccordo ammesso {#disaccordo}
 
-La tabella del quorum ammette che una prospettiva remota su cinque non confermi la convalida. Spiega perché la regola ammette un disaccordo, che cosa concede all’avversario secondo la Proposizione 1, e perché con sei prospettive e due disaccordi ammessi la probabilità può essere maggiore che con cinque e uno.
+La tabella del quorum ammette che una prospettiva remota su cinque non confermi la convalida. Il lettore spieghi perché la regola ammette un disaccordo, che cosa concede all’avversario secondo la Proposizione 1, e perché con sei prospettive e due disaccordi ammessi la probabilità può essere maggiore che con cinque e uno.
 
 ```risposta
 **Perché ammetterlo.** Una prospettiva può fallire per ragioni innocue: un guasto, un ritardo, una rete che filtra il traffico dell’autorità. Pretendere l’accordo di tutte renderebbe la convalida fragile, e un sito onesto non riceverebbe il certificato per un problema di una sola via. Il disaccordo ammesso compra disponibilità.
@@ -52,7 +54,7 @@ La tabella del quorum ammette che una prospettiva remota su cinque non confermi 
 
 ## Problema: Un dirottamento parziale {#parziale}
 
-Un avversario dirotta una rotta che raggiunge il 30% delle prospettive, in modo indipendente. Calcola la probabilità che ottenga un certificato da un’autorità con una sola prospettiva, con due prospettive remote e un disaccordo ammesso, e con cinque e un disaccordo, e confronta l’ultimo valore con il limite della Proposizione 1. Calcola infine la probabilità con cinque prospettive se il dirottamento raggiunge metà della rete.
+Un avversario dirotta una rotta che raggiunge il 30% delle prospettive, in modo indipendente. Il lettore calcoli la probabilità che ottenga un certificato da un’autorità con una sola prospettiva, con due prospettive remote e un disaccordo ammesso, e con cinque e un disaccordo, e confronti l’ultimo valore con il limite della Proposizione 1; calcoli infine la probabilità con cinque prospettive se il dirottamento raggiunge metà della rete.
 
 ```svolgimento
 **Una prospettiva.** La probabilità è $h = 0{,}3$.

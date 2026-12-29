@@ -4,6 +4,8 @@ obiettivo: State the confinement problem, distinguish storage, legitimate and co
 simbolo: recinto
 fonti: B. W. Lampson, A Note on the Confinement Problem, Communications of the ACM 16 (10), 1973 | S. B. Lipner, A Comment on the Confinement Problem, ACM SOSP, 1975 | J. K. Millen, Covert Channel Capacity, IEEE Symposium on Security and Privacy, 1987 | W.-M. Hu, Reducing Timing Channels with Fuzzy Time, IEEE Symposium on Security and Privacy, 1991 | Department of Defense, Trusted Computer System Evaluation Criteria, DoD 5200.28-STD, 1985, §8 | M. Bishop, Computer Security: Art and Science, 2003, §§17.1, 17.3 | R. Anderson, Security Engineering, 3rd ed., 2020, §§9.6.3, 19.4
 ---
+Can one send a yes or a no to a friend without saying anything, without writing anything and without making any sign? Let the reader think about it for a moment before going on. One solution: agree in advance that we shall arrive at the meeting late to say yes and on time to say no. The message travels in a quantity, duration, that nobody had thought of as a means of communication, and no ban on speaking or writing stops it. This lesson deals with messages of this kind.
+
 In 1973 Butler Lampson posed a problem different from those of access control. A customer entrusts its data to a service written by someone else, for example a program that computes taxes, and wants the service not to transmit them to its owner. The service must read the data to do its work, and the prohibition therefore concerns what the program communicates while it works. Lampson called it the **confinement problem**.
 
 ## The ways out {#vie}
@@ -16,7 +18,7 @@ Lampson divided these ways into three kinds. **Storage channels** go through obj
 
 To confine a program Lampson gave four rules. **Total isolation** forbids the confined program any call to other programs: it suffices, but it is impractical. **Transitivity** requires every untrusted program called by a confined program to be confined in turn. **Masking** requires that the caller be able to determine all the inputs of the program into legitimate and covert channels: for the bill, the vendor publishes the rules of computation and the customer checks the amount. **Enforcement** gives the supervisor the task of making those specifications respected, possibly by slowing the program down or generating spurious disk references. Lampson observed that the solution is simple in principle and may cost a great deal, and that whoever accepts a small leak can limit itself to reducing the capacity of the channel.
 
-Steven Lipner added in 1975 that every process has an idea, however rough, of time, and can “write” it by holding or releasing the processor: time is a resource shared by all, and the channel that runs through it is closed only by isolating the processes. Bishop accordingly distinguishes **timing channels**, which use the order or duration of accesses to a resource, from storage channels, which use an attribute of it. In the KVM/370 system two virtual machines communicated through the processor quantum: the sender gave up the processor at once to send a zero and used it in full to send a one, and the receiver measured how soon it obtained it. The channel is **noisy** when the resource is shared with others too, whose accesses mix with the signal.
+Steven Lipner added in 1975 that every process has an idea, however rough, of time, and can “write” it by holding or releasing the processor: time is a resource shared by all, and the channel that runs through it is closed only by isolating the processes. It is the meeting of the opening, brought inside a computer: two processes that cannot exchange anything can always arrive early or late. Bishop accordingly distinguishes **timing channels**, which use the order or duration of accesses to a resource, from storage channels, which use an attribute of it. In the KVM/370 system two virtual machines communicated through the processor quantum: the sender gave up the processor at once to send a zero and used it in full to send a one, and the receiver measured how soon it obtained it. The channel is **noisy** when the resource is shared with others too, whose accesses mix with the signal.
 
 ## Capacity {#capacita}
 
@@ -50,7 +52,7 @@ In the following lessons the sender no longer cooperates: it is a program that c
 
 ## Question: The amount charged {#bolletta}
 
-A confined service charges for every use an amount that it chooses freely between 1 and 1024 cents. Explain how much information it can transmit to its owner at every use, why limiting the format of the bill is not enough, and how the masking rule closes the channel.
+A confined service charges for every use an amount that it chooses freely between 1 and 1024 cents. Let the reader explain how much information it can transmit to its owner at every use, why limiting the format of the bill is not enough, and how the masking rule closes the channel.
 
 ```risposta
 **How much gets through.** With 1024 possible amounts, chosen freely, the service transmits up to $\log_2 1024 = 10$ bits per use: the bill is a legitimate channel, foreseen for the work of the service, and the owner reads it anyway.
@@ -62,7 +64,7 @@ A confined service charges for every use an amount that it chooses freely betwee
 
 ## Problem: The ten-millisecond quantum {#quanto}
 
-Two virtual machines share a processor with a quantum of 10 milliseconds, and the sender sends one bit per quantum with the channel of this lesson, with $D/\sigma = 2$. Compute the capacity in bits per second, what remains if the added noise brings $D/\sigma$ to $0.5$, and the value of $D/\sigma$ below which the channel falls to one bit per second. Finally compare with triple repetition at $D/\sigma = 2$.
+Two virtual machines share a processor with a quantum of 10 milliseconds, and the sender sends one bit per quantum with the channel of this lesson, with $D/\sigma = 2$. Let the reader compute the capacity in bits per second, what remains if the added noise brings $D/\sigma$ to $0.5$, and the value of $D/\sigma$ below which the channel falls to one bit per second, and finally compare with triple repetition at $D/\sigma = 2$.
 
 ```svolgimento
 **The initial channel.** With one hundred measurements per second and $p = \Phi(-1) \approx 0.159$, Proposition 1 gives $1 - H(0.159) \approx 0.369$ bits per measurement, about 37 bits per second: below the threshold of one hundred bits, but well above that of one bit per second.

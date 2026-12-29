@@ -4,6 +4,8 @@ obiettivo: Conoscere le regole del codice la cui durata non dipende dai segreti,
 simbolo: livelli
 fonti: P. C. Kocher, Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems, CRYPTO, 1996 | P. L. Montgomery, Speeding the Pollard and Elliptic Curve Methods of Factorization, Mathematics of Computation 48 (177), 1987 | M. Joye, S.-M. Yen, The Montgomery Powering Ladder, CHES, 2002 | E. Käsper, P. Schwabe, Faster and Timing-Attack Resistant AES-GCM, CHES, 2009 | G. Goodwill, B. Jun, J. Jaffe, P. Rohatgi, A Testing Methodology for Side-Channel Resistance Validation, NIST Non-Invasive Attack Testing Workshop, 2011 | O. Reparaz, J. Balasch, I. Verbauwhede, Dude, is my code constant time?, DATE, 2017 | Y. Wang, R. Paccagnella, E. T. He, H. Shacham, C. W. Fletcher, D. Kohlbrenner, Hertzbleed: Turning Power Side-Channel Attacks Into Remote Timing Attacks on x86, USENIX Security Symposium, 2022 | Python Software Foundation, hmac: Keyed-Hashing for Message Authentication, Python documentation
 ---
+Un giocatore di poker esperto impara a puntare sempre con lo stesso gesto e con la stessa durata, qualunque carta abbia in mano. Al giocatore si chiede una cosa sola: che il gesto, lento o veloce, non dipenda dalla mano. La disciplina ha qualcosa della metrica. Un sonetto ha quattordici versi qualunque cosa racconti, e la sua forma non dice nulla del contenuto; le regole di questa lezione impongono al codice una metrica dello stesso genere, nella quale la forma dell’esecuzione resta la stessa per ogni segreto.
+
 Le lezioni di questo modulo hanno mostrato tre vie per le quali un segreto raggiunge l’avversario: la durata di un calcolo, le righe della cache che il calcolo tocca, le istruzioni che il processore esegue in anticipo. La difesa che le accomuna ha un nome impreciso, **tempo costante**: la durata può variare, purché non dipenda dai segreti. Ne discendono tre regole per chi scrive il codice. Nessun salto condizionato dipende da un segreto; nessun indirizzo di memoria letto o scritto dipende da un segreto; nessuna istruzione la cui durata varia con gli operandi riceve un segreto.
 
 ## Il confronto senza uscite anticipate {#confronto}
@@ -46,7 +48,7 @@ Il modulo si chiude dove si era aperto, con Lampson: un programma comunica attra
 
 ## Domanda: Il compilatore {#compilatore}
 
-Un programmatore scrive il confronto con l’OR degli XOR, ma una versione successiva del compilatore, notando che il risultato finale viene soltanto confrontato con zero, termina il ciclo alla prima differenza. Spiega perché la trasformazione è lecita per il linguaggio e dannosa per la sicurezza, e come si può accorgersene.
+Un programmatore scrive il confronto con l’OR degli XOR, ma una versione successiva del compilatore, notando che il risultato finale viene soltanto confrontato con zero, termina il ciclo alla prima differenza. Il lettore spieghi perché la trasformazione è lecita per il linguaggio e dannosa per la sicurezza, e come si può accorgersene.
 
 ```risposta
 **Lecita per il linguaggio.** Le regole del linguaggio stabiliscono soltanto il risultato del programma, non la durata: se il risultato è già diverso da zero dopo una differenza, il valore finale è deciso, e uscire dal ciclo non cambia ciò che il programma restituisce. Per il compilatore è un’ottimizzazione corretta.
@@ -58,7 +60,7 @@ Un programmatore scrive il confronto con l’OR degli XOR, ma una versione succe
 
 ## Problema: Una differenza di un centesimo {#centesimo}
 
-Una funzione ha, fra ingresso fisso e ingressi casuali, una differenza di durata pari a un centesimo della deviazione standard delle misure. Calcola quante misure per classe servono perché la media di $t$ raggiunga 4,5, quante perché il test superi 4,5 con probabilità 0,95, e quante con la soglia 10. Calcola infine la probabilità di un falso allarme con la soglia 4,5 per una funzione indipendente dai segreti.
+Una funzione ha, fra ingresso fisso e ingressi casuali, una differenza di durata pari a un centesimo della deviazione standard delle misure. Il lettore calcoli quante misure per classe servono perché la media di $t$ raggiunga 4,5, quante perché il test superi 4,5 con probabilità 0,95, e quante con la soglia 10; calcoli infine la probabilità di un falso allarme con la soglia 4,5 per una funzione indipendente dai segreti.
 
 ```svolgimento
 **La media di $t$.** La media vale $\delta\sqrt{n/2}/\sigma = 0{,}01\sqrt{n/2}$, e raggiunge 4,5 per $n = 2 \cdot 450^2 = 405\,000$ misure per classe.

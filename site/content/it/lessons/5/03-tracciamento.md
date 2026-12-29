@@ -4,13 +4,15 @@ obiettivo: Descrivere come un terzo incorporato in molti siti riconosca lo stess
 simbolo: traccia
 fonti: S. Englehardt, A. Narayanan, Online Tracking: A 1-million-site Measurement and Analysis, ACM CCS, 2016 | S. Englehardt, D. Reisman, C. Eubank, P. Zimmerman, J. Mayer, A. Narayanan, E. W. Felten, Cookies That Give You Away: The Surveillance Implications of Web Tracking, WWW, 2015 | Directive 2002/58/EC, Art. 5(3), as amended by Directive 2009/136/EC | Regulation (EU) 2016/679, Art. 4(11) and Recital 32 | CJEU, Case C-673/17, Planet49, 2019 | EDPB, Guidelines 05/2020 on consent under Regulation 2016/679, 2020 | C. Matte, N. Bielova, C. Santos, Do Cookie Banners Respect my Choice?, IEEE S&P, 2020 | M. Nouwens, I. Liccardi, M. Veale, D. Karger, L. Kagal, Dark Patterns after the GDPR: Scraping Consent Pop-ups and Demonstrating their Influence, CHI, 2020
 ---
+In un piccolo paese il fornaio sa che compro il pane integrale, l’edicolante sa quali giornali leggo, il ferramenta sa che sto ridipingendo una stanza. Nessuno di loro conosce la mia giornata. Supponiamo però che in ogni negozio lavori, dietro il bancone, un commesso della stessa agenzia, e che i commessi si scambino ogni sera ciò che hanno visto. L’agenzia possiede allora un ritratto che nessun negozio possiede e che nessuno ha mai disegnato per intero: esiste a un livello superiore a quello dei negozi, come la conoscenza di un formicaio esiste a un livello superiore a quello delle singole formiche. Sul web l’agenzia esiste, e i suoi commessi si chiamano tracciatori.
+
 Ogni pagina che incorpora una risorsa di terzi, un’immagine, un programma pubblicitario, un pulsante per la condivisione, invia a quel terzo una richiesta, e con essa l’indirizzo della pagina e i cookie che il terzo ha lasciato nel browser. Se lo stesso terzo è incorporato in molti siti, il suo cookie lo accompagna ovunque: è un **tracciatore**, e il cookie di terza parte gli permette di riconoscere lo stesso browser su siti che non hanno nulla in comune. Nella misura che Steven Englehardt e Arvind Narayanan condussero nel gennaio 2016 sul milione di siti più visitati, i terzi presenti su almeno due siti erano più di 81 000, ma soltanto 123 comparivano su più dell’1% dei siti, e sei organizzazioni, fra cui Google, Facebook, Twitter e Amazon, su più del 10%.
 
 ## La sincronizzazione {#sincronizzazione}
 
 Due tracciatori possono scambiarsi gli identificativi. Il primo fa caricare al browser una risorsa del secondo, con il proprio identificativo scritto nell’indirizzo; il secondo, che riceve insieme il proprio cookie, registra la corrispondenza. È la **sincronizzazione dei cookie**, e da quel momento i due profili sono uno solo. Nella misura del 2016 si sincronizzavano con almeno un altro terzo 45 dei 50 terzi più diffusi, 85 dei primi 100, 157 dei primi 200 e 460 dei primi 1000; il cookie più promiscuo veniva passato a 82 altri terzi, presenti insieme su 752 dei mille siti più visitati. L’anno prima Englehardt, con Dillon Reisman, Christian Eubank, Peter Zimmerman, Jonathan Mayer, Narayanan e Edward Felten, aveva mostrato che perfino un osservatore passivo della rete, collegando le visite che condividono un cookie del traffico in chiaro e poi i collegamenti fra loro, ricostruisce dal 62 al 73% della navigazione di un utente tipico.
 
-Il fenomeno si lascia ridurre a un modello. L’utente visita $k$ siti diversi; una coalizione di $c$ tracciatori, che sincronizzano i loro identificativi, è presente su ciascun sito con probabilità $q$ per ogni tracciatore, indipendentemente. Si chiede quale frazione delle visite il profilo più grande della coalizione contenga.
+Il fenomeno si lascia ridurre a un modello. L’utente visita $k$ siti diversi; una coalizione di $c$ tracciatori, che sincronizzano i loro identificativi, è presente su ciascun sito con probabilità $q$ per ogni tracciatore, indipendentemente. Ci chiediamo quale frazione delle visite il profilo più grande della coalizione contenga.
 
 **Proposizione 1.** Con i cookie comuni a tutti i siti, il profilo della coalizione contiene in media una frazione $1 - (1-q)^c$ delle visite, e nessun modo di collegare le visite attraverso i cookie dei $c$ tracciatori ne raccoglie di più. Con i cookie divisi per sito, nessun profilo copre più di un sito su $k$.
 
@@ -34,7 +36,7 @@ I banner che raccolgono questo consenso sono stati misurati. Célestin Matte, Na
 
 ## Domanda: Il consenso per prosecuzione {#prosegue}
 
-Un sito mostra un banner con la frase «Proseguendo la navigazione accetti i cookie di profilazione», e prima di qualunque scelta ha già impostato i cookie di tre tracciatori. Spiega quali regole viola e perché.
+Un sito mostra un banner con la frase «Proseguendo la navigazione accetti i cookie di profilazione», e prima di qualunque scelta ha già impostato i cookie di tre tracciatori. Il lettore spieghi quali regole viola e perché.
 
 ```risposta
 **I cookie impostati prima.** La direttiva permette di conservare informazioni nel terminale soltanto dopo il consenso, salvo ciò che è strettamente necessario al servizio: i cookie dei tracciatori non lo sono, e impostarli prima della scelta è lo stesso comportamento che Matte, Bielova e Santos trovarono in 141 siti.
@@ -46,7 +48,7 @@ Un sito mostra un banner con la frase «Proseguendo la navigazione accetti i coo
 
 ## Problema: Sei organizzazioni {#coalizione}
 
-Ogni tracciatore alleato è presente sul 10% dei siti, indipendentemente dagli altri, e l’utente visita 50 siti. Con la Proposizione 1, calcola la frazione media della navigazione riunita da una coalizione di uno, cinque e venti tracciatori, e quanti ne servono per il 90%. Se le sei organizzazioni presenti su più del 10% dei siti si sincronizzassero, quale frazione raccoglierebbero almeno? Quanti tracciatori servono per arrivare al 62% di Englehardt e dei suoi colleghi? Che cosa cambia con i cookie divisi per sito?
+Ogni tracciatore alleato è presente sul 10% dei siti, indipendentemente dagli altri, e l’utente visita 50 siti. Con la Proposizione 1, il lettore calcoli la frazione media della navigazione riunita da una coalizione di uno, cinque e venti tracciatori, e quanti ne servono per il 90%. Se le sei organizzazioni presenti su più del 10% dei siti si sincronizzassero, quale frazione raccoglierebbero almeno? Quanti tracciatori servono per arrivare al 62% di Englehardt e dei suoi colleghi? Che cosa cambia con i cookie divisi per sito?
 
 ```svolgimento
 **Uno, cinque, venti.** La frazione è $1 - 0{,}9^c$: $0{,}1$ con un tracciatore, $1 - 0{,}9^5 \approx 0{,}410$ con cinque, $1 - 0{,}9^{20} \approx 0{,}878$ con venti.

@@ -4,7 +4,9 @@ obiettivo: Understand how the duration of a computation reveals the secret it wo
 simbolo: emissione
 fonti: P. C. Kocher, Timing Attacks on Implementations of Diffie-Hellman, RSA, DSS, and Other Systems, CRYPTO, 1996 | D. Brumley, D. Boneh, Remote Timing Attacks are Practical, USENIX Security Symposium, 2003 | N. Lawson, Security advisory: timing attack in HMAC verification, Keyczar Discuss, 2009 | S. A. Crosby, D. S. Wallach, R. H. Riedi, Opportunities and Limits of Remote Timing Attacks, ACM Transactions on Information and System Security 12 (3), 2009 | T. Van Goethem, C. Pöpper, W. Joosen, M. Vanhoef, Timeless Timing Attacks: Exploiting Concurrency to Leak Secrets over Remote Connections, USENIX Security Symposium, 2020 | M. Bishop, Computer Security: Art and Science, 2003, §17.1 | R. Anderson, Security Engineering, 3rd ed., 2020, §§19.4.1, 19.4.2
 ---
-The previous lesson dealt with a sender that chooses to communicate. In 1996 Paul Kocher showed that the sender can be an honest program carrying out a computation on a secret: the time taken depends on the data, and whoever measures it learns something about the secret. The program has no instruction that transmits, and its description as a function from inputs to outputs is correct; what that description leaves out is the duration.
+A combination lock with four wheels of ten digits admits ten thousand combinations. Suppose the lock is faulty, and that every wheel gives a small click when it stops on the right digit. Let the reader compute how many attempts are now enough. At most ten per wheel, forty in all: the fault turns a product into a sum, and the number of attempts grows in proportion to the wheels instead of exponentially. The lock answers a finer question than the one it was built for, and says how far the combination is right. This lesson shows that a correct program can behave like that lock, with a click of a few nanoseconds.
+
+The previous lesson dealt with a sender that chooses to communicate. In 1996 Paul Kocher showed that the sender can be an honest program carrying out a computation on a secret: the time taken depends on the data, and whoever measures it learns something about the secret. The program has no instruction that transmits, and its description as a function from inputs to outputs is correct; what that description leaves out is the duration. These are two levels of description of the same object: at the level of functions the program is beyond reproach, at the level of executions each of its branches has a duration of its own, and the adversary looks at the second.
 
 ## The exponent {#esponente}
 
@@ -22,7 +24,7 @@ The attack tries all the values of the first character and measures the answers:
 $$p_k = \int_{-\infty}^{+\infty} \varphi(x)\, \Phi\!\left(x + \frac{\delta \sqrt{k}}{\sigma}\right)^{A-1} dx,$$
 where $\varphi$ and $\Phi$ are the normal density and distribution function, and it recovers a secret of $n$ characters with probability $p_k^{\,n}$, using $n A k$ measurements.
 
-*Proof.* The mean of $k$ measurements has normal noise with standard deviation $\sigma/\sqrt{k}$. Measure everything in this unit: the mean of the right candidate is $s + X$, with $s = \delta\sqrt{k}/\sigma$, those of the $A - 1$ wrong ones are $Y_1, \dots, Y_{A-1}$, and $X, Y_1, \dots$ are independent standard normals. The adversary guesses if all the $Y_j$ are smaller than $s + X$. With $X = x$ fixed, each one is with probability $\Phi(x + s)$, all together with probability $\Phi(x+s)^{A-1}$, and integrating over the density of $X$ gives $p_k$. A wrong character makes the durations of all the following candidates equal, and the attack succeeds only if every character is right: the positions use independent measurements, and the probability is $p_k^{\,n}$. The measurements are $k$ for each of the $A$ candidates of each of the $n$ positions.
+*Proof.* The mean of $k$ measurements has normal noise with standard deviation $\sigma/\sqrt{k}$. Let us measure everything in this unit: the mean of the right candidate is $s + X$, with $s = \delta\sqrt{k}/\sigma$, those of the $A - 1$ wrong ones are $Y_1, \dots, Y_{A-1}$, and $X, Y_1, \dots$ are independent standard normals. The adversary guesses if all the $Y_j$ are smaller than $s + X$. With $X = x$ fixed, each one is with probability $\Phi(x + s)$, all together with probability $\Phi(x+s)^{A-1}$, and integrating over the density of $X$ gives $p_k$. A wrong character makes the durations of all the following candidates equal, and the attack succeeds only if every character is right: the positions use independent measurements, and the probability is $p_k^{\,n}$. The measurements are $k$ for each of the $A$ candidates of each of the $n$ positions.
 
 ∎
 
@@ -40,7 +42,7 @@ Proposition 1 explains why noise is not enough as a defence: it increases the nu
 
 ## Question: The random delay {#ritardo}
 
-To protect the verification of a tag, the operator of a service adds to every answer a random delay uniform between zero and ten milliseconds, much larger than the difference between a right character and a wrong one. Explain why the protection does not close the channel and what changes for the adversary.
+To protect the verification of a tag, the operator of a service adds to every answer a random delay uniform between zero and ten milliseconds, much larger than the difference between a right character and a wrong one. Let the reader explain why the protection does not close the channel and what changes for the adversary.
 
 ```risposta
 **The signal remains.** The random delay is independent of the comparison: it adds to the duration of the check and leaves unchanged the mean difference $\delta$ between the right candidate and the others. Averaging many measurements, the contribution of the delay shrinks like any other noise.
@@ -52,7 +54,7 @@ To protect the verification of a tag, the operator of a service adds to every an
 
 ## Problem: The twenty-byte tag {#etichetta}
 
-A service verifies 20-byte HMAC-SHA-1 tags with a comparison that stops at the first error, and in every measurement the difference due to a right byte is one tenth of the standard deviation of the noise. Compute how many measurements per candidate are needed for every byte to be right with probability $0.99$, how many measurements are needed in all and with what probability the whole tag is obtained; then say what changes if the noise doubles, and compare with exhaustive search.
+A service verifies 20-byte HMAC-SHA-1 tags with a comparison that stops at the first error, and in every measurement the difference due to a right byte is one tenth of the standard deviation of the noise. Let the reader compute how many measurements per candidate are needed for every byte to be right with probability $0.99$, how many measurements are needed in all and with what probability the whole tag is obtained; then say what changes if the noise doubles, and compare with exhaustive search.
 
 ```svolgimento
 **Measurements per candidate.** With $A = 256$ the probability of Proposition 1 reaches $0.99$ when $\delta\sqrt{k}/\sigma \approx 5.36$; with $\delta/\sigma = 0.1$ one therefore needs $k \approx 2900$ measurements per candidate.

@@ -4,6 +4,8 @@ obiettivo: Distinguere i tre tipi di filtro e le loro debolezze, leggere un insi
 simbolo: recinto
 fonti: P. Ferguson, D. Senie, RFC 2827, Network Ingress Filtering: Defeating Denial of Service Attacks which employ IP Source Address Spoofing, 2000 | S. Kent, RFC 4301, Security Architecture for the Internet Protocol, 2005 | S. Kent, RFC 4303, IP Encapsulating Security Payload (ESP), 2005 | R. Anderson, Security Engineering, 3rd ed., 2020, §§21.4.1, 21.5.2.4
 ---
+Un portiere riceve due istruzioni scritte su un foglio, una sotto l’altra: «lascia entrare chi ha l’invito» e «non lasciar entrare i rappresentanti di commercio». Un rappresentante si presenta con un invito in mano. Il lettore decida che cosa deve fare il portiere prima di proseguire. Se legge il foglio dall’alto e si ferma alla prima istruzione che descrive il visitatore, lo lascia entrare; se tratta il divieto come una regola superiore, lo respinge. Le due istruzioni sono chiare, e l’ambiguità sta tutta nel modo di leggerle. Un filtro di rete è un portiere che legge un foglio del genere, e la prima cosa da stabilire è il modo in cui lo legge.
+
 Il filtro nasce da un’idea di economia: se le macchine di un’organizzazione non si possono proteggere tutte, si protegge il punto per cui il traffico deve passare. Anderson ricorda che il nome viene dalla paratia metallica che separa il motore dall’abitacolo di un’auto, e che il dibattito fra chi voleva proteggere ogni macchina e chi giudicava la cosa impraticabile, aperto a metà degli anni Novanta, non si è mai chiuso.
 
 ## Tre specie di filtri {#specie}
@@ -37,7 +39,7 @@ La curva dipende quasi soltanto dal rapporto fra la finestra e il ritardo medio:
 
 ## Domanda: La regola in fondo {#regola}
 
-Un filtro ha, in quest’ordine, le regole «consenti TCP verso la porta 443 del server web», «vieta tutto da 198.51.100.0/24», «consenti tutto». Un amministratore voleva bloccare la rete 198.51.100.0/24 per intero. Spiega che cosa accade ai pacchetti di quella rete diretti alla porta 443, che cosa comporta l’ultima regola, e come riscriveresti l’elenco.
+Un filtro ha, in quest’ordine, le regole «consenti TCP verso la porta 443 del server web», «vieta tutto da 198.51.100.0/24», «consenti tutto». Un amministratore voleva bloccare la rete 198.51.100.0/24 per intero. Il lettore spieghi che cosa accade ai pacchetti di quella rete diretti alla porta 443, che cosa comporta l’ultima regola, e come riscriverebbe l’elenco.
 
 ```risposta
 **La porta 443.** Con la semantica della prima corrispondenza, un pacchetto da 198.51.100.7 diretto alla porta 443 del server soddisfa già la prima regola e viene consentito; il divieto della seconda non lo raggiunge mai. L’amministratore ha scritto il blocco dopo l’eccezione, che quindi lo precede.

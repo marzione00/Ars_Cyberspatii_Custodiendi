@@ -4,11 +4,13 @@ obiettivo: Distinguish the detection of misuse from that of anomaly, recognize i
 simbolo: traccia
 fonti: D. E. Denning, An Intrusion-Detection Model, IEEE Transactions on Software Engineering 13 (2), 1987 | H. G. Rice, Classes of Recursively Enumerable Sets and Their Decision Problems, Transactions of the American Mathematical Society 74, 1953 | F. Cohen, Computer Viruses: Theory and Experiments, Computers & Security 6, 1987 | R. Anderson, Security Engineering, 3rd ed., 2020, §§21.4.2.1–21.4.2.2 | S. Forrest, S. A. Hofmeyr, A. Somayaji, T. A. Longstaff, A Sense of Self for Unix Processes, IEEE S&P, 1996 | D. Wagner, P. Soto, Mimicry Attacks on Host-Based Intrusion Detection Systems, ACM CCS, 2002 | I. J. Good, The Population Frequencies of Species and the Estimation of Population Parameters, Biometrika 40, 1953
 ---
+Whoever has lived in a house for a long time knows its noises: the fridge starting again, the boiler switching on, the pipes in winter. At night a new noise wakes one up, although nobody could describe in advance all the suspicious noises. Whoever keeps watch in this way owns a list of the usual sounds and treats everything else as an alarm, with no need for a list of burglars. The method has two defects, which this lesson measures: a burglar who imitates the noises of the house goes unnoticed, and the first windy night produces an alarm that no burglar caused.
+
 Protecting a system also means noticing when the protections have given way. Dorothy Denning proposed in 1987 a model of intrusion detection founded on profiles of the ordinary behaviour of users and programs, against which deviations are measured. Anderson distinguishes two families. The systems that look for **misuse** work with a model of the attacker, like the antivirus programs that look for the signature of a known program; those that look for **anomaly** work with a model of normal behaviour and report what departs from it, in the hope of recognizing also the attacks that nobody has catalogued yet.
 
 ## Rice’s limit {#rice}
 
-In 1953 Henry Rice proved that every non-trivial property of the function computed by a program is undecidable. Suppose that a program $D$ recognizes such a property, possessed by a program $T$ and not by the program that never terminates. Given a program $Q$ and an input $x$, one builds the program that first runs $Q$ on $x$ and then behaves like $T$: its function has the property exactly when $Q$ terminates on $x$, and $D$ would decide the halting problem, which Turing had proved undecidable. Fred Cohen applied the argument to viruses in 1987: no program decides, for every program, whether it is a virus, and Anderson draws the consequence that no complete solution can be expected from detection. Every detector therefore decides on an approximation, a syntactic signature or a sample of behaviour, and errs in both directions: it lets some intrusion pass and mistakes some lawful behaviour for an intrusion. The question becomes how often, and at what price.
+In 1953 Henry Rice proved that every non-trivial property of the function computed by a program is undecidable. Let us suppose that a program $D$ recognizes such a property, possessed by a program $T$ and not by the program that never terminates. Given a program $Q$ and an input $x$, we build the program that first runs $Q$ on $x$ and then behaves like $T$: its function has the property exactly when $Q$ terminates on $x$, and $D$ would decide the halting problem, which Turing had proved undecidable. Fred Cohen applied the argument to viruses in 1987: no program decides, for every program, whether it is a virus, and Anderson draws the consequence that no complete solution can be expected from detection. Every detector therefore decides on an approximation, a syntactic signature or a sample of behaviour, and errs in both directions: it lets some intrusion pass and mistakes some lawful behaviour for an intrusion. The question becomes how often, and at what price.
 
 ## A sense of self {#se}
 
@@ -34,7 +36,7 @@ The estimate $N_1/N$ is the one that Irving John Good published in 1953 attribut
 
 ## Question: Longer windows {#lunghe}
 
-A detector like Forrest’s uses windows of length 6, and an attacker who knows the profile evades it by mimicry. The administrator proposes to move to longer windows. Explain what he gains and what he pays.
+A detector like Forrest’s uses windows of length 6, and an attacker who knows the profile evades it by mimicry. The administrator proposes to move to longer windows. Let the reader explain what he gains and what he pays.
 
 ```risposta
 **The gain.** A longer window prescribes a longer stretch of behaviour: fewer sequences are admitted, and mimicry requires finding harmless calls that respect tighter constraints. The attack becomes harder, but remains possible as long as there exists a sequence of windows of the profile that achieves the same effect; Rice’s limit stays where it was.
@@ -44,7 +46,7 @@ A detector like Forrest’s uses windows of length 6, and an attacker who knows 
 
 ## Problem: Twelve rare windows {#rare}
 
-A profile has observed 3000 windows, and 12 kinds appear in it only once. Estimate with Proposition 1 the probability that a new normal window produces a false alarm and the mean number of false alarms in a normal trace of 10,000 windows; by how much can the estimate err on average? If the normal windows were of 200 equally likely kinds, how many windows would be needed for the probability of a false alarm to fall below 1%?
+A profile has observed 3000 windows, and 12 kinds appear in it only once. Let the reader estimate with Proposition 1 the probability that a new normal window produces a false alarm and the mean number of false alarms in a normal trace of 10,000 windows; by how much can the estimate err on average? If the normal windows were of 200 equally likely kinds, how many windows would be needed for the probability of a false alarm to fall below 1%?
 
 ```svolgimento
 **The estimate.** The share of the windows whose kind appears once is $12/3000 = 0.004$: about four false alarms every thousand normal windows.

@@ -4,6 +4,8 @@ obiettivo: Mostrare che la qualità di un allarme dipende dalla rarità di ciò 
 simbolo: livelli
 fonti: S. Axelsson, The Base-Rate Fallacy and the Difficulty of Intrusion Detection, ACM Transactions on Information and System Security 3 (3), 2000 | W. Stallings, L. Brown, Computer Security: Principles and Practice, 5th ed., §8.2 and Appendix I
 ---
+Nella favola di Esopo il pastorello grida «al lupo» per scherzo, i contadini accorrono e non trovano nulla; quando il lupo arriva davvero, nessuno accorre più. La favola si legge di solito come una lezione sulla menzogna. Si può leggerla anche come un teorema sugli allarmi: un segnale che suona spesso senza motivo perde il suo significato, qualunque sia l’onestà di chi lo emette. Un rilevatore che non sbaglia mai le proprie misure può diventare il pastorello di Esopo per una ragione puramente aritmetica, e questa lezione mostra quale.
+
 Un rilevatore che riconosce il 99% delle intrusioni e sbaglia sull’1% del traffico normale sembra eccellente. Se però le intrusioni sono una ogni centomila eventi, per ogni intrusione segnalata suonano circa mille allarmi falsi, e chi li riceve impara presto a ignorarli. L’errore di giudizio che fa sembrare eccellente quel rilevatore ha un nome, la **fallacia della frequenza di base**: si guarda la precisione del test e si dimentica quanto è raro ciò che il test cerca. Stallings e Brown ne riportano la forma classica: un esame clinico corretto nell’87% dei casi, per una malattia che colpisce l’1% della popolazione, dà un risultato positivo falso nel 93,7% dei casi in cui è positivo, mentre la maggior parte delle persone interrogate rispondeva 13%, e la grande maggioranza, compresi molti medici, dava un numero inferiore al 50%.
 
 ## Il teorema di Bayes {#bayes}
@@ -44,7 +46,7 @@ Gli eventi ostili sono uno ogni centomila. Il rilevatore A riconosce il 99% degl
 
 ## Problema: Il registro di Axelsson {#registro}
 
-Con i numeri di Axelsson, un milione di registrazioni al giorno e una frequenza di base di $2 \cdot 10^{-5}$, calcola la frazione di allarmi veri con un tasso di falsi allarmi di $10^{-5}$ e un tasso di rilevamento di $1$ e di $0{,}7$, e il numero medio di falsi allarmi al giorno. Quale tasso di falsi allarmi serve, con un rilevamento di $0{,}7$, perché il 90% degli allarmi sia vero?
+Con i numeri di Axelsson, un milione di registrazioni al giorno e una frequenza di base di $2 \cdot 10^{-5}$, il lettore calcoli la frazione di allarmi veri con un tasso di falsi allarmi di $10^{-5}$ e un tasso di rilevamento di $1$ e di $0{,}7$, e il numero medio di falsi allarmi al giorno. Quale tasso di falsi allarmi serve, con un rilevamento di $0{,}7$, perché il 90% degli allarmi sia vero?
 
 ```svolgimento
 **Le due frazioni.** Con $d = 1$ la frazione è $2 \cdot 10^{-5} / (2 \cdot 10^{-5} + 10^{-5} \cdot 0{,}99998) \approx 0{,}667$; con $d = 0{,}7$ è $1{,}4 \cdot 10^{-5} / (1{,}4 \cdot 10^{-5} + 10^{-5} \cdot 0{,}99998) \approx 0{,}583$, i due terzi e il 58% di Axelsson.

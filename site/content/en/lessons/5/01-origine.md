@@ -4,6 +4,8 @@ obiettivo: Define the origin and the policy that uses it as a boundary, recogniz
 simbolo: finestre
 fonti: A. Barth, RFC 6454, The Web Origin Concept, 2011 | A. Barth, RFC 6265, HTTP State Management Mechanism, 2011 | WHATWG, Fetch Standard, HTTP cache partitions | E. W. Felten, M. A. Schneider, Timing Attacks on Web Privacy, ACM CCS, 2000 | E. Kitamura, Gaining security and privacy by partitioning the cache, Chrome for Developers, 2020
 ---
+What makes two web pages part of the same site? Let the reader try to answer before reading on. The same name? Then `posta.uni.example` and `studenti.uni.example` would be the same site, although they are run by different people with different degrees of trust. The same owner? The browser has no way of knowing it. The answer the browser adopts is a syntactic definition, which looks at the form of the address and ignores who runs it. Like every rule of a formal system it holds exactly for what it says, and errors arise where people attribute to it a wider meaning.
+
 A browser runs at the same time the code of sites that do not know each other and do not trust each other: the bank’s page in one tab, a newspaper with dozens of advertisers in another. The rule that separates them is the **same-origin policy**, and its boundary is a definition: the **origin** of a resource is the triple formed by the scheme, the host name and the port, as RFC 6454 fixes. `https://banca.example` and `https://banca.example:8443` are different origins, as are `http://banca.example` and `https://banca.example`.
 
 ## What the boundary separates {#confine}
@@ -16,7 +18,7 @@ The policy allows a page to read and modify only what belongs to its origin: the
 
 In 2000 Edward Felten and Michael Schneider showed that the policy does not protect the browsing history. The browser keeps in the **cache** the resources downloaded recently, and loading one from the cache is faster than downloading it from the network. A hostile page that embeds an image of another site and measures its loading time can therefore establish whether the user has visited that site recently; the authors observed that the anonymous browsing services of the time did not prevent the attack, and in many cases made it worse.
 
-Suppose that the page measures $k$ resources of the target site, that a resource in the cache is on average faster by $\delta$ standard deviations, and that the user has visited the site with probability one half.
+Let us suppose that the page measures $k$ resources of the target site, that a resource in the cache is on average faster by $\delta$ standard deviations, and that the user has visited the site with probability one half.
 
 **Proposition 1.** With independent normal measurements, the rule that answers “visited” when the mean of the times is below the midpoint guesses with probability $\Phi(\delta\sqrt{k}/2)$, and no rule does better. If the cache is divided by site, no rule guesses with probability different from one half.
 
@@ -32,7 +34,7 @@ The defence is the **division of the cache**: every resource is kept under a key
 
 ## Question: Two ports {#porte}
 
-A university hosts on `https://uni.example` its mail service and, on port 8080 of the same host, a personal page written by a student. Explain whether the same-origin policy protects the mail from the code of the personal page, and what happens to the mail’s cookies.
+A university hosts on `https://uni.example` its mail service and, on port 8080 of the same host, a personal page written by a student. Let the reader explain whether the same-origin policy protects the mail from the code of the personal page, and what happens to the mail’s cookies.
 
 ```risposta
 **The origin.** The two resources have the same scheme and the same host but different ports, 443 and 8080: by RFC 6454 they are different origins, and the code of the personal page cannot read the documents or the answers of the mail service.
@@ -44,7 +46,7 @@ A university hosts on `https://uni.example` its mail service and, on port 8080 o
 
 ## Problem: The number of resources {#risorse}
 
-A resource in the cache is faster on average by half a standard deviation. Compute with Proposition 1 the probability that the page guesses the visit by measuring one resource, four and sixteen, and how many resources are needed to guess with probability $0.99$. What changes with the divided cache?
+A resource in the cache is faster on average by half a standard deviation. Let the reader compute with Proposition 1 the probability that the page guesses the visit by measuring one resource, four and sixteen, and how many resources are needed to guess with probability $0.99$. What changes with the divided cache?
 
 ```svolgimento
 **One, four, sixteen resources.** With $\delta = 0.5$ the probability is $\Phi(0.25\sqrt{k})$: $\Phi(0.25) \approx 0.599$ with one resource, $\Phi(0.5) \approx 0.691$ with four, $\Phi(1) \approx 0.841$ with sixteen.

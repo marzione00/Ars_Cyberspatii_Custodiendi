@@ -4,6 +4,8 @@ obiettivo: Vedere come un sistema diffuso realizza il monitor di riferimento, di
 simbolo: traccia
 fonti: C. Wright, C. Cowan, S. Smalley, J. Morris, G. Kroah-Hartman, Linux Security Modules: General Security Support for the Linux Kernel, USENIX Security Symposium, 2002 | X. Zhang, A. Edwards, T. Jaeger, Using CQUAL for Static Analysis of Authorization Hook Placement, USENIX Security Symposium, 2002 | D. Dean, A. J. Hu, Fixing Races for Fun and Profit: How to Use access(2), USENIX Security Symposium, 2004 | N. Borisov, R. Johnson, N. Sastry, D. Wagner, Fixing Races for Fun and Profit: How to Abuse atime, USENIX Security Symposium, 2005 | P. Wang, J. Krinke, K. Lu, G. Li, S. Dodier-Lazaro, How Double-Fetch Situations turn into Double-Fetch Vulnerabilities, USENIX Security Symposium, 2017 | Linux man-pages, access(2) | M. Bishop, Computer Security: Art and Science, 2003, §§23.3.1, 29.5.3.3
 ---
+Un custode di museo riceve l’ordine di mandare in restauro il quadro appeso nella sala 3. Al mattino controlla che il quadro della sala 3 sia proprio quello da restaurare; al pomeriggio i facchini staccano e spediscono ciò che trovano appeso nella sala 3. Fra il mattino e il pomeriggio un visitatore malintenzionato scambia due quadri. Il custode ha controllato bene, i facchini hanno eseguito bene, ed è partito il quadro sbagliato. L’errore sta nel modo di designare l’oggetto: «il quadro della sala 3» è una descrizione, e una descrizione può designare oggetti diversi in momenti diversi. La seconda parte di questa lezione ritrova la stessa scena dentro un sistema operativo, dove le descrizioni si chiamano nomi di file.
+
 La lezione su Multics ha presentato il monitor di riferimento con le sue tre condizioni: protetto da manomissioni, invocato sempre, abbastanza piccolo da essere verificato. In Linux la sua forma più vicina è l’insieme dei **moduli di sicurezza**, descritto da Chris Wright e colleghi nel 2002: il nucleo chiama una funzione di controllo, detta gancio, prima di ogni operazione su un oggetto protetto, e un modulo caricato decide secondo la propria politica. SELinux e AppArmor sono moduli di questo tipo. La seconda condizione diventa allora una domanda verificabile: ogni operazione è preceduta dal gancio giusto, applicato allo stesso oggetto che l’operazione userà? Xiaolan Zhang, Antony Edwards e Trent Jaeger la affrontarono lo stesso anno con un’analisi statica del codice: trovarono alcune vulnerabilità potenziali, fra cui casi in cui il controllo riguardava una variabile e l’uso un’altra, e ne mostrarono una sfruttabile.
 
 ## Controllare e poi usare {#corsa}
@@ -57,7 +59,7 @@ possible tom points passwd | possibile 1
 
 **Proposizione.** Un programma controlla un oggetto attraverso un nome, una o più volte, e poi lo usa attraverso lo stesso nome; un avversario può cambiare l’oggetto a cui il nome si riferisce e sceglie quando farlo. Allora esiste un’esecuzione in cui l’oggetto usato non è quello controllato. Se invece l’uso avviene attraverso un riferimento fissato al momento del controllo, oppure controllo e uso formano un’operazione indivisibile, l’oggetto usato è sempre quello controllato.
 
-*Dimostrazione.* Nella prima situazione si consideri l’ultimo controllo prima dell’uso. L’avversario lascia il nome com’è fino a quel controllo, che vede l’oggetto lecito come tutti i precedenti, e lo cambia fra quel controllo e l’uso: l’uso risolve il nome e trova l’altro oggetto. Nella seconda situazione il riferimento fissato non dipende dal nome, e nessun cambiamento del nome lo raggiunge; nella terza non vi è alcun momento fra controllo e uso in cui l’avversario possa agire.
+*Dimostrazione.* Nella prima situazione consideriamo l’ultimo controllo prima dell’uso. L’avversario lascia il nome com’è fino a quel controllo, che vede l’oggetto lecito come tutti i precedenti, e lo cambia fra quel controllo e l’uso: l’uso risolve il nome e trova l’altro oggetto. Nella seconda situazione il riferimento fissato non dipende dal nome, e nessun cambiamento del nome lo raggiunge; nella terza non vi è alcun momento fra controllo e uso in cui l’avversario possa agire.
 
 ∎
 
@@ -71,7 +73,7 @@ La stessa corsa si presenta nella memoria. Un nucleo che legge due volte dalla m
 
 ## Esercizio: Il file aperto {#descrittore}
 
-Si modifichi xterm in modo che il registro non possa finire nel file delle password e possa finire nel file di Tom, lasciando a Tom la possibilità di cambiare l’oggetto a cui il nome si riferisce.
+Il lettore modifichi xterm in modo che il registro non possa finire nel file delle password e possa finire nel file di Tom, lasciando a Tom la possibilità di cambiare l’oggetto a cui il nome si riferisce.
 
 ```inizio
 // xterm controlla il file attraverso il nome, e poi lo apre attraverso lo stesso nome.
@@ -201,7 +203,7 @@ possible tom points passwd;
 Il controllo e l’uso risolvono il nome in due momenti diversi. Che cosa resta legato allo stesso file, dopo l’apertura, anche se il nome cambia?
 ```
 ```suggerimento
-Si apra prima il file, con un diritto che dica quale file xterm tiene aperto, e si controlli poi che Tom possa scrivere proprio quel file. Anche un’apertura che controlla i diritti di Tom nello stesso comando risolve il problema.
+Il lettore apra prima il file, con un diritto che dica quale file xterm tiene aperto, e controlli poi che Tom possa scrivere proprio quel file. Anche un’apertura che controlla i diritti di Tom nello stesso comando risolve il problema.
 ```
 ```regola vieta="\bis\b"
 La soluzione non deve confrontare i nomi dei file.
@@ -209,7 +211,7 @@ La soluzione non deve confrontare i nomi dei file.
 
 ## Domanda: Il descrittore, causa e rimedio {#descrittori}
 
-Nella lezione sui principi di Saltzer e Schroeder il descrittore lasciava leggere un file dopo la revoca del permesso; qui è il rimedio a una corsa. Si spieghi la contraddizione apparente, e si dica come un sistema può conservare il vantaggio senza il difetto.
+Nella lezione sui principi di Saltzer e Schroeder il descrittore lasciava leggere un file dopo la revoca del permesso; qui è il rimedio a una corsa. Il lettore spieghi la contraddizione apparente, e dica come un sistema può conservare il vantaggio senza il difetto.
 
 ```risposta
 **Che cosa fissa il descrittore.** All’apertura il descrittore fissa due cose: l’oggetto, cioè il legame fra il nome e il file, e la decisione, cioè l’esito del controllo dei permessi. La corsa nasce perché il legame fra il nome e il file cambia fra controllo e uso, e fissare l’oggetto la elimina. Il difetto della revoca nasce perché la decisione cambia dopo l’apertura, e fissare la decisione lo produce.
@@ -221,7 +223,7 @@ Nella lezione sui principi di Saltzer e Schroeder il descrittore lasciava legger
 
 ## Problema: Quindici corse {#corse}
 
-Dean e Hu misurarono su un multiprocessore una probabilità di vincere una singola corsa non superiore a $0{,}12$. Si calcoli la probabilità di vincerne $15$, come richiede $k = 7$, supponendo le corse indipendenti. Si calcoli poi quale probabilità per corsa corrisponderebbe, sotto la stessa ipotesi, al successo di Borisov e colleghi su Linux, 98 volte su cento, e quale $k$ servirebbe allora per portare il successo dell’avversario sotto $10^{-6}$.
+Dean e Hu misurarono su un multiprocessore una probabilità di vincere una singola corsa non superiore a $0{,}12$. Il lettore calcoli la probabilità di vincerne $15$, come richiede $k = 7$, supponendo le corse indipendenti, e poi quale probabilità per corsa corrisponderebbe, sotto la stessa ipotesi, al successo di Borisov e colleghi su Linux, 98 volte su cento, e quale $k$ servirebbe allora per portare il successo dell’avversario sotto $10^{-6}$.
 
 ```svolgimento
 **Corse indipendenti.** La probabilità è $0{,}12^{15} \approx 1{,}5 \cdot 10^{-14}$.

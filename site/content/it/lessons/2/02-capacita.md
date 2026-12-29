@@ -4,6 +4,8 @@ obiettivo: Confrontare le due forme della matrice degli accessi nei sistemi real
 simbolo: catena
 fonti: N. Hardy, The Confused Deputy (or why capabilities might have been invented), ACM Operating Systems Review 22 (4), 1988 | J. B. Dennis, E. C. Van Horn, Programming Semantics for Multiprogrammed Computations, Communications of the ACM 9 (3), 1966 | W. E. Boebert, On the Inability of an Unmodified Capability Machine to Enforce the *-Property, 7th DoD/NBS Computer Security Conference, 1984 | D. D. Redell, R. S. Fabry, Selective Revocation of Capabilities, 1974 | R. N. M. Watson, J. Anderson, B. Laurie, K. Kennaway, Capsicum: Practical Capabilities for UNIX, USENIX Security, 2010 | M. Bishop, Computer Security: Art and Science, 2003, §15.2 | R. Anderson, Security Engineering, 3rd ed., 2020, §§6.2.2–6.2.4, 6.4.3
 ---
+Al guardaroba di un teatro chi lascia il cappotto riceve un gettone numerato, e a fine serata il cappotto torna a chi presenta il gettone: il guardarobiere non chiede il nome. All’ingresso di una festa privata accade l’opposto, e il buttafuori cerca il nome dell’ospite in un elenco. I due custodi risolvono lo stesso problema con strutture rovesciate, e ciascuna ha il suo modo di fallire. Il gettone passa di mano senza che nessuno se ne accorga; l’elenco obbedisce a chiunque sappia pronunciare il nome giusto, anche per conto di altri. Questa lezione esamina i due modi di fallire, e il secondo si rivelerà più sottile del primo.
+
 La lezione sulla matrice degli accessi ha mostrato che i sistemi ne conservano le colonne, cioè le **liste di controllo degli accessi**, oppure le righe, cioè le **capacità**. Qui si guarda alla differenza dal lato di un programma in esecuzione. Con le liste il programma indica un oggetto con il suo nome, e il sistema cerca nella lista se l’identità per cui il programma lavora vi compare. Con le capacità il programma presenta un oggetto protetto, consegnato dal sistema, che indica l’oggetto e insieme dice che cosa vi si può fare: Bishop osserva che senza la capacità il programma non sa neppure nominare l’oggetto in un modo che gli dia accesso. Jack Dennis ed Earl Van Horn proposero il termine nel 1966.
 
 Unix usa le liste in una forma ridotta, con tre gruppi di permessi per il proprietario, il gruppo e tutti gli altri. Anderson nota che le liste contengono nomi di utenti e non di programmi, mentre molti problemi hanno tre dimensioni: chi, con quale programma, su quali dati. Unix risponde con il bit *setuid*, che fa eseguire un programma con i diritti del suo proprietario, e i programmatori lo usano spesso con il proprietario più potente, l’amministratore. Unix contiene però anche capacità: un **descrittore di file**, restituito dal sistema dopo il controllo della lista, continua a indicare lo stesso file anche se il file viene cancellato e un altro prende il suo nome, e continua a concedere l’accesso anche se la lista cambia.
@@ -58,13 +60,13 @@ possible fort filled out | possibile 2
 possible fort filled stat | possibile 1
 ```
 
-La ricerca trova la violazione in due comandi. Hardy osserva che nessuna riga del compilatore era sbagliata: il compilatore lavora per due padroni, con una parte dei diritti di ciascuno, e non ha modo di dire quale intende usare quando apre un file. Controllare il nome delle fatture non basta, perché nella cartella vi sono altri file delicati e altri se ne aggiungeranno; Hardy ricorda che le regole per aprire un file, a forza di eccezioni, erano arrivate a quattordici operatori logici. Anderson chiama **vice confuso** ogni situazione di questo tipo: un programma agisce per conto di un altro, la sua autorità viene da entrambi, ed eccede quella di chi lo ha chiamato.
+La ricerca trova la violazione in due comandi. Hardy osserva che nessuna riga del compilatore era sbagliata: il compilatore lavora per due padroni, con una parte dei diritti di ciascuno, e non ha modo di dire quale intende usare quando apre un file. Controllare il nome delle fatture non basta, perché nella cartella vi sono altri file delicati e altri se ne aggiungeranno; Hardy ricorda che le regole per aprire un file, a forza di eccezioni, erano arrivate a quattordici operatori logici. Anderson chiama **vice confuso** ogni situazione di questo tipo: un programma agisce per conto di un altro, la sua autorità viene da entrambi, ed eccede quella di chi lo ha chiamato. I logici distinguono l’uso di una parola dalla sua menzione: chi scrive «Milano ha sei lettere» menziona la parola, chi scrive «Milano è in Lombardia» la usa per indicare la città. Il cliente del compilatore menziona un file, e il compilatore, aprendolo con i propri diritti, trasforma quella menzione in un uso che il cliente non avrebbe potuto fare.
 
 Con le capacità chi usa il compilatore non gli passa un nome: gli passa la capacità di scrivere il proprio file, e il compilatore scrive il debug con quella sola. L’esercizio chiede di riscrivere il programma in questo modo.
 
 **Proposizione.** Si supponga che il vice apra oggetti per conto di un cliente soltanto con capacità ricevute da quel cliente, e che una capacità per un oggetto possa essere creata o ceduta soltanto da chi ha il diritto corrispondente su quell’oggetto. Allora ogni oggetto che il vice apre per conto del cliente è un oggetto sul quale il cliente aveva quel diritto.
 
-*Dimostrazione.* Si ragiona per induzione sui passi dell’esecuzione, con l’invariante: ogni capacità che il vice tiene per conto del cliente riguarda un oggetto sul quale il cliente aveva il diritto. All’inizio il vice non ne tiene alcuna. Un passo che gliene aggiunge una è una cessione del cliente, che per ipotesi ha il diritto; gli altri passi non ne aggiungono. Ogni apertura per conto del cliente usa una di queste capacità, e quindi un oggetto sul quale il cliente aveva il diritto.
+*Dimostrazione.* Ragioniamo per induzione sui passi dell’esecuzione, con l’invariante: ogni capacità che il vice tiene per conto del cliente riguarda un oggetto sul quale il cliente aveva il diritto. All’inizio il vice non ne tiene alcuna. Un passo che gliene aggiunge una è una cessione del cliente, che per ipotesi ha il diritto; gli altri passi non ne aggiungono. Ogni apertura per conto del cliente usa una di queste capacità, e quindi un oggetto sul quale il cliente aveva il diritto.
 
 ∎
 
@@ -115,7 +117,7 @@ Le capacità sono rientrate nei sistemi diffusi accanto alle liste. Anderson cit
 
 ## Esercizio: Il nome e il diritto {#capacita}
 
-Si riscriva il programma con le capacità: la persona non indica più un nome al compilatore, gli cede la capacità del file in cui vuole il debug. Le fatture non devono essere sovrascritte, il debug deve poter finire nel file della persona, le statistiche devono poter essere scritte, e la licenza del compilatore sulla propria cartella resta com’è.
+Il lettore riscriva il programma con le capacità: la persona non indica più un nome al compilatore, gli cede la capacità del file in cui vuole il debug. Le fatture non devono essere sovrascritte, il debug deve poter finire nel file della persona, le statistiche devono poter essere scritte, e la licenza del compilatore sulla propria cartella resta com’è.
 
 ```inizio
 // Il compilatore riceve il nome del file per il debug e lo apre con l’unione dei diritti propri e di chi lo usa.
@@ -242,7 +244,7 @@ possible fort filled stat;
 possible fort writes bill;
 ```
 ```suggerimento
-Si dichiari un diritto che dica quale capacità il compilatore ha ricevuto, e un comando con cui la persona gliela cede.
+Il lettore dichiari un diritto che dica quale capacità il compilatore ha ricevuto, e un comando con cui la persona gliela cede.
 ```
 ```suggerimento
 La persona può cedere soltanto ciò che possiede: il comando di cessione richiede che lei stessa possa scrivere il file. Il debug, poi, si scrive con la sola capacità ricevuta.
@@ -256,7 +258,7 @@ La soluzione non deve confrontare i nomi dei file.
 
 ## Domanda: Le corsie di un ospedale {#ospedale}
 
-Anderson descrive una regola ospedaliera: un infermiere accede alle cartelle dei pazienti ricoverati nel suo reparto, o che vi sono stati negli ultimi novanta giorni. Si dica che cosa comporta realizzarla con le liste di controllo degli accessi e che cosa con le capacità, e quale costo resta nella seconda soluzione.
+Anderson descrive una regola ospedaliera: un infermiere accede alle cartelle dei pazienti ricoverati nel suo reparto, o che vi sono stati negli ultimi novanta giorni. Il lettore dica che cosa comporta realizzarla con le liste di controllo degli accessi e che cosa con le capacità, e quale costo resta nella seconda soluzione.
 
 ```risposta
 **Con le liste.** Ogni decisione richiede di sapere in quale reparto si trovano l’infermiere e il paziente, e da quanto tempo. Le liste delle cartelle cambiano a ogni ricovero e a ogni turno, oppure il controllo deve interrogare a ogni accesso il sistema del personale e quello dei ricoveri. Anderson riferisce che i primi sistemi facevano così, e che i due archivi amministrativi diventarono critici per la sicurezza dei pazienti, a danno dell’affidabilità dell’insieme.
@@ -268,7 +270,7 @@ Anderson descrive una regola ospedaliera: un infermiere accede alle cartelle dei
 
 ## Problema: Una capacità ceduta di mano in mano {#revoca}
 
-Il titolare di un file cede una capacità a tre persone; ciascuna la cede ad altre tre, e così fino alla quarta generazione. Si contino le copie oltre l’originale. Si contino poi le voci da cancellare per togliere l’accesso a una delle tre persone della prima generazione e a chi ha ricevuto la capacità da lei, prima senza tabella, poi con una tabella sul modello di Redell e Fabry, in cui ogni cessione crea una voce che punta alla voce di chi cede.
+Il titolare di un file cede una capacità a tre persone; ciascuna la cede ad altre tre, e così fino alla quarta generazione. Il lettore conti le copie oltre l’originale, e poi le voci da cancellare per togliere l’accesso a una delle tre persone della prima generazione e a chi ha ricevuto la capacità da lei, prima senza tabella, poi con una tabella sul modello di Redell e Fabry, in cui ogni cessione crea una voce che punta alla voce di chi cede.
 
 ```svolgimento
 **Le copie.** Le generazioni contano $3$, $9$, $27$ e $81$ persone, e le copie sono $3 + 9 + 27 + 81 = 120$.

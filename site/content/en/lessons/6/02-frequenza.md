@@ -4,6 +4,8 @@ obiettivo: Show that the quality of an alarm depends on the rarity of what it re
 simbolo: livelli
 fonti: S. Axelsson, The Base-Rate Fallacy and the Difficulty of Intrusion Detection, ACM Transactions on Information and System Security 3 (3), 2000 | W. Stallings, L. Brown, Computer Security: Principles and Practice, 5th ed., §8.2 and Appendix I
 ---
+In Aesop's fable the shepherd boy cries “wolf” as a joke, the villagers run up and find nothing; when the wolf really comes, nobody runs up any more. The fable is usually read as a lesson about lying. It can also be read as a theorem about alarms: a signal that often sounds without reason loses its meaning, however honest whoever emits it may be. A detector that never gets its own measurements wrong can become Aesop's shepherd boy for a purely arithmetical reason, and this lesson shows which.
+
 A detector that recognizes 99% of intrusions and errs on 1% of normal traffic seems excellent. If however intrusions are one every hundred thousand events, for every intrusion reported about a thousand false alarms ring, and whoever receives them soon learns to ignore them. The error of judgement that makes that detector seem excellent has a name, the **base-rate fallacy**: one looks at the precision of the test and forgets how rare is what the test looks for. Stallings and Brown report its classic form: a clinical test correct in 87% of cases, for a disease that strikes 1% of the population, gives a false positive result in 93.7% of the cases in which it is positive, while most of the people asked answered 13%, and the great majority, including many physicians, gave a number below 50%.
 
 ## Bayes’ theorem {#bayes}
@@ -44,7 +46,7 @@ Hostile events are one every hundred thousand. Detector A recognizes 99% of the 
 
 ## Problem: Axelsson’s log {#registro}
 
-With Axelsson’s numbers, one million records a day and a base rate of $2 \cdot 10^{-5}$, compute the share of true alarms with a false alarm rate of $10^{-5}$ and a detection rate of $1$ and of $0.7$, and the mean number of false alarms a day. What false alarm rate is needed, with a detection of $0.7$, for 90% of the alarms to be true?
+With Axelsson’s numbers, one million records a day and a base rate of $2 \cdot 10^{-5}$, let the reader compute the share of true alarms with a false alarm rate of $10^{-5}$ and a detection rate of $1$ and of $0.7$, and the mean number of false alarms a day. What false alarm rate is needed, with a detection of $0.7$, for 90% of the alarms to be true?
 
 ```svolgimento
 **The two shares.** With $d = 1$ the share is $2 \cdot 10^{-5} / (2 \cdot 10^{-5} + 10^{-5} \cdot 0.99998) \approx 0.667$; with $d = 0.7$ it is $1.4 \cdot 10^{-5} / (1.4 \cdot 10^{-5} + 10^{-5} \cdot 0.99998) \approx 0.583$, Axelsson’s two thirds and 58%.

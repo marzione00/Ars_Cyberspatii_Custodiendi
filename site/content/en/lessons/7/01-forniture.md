@@ -4,6 +4,8 @@ obiettivo: Recognize in the software supply chain the place where trust extends 
 simbolo: catena
 fonti: SolarWinds Corporation, Form 8-K, 14 and 17 December 2020 and 11 January 2021 | FireEye, Highly Evasive Attacker Leverages SolarWinds Supply Chain to Compromise Multiple Global Victims With SUNBURST Backdoor, 2020 | W. Stallings, L. Brown, Computer Security: Principles and Practice, 5th ed., §8.1 | A. Freund, backdoor in upstream xz/liblzma leading to ssh server compromise, oss-security, 29 March 2024 | L. Collin, xz-utils backdoor, oss-security, 30 March 2024 | Apache Software Foundation, CVE-2021-44228, 2021 | Executive Order 14028, Improving the Nation’s Cybersecurity, 2021
 ---
+In 1958 Leonard Read wrote a short essay in which a pencil tells its own genealogy: the cedar of the barrel, the graphite of the lead, the eraser, the lacquer, the metal of the ferrule, and not a single person in the world able to make it alone. Read drew from it a praise of spontaneous cooperation. Whoever works on security can read the same genealogy in another way: if nobody knows all the parts, nobody can guarantee that none has been tampered with. A modern program is a pencil of this kind, with thousands of suppliers.
+
 The lesson on Thompson had shown that whoever runs a program also trusts whoever wrote the compiler. Today’s software extends that trust to thousands of components: libraries written by others, tools that compile them, services that distribute the updates, people who sign them. Nobody knows all the parts of a system built in this way, and this is the foundation of this last module: security becomes a relationship between organizations, and sometimes between States, which depend on one another without being able to inspect one another. Stallings and Brown define the **supply-chain attack** as one that first strikes an organization that provides software or services to many others, and then reaches these through what they have received. Three recent cases show three of its weak points.
 
 ## The build {#compilazione}
@@ -32,7 +34,7 @@ The defences answer the three weak points. **Reproducible builds**, in which equ
 
 ## Question: The supplier’s signature {#firma}
 
-The customers of SolarWinds verified the digital signature of every update before installing it. Explain what the verification protected them from, why it did not protect them from SUNBURST, and which check could have done so.
+The customers of SolarWinds verified the digital signature of every update before installing it. Let the reader explain what the verification protected them from, why it did not protect them from SUNBURST, and which check could have done so.
 
 ```risposta
 **What the signature protects.** The verification guarantees that the file comes from whoever owns the signing key and that it has not been altered after the signature: it protects from tampering along the way, for example on a distribution server or on the network.
@@ -44,7 +46,7 @@ The customers of SolarWinds verified the digital signature of every update befor
 
 ## Problem: A thousand dependencies {#dipendenze}
 
-An application depends, directly or indirectly, on $1000$ components, each of which is compromised in a year with probability $10^{-4}$, independently of the others. Compute the probability that the application is compromised through at least one component and compare it with the bounds of Proposition 1. What happens with $10\,000$ components?
+An application depends, directly or indirectly, on $1000$ components, each of which is compromised in a year with probability $10^{-4}$, independently of the others. Let the reader compute the probability that the application is compromised through at least one component and compare it with the bounds of Proposition 1. What happens with $10\,000$ components?
 
 ```svolgimento
 **A thousand components.** $P = 1 - (1 - 10^{-4})^{1000} \approx 0.0952$; the bounds give $1 - e^{-0.1} \approx 0.0952$ and $np = 0.1$: almost one in ten, and the two bounds almost coincide.

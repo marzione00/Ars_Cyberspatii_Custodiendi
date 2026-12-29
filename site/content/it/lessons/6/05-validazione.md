@@ -4,6 +4,8 @@ obiettivo: Riconoscere gli errori di metodo che rendono ottimistica la valutazio
 simbolo: flusso
 fonti: D. Arp, E. Quiring, F. Pendlebury, A. Warnecke, F. Pierazzi, C. Wressnegger, L. Cavallaro, K. Rieck, Dos and Don’ts of Machine Learning in Computer Security, USENIX Security, 2022 | F. Pendlebury, F. Pierazzi, R. Jordaney, J. Kinder, L. Cavallaro, TESSERACT: Eliminating Experimental Bias in Malware Classification across Space and Time, USENIX Security, 2019 | B. Nelson, M. Barreno, F. J. Chi, A. D. Joseph, B. I. P. Rubinstein, U. Saini, C. Sutton, J. D. Tygar, K. Xia, Exploiting Machine Learning to Subvert Your Spam Filter, USENIX LEET, 2008
 ---
+Un allenatore valuta un nuovo metodo per prevedere i risultati delle partite. Lo mette alla prova su tutte le partite del campionato passato, mescolate a caso, e lo trova esatto nove volte su dieci. Il lettore cerchi l’errore prima di proseguire. Il metodo ha potuto imparare dalle partite di maggio la forma che le squadre avrebbero avuto ad aprile: la prova mescolata gli ha lasciato conoscere il futuro di ciò che doveva prevedere. Messo al lavoro nel campionato successivo, il metodo trova squadre che nel frattempo sono cambiate. Questa lezione misura di quanto un errore del genere gonfia la valutazione di un rilevatore.
+
 Un rilevatore appreso dai dati eredita i difetti dei dati, e una valutazione che non li considera promette ciò che il rilevatore non manterrà. Nel 2022 Daniel Arp e i suoi colleghi elencarono dieci errori di metodo nell’uso dell’apprendimento automatico per la sicurezza, dal campione che non rappresenta il mondo reale alle informazioni del futuro che filtrano nell’addestramento, dalla fallacia della frequenza di base alla valutazione condotta soltanto in laboratorio. Esaminarono poi trenta articoli pubblicati in dieci anni nelle quattro conferenze maggiori della disciplina: il campione distorto era pienamente presente nel 60% dei casi, l’uso nell’addestramento di informazioni che nella pratica non sarebbero disponibili nel 57%, la valutazione soltanto in laboratorio nel 47%, e ogni articolo conteneva almeno tre di questi errori.
 
 ## Il tempo nei dati {#tempo}
@@ -30,7 +32,7 @@ Il campione d’addestramento può anche avere un autore ostile. Blaine Nelson e
 
 ## Domanda: La proporzione nella prova {#proporzione}
 
-Un rilevatore riconosce il 90% dei programmi ostili e scambia per ostile l’1% di quelli leciti. Gli autori lo valutano su un insieme di prova con metà programmi ostili e riportano il punteggio F1, la media armonica di precisione e rilevamento. Spiega che cosa cambia con il 10% e con l’1% di programmi ostili.
+Un rilevatore riconosce il 90% dei programmi ostili e scambia per ostile l’1% di quelli leciti. Gli autori lo valutano su un insieme di prova con metà programmi ostili e riportano il punteggio F1, la media armonica di precisione e rilevamento. Il lettore spieghi che cosa cambia con il 10% e con l’1% di programmi ostili.
 
 ```risposta
 **La precisione.** Per la lezione sulla frequenza di base, la frazione degli allarmi veri è $0{,}9\pi/(0{,}9\pi + 0{,}01(1 - \pi))$: circa $0{,}989$ con metà programmi ostili, $0{,}909$ con il 10%, $0{,}476$ con l’1%.
@@ -42,7 +44,7 @@ Un rilevatore riconosce il 90% dei programmi ostili e scambia per ostile l’1% 
 
 ## Problema: Diciassette mesi {#mesi}
 
-Nel modello della lezione $\delta = 4$, $v = 0{,}1$ e la soglia dà un falso allarme ogni cento campioni normali, cioè $\tau \approx 2{,}326$. Calcola il rilevamento nei mesi $0$, $12$ e $24$, la stima della valutazione casuale sui mesi da $0$ a $24$, e il primo mese in cui il rilevamento scende sotto la metà.
+Nel modello della lezione $\delta = 4$, $v = 0{,}1$ e la soglia dà un falso allarme ogni cento campioni normali, cioè $\tau \approx 2{,}326$. Il lettore calcoli il rilevamento nei mesi $0$, $12$ e $24$, la stima della valutazione casuale sui mesi da $0$ a $24$, e il primo mese in cui il rilevamento scende sotto la metà.
 
 ```svolgimento
 **I tre mesi.** $D(0) = 1 - \Phi(-1{,}674) \approx 0{,}953$, $D(12) = 1 - \Phi(-0{,}474) \approx 0{,}682$, $D(24) = 1 - \Phi(0{,}726) \approx 0{,}234$.

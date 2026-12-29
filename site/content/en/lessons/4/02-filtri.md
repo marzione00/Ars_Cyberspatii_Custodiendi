@@ -4,6 +4,8 @@ obiettivo: Distinguish the three kinds of filter and their weaknesses, read a se
 simbolo: recinto
 fonti: P. Ferguson, D. Senie, RFC 2827, Network Ingress Filtering: Defeating Denial of Service Attacks which employ IP Source Address Spoofing, 2000 | S. Kent, RFC 4301, Security Architecture for the Internet Protocol, 2005 | S. Kent, RFC 4303, IP Encapsulating Security Payload (ESP), 2005 | R. Anderson, Security Engineering, 3rd ed., 2020, §§21.4.1, 21.5.2.4
 ---
+A doorkeeper receives two instructions written on a sheet, one below the other: “let in whoever has an invitation” and “do not let in sales representatives”. A sales representative turns up with an invitation in hand. Let the reader decide what the doorkeeper should do before going on. If he reads the sheet from the top and stops at the first instruction that describes the visitor, he lets him in; if he treats the ban as a higher rule, he turns him away. The two instructions are clear, and the ambiguity lies entirely in the way of reading them. A network filter is a doorkeeper reading a sheet of this kind, and the first thing to establish is the way it reads it.
+
 The filter is born of an idea of economy: if the machines of an organization cannot all be protected, one protects the point through which traffic must pass. Anderson recalls that the name comes from the metal bulkhead separating the engine from the passenger compartment of a car, and that the debate between those who wanted to protect every machine and those who judged it impractical, opened in the mid-1990s, has never closed.
 
 ## Three kinds of filter {#specie}
@@ -37,7 +39,7 @@ The curve depends almost only on the ratio between the window and the mean delay
 
 ## Question: The rule at the bottom {#regola}
 
-A filter has, in this order, the rules “allow TCP to port 443 of the web server”, “deny everything from 198.51.100.0/24”, “allow everything”. An administrator wanted to block the network 198.51.100.0/24 entirely. Explain what happens to the packets of that network directed to port 443, what the last rule entails, and how you would rewrite the list.
+A filter has, in this order, the rules “allow TCP to port 443 of the web server”, “deny everything from 198.51.100.0/24”, “allow everything”. An administrator wanted to block the network 198.51.100.0/24 entirely. Let the reader explain what happens to the packets of that network directed to port 443, what the last rule entails, and how he would rewrite the list.
 
 ```risposta
 **Port 443.** With first-match semantics, a packet from 198.51.100.7 directed to port 443 of the server already satisfies the first rule and is allowed; the prohibition of the second never reaches it. The administrator wrote the block after the exception, which therefore precedes it.

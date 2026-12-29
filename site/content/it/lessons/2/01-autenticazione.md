@@ -4,13 +4,15 @@ obiettivo: Distinguere l’identificazione dall’autenticazione, misurare la re
 simbolo: confronto
 fonti: J. Bonneau, The Science of Guessing: Analyzing an Anonymized Corpus of 70 Million Passwords, IEEE Symposium on Security and Privacy, 2012 | NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management, 2025 | W3C, Web Authentication: An API for Accessing Public Key Credentials, Level 1, 2019 | R. Anderson, Security Engineering, 3rd ed., 2020, §§3.4.4.6, 3.4.9 | W. Stallings, L. Brown, Computer Security: Principles and Practice, 5th ed., 2024, §§3.1, 3.2, 3.4
 ---
+Nella novella di Ali Babà la caverna dei ladroni si apre a chi pronuncia «Apriti sesamo». Ali Babà impara la formula nascosto su un albero, e da quel momento la porta lo tratta come uno dei ladroni: riconosce una parola, e la parola non porta con sé il nome di chi la dice. Suo fratello Cassim entra con la formula giusta, la dimentica una volta dentro e resta prigioniero. La novella mette in scena il problema di questa lezione. Una prova fatta di simboli può essere ripetuta da chiunque l’abbia udita, e il sistema che la controlla vede i simboli, mai la persona.
+
 Un sistema che controlla gli accessi deve sapere chi gli sta chiedendo qualcosa. La domanda ha due parti. L’**identificazione** è la dichiarazione di un nome, l’**autenticazione** è la prova che quel nome spetta a chi lo dichiara. La prova si fonda su qualcosa che la persona sa, come una password; su qualcosa che possiede, come una chiave o un telefono; su qualcosa che è, come un’impronta digitale. Stallings e Brown aggiungono qualcosa che la persona fa, come il ritmo con cui scrive.
 
 Nel linguaggio della prima lezione l’autenticazione è sicura rispetto a un avversario se questi non riesce a produrre la prova. La lezione esamina due avversari: chi indovina e chi inganna.
 
 ## Chi indovina {#indovinare}
 
-Le password scelte dalle persone non sono equiprobabili. Si ordinino le password possibili per probabilità decrescente, $p_1 \ge p_2 \ge \dots$, e si supponga che l’avversario possa fare $k$ tentativi su un conto.
+Le password scelte dalle persone non sono equiprobabili. Ordiniamo le password possibili per probabilità decrescente, $p_1 \ge p_2 \ge \dots$, e supponiamo che l’avversario possa fare $k$ tentativi su un conto.
 
 **Proposizione.** La probabilità di successo massima con $k$ tentativi è $\lambda_k = p_1 + p_2 + \dots + p_k$, e la si ottiene provando le $k$ password più probabili.
 
@@ -22,7 +24,7 @@ Con un solo tentativo la probabilità è $p_1$, e $-\log_2 p_1$, detta **entropi
 
 Ne seguono due difese. Contro chi prova in rete, il servizio limita i tentativi: le linee guida del NIST, nella revisione pubblicata nel luglio 2025, chiedono di limitare i tentativi falliti e indicano come tetto cento consecutivi, e richiedono almeno 15 caratteri per una password usata da sola, 8 se accompagna un secondo fattore, confrontando ogni nuova password con un elenco di quelle già rubate o troppo comuni. Contro chi ha sottratto l’archivio delle password e prova sul proprio calcolatore, l’archivio deve contenere impronte lente da calcolare e diverse per ogni utente, come mostrano le lezioni «Codice sicuro» di Ars Programmandi. Il problema confronta le due situazioni.
 
-Le caratteristiche fisiche pongono un problema diverso. Due letture della stessa impronta non coincidono mai, e il sistema accetta quando la somiglianza supera una soglia. Alzando la soglia diminuisce la frazione di estranei accettati e cresce quella di persone legittime respinte; Stallings e Brown le chiamano frequenza di falsa corrispondenza e frequenza di falsa non corrispondenza, e la scelta della soglia è un compromesso fra sicurezza e comodità. Un’impronta, inoltre, non si può cambiare se viene copiata: per questo serve soprattutto a sbloccare una chiave custodita sull’apparecchio, più che a viaggiare in rete.
+Le caratteristiche fisiche pongono un problema diverso. Due letture della stessa impronta non coincidono mai, e il sistema accetta quando la somiglianza supera una soglia. Il compito somiglia a quello di chi riconosce una melodia fischiettata da una persona stonata: nessuna esecuzione coincide con un’altra, e l’identità sta in una forma che occorre estrarre dalle variazioni. Alzando la soglia diminuisce la frazione di estranei accettati e cresce quella di persone legittime respinte; Stallings e Brown le chiamano frequenza di falsa corrispondenza e frequenza di falsa non corrispondenza, e la scelta della soglia è un compromesso fra sicurezza e comodità. Un’impronta, inoltre, non si può cambiare se viene copiata: per questo serve soprattutto a sbloccare una chiave custodita sull’apparecchio, più che a viaggiare in rete.
 
 ## Chi inganna {#ingannare}
 
@@ -84,13 +86,13 @@ possible user opens session | possibile 1
 possible fake knows pw | possibile 2
 ```
 
-La ricerca trova la violazione in quattro comandi: il sito si fa credere la banca, la persona vi scrive la password e il codice, il sito apre la sessione. La difesa che funziona cambia la natura della prova. Con le credenziali definite dal W3C nel 2019, la **Web Authentication**, una chiave custodita dall’apparecchio della persona firma una sfida della banca insieme al nome del sito che la persona sta visitando, e il browser inserisce quel nome da sé. La chiave della banca non si lascia usare per un altro sito, e anche se un sito contraffatto inoltrasse la sfida, la firma porterebbe il suo nome e la banca la rifiuterebbe. La persona può ancora essere ingannata, ma ciò che consegna al sito sbagliato non serve altrove.
+La ricerca trova la violazione in quattro comandi: il sito si fa credere la banca, la persona vi scrive la password e il codice, il sito apre la sessione. La difesa che funziona cambia la natura della prova. Con le credenziali definite dal W3C nel 2019, la **Web Authentication**, una chiave custodita dall’apparecchio della persona firma una sfida della banca insieme al nome del sito che la persona sta visitando, e il browser inserisce quel nome da sé. La chiave della banca non si lascia usare per un altro sito, e anche se un sito contraffatto inoltrasse la sfida, la firma porterebbe il suo nome e la banca la rifiuterebbe. La persona può ancora essere ingannata, ma ciò che consegna al sito sbagliato non serve altrove. Davanti alla caverna di Ali Babà una formula di questo tipo cambierebbe a ogni apertura, perché firma una sfida sempre nuova, e conterrebbe il nome della porta. Chi la udisse non potrebbe ripeterla, e chi la carpisse per presentarla a un’altra porta avrebbe in mano un enunciato che parla della porta sbagliata.
 
 Anderson ripercorre i consigli che le banche hanno dato ai clienti per riconoscere un sito contraffatto: controllare la lingua del messaggio, cercare il lucchetto, guardare dove porta un collegamento. Gli ingannatori hanno aggirato ogni regola poco dopo che era stata insegnata, e le regole, sempre più complicate, hanno confuso proprio le persone che dovevano proteggere. La sua conclusione è che si deve progettare il sistema in modo che l’uso sicuro sia anche quello naturale. La firma legata al nome del sito risponde a questa esigenza, perché non chiede alla persona di riconoscere nulla.
 
 ## Esercizio: Una firma che porta il nome {#firma}
 
-Si modifichi il programma in modo che il sito contraffatto non possa aprire la sessione, che la persona possa aprirla, e che resti possibile ingannarla fino a farle scrivere la password. La banca non sa chi le presenta le credenziali.
+Il lettore modifichi il programma in modo che il sito contraffatto non possa aprire la sessione, che la persona possa aprirla, e che resti possibile ingannarla fino a farle scrivere la password. La banca non sa chi le presenta le credenziali.
 
 ```inizio
 // La banca chiede password e codice monouso, e il sito contraffatto li ottiene entrambi.
@@ -230,7 +232,7 @@ possible user opens session;
 possible fake knows pw;
 ```
 ```suggerimento
-Il codice monouso è un segreto che la persona può scrivere in qualunque sito. Si cerchi, fra i diritti dichiarati, una prova che non si trascrive.
+Il codice monouso è un segreto che la persona può scrivere in qualunque sito. Il lettore cerchi, fra i diritti dichiarati, una prova che non si trascrive.
 ```
 ```suggerimento
 La firma di `sign` porta il nome del sito per cui è fatta, e `send` la consegna soltanto a quel sito. Basta che la banca la chieda nel comando `login`.
@@ -241,7 +243,7 @@ La banca non sa chi le sta presentando le credenziali.
 
 ## Domanda: Cambiare password ogni novanta giorni {#scadenza}
 
-Per anni molte organizzazioni hanno imposto di cambiare la password a intervalli regolari. Le linee guida del NIST del 2025 chiedono di cambiarla soltanto quando vi è motivo di credere che sia stata sottratta. Si spieghi la scelta con la proposizione e con il comportamento delle persone, e si dica quale difesa resta necessaria.
+Per anni molte organizzazioni hanno imposto di cambiare la password a intervalli regolari. Le linee guida del NIST del 2025 chiedono di cambiarla soltanto quando vi è motivo di credere che sia stata sottratta. Il lettore spieghi la scelta con la proposizione e con il comportamento delle persone, e dica quale difesa resta necessaria.
 
 ```risposta
 **Che cosa fa la scadenza.** Una scadenza periodica protegge soltanto contro chi ha già la password e la usa dopo un ritardo: dopo il cambio, la vecchia non serve più. Contro chi indovina non fa nulla, perché la probabilità di indovinare la nuova password dipende dalla sua distribuzione, non dalla sua età.
@@ -253,7 +255,7 @@ Per anni molte organizzazioni hanno imposto di cambiare la password a intervalli
 
 ## Problema: In rete e sul proprio calcolatore {#rete}
 
-Un servizio ha $10^6$ conti. Si supponga, come nei dati di Bonneau, che con dieci tentativi si indovini un conto su cento. Si calcoli quanti conti compromette chi prova dieci password su ciascun conto. Si confronti poi una password di 15 lettere minuscole scelte a caso con una di 8: quanto vale $\lambda_{100}$ per ciascuna, e quanto tempo occorre per esaurirle sul proprio calcolatore a $10^{10}$ prove al secondo, con un’impronta veloce, e a $10^4$, con un’impronta lenta?
+Un servizio ha $10^6$ conti. Supponiamo, come nei dati di Bonneau, che con dieci tentativi si indovini un conto su cento. Il lettore calcoli quanti conti compromette chi prova dieci password su ciascun conto, e confronti poi una password di 15 lettere minuscole scelte a caso con una di 8: quanto vale $\lambda_{100}$ per ciascuna, e quanto tempo occorre per esaurirle sul proprio calcolatore a $10^{10}$ prove al secondo, con un’impronta veloce, e a $10^4$, con un’impronta lenta?
 
 ```svolgimento
 **In rete.** Con $\lambda_{10} = 0{,}01$ il numero atteso di conti compromessi è $10^6 \cdot 0{,}01 = 10\,000$, senza superare il limite di cento tentativi su alcun conto: il limite protegge il singolo conto, non la popolazione.

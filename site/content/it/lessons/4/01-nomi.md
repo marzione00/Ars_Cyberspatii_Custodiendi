@@ -4,6 +4,8 @@ obiettivo: Vedere su quali ipotesi di fiducia reggono l’instradamento fra sist
 simbolo: rete
 fonti: RIPE NCC, YouTube Hijacking: A RIPE NCC RIS case study, 2008 | CERT/CC, Vulnerability Note VU#800113, Multiple DNS implementations vulnerable to cache poisoning, 2008 | ISC, CVE-2008-1447: DNS Cache Poisoning Issue, 2008 | A. Hubert, R. van Mook, RFC 5452, Measures for Making DNS More Resilient against Forged Answers, 2009 | M. Lepinski, S. Kent, RFC 6480, An Infrastructure to Support Secure Internet Routing, 2012 | R. Arends, R. Austein, M. Larson, D. Massey, S. Rose, RFC 4033, DNS Security Introduction and Requirements, 2005 | R. Anderson, Security Engineering, 3rd ed., 2020, §§21.2.1, 21.2.2
 ---
+Immaginiamo un paese in cui i cartelli stradali li pianta chiunque, e nessuno controlla dove portino. I viaggiatori seguono una regola ragionevole: fra due cartelli preferiscono il più preciso, e «Via Roma 12» prevale su «Centro». Un abitante poco scrupoloso, o soltanto distratto, pianta all’uscita dell’autostrada un cartello con l’indirizzo esatto del municipio e una freccia verso casa propria, e da quel momento chi cerca il municipio finisce da lui. Il paese funziona finché tutti piantano cartelli onesti, e la regola del cartello più preciso, pensata per orientare meglio, diventa lo strumento di chi devia. Internet ha al proprio centro un paese di questo genere.
+
 Internet è una federazione di reti, ciascuna sotto un’amministrazione diversa, e due servizi la tengono insieme: l’instradamento, che dice a ogni rete per quale vicino passare per raggiungere un indirizzo, e la risoluzione dei nomi, che traduce un nome in un indirizzo. Entrambi furono progettati fra partecipanti che si conoscevano, e chiedono a ciascuno di credere a ciò che i vicini annunciano. Questa lezione segue le conseguenze di quella fiducia, che il protocollo non verifica.
 
 ## L’instradamento fra sistemi autonomi {#bgp}
@@ -34,7 +36,7 @@ La prima difesa, distribuita da quasi tutti i produttori insieme all’avviso, f
 
 ## Domanda: Il prefisso più specifico {#prefisso}
 
-Un’azienda che possiede il blocco 203.0.113.0/24 riceve l’allarme che un altro sistema autonomo annuncia 203.0.113.0/25 e 203.0.113.128/25. Spiega perché il traffico segue l’annuncio estraneo, che cosa può fare l’azienda subito, e che cosa avrebbe fermato l’annuncio con RPKI.
+Un’azienda che possiede il blocco 203.0.113.0/24 riceve l’allarme che un altro sistema autonomo annuncia 203.0.113.0/25 e 203.0.113.128/25. Il lettore spieghi perché il traffico segue l’annuncio estraneo, che cosa può fare l’azienda subito, e che cosa avrebbe fermato l’annuncio con RPKI.
 
 ```risposta
 **Perché il traffico lo segue.** I due /25 coprono insieme tutto il /24 e sono più specifici: per la regola del prefisso più lungo ogni router che li riceve li preferisce all’annuncio dell’azienda, qualunque sia la lunghezza del percorso. È ciò che accadde a YouTube nel 2008 con un /24 contro un /22.
@@ -46,7 +48,7 @@ Un’azienda che possiede il blocco 203.0.113.0/24 riceve l’allarme che un alt
 
 ## Problema: Le gare di Kaminsky {#gare}
 
-Un avversario invia 100 risposte false in ogni gara. Calcola la probabilità di avvelenare un risolutore entro 512 gare quando conta soltanto l’identificativo di 16 bit, il numero di gare e di pacchetti che servono per una probabilità di un mezzo, e gli stessi numeri con la porta casuale, cioè con $2^{31}$ combinazioni.
+Un avversario invia 100 risposte false in ogni gara. Il lettore calcoli la probabilità di avvelenare un risolutore entro 512 gare quando conta soltanto l’identificativo di 16 bit, il numero di gare e di pacchetti che servono per una probabilità di un mezzo, e gli stessi numeri con la porta casuale, cioè con $2^{31}$ combinazioni.
 
 ```svolgimento
 **Solo l’identificativo.** La probabilità di vincere una gara è $p = 100/65\,536 \approx 0{,}00153$, e per la Proposizione 1 la probabilità entro 512 gare è $1 - (1-p)^{512} \approx 0{,}54$.

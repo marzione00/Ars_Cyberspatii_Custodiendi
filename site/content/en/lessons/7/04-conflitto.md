@@ -18,6 +18,8 @@ On 23 December 2015 three Ukrainian electricity distribution companies were atta
 
 ## The right moment {#momento}
 
+Whoever owns a bottle of fine wine knows the problem in small. Opening it for an ordinary dinner wastes years of waiting; keeping it too long exposes it to the risk that the cork gives way and the wine is lost. The decision depends on two quantities: how much the occasions that arise are worth, and how likely it is that the bottle reaches the next occasion intact.
+
 Robert Axelrod and Rumen Iliev studied in 2014 when it pays to use an offensive capability, such as a vulnerability that only the attacker knows. They distinguished **stealth**, the probability that use does not get it discovered, and **persistence**, the probability that it remains usable if it is not used. In a simplified version of their model use always reveals and consumes it, that is stealth is zero; in every period an occasion of value $S$ arises, distributed uniformly between $0$ and $1$, and whoever possesses the capability can use it, gaining $S$, or wait, keeping it with probability $p$.
 
 **Proposition 1.** The best strategy uses the capability at the first occasion with $S \ge t$, where
@@ -32,7 +34,7 @@ The proposition explains why calm does not reassure: a rational adversary who po
 
 ## Question: Sabotage or war {#sabotaggio}
 
-The attack on the Ukrainian power grid of 2015 took power away from about 225,000 customers. According to Rid’s criteria, was it an act of war? Explain what Gartzke would object.
+The attack on the Ukrainian power grid of 2015 took power away from about 225,000 customers. According to Rid’s criteria, was it an act of war? Let the reader explain what Gartzke would object.
 
 ```risposta
 **Rid’s criteria.** The attack was instrumental, because it used the interruption of power as a means, and probably political, given the target and the moment; it was not violent in Clausewitz’s sense, because it killed or wounded nobody and power returned in a few hours. Rid would classify it as sabotage, with a component of subversion in the pressure on the population.
@@ -44,7 +46,7 @@ The attack on the Ukrainian power grid of 2015 took power away from about 225,00
 
 ## Problem: Stakes and patience {#posta}
 
-In the model of Proposition 1, compute the threshold and the value of a capability with persistence $0.5$, $0.9$ and $0.99$. With persistence $0.9$, how many occasions pass on average before the capability is used or lost?
+In the model of Proposition 1, let the reader compute the threshold and the value of a capability with persistence $0.5$, $0.9$ and $0.99$. With persistence $0.9$, how many occasions pass on average before the capability is used or lost?
 
 ```svolgimento
 **The thresholds.** With $p = 0.5$, $t = (1 - \sqrt{0.75})/0.5 \approx 0.268$ and the value is about $0.536$; with $p = 0.9$, $t = (1 - \sqrt{0.19})/0.9 \approx 0.627$ and the value is about $0.696$; with $p = 0.99$, $t \approx 0.868$ and the value is about $0.876$.

@@ -4,6 +4,8 @@ obiettivo: Mostrare perché un rilevatore deve dire su che cosa fonda un allarme
 simbolo: tabella
 fonti: L. S. Shapley, A Value for n-Person Games, Contributions to the Theory of Games II, Annals of Mathematics Studies 28, 1953 | E. Štrumbelj, I. Kononenko, Explaining Prediction Models and Individual Predictions with Feature Contributions, Knowledge and Information Systems 41, 2014 | M. T. Ribeiro, S. Singh, C. Guestrin, “Why Should I Trust You?”: Explaining the Predictions of Any Classifier, ACM KDD, 2016 | S. M. Lundberg, S.-I. Lee, A Unified Approach to Interpreting Model Predictions, NeurIPS, 2017 | A. Warnecke, D. Arp, C. Wressnegger, K. Rieck, Evaluating Explanation Methods for Deep Learning in Security, IEEE EuroS&P, 2020 | D. Slack, S. Hilgard, E. Jia, S. Singh, H. Lakkaraju, Fooling LIME and SHAP: Adversarial Attacks on Post hoc Explanation Methods, AAAI/ACM AIES, 2020
 ---
+Tre amici tornano a casa con lo stesso taxi. Anna abita a cinque chilometri, Bruno a dieci, Carla a quindici, lungo la stessa strada, e la corsa costa quanto il tragitto più lungo. Come dividere il prezzo? Il lettore provi a proporre una regola prima di proseguire. Dividere in tre parti uguali fa pagare ad Anna un tratto di strada che non le serviva; far pagare a ciascuno il proprio tragitto conta i primi cinque chilometri tre volte e i cinque successivi due. Una regola ragionevole divide ogni tratto fra chi lo percorre: i primi cinque chilometri fra tutti e tre, i cinque successivi fra Bruno e Carla, gli ultimi soltanto a Carla. La regola ha un nome, e ritorna quando si vuole dividere un allarme fra le sue cause.
+
 Un allarme che non dice perché è suonato costa due volte: il tempo di chi deve ricostruirne la ragione, e la fiducia di chi, dopo molti allarmi oscuri, smette di ascoltarli. Le reti neurali usate per riconoscere programmi ostili sono difficili da leggere, e Alexander Warnecke, Daniel Arp, Christian Wressnegger e Konrad Rieck osservavano nel 2020 che un sistema che non si può interpretare è difficile da verificare e da proteggere. Una **spiegazione** attribuisce il punteggio di un evento alle sue caratteristiche: la connessione verso l’esterno, il file eseguibile scritto, la chiamata privilegiata. Marco Tulio Ribeiro, Sameer Singh e Carlos Guestrin proposero nel 2016 il metodo LIME, che approssima il modello vicino all’evento con un modello lineare; Scott Lundberg e Su-In Lee unificarono nel 2017 diversi metodi intorno a una quantità della teoria dei giochi.
 
 ## Il valore di Shapley {#shapley}
@@ -32,7 +34,7 @@ Una spiegazione ha anche un avversario. LIME e i metodi fondati su Shapley inter
 
 ## Domanda: La spiegazione più semplice {#semplice}
 
-Si considerino soltanto le prime due caratteristiche del rilevatore della lezione, la connessione verso l’esterno e la scrittura di un eseguibile, con pesi $1$ e $1$ e l’interazione $\lambda$ quando compaiono insieme. Un analista propone di spiegare ogni allarme mostrando, per ciascuna caratteristica, la variazione del punteggio quando la si toglie lasciando l’altra. Spiega che cosa mostra questo metodo per le prime due caratteristiche e perché non rispetta la ripartizione esatta del punteggio.
+Consideriamo soltanto le prime due caratteristiche del rilevatore della lezione, la connessione verso l’esterno e la scrittura di un eseguibile, con pesi $1$ e $1$ e l’interazione $\lambda$ quando compaiono insieme. Un analista propone di spiegare ogni allarme mostrando, per ciascuna caratteristica, la variazione del punteggio quando la si toglie lasciando l’altra. Il lettore spieghi che cosa mostra questo metodo per le prime due caratteristiche e perché non rispetta la ripartizione esatta del punteggio.
 
 ```risposta
 **Il metodo dell’analista.** Togliendo la connessione con la scrittura presente il punteggio scende di $1 + \lambda$, perché sparisce anche l’interazione; lo stesso accade togliendo la scrittura. Il metodo attribuisce dunque $1 + \lambda$ a ciascuna delle due.
@@ -44,7 +46,7 @@ Si considerino soltanto le prime due caratteristiche del rilevatore della lezion
 
 ## Problema: La varianza di una caratteristica {#varianza}
 
-Nel modello con interazioni della lezione, calcola il valore di Shapley di ciascuna caratteristica, verifica che la loro somma sia il punteggio dell’evento completo e calcola la varianza del contributo della terza caratteristica. La media delle cinque varianze è $\lambda^2/2$: quanti ordini servono, con $\lambda = 2$, perché la radice dell’errore quadratico medio scenda sotto $0{,}1$?
+Nel modello con interazioni della lezione, il lettore calcoli il valore di Shapley di ciascuna caratteristica, verifichi che la loro somma sia il punteggio dell’evento completo e calcoli la varianza del contributo della terza caratteristica. La media delle cinque varianze è $\lambda^2/2$: quanti ordini servono, con $\lambda = 2$, perché la radice dell’errore quadratico medio scenda sotto $0{,}1$?
 
 ```svolgimento
 **I valori.** Un’interazione fra $k$ caratteristiche si divide in parti uguali fra loro, perché ciascuna è l’ultima ad arrivare in un ordine su $k$. Quindi $\phi_1 = \phi_2 = 1 + \lambda/2 + \lambda/3$, $\phi_3 = 0{,}5 + \lambda/2$, $\phi_4 = 0{,}5 + \lambda/2 + \lambda/3$, $\phi_5 = 0{,}25$.

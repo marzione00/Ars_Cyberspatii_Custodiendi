@@ -4,6 +4,8 @@ obiettivo: Descrivere la curva che lega il tasso di rilevamento al tasso di fals
 simbolo: scambio
 fonti: J. Neyman, E. S. Pearson, On the Problem of the Most Efficient Tests of Statistical Hypotheses, Philosophical Transactions of the Royal Society A 231, 1933 | W. W. Peterson, T. G. Birdsall, W. C. Fox, The Theory of Signal Detectability, Transactions of the IRE Professional Group on Information Theory 4, 1954 | J. A. Hanley, B. J. McNeil, The Meaning and Use of the Area under a Receiver Operating Characteristic (ROC) Curve, Radiology 143, 1982 | J. W. Ulvila, J. E. Gaffney, Evaluation of Intrusion Detection Systems, Journal of Research of the National Institute of Standards and Technology 108, 2003 | A. A. Cárdenas, J. S. Baras, K. Seamon, A Framework for the Evaluation of Intrusion Detection Systems, IEEE S&P, 2006
 ---
+Il rilevatore di fumo appeso in cucina suona ogni volta che il pane si abbrustolisce un poco troppo, e chi lo sopporta per qualche settimana finisce per togliergli la batteria. Un rilevatore meno sensibile tacerebbe davanti al pane e risponderebbe più tardi a un incendio vero. Fra i due c’è una manopola, e nessuna sua posizione elimina insieme i due errori: la manopola decide in quale proporzione commetterli. Questa lezione chiede dove metterla, e risponde con il prezzo dei due errori.
+
 Quasi ogni rilevatore assegna a ciascun evento un punteggio, e la decisione nasce da una soglia: sopra, allarme; sotto, silenzio. Abbassare la soglia fa crescere insieme il tasso di rilevamento e quello di falsi allarmi, alzarla li fa scendere insieme, e ogni soglia corrisponde a una coppia di valori. L’insieme di queste coppie è la **curva ROC**, dall’inglese *receiver operating characteristic*, nata negli anni Cinquanta nella teoria della rilevazione dei segnali, che Wesley Peterson, Theodore Birdsall e William Fox formularono nel 1954 per la rilevazione dei segnali nel rumore. Nella valutazione dei rilevatori di intrusione condotta nel 1998 dal Lincoln Laboratory del MIT, come ricordano Jacob Ulvila e John Gaffney, le curve ROC furono usate per confrontare i sistemi, guardando quale curva stesse sopra l’altra.
 
 ## La regola migliore {#neyman}
@@ -53,7 +55,7 @@ Due rilevatori hanno curve ROC che si incrociano: A rileva di più quando i fals
 
 ## Problema: Il prezzo di una mancanza {#mancanza}
 
-I punteggi hanno $\delta = 2$, gli eventi ostili sono dieci su mille, un falso allarme costa $1$ e un evento ostile mancato costa $50$. Calcola la soglia di costo minimo, i tassi di falsi allarmi e di rilevamento che le corrispondono e il costo atteso per evento, e confrontalo con la soglia a metà fra le due medie. Dove va la soglia se una mancanza costa $500$? Qual è l’area sotto la curva ROC?
+I punteggi hanno $\delta = 2$, gli eventi ostili sono dieci su mille, un falso allarme costa $1$ e un evento ostile mancato costa $50$. Il lettore calcoli la soglia di costo minimo, i tassi di falsi allarmi e di rilevamento che le corrispondono e il costo atteso per evento, e lo confronti con la soglia a metà fra le due medie. Dove va la soglia se una mancanza costa $500$? Qual è l’area sotto la curva ROC?
 
 ```svolgimento
 **La soglia.** $t^\ast = 1 + \frac{1}{2}\ln\frac{0{,}99}{0{,}5} \approx 1{,}342$; i falsi allarmi sono $1 - \Phi(1{,}342) \approx 0{,}090$, il rilevamento $1 - \Phi(-0{,}658) \approx 0{,}745$.

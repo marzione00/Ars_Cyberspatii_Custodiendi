@@ -4,6 +4,8 @@ obiettivo: Follow the boundaries of isolation from the processor to the kernel, 
 simbolo: livelli
 fonti: G. J. Popek, R. P. Goldberg, Formal Requirements for Virtualizable Third Generation Architectures, Communications of the ACM 17 (7), 1974 | J. S. Robin, C. E. Irvine, Analysis of the Intel Pentium’s Ability to Support a Secure Virtual Machine Monitor, USENIX Security Symposium, 2000 | Docker, Docker Engine security | R. Anderson, Security Engineering, 3rd ed., 2020, §§6.2.11, 6.2.12, 6.3, 6.3.1 | W. Stallings, L. Brown, Computer Security: Principles and Practice, 5th ed., 2024, §12.8
 ---
+In the Dialogue Concerning the Two Chief World Systems Galileo invites the reader to shut himself up with some friends in the cabin below deck of a large ship, with flies and butterflies, a bowl of water with some small fish and a little bucket dripping into a vessel placed lower down. As long as the ship moves with uniform motion, none of these observations reveals whether it is sailing or standing still. The passage describes exactly the property we shall ask of a virtual machine: a program running in it must not be able to tell, with its own instructions, the cabin from dry land. Galileo found his property in the laws of motion; that of the virtual machine depends on the processor’s instruction set, and we shall see that a single revealing experiment is enough to break it.
+
 The reference monitor of the previous lessons assumes that a program cannot bypass it. The processor is what guarantees it. Anderson recalls that the early large IBM computers had two states, authorised and unauthorised, and that only the first could change the registers delimiting a program’s memory. Multics introduced rings of protection, nested levels of privilege; the Intel 80286 brought them to personal computers, with gates that allow controlled passage to a more privileged level. A process, in the operating-system sense, is a program confined to its own memory by the processor, which asks the kernel for everything else.
 
 ## The virtual machine {#virtuale}
@@ -12,11 +14,11 @@ In the 1960s IBM already partitioned a single computer into several virtual mach
 
 **Proposition (Popek and Goldberg).** On a machine with a user mode and a supervisor mode, if every sensitive instruction is privileged, a monitor with the three properties can be built.
 
-*Proof.* The monitor keeps a virtual state for the guest, namely the mode the guest believes it has and the memory region it believes it has delimited, and runs it in user mode, inside a real region obtained by composing the guest’s region with its own. We argue by induction on the instructions executed, with the invariant: the guest’s memory holds what it would hold on the real machine, started from the same state and arrived at the virtual state. An instruction that is not sensitive neither reads nor changes the mode and the region, and its addresses go through the composition: executed directly, it has the same effect. A sensitive instruction is privileged, and in user mode it causes a trap: the monitor computes its effect on the virtual state and resumes the guest. In both cases the invariant is preserved, and this is equivalence. The guest never runs in supervisor mode, so the resources stay under the monitor’s control. Instructions that are not sensitive, almost all of them, run on the processor: this is efficiency.
+*Proof.* The monitor keeps a virtual state for the guest, namely the mode the guest believes it has and the memory region it believes it has delimited, and runs it in user mode, inside a real region obtained by composing the guest’s region with its own. We reason by induction on the instructions executed, with the invariant: the guest’s memory holds what it would hold on the real machine, started from the same state and arrived at the virtual state. An instruction that is not sensitive neither reads nor changes the mode and the region, and its addresses go through the composition: executed directly, it has the same effect. A sensitive instruction is privileged, and in user mode it causes a trap: the monitor computes its effect on the virtual state and resumes the guest. In both cases the invariant is preserved, and this is equivalence. The guest never runs in supervisor mode, so the resources stay under the monitor’s control. Instructions that are not sensitive, almost all of them, run on the processor: this is efficiency.
 
 ∎
 
-The condition is sufficient, and the x86 shows what happens when it is missing. In 2000 John Robin and Cynthia Irvine counted seventeen Pentium instructions that are sensitive and not privileged. One is `POPF`, which restores the processor’s status bits: executed in user mode, it leaves unchanged, without any trap, the bit that enables interrupts. A guest system that uses it to suspend interrupts believes it has done so, and the monitor does not know. VMware got around the problem by rewriting the guest’s instructions on the fly, Xen in 2003 by modifying the guest systems; since 2006 Intel processors have a dedicated mode for the monitor, below the kernel’s level, and an operating system can run unmodified at the level it was written for.
+The condition is sufficient, and the x86 shows what happens when it is missing. In 2000 John Robin and Cynthia Irvine counted seventeen Pentium instructions that are sensitive and not privileged. One is `POPF`, which restores the processor’s status bits: executed in user mode, it leaves unchanged, without any trap, the bit that enables interrupts. A guest system that uses it to suspend interrupts believes it has done so, and the monitor does not know. Other instructions on the list, such as `SIDT`, deliver in user mode the contents of a register the processor has in a single copy, and the guest reads there the value that belongs to the monitor. It is the experiment Galileo declared impossible in his cabin: from inside, the passenger discovers that the ship is moving. VMware got around the problem by rewriting the guest’s instructions on the fly, Xen in 2003 by modifying the guest systems; since 2006 Intel processors have a dedicated mode for the monitor, below the kernel’s level, and an operating system can run unmodified at the level it was written for.
 
 Stallings and Brown distinguish the monitor that runs directly on the hardware from the one that runs as a program inside an operating system: the first adds fewer layers between the guest and the machine. Anderson adds that the argument in favour of monitors, code smaller than an operating system and easier to review, has to be checked against the facts.
 
@@ -68,7 +70,7 @@ The exercise asks you to correct the daemon without taking away its administrato
 
 ## Exercise: A less powerful daemon {#demone}
 
-Modify the program so that Alice can work in the container on her own directory without being able to read the hashed passwords. The daemon remains administrator.
+Let the reader modify the program so that Alice can work in the container on her own directory without being able to read the hashed passwords. The daemon remains administrator.
 
 ```inizio
 // The daemon, as administrator, mounts for group members any path it can read itself.
@@ -186,7 +188,7 @@ The solution must not compare file names.
 
 ## Question: A bug in the kernel {#nucleo}
 
-A service can run its customers’ programs in containers or in virtual machines. A bug is discovered in the Linux kernel that lets a process become administrator. Say what whoever exploits it obtains in the two cases, and why the answer does not depend on the configuration of the containers.
+A service can run its customers’ programs in containers or in virtual machines. A bug is discovered in the Linux kernel that lets a process become administrator. Let the reader say what whoever exploits it obtains in the two cases, and why the answer does not depend on the configuration of the containers.
 
 ```risposta
 **In containers.** All the containers of the machine share the host’s kernel. Whoever exploits the bug becomes administrator of that kernel, and therefore of the host and of all the other containers: namespaces and filters are structures of the kernel itself, and fall with it.
@@ -198,7 +200,7 @@ A service can run its customers’ programs in containers or in virtual machines
 
 ## Problem: The price of traps {#trappole}
 
-A guest executes instructions that cost one cycle on average; a fraction $p$ of them causes a trap that the monitor resolves in $c$ cycles. Compute the slowdown for $p = 10^{-4}$ and for $p = 10^{-3}$, with $c = 2000$. Then say how much a trap may cost at most so that, with $p = 10^{-4}$, the slowdown does not exceed 5%.
+A guest executes instructions that cost one cycle on average; a fraction $p$ of them causes a trap that the monitor resolves in $c$ cycles. Let the reader compute the slowdown for $p = 10^{-4}$ and for $p = 10^{-3}$, with $c = 2000$, and then say how much a trap may cost at most so that, with $p = 10^{-4}$, the slowdown does not exceed 5%.
 
 ```svolgimento
 **The average cost.** An instruction costs on average $(1 - p) + p\,c = 1 + p\,(c - 1)$ cycles, against one on the real machine.

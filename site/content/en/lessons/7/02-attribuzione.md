@@ -28,11 +28,11 @@ The second part explains why analysts weigh clues according to how much it would
 
 ## A false flag {#bandiera}
 
-On 9 February 2018 a destructive program, later called Olympic Destroyer, struck the computer systems of the opening ceremony of the Winter Games of PyeongChang. Some technical clues pointed to the North Korean group called Lazarus, and among them the Rich header of a file, which records the tools used to compile it and was identical to that of samples attributed to that group. Igor Soumenkov, of Kaspersky, noticed that the header did not correspond to the file in which it stood: it had been forged. On 19 October 2020 the United States Department of Justice announced charges against six officers of Unit 74455 of the Russian military intelligence service, the GRU, also for Olympic Destroyer, and the same day the British government attributed the attack to the same unit, observing that it had tried to pass itself off as North Korean and Chinese. Two governments, more than two and a half years later, chose the moment and the way of making the attribution public: the strategic level of the model of Rid and Buchanan.
+On 9 February 2018 a destructive program, later called Olympic Destroyer, struck the computer systems of the opening ceremony of the Winter Games of PyeongChang. Some technical clues pointed to the North Korean group called Lazarus, and among them the Rich header of a file, which records the tools used to compile it and was identical to that of samples attributed to that group. Igor Soumenkov, of Kaspersky, noticed that the header did not correspond to the file in which it stood: it had been forged. A false clue is a statement written for a definite reader, the analyst, and Soumenkov unmasked it by comparing it with the text that contained it, as one exposes an invented quotation by looking for it in the book it claims to come from. On 19 October 2020 the United States Department of Justice announced charges against six officers of Unit 74455 of the Russian military intelligence service, the GRU, also for Olympic Destroyer, and the same day the British government attributed the attack to the same unit, observing that it had tried to pass itself off as North Korean and Chinese. Two governments, more than two and a half years later, chose the moment and the way of making the attribution public: the strategic level of the model of Rid and Buchanan.
 
 ## Question: The unlikely hypothesis {#improbabile}
 
-Mandiant’s report on APT1 concluded that the group was Unit 61398, but named an unlikely alternative hypothesis. Explain why an attribution must name its own alternatives, and which clues would distinguish the two hypotheses.
+Mandiant’s report on APT1 concluded that the group was Unit 61398, but named an unlikely alternative hypothesis. Let the reader explain why an attribution must name its own alternatives, and which clues would distinguish the two hypotheses.
 
 ```risposta
 **Why name them.** By Proposition 1 the weight of a clue is the ratio between its probability under the hypothesis and under the alternative: without an explicit alternative one cannot say how much a clue supports it. The origin from the same district of Shanghai, for example, is probable under both of Mandiant’s hypotheses, and by itself distinguishes them little.
@@ -44,7 +44,7 @@ Mandiant’s report on APT1 concluded that the group was Unit 61398, but named a
 
 ## Problem: Three clues {#tre}
 
-Before the investigation an analyst assigns probability $0.2$ to the hypothesis that a certain actor is responsible for an attack. He finds three independent clues with likelihood ratios $3$, $4$ and $5$. Compute the probability after the clues. If the second clue, a fragment of code, could have been copied by others with probability $0.5$, what bound holds for the final probability?
+Before the investigation an analyst assigns probability $0.2$ to the hypothesis that a certain actor is responsible for an attack. He finds three independent clues with likelihood ratios $3$, $4$ and $5$. Let the reader compute the probability after the clues. If the second clue, a fragment of code, could have been copied by others with probability $0.5$, what bound holds for the final probability?
 
 ```svolgimento
 **The initial odds.** A probability of $0.2$ corresponds to the odds $0.2/0.8 = 0.25$.

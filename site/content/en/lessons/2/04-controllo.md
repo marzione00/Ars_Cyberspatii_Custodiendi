@@ -4,6 +4,8 @@ obiettivo: See how a widespread system implements the reference monitor, prove w
 simbolo: traccia
 fonti: C. Wright, C. Cowan, S. Smalley, J. Morris, G. Kroah-Hartman, Linux Security Modules: General Security Support for the Linux Kernel, USENIX Security Symposium, 2002 | X. Zhang, A. Edwards, T. Jaeger, Using CQUAL for Static Analysis of Authorization Hook Placement, USENIX Security Symposium, 2002 | D. Dean, A. J. Hu, Fixing Races for Fun and Profit: How to Use access(2), USENIX Security Symposium, 2004 | N. Borisov, R. Johnson, N. Sastry, D. Wagner, Fixing Races for Fun and Profit: How to Abuse atime, USENIX Security Symposium, 2005 | P. Wang, J. Krinke, K. Lu, G. Li, S. Dodier-Lazaro, How Double-Fetch Situations turn into Double-Fetch Vulnerabilities, USENIX Security Symposium, 2017 | Linux man-pages, access(2) | M. Bishop, Computer Security: Art and Science, 2003, §§23.3.1, 29.5.3.3
 ---
+A museum keeper is ordered to send the painting hanging in room 3 to be restored. In the morning he checks that the painting in room 3 is indeed the one to restore; in the afternoon the porters take down and ship whatever they find hanging in room 3. Between morning and afternoon an ill-intentioned visitor swaps two paintings. The keeper checked correctly, the porters carried out their task correctly, and the wrong painting has left. The error lies in the way the object is designated: “the painting in room 3” is a description, and a description can designate different objects at different moments. The second part of this lesson finds the same scene inside an operating system, where descriptions are called file names.
+
 The lesson on Multics presented the reference monitor with its three conditions: tamperproof, always invoked, small enough to be verified. In Linux its closest form is the set of **security modules**, described by Chris Wright and colleagues in 2002: the kernel calls a checking function, called a hook, before every operation on a protected object, and a loaded module decides according to its own policy. SELinux and AppArmor are modules of this kind. The second condition then becomes a question that can be checked: is every operation preceded by the right hook, applied to the same object the operation will use? Xiaolan Zhang, Antony Edwards and Trent Jaeger tackled it the same year with a static analysis of the code: they found some potential vulnerabilities, among them cases in which the check concerned one variable and the use another, and showed one to be exploitable.
 
 ## Checking and then using {#corsa}
@@ -57,7 +59,7 @@ possible tom points passwd | possibile 1
 
 **Proposition.** A program checks an object through a name, once or more, and then uses it through the same name; an adversary can change the object the name refers to and chooses when to do so. Then there is an execution in which the object used is not the one checked. If instead the use goes through a reference fixed at the time of the check, or check and use form one indivisible operation, the object used is always the one checked.
 
-*Proof.* In the first situation consider the last check before the use. The adversary leaves the name as it is up to that check, which sees the legitimate object like all the previous ones, and changes it between that check and the use: the use resolves the name and finds the other object. In the second situation the fixed reference does not depend on the name, and no change of the name reaches it; in the third there is no moment between check and use in which the adversary can act.
+*Proof.* In the first situation let us consider the last check before the use. The adversary leaves the name as it is up to that check, which sees the legitimate object like all the previous ones, and changes it between that check and the use: the use resolves the name and finds the other object. In the second situation the fixed reference does not depend on the name, and no change of the name reaches it; in the third there is no moment between check and use in which the adversary can act.
 
 ∎
 
@@ -71,7 +73,7 @@ The same race appears in memory. A kernel that reads the same datum twice from a
 
 ## Exercise: The opened file {#descrittore}
 
-Modify xterm so that the log cannot end up in the password file and can end up in Tom’s file, while leaving Tom able to change the object the name refers to.
+Let the reader modify xterm so that the log cannot end up in the password file and can end up in Tom’s file, while leaving Tom able to change the object the name refers to.
 
 ```inizio
 // xterm checks the file through the name, and then opens it through the same name.
@@ -201,7 +203,7 @@ possible tom points passwd;
 Check and use resolve the name at two different moments. What stays bound to the same file, after opening, even if the name changes?
 ```
 ```suggerimento
-Open the file first, with a right saying which file xterm holds open, and then check that Tom can write exactly that file. An opening that checks Tom’s rights in the same command also solves the problem.
+Let the reader open the file first, with a right saying which file xterm holds open, and then check that Tom can write exactly that file. An opening that checks Tom’s rights in the same command also solves the problem.
 ```
 ```regola vieta="\bis\b"
 The solution must not compare file names.
@@ -209,7 +211,7 @@ The solution must not compare file names.
 
 ## Question: The descriptor, cause and remedy {#descrittori}
 
-In the lesson on the principles of Saltzer and Schroeder the descriptor let a file be read after the permission was revoked; here it is the remedy for a race. Explain the apparent contradiction, and say how a system can keep the advantage without the defect.
+In the lesson on the principles of Saltzer and Schroeder the descriptor let a file be read after the permission was revoked; here it is the remedy for a race. Let the reader explain the apparent contradiction, and say how a system can keep the advantage without the defect.
 
 ```risposta
 **What the descriptor fixes.** At opening the descriptor fixes two things: the object, that is, the binding between the name and the file, and the decision, that is, the outcome of the permission check. The race arises because the binding between name and file changes between check and use, and fixing the object eliminates it. The revocation defect arises because the decision changes after opening, and fixing the decision produces it.
@@ -221,7 +223,7 @@ In the lesson on the principles of Saltzer and Schroeder the descriptor let a fi
 
 ## Problem: Fifteen races {#corse}
 
-Dean and Hu measured on a multiprocessor a probability of winning a single race of at most $0.12$. Compute the probability of winning $15$, as $k = 7$ requires, assuming the races independent. Then compute which probability per race would correspond, under the same assumption, to the success of Borisov and colleagues on Linux, 98 times out of a hundred, and which $k$ would then be needed to bring the adversary’s success below $10^{-6}$.
+Dean and Hu measured on a multiprocessor a probability of winning a single race of at most $0.12$. Let the reader compute the probability of winning $15$, as $k = 7$ requires, assuming the races independent, and then compute which probability per race would correspond, under the same assumption, to the success of Borisov and colleagues on Linux, 98 times out of a hundred, and which $k$ would then be needed to bring the adversary’s success below $10^{-6}$.
 
 ```svolgimento
 **Independent races.** The probability is $0.12^{15} \approx 1.5 \cdot 10^{-14}$.

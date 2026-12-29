@@ -4,7 +4,7 @@ obiettivo: Proteggere i dati per mezzo di procedure verificate, riconoscere perc
 simbolo: varco
 fonti: D. D. Clark, D. R. Wilson, A Comparison of Commercial and Military Computer Security Policies, 1987 | P. Hall, On Representatives of Subsets, 1935 | M. Bishop, Computer Security: Art and Science, 2003, §6.4 | R. Anderson, Security Engineering, 3rd ed., 2020, §12.2
 ---
-La lezione precedente si è chiusa sulla promozione dei dati: il modello di Biba la affida a soggetti fidati, e non dice quali controlli debbano compiere. Le aziende hanno affrontato il problema molto prima dei calcolatori. Nella partita doppia ogni somma si scrive in due luoghi, e due conti che non coincidono rivelano un errore; chi ordina una merce, chi ne registra l’arrivo e chi la paga sono persone diverse. Nel 1987 David Clark e David Wilson, un informatico e un contabile, confrontarono queste consuetudini con le politiche militari e ne ricavarono un modello che rinuncia ai livelli.
+La lezione precedente si è chiusa sulla promozione dei dati: il modello di Biba la affida a soggetti fidati, e non dice quali controlli debbano compiere. Le aziende hanno affrontato il problema molto prima dei calcolatori. Nella partita doppia ogni somma si scrive in due luoghi, e due conti che non coincidono rivelano un errore: è una ridondanza voluta, come quella che la lezione su Shannon ha trovato nelle lingue, messa al servizio di chi controlla invece che di chi decifra; chi ordina una merce, chi ne registra l’arrivo e chi la paga sono persone diverse. Nel 1987 David Clark e David Wilson, un informatico e un contabile, confrontarono queste consuetudini con le politiche militari e ne ricavarono un modello che rinuncia ai livelli.
 
 La lezione ne espone le regole; mostra perché l’autorizzazione debba legare tre termini, e perché la divisione dei compiti richieda di ricordare il passato; individua infine nella teoria della computazione la ragione per cui alcune regole restano affidate alle persone. I casi si possono provare nel laboratorio, con il linguaggio dei permessi.
 
@@ -80,7 +80,7 @@ Ciascuna delle due coppie è lecita, e la loro combinazione non lo è. Una terza
 
 *Dimostrazione.* Siano autorizzate le terne $(a, t, d)$, $(a, u, e)$ e $(b, t, e)$, dove $a$ e $b$ sono persone, $t$ e $u$ procedure, $d$ ed $e$ dati. Le relazioni devono contenerne tutte le coppie, e fra queste $(a, t)$, che viene dalla prima terna, $(a, e)$, che viene dalla seconda, e $(t, e)$, che viene dalla terza. Risulta allora permessa anche la terna $(a, t, e)$, che non è fra quelle autorizzate. ∎
 
-I rimedi sono due. Si può conservare l’elenco delle terne, come il modello prescrive, oppure introdurre un soggetto per ogni coppia di persona e procedura. Le terne diventano così coppie, fra questi nuovi soggetti e i dati, e la matrice degli accessi torna sufficiente. È ciò che si ottiene in Unix preparando copie distinte di una stessa procedura, ciascuna con i propri utenti.
+Tre amici possono conoscersi a due a due senza essere mai stati insieme nella stessa stanza: le tre relazioni a coppie sono vere, e il fatto a tre non è mai accaduto. La proposizione dice la stessa cosa delle autorizzazioni, e il tutto, qui, non si ricava dalle parti prese a due a due. I rimedi sono due. Si può conservare l’elenco delle terne, come il modello prescrive, oppure introdurre un soggetto per ogni coppia di persona e procedura. Le terne diventano così coppie, fra questi nuovi soggetti e i dati, e la matrice degli accessi torna sufficiente. È ciò che si ottiene in Unix preparando copie distinte di una stessa procedura, ciascuna con i propri utenti.
 
 ## Dividere i compiti {#compiti}
 
@@ -148,7 +148,7 @@ La lezione seguente torna alla riservatezza, e la definisce attraverso ciò che 
 
 ## Esercizio: Due registri {#registri}
 
-Il programma è quello delle terne, con due proprietà in più: Anna deve poter modificare gli ordini e Bruno le paghe. Si correggano le autorizzazioni e il comando in modo che tutte le proprietà siano rispettate, senza cambiare le persone, la procedura e i registri.
+Il programma è quello delle terne, con due proprietà in più: Anna deve poter modificare gli ordini e Bruno le paghe. Il lettore corregga le autorizzazioni e il comando in modo che tutte le proprietà siano rispettate, senza cambiare le persone, la procedura e i registri.
 
 ```inizio
 // Due impiegati usano la stessa procedura, ciascuno per il proprio registro.
@@ -216,7 +216,7 @@ Si dichiari un quarto diritto, per esempio `assigned`, si scriva quale registro 
 
 ## Esercizio: Due persone {#persone}
 
-Si correggano i comandi della fattura in modo che nessuno possa svolgere entrambi i compiti, qualunque sia l’ordine delle operazioni, e che l’approvazione resti possibile.
+Il lettore corregga i comandi della fattura in modo che nessuno possa svolgere entrambi i compiti, qualunque sia l’ordine delle operazioni, e che l’approvazione resti possibile.
 
 ```inizio
 // Una fattura va registrata e poi approvata, e i due compiti spettano a persone diverse.
@@ -289,7 +289,7 @@ Dopo avere corretto `approve`, si segua la violazione che resta: chi approva pu�
 
 ## Domanda: Chi certifica {#certificatore}
 
-La regola E4 vieta a chi certifica una procedura di eseguirla. Si dica quale abuso impedisce, a quale principio corrisponde, e perché la regola C4 resti necessaria anche quando la E4 è rispettata.
+La regola E4 vieta a chi certifica una procedura di eseguirla. Quale abuso impedisce, a quale principio corrisponde, e perché la regola C4 resta necessaria anche quando la E4 è rispettata?
 
 ```risposta
 Chi può certificare una procedura e poi avviarla dispone da solo dell’intero sistema: scrive un programma che trasferisce denaro sul proprio conto, lo dichiara corretto, si autorizza a usarlo e lo esegue. Ogni controllo di applicazione viene superato, perché l’elenco delle terne dice che l’operazione è permessa.
@@ -301,7 +301,7 @@ Resta possibile che chi certifica sbagli, o che si accordi con chi esegue. Contr
 
 ## Problema: Persone sufficienti {#sufficienti}
 
-Una pratica richiede $k$ operazioni, che devono essere svolte da $k$ persone diverse, e ciascuna persona è autorizzata ad alcune operazioni. Si dica sotto quale condizione la pratica si può completare. Si costruisca un’assegnazione con tre persone e tre operazioni nella quale per ogni operazione vi sia qualcuno autorizzato, e la pratica non si possa completare. Si mostri infine che, anche quando la condizione è soddisfatta, una scelta sbagliata all’inizio può bloccare la pratica, e si dica quando questo non accade mai.
+Una pratica richiede $k$ operazioni, che devono essere svolte da $k$ persone diverse, e ciascuna persona è autorizzata ad alcune operazioni. Il lettore dica sotto quale condizione la pratica si può completare, e costruisca un’assegnazione con tre persone e tre operazioni nella quale per ogni operazione vi sia qualcuno autorizzato, e la pratica non si possa completare. Mostri infine che, anche quando la condizione è soddisfatta, una scelta sbagliata all’inizio può bloccare la pratica, e dica quando questo non accade mai.
 
 ```svolgimento
 **La condizione.** Completare la pratica significa scegliere per ogni operazione una persona autorizzata, senza ripetizioni. Se la scelta è possibile, comunque si prendano $j$ operazioni vi sono almeno $j$ persone autorizzate a svolgerne almeno una, e cioè quelle scelte. Il teorema di Philip Hall, del 1935, afferma che la condizione è anche sufficiente: se vale per ogni gruppo di operazioni, la scelta esiste.

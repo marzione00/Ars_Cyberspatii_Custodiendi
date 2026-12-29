@@ -4,6 +4,8 @@ obiettivo: Define confidentiality by means of what an observer can notice, deriv
 simbolo: confronto
 fonti: J. A. Goguen, J. Meseguer, Security Policies and Security Models, 1982 | J. A. Goguen, J. Meseguer, Unwinding and Inference Control, 1984 | D. McCullough, Non-Interference and the Composability of Security Properties, 1988 | J. McDermott, S. Jajodia, Orange Locking: Channel-Free Database Concurrency Control via Locking, 1992 | J. Rushby, Noninterference, Transitivity, and Channel-Control Security Policies, 1992 | M. R. Clarkson, F. B. Schneider, Hyperproperties, 2010 | G. Barthe, P. R. D’Argenio, T. Rezk, Secure Information Flow by Self-Composition, 2011 | S. Eggert, R. van der Meyden, H. Schnoor, T. Wilke, The Complexity of Intransitive Noninterference, 2011 | M. Bishop, Computer Security: Art and Science, 2003, §§8.1–8.2
 ---
+What does it mean that one person has learnt nothing from another? The answer of this lesson is counterfactual. Bruno learns nothing from Anna if the world, as he sees it, would be exactly the same in a universe in which Anna had never done anything; and security becomes a comparison between the world that is and the one that would have been.
+
 The models examined so far control accesses: they establish who can read and who can write, and deduce from this where information can arrive. The second lesson pointed out a case that escapes this control, in which an error message reveals the existence of a secret document. The information passes, and nothing appears among the recorded accesses.
 
 In 1982 Joseph Goguen and José Meseguer proposed to begin at the other end, with what a person receives from the system, and to require that it stay the same whatever is done by those from whom that person must learn nothing. This lesson sets out the definition; it derives from it a check to be carried out one command at a time; finally it proves what was announced in the second lesson, namely that this property is recognised only by comparing several runs with one another.
@@ -70,11 +72,11 @@ The second lesson proved that no set of states characterises confidentiality. Fo
 
 *Proof.* Suppose that $E$ exists, and let $r$ be any run of the contended document. Consider a second system, which accepts the same commands, gives to the first command of Bruno the first of the answers that appear in $r$, to the second the second and so on, and always answers `done` when these are used up. Its answers depend only on how many commands Bruno has given, and non-interference is satisfied; all its runs therefore belong to $E$, and among them there is $r$. Since $r$ was arbitrary, every run of the contended document belongs to $E$, and it too ought to satisfy non-interference, which is false. ∎
 
-The answer `busy` reveals nothing in a system that gives it in any case; it reveals something in one that, without Anna, would have answered otherwise. It follows that a control which observes a run while it takes place, and stops it when it leaves an allowed set, cannot enforce exactly this property. It can enforce a stricter condition, and this is what the model of Bell and LaPadula does. Rushby proved that its rules are sufficient when the answers and the effects of a command depend only on objects that whoever gives it can read, and the command changes only objects to which they can write. In the contended document the object that was overlooked is the lock: Anna changes it and Bruno learns its value, and no level assigned to the lock allows both things.
+The answer `busy` reveals nothing in a system that gives it in any case; it reveals something in one that, without Anna, would have answered otherwise. The reader will meet here again the safe of the first lesson of the Foundations, with its answers innocent one by one and revealing all together. It follows that a control which observes a run while it takes place, and stops it when it leaves an allowed set, cannot enforce exactly this property. It can enforce a stricter condition, and this is what the model of Bell and LaPadula does. Rushby proved that its rules are sufficient when the answers and the effects of a command depend only on objects that whoever gives it can read, and the command changes only objects to which they can write. In the contended document the object that was overlooked is the lock: Anna changes it and Bruno learns its value, and no level assigned to the lock allows both things.
 
 The properties that concern sets of runs have been called **hyperproperties** by Clarkson and Schneider. Non-interference is among the simplest, because two runs are enough to refute it. These can take place side by side, in a system composed of two copies of the first, and the question becomes whether a state can be reached in which the answers differ: it is the form of the questions that the laboratory can treat.
 
-In the program the document appears twice. In `real` both Anna and Bruno act, in `purged` Bruno alone, and in each copy Bruno makes the same request. The copies have nothing in common, so that it does not matter which one goes first.
+The trick deserves a comment: to speak of two runs one places them side by side inside a single larger run, and a question about sets of runs comes down to the level of a question about one, at the price of doubling the system. In the program the document appears twice. In `real` both Anna and Bruno act, in `purged` Bruno alone, and in each copy Bruno makes the same request. The copies have nothing in common, so that it does not matter which one goes first.
 
 ```esempio
 // The same document in two copies: in the first Anna acts as well, in the second Bruno alone.
@@ -132,7 +134,7 @@ The next lesson applies the same definition to programs, and shows how a compile
 
 ## Exercise: The reader gives way {#passo_ceduto}
 
-The program contains the two copies of the document, a right `stopped`, which remembers the interrupted reading, and three more properties: Anna must not read a document that has been changed, Bruno’s write must be able to interrupt her reading, and it must remain possible where Anna is absent as well. Correct the commands so that all the properties are respected.
+The program contains the two copies of the document, a right `stopped`, which remembers the interrupted reading, and three more properties: Anna must not read a document that has been changed, Bruno’s write must be able to interrupt her reading, and it must remain possible where Anna is absent as well. Let the reader correct the commands so that all the properties are respected.
 
 ```inizio
 // Bruno is refused when Anna is reading.
@@ -261,7 +263,7 @@ In place of `refuse` write a command with the same variables, for the document t
 
 ## Question: An encrypted message {#cifrato}
 
-Anna entrusts a message to the system, which encrypts it and transmits it over a network observed by Bruno. Say why non-interference is violated, what Bruno learns even if the encryption cannot be broken, and in which ways the desired guarantee can be made precise.
+Anna entrusts a message to the system, which encrypts it and transmits it over a network observed by Bruno. Why is non-interference violated, what does Bruno learn even if the encryption cannot be broken, and in which ways can the desired guarantee be made precise?
 
 ```risposta
 If Anna sends nothing, nothing passes over the network. The presence of an encrypted text is therefore enough to tell the two runs apart, and the condition is violated even before its content is considered. With an encryption that cannot be broken Bruno does not obtain the message, and he learns nonetheless that Anna has transmitted, when, and approximately how much.
@@ -273,7 +275,7 @@ The ways of making the guarantee precise are of two kinds. One can allow the pas
 
 ## Problem: A counter {#contatore}
 
-A counter contains a number from $0$ to $N - 1$ and starts from $0$; after $N - 1$ it begins again from $0$. The command of Anna increases it by $k$. Bruno has two commands: `advance` increases it by $1$, without giving any news, and `read` answers with the remainder of the division of the counter by $m$, where $m$ is a divisor of $N$. Determine for which $k$ Anna does not interfere with Bruno. Suppose then that $N$ is $6$, $k$ is $2$, and that `read` says only whether the counter is at least $3$: show that from the initial state the first reading after a command of Anna reveals nothing, and that Anna interferes nonetheless.
+A counter contains a number from $0$ to $N - 1$ and starts from $0$; after $N - 1$ it begins again from $0$. The command of Anna increases it by $k$. Bruno has two commands: `advance` increases it by $1$, without giving any news, and `read` answers with the remainder of the division of the counter by $m$, where $m$ is a divisor of $N$. Let the reader determine for which $k$ Anna does not interfere with Bruno. Suppose then that $N$ is $6$, $k$ is $2$, and that `read` says only whether the counter is at least $3$: show that from the initial state the first reading after a command of Anna reveals nothing, and that Anna interferes nonetheless.
 
 ```svolgimento
 **The remainder.** Let $q \sim q'$ when $q$ and $q'$ have the same remainder in the division by $m$. The relation is an equivalence, and has the first property of Proposition 1 by definition. It has the second, because increasing both by $1$ keeps the remainders equal; this holds also when the counter begins again from $0$, given that $N$ is subtracted, which is a multiple of $m$. The third requires that $q$ and $q + k$ have the same remainder, and this happens if and only if $m$ divides $k$. In that case Anna does not interfere.

@@ -4,6 +4,8 @@ obiettivo: Stabilire quali condizioni impediscano a un’informazione riservata 
 simbolo: livelli
 fonti: C. Weissman, Security Controls in the ADEPT-50 Time-Sharing System, 1969 | J. P. Anderson, Computer Security Technology Planning Study, 1972 | D. E. Bell, L. J. LaPadula, Secure Computer System: Unified Exposition and Multics Interpretation, 1976 | D. E. Denning, A Lattice Model of Secure Information Flow, 1976 | J. McLean, A Comment on the “Basic Security Theorem” of Bell and LaPadula, 1985 | J. McLean, Reasoning About Security Models, 1987 | D. E. Bell, Concerning “Modeling” of Computer Security, 1988 | M. Bishop, Computer Security: Art and Science, 2003, §§5.1–5.4 | R. Anderson, Security Engineering, 3rd ed., 2020, §9.3
 ---
+Un’informazione riservata somiglia all’acqua: lasciata a sé stessa cerca la strada per scendere, da chi è autorizzato a conoscerla verso chi non lo è. Il modello di questa lezione è un sistema di dighe, che deve fermarla qualunque cosa facciano le persone e i programmi che la maneggiano. L’analogia regge finché si parla di direzioni e cede su un punto che conviene tenere presente fin d’ora: l’acqua che scende lascia vuoto il bacino da cui parte, mentre un’informazione copiata resta anche dov’era, e nessuno si accorge che è passata.
+
 La lezione precedente si è chiusa su un limite: chi può leggere un documento e scriverne un altro ne può copiare il contenuto, senza che nella matrice degli accessi cambi nulla. La copia può avvenire anche all’insaputa di chi la esegue. Un programma agisce con i diritti della persona che lo avvia, e se contiene istruzioni nascoste, nel qual caso si chiama **cavallo di Troia**, può leggere i documenti di quella persona e trascriverli dove altri li leggeranno. I permessi decisi dai proprietari, che si dicono **discrezionali**, non offrono difesa, perché ogni operazione è fra quelle concesse.
 
 Il problema divenne urgente alla fine degli anni Sessanta, quando le amministrazioni militari degli Stati Uniti vollero trattare su uno stesso calcolatore informazioni di diversa riservatezza. Nel 1972 uno studio di James Anderson raccomandò un meccanismo di controllo abbastanza semplice da poter essere verificato, e dal 1973 David Bell e Leonard LaPadula ne costruirono un modello matematico. La lezione dimostra che cosa il modello garantisce e sotto quali ipotesi, ed espone la critica che gli rivolse John McLean, la quale riguarda il significato stesso di una definizione di sicurezza.
@@ -54,6 +56,8 @@ Bell e LaPadula espressero la garanzia in un’altra forma. Il loro **teorema fo
 
 Nel 1985 McLean osservò che l’induzione non adopera il contenuto delle tre proprietà. Se alla proprietà stella si sostituisce la condizione opposta, che consente di scrivere soltanto verso il basso, il teorema resta vero con la stessa dimostrazione, e chiama sicuro un sistema che divulga ciò che dovrebbe custodire. Il teorema mostra quindi che una proprietà, quale che sia, si conserva; se la proprietà scelta corrisponda alla riservatezza è una questione distinta, sulla quale esso non dà indicazioni.
 
+È il caso istruttivo di un teorema corretto che dice meno di quanto il suo nome prometta. La dimostrazione manipola la forma delle definizioni, e la forma è la stessa qualunque contenuto vi si metta dentro: un teorema che resta vero quando si rovescia la proprietà di cui parla, in realtà, di quella proprietà non parla.
+
 ## Il sistema Z {#sistema_z}
 
 Due anni dopo McLean diede alla critica una forma più forte. Il **sistema Z** ha una sola regola: quando un soggetto chiede un accesso qualsiasi, tutti i soggetti e tutti gli oggetti vengono portati al livello più basso, il permesso viene scritto nella matrice e l’accesso è concesso.
@@ -83,6 +87,8 @@ Si potrebbe cercare una definizione di stato sicuro più esigente, che escluda i
 
 *Dimostrazione.* L’esecuzione 1, 2, 1, 3, 4 è lecita, perché $s$ scrive prima di avere letto; se $Q$ esistesse, conterrebbe quindi tutti e quattro gli stati. L’esecuzione 3, 4, 3, 1, 2 è formata dagli stessi stati, e sarebbe perciò lecita anch’essa; in questa però $s$ legge il documento segreto, scende di livello e scrive in quello riservato. ∎
 
+Lo stesso mazzo di stati, mescolato in un altro ordine, racconta una storia diversa, come le stesse lettere compongono «Roma» e «amor». Un controllo che guarda gli stati uno per uno vede soltanto le lettere.
+
 La riservatezza dipende dunque dall’ordine degli eventi, del quale si può tenere conto in due modi. Il primo consiste nel porre condizioni sui passaggi da uno stato all’altro, come nella Proposizione 1. Il secondo consiste nel conservare la storia dentro lo stato: se il livello corrente può soltanto salire, esso ricorda il più alto fra i livelli letti, e il confronto con il livello dell’oggetto in cui si scrive diventa sufficiente. Questo procedimento, detto **livello di piena** (*high-water mark*), era già impiegato alla fine degli anni Sessanta nel sistema ADEPT-50. Chi deve tornare a lavorare a un livello inferiore apre una sessione nuova, priva di ogni ricordo della precedente, che il modello tratta come un altro soggetto.
 
 Nella verifica dei programmi una proprietà di tutti gli stati raggiungibili si chiama **invariante**, ed è il tipo più semplice da controllare, una regola alla volta. L’assenza di passaggi verso il basso è invece una proprietà delle esecuzioni. La non interferenza, che verrà trattata in una lezione successiva, è di una terza specie, perché si riconosce soltanto confrontando fra loro più esecuzioni.
@@ -99,7 +105,7 @@ Vi è infine un effetto dell’uso prolungato, osservato da Anderson: poiché l�
 
 ## Domanda: Scrivere senza leggere {#verso_alto}
 
-La proprietà stella permette a chi lavora al livello riservato di aggiungere testo a un documento segreto, che non può leggere. Si dica perché la riservatezza non ne è danneggiata, quale danno ne può derivare, e che cosa si ottiene richiedendo per ogni scrittura l’uguaglianza dei livelli.
+La proprietà stella permette a chi lavora al livello riservato di aggiungere testo a un documento segreto, che non può leggere. Perché la riservatezza non ne è danneggiata, quale danno ne può derivare, e che cosa si ottiene richiedendo per ogni scrittura l’uguaglianza dei livelli?
 
 ```risposta
 L’informazione passa dal livello riservato a quello segreto, che lo domina, come consente la Proposizione 1: chi scrive non apprende nulla del documento, e chi lo legge era già autorizzato a conoscere il testo aggiunto.
@@ -111,7 +117,7 @@ Con l’uguaglianza, richiesta per esempio dal sistema DG/UX descritto da Bishop
 
 ## Problema: Un livello che può soltanto salire {#piena}
 
-Un sistema applica il livello di piena. Una richiesta di lettura è accolta se $\ell(o) \leq \ell(s)$ e la matrice la permette; il livello corrente di $s$ diventa allora il più basso fra quelli che dominano sia $c(s)$ sia $\ell(o)$, e le scritture che il nuovo livello non consente vengono chiuse. Una scrittura è accolta se $c(s) \leq \ell(o)$ e la matrice la permette. I livelli degli oggetti sono fissi. Si mostri che, partendo da uno stato sicuro, valgono le ipotesi della Proposizione 1. Si determini poi a quale livello lavora chi, partendo dal più basso, legge un documento segreto con la categoria dei bilanci e uno riservato con la categoria del personale. Si stabilisca infine quante volte, al più, può cambiare il livello corrente di un soggetto se vi sono $h$ gradi e $k$ categorie.
+Un sistema applica il livello di piena. Una richiesta di lettura è accolta se $\ell(o) \leq \ell(s)$ e la matrice la permette; il livello corrente di $s$ diventa allora il più basso fra quelli che dominano sia $c(s)$ sia $\ell(o)$, e le scritture che il nuovo livello non consente vengono chiuse. Una scrittura è accolta se $c(s) \leq \ell(o)$ e la matrice la permette. I livelli degli oggetti sono fissi. Il lettore mostri che, partendo da uno stato sicuro, valgono le ipotesi della Proposizione 1. Determini poi a quale livello lavora chi, partendo dal più basso, legge un documento segreto con la categoria dei bilanci e uno riservato con la categoria del personale. Stabilisca infine quante volte, al più, può cambiare il livello corrente di un soggetto se vi sono $h$ gradi e $k$ categorie.
 
 ```svolgimento
 **Le ipotesi.** Il nuovo livello corrente domina il precedente per costruzione, e quindi non scende mai. Domina $\ell(o)$, e la lettura nuova rispetta la proprietà stella; la rispettano anche le letture già in corso, perché il livello è salito, e le scritture rimaste, perché le altre sono state chiuse. Sia $c(s)$ sia $\ell(o)$ sono dominati da $\ell(s)$; il nuovo livello, che è il più basso fra quelli che li dominano entrambi, è quindi dominato da $\ell(s)$ a sua volta. La proprietà semplice segue dalla stella, quella discrezionale dal controllo sulla matrice.

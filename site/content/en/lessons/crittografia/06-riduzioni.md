@@ -4,6 +4,8 @@ obiettivo: Understand what a security proof states, prove the switch from random
 simbolo: livelli
 fonti: M. Bellare, A. Desai, E. Jokipii, P. Rogaway, A Concrete Security Treatment of Symmetric Encryption, FOCS, 1997 | M. Bellare, P. Rogaway, The Security of Triple Encryption and a Framework for Code-Based Game-Playing Proofs, EUROCRYPT, 2006 | K. Bhargavan, G. Leurent, On the Practical (In-)Security of 64-bit Block Ciphers, ACM CCS, 2016 | M. Luby, C. Rackoff, How to Construct Pseudorandom Permutations from Pseudorandom Functions, SIAM Journal on Computing 17 (2), 1988 | V. Shoup, OAEP Reconsidered, CRYPTO, 2001 | E. Fujisaki, T. Okamoto, D. Pointcheval, J. Stern, RSA-OAEP Is Secure under the RSA Assumption, CRYPTO, 2001 | N. Koblitz, A. Menezes, Another Look at Provable Security, Journal of Cryptology 20 (1), 2007 | B. Blanchet, A Computationally Sound Mechanized Prover for Security Protocols, IEEE Symposium on Security and Privacy, 2006 | NIST SP 800-131A Rev. 2, 2019 | R. Anderson, Security Engineering, 3rd ed., 2020, §§5.3, 5.4.1.1, 5.4.3.1
 ---
+What can it mean to prove that a cipher is secure, if nobody can prove that any problem is hard? The answer is one of the most ingenious ideas of cryptography, and it has the shape of a translation: one shows how to turn every attacker of the scheme into an attacker of something else, believed unassailable. The attacker of the scheme thus becomes a cog inside a larger machine, which uses it without knowing how it works.
+
 Nobody can prove that a cipher is secure in an absolute sense, because a proof of this kind would solve open problems of complexity theory, as the lesson on the discrete logarithm recalled. What cryptography proves is a **reduction**: if there is an adversary $A$ that wins the game against the scheme, then there is an adversary $B$, built from $A$, that wins the game against a simpler and better studied assumption, for example that a block cipher cannot be told apart from a random permutation. Anderson describes the typical form this way: a probabilistic algorithm that learns what it should not would give an efficient discriminator for a primitive already trusted.
 
 In the concrete form of the first lesson a reduction is an inequality,
@@ -23,7 +25,7 @@ $$\frac{q(q-1)}{2^{n+1}}.$$
 
 ∎
 
-The proof looks harmless, and its history shows that it is not. In 2006 Mihir Bellare and Phillip Rogaway noted that the version widespread in the literature conditioned the probability on the absence of coincidences in a way that, with an adversary choosing its questions according to the answers, is not correct. The result was true, the proof was not. From that observation came the method of **games written as programs**: every step of a proof is a game described precisely, and two games that coincide until a bad event differ at most by the probability of that event, as in the proof just given.
+The proof looks harmless, and its history shows that it is not. In 2006 Mihir Bellare and Phillip Rogaway noted that the version widespread in the literature conditioned the probability on the absence of coincidences in a way that, with an adversary choosing its questions according to the answers, is not correct. The result was true, the proof was not. It is a distinction that Gödel made famous in a far deeper context: the truth of a statement and the existence of a correct proof of it are different things, and here the second had been missing for years without anybody noticing. From that observation came the method of **games written as programs**: every step of a proof is a game described precisely, and two games that coincide until a bad event differ at most by the probability of that event, as in the proof just given.
 
 The experiment plays the game: a box answers as a function or as a permutation, at random, and the adversary says “function” if it sees two equal answers.
 
@@ -48,7 +50,7 @@ From the second to the third. The questions to the box are at most $q + 1$, and 
 
 In the third world. If the value $r$ of the challenge differs from all those used for $A$’s queries, the function’s answer on $r$ is uniform and independent of everything $A$ has seen: the message is hidden by a perfectly random block, as in the perfect cipher, and $A$ wins with probability $1/2$. The value of the challenge coincides with one of the $q$ previous ones with probability at most $q/2^n$.
 
-The reasoning by intermediate worlds, called **hybrids**, is the pattern of almost all proofs: one passes from the real scheme to an ideal one by small changes, each of which costs at most the advantage of an adversary against an assumption or the probability of a rare event, and in the ideal world one concludes with an information-theoretic argument.
+The reasoning by intermediate worlds, called **hybrids**, is the pattern of almost all proofs: one passes from the real scheme to an ideal one by small changes, each of which costs at most the advantage of an adversary against an assumption or the probability of a rare event, and in the ideal world one concludes with an information-theoretic argument. Whoever knows Escher’s woodcuts entitled “Metamorphosis” will recognize the same procedure: one drawing turns into another through passages each almost invisible. In the proof, unlike the woodcut, every passage must have a measured cost, and the total cost is the sum of the costs.
 
 Summing up, the probability that $A$ wins in the first world is at most $\frac{1}{2} + \mathrm{Adv}_{\text{prp}}(B) + (q+1)q/2^{n+1} + q/2^{n+1}$, and the advantage, which is twice that minus one, is at most $2\,\mathrm{Adv}_{\text{prp}}(B) + (q+1)^2/2^n$.
 
@@ -68,7 +70,7 @@ A proof, finally, concerns the model. Proposition 2 says nothing about the time 
 
 ## Question: An inefficient reduction {#efficienza}
 
-Consider this “proof”: if an adversary $A$ wins the indistinguishability game against counter mode, then the adversary $B$ that tries all the $2^k$ keys of the cipher distinguishes it from a random permutation; hence if the cipher is secure so is the mode. Say what is wrong, and what must hold for the time of $B$ in a useful reduction.
+Let us consider this “proof”: if an adversary $A$ wins the indistinguishability game against counter mode, then the adversary $B$ that tries all the $2^k$ keys of the cipher distinguishes it from a random permutation; hence if the cipher is secure so is the mode. What is wrong, and what must hold for the time of $B$ in a useful reduction?
 
 ```risposta
 **The mistake.** The adversary $B$ distinguishes the cipher from a random permutation even without using $A$: it is enough to try all the keys and see whether one of them reproduces the answers of the box. The assumption that the cipher cannot be told apart from a permutation, however, concerns adversaries working in a limited time, much less than $2^k$, and a $B$ that works $2^k$ steps does not contradict it. The “proof” therefore ties the success of $A$ to nothing that the assumption excludes.
@@ -80,7 +82,7 @@ Consider this “proof”: if an adversary $A$ wins the indistinguishability gam
 
 ## Problem: 64-bit blocks {#blocchi}
 
-A cipher with 64-bit blocks encrypts a long connection in chaining mode. Say after how much data, in bytes, a coincidence between two ciphertext blocks becomes as likely as one half; how many coincidences are expected in the 785 gigabytes of the Sweet32 attack; and how much data would be needed for the same effect with 128-bit blocks.
+A cipher with 64-bit blocks encrypts a long connection in chaining mode. Let the reader say after how much data, in bytes, a coincidence between two ciphertext blocks becomes as likely as one half; how many coincidences are expected in the 785 gigabytes of the Sweet32 attack; and how much data would be needed for the same effect with 128-bit blocks.
 
 ```svolgimento
 **The first coincidence.** By the birthday bound the probability reaches one half after about $1.18 \cdot 2^{32} \approx 5.1 \cdot 10^9$ blocks of 8 bytes, that is about 40 gigabytes.

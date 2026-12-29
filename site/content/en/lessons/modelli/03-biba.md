@@ -4,6 +4,8 @@ obiettivo: Protect a piece of data from those who do not deserve trust, derive t
 simbolo: livelli
 fonti: K. J. Biba, Integrity Considerations for Secure Computer Systems, 1977 | S. B. Lipner, Non-Discretionary Controls for Commercial Applications, 1982 | A. Sabelfeld, A. C. Myers, Language-Based Information-Flow Security, 2003 | Microsoft, Mandatory Integrity Control | M. Bishop, Computer Security: Art and Science, 2003, §§6.1–6.3 | R. Anderson, Security Engineering, 3rd ed., 2020, §9.3.5
 ---
+In Escher’s woodcut “Day and Night” two flocks of birds, one white and one black, fly in opposite directions, and each serves as the background of the other: the same drawing, read by swapping figure and ground, becomes another drawing. This lesson shows that integrity stands to confidentiality as one flock to the other. The rules are the same, read with the order reversed, and along with the rules the proofs are reversed too, ready-made.
+
 The model of Bell and LaPadula allows whoever works at a low level to write higher up. Confidentiality does not suffer from this; those who rely on what lies higher up may. An electrocardiograph, in Anderson’s example, stores the values of its own calibration, which every user must be able to read and only a technician must be able to change: what matters here is who writes, and secrecy plays no part.
 
 The property required is called **integrity**. Kenneth Biba proposed a model of it in 1975, at the same institute where Bell and LaPadula worked, and published it in revised form in 1977. This lesson shows that the model is derived from the previous one by reversing an order, together with its proofs; it compares the three policies that Biba described; finally it examines what the reversal cannot give, because data can be spoilt even when nothing foreign reaches them.
@@ -29,7 +31,7 @@ The two conditions are those of the star property, with the terms exchanged, and
 
 *Proof.* For reading, the star property requires that in $L'$ the level of the subject dominate that of the object, and in $L$ this is written $i(s) \leq i(o)$. For writing it requires that in $L'$ the level of the object dominate that of the subject, and in $L$ this is written $i(o) \leq i(s)$. They are the two rules of the table. ∎
 
-Every statement of the previous lesson that depends only on the order is therefore translated into a statement on integrity, and the proof holds for both. The one on the passages of information becomes the following: if every access respects the strict policy, the levels of the objects are fixed and that of every subject never goes up, information that can pass from $o$ to $o'$ satisfies
+Every statement of the previous lesson that depends only on the order is therefore translated into a statement on integrity, and the proof holds for both. The procedure has an illustrious precedent in projective geometry, where by swapping the words “point” and “line” throughout, every theorem yields another, with the proof already written. Here the word to swap is “dominates”. The one on the passages of information becomes the following: if every access respects the strict policy, the levels of the objects are fixed and that of every subject never goes up, information that can pass from $o$ to $o'$ satisfies
 
 $$i(o') \leq i(o)$$
 
@@ -95,7 +97,7 @@ In 1987 David Clark and David Wilson started from this point, observing how comp
 
 ## Question: A document and a program {#scaricato}
 
-In a system that applies the ring policy, with the starting rule described in the text, a program and a document are received from the network, both at the low level. A user, who works at the medium level, starts the first and opens the second with their own word processor. Say what is guaranteed in the two cases, and how the protection of the first could be extended to the second.
+In a system that applies the ring policy, with the starting rule described in the text, a program and a document are received from the network, both at the low level. A user, who works at the medium level, starts the first and opens the second with their own word processor. What is guaranteed in the two cases, and how could the protection of the first be extended to the second?
 
 ```risposta
 The program received is started at the lesser of the two levels, the low one. It can read the user’s documents, because the ring policy does not limit reading, and it cannot modify them. The integrity of the documents is safe; their confidentiality depends on other controls, for example on access to the network.
@@ -107,7 +109,7 @@ The protection is extended by applying the low-water mark to reading as well, or
 
 ## Problem: Development, use, audit {#azienda}
 
-A company has three groups of people and four objects: the code in development, the code in use, the data and the log of the operations. Users must read the code in use, read and modify the data, append lines to the log without reading it. Developers must read and modify the code in development and append lines to the log, and have no other accesses. Auditors must read everything and write nothing. Assign the levels, with two grades and two categories for confidentiality and three grades for integrity, so that the models of Bell and LaPadula and of Biba allow these accesses and no others. Then say which operation necessary to the company remains excluded.
+A company has three groups of people and four objects: the code in development, the code in use, the data and the log of the operations. Users must read the code in use, read and modify the data, append lines to the log without reading it. Developers must read and modify the code in development and append lines to the log, and have no other accesses. Auditors must read everything and write nothing. Let the reader assign the levels, with two grades and two categories for confidentiality and three grades for integrity, so that the models of Bell and LaPadula and of Biba allow these accesses and no others, and then say which operation necessary to the company remains excluded.
 
 ```svolgimento
 The categories of confidentiality are “use” and “development”, and separate the first two groups. Auditors read everything, and therefore have the high grade and all the categories; the log, which the others must not read, stands at their same level. As for integrity, whoever reads everything must have an integrity dominated by that of every object: auditors receive the lowest grade, lower than that of the log, which they could otherwise modify. The code in use stands higher than the users, who read it and must not alter it.

@@ -4,6 +4,8 @@ obiettivo: Definire la riservatezza attraverso ciò che un osservatore può nota
 simbolo: confronto
 fonti: J. A. Goguen, J. Meseguer, Security Policies and Security Models, 1982 | J. A. Goguen, J. Meseguer, Unwinding and Inference Control, 1984 | D. McCullough, Non-Interference and the Composability of Security Properties, 1988 | J. McDermott, S. Jajodia, Orange Locking: Channel-Free Database Concurrency Control via Locking, 1992 | J. Rushby, Noninterference, Transitivity, and Channel-Control Security Policies, 1992 | M. R. Clarkson, F. B. Schneider, Hyperproperties, 2010 | G. Barthe, P. R. D’Argenio, T. Rezk, Secure Information Flow by Self-Composition, 2011 | S. Eggert, R. van der Meyden, H. Schnoor, T. Wilke, The Complexity of Intransitive Noninterference, 2011 | M. Bishop, Computer Security: Art and Science, 2003, §§8.1–8.2
 ---
+Che cosa vuol dire che una persona non ha appreso nulla da un’altra? La risposta di questa lezione è controfattuale. Bruno non apprende nulla da Anna se il mondo, visto da lui, sarebbe esattamente lo stesso in un universo in cui Anna non avesse mai fatto nulla; e la sicurezza diventa un confronto fra il mondo che c’è e quello che ci sarebbe stato.
+
 I modelli esaminati finora controllano gli accessi: stabiliscono chi può leggere e chi può scrivere, e ne deducono dove un’informazione possa arrivare. La seconda lezione ha segnalato un caso che sfugge a questo controllo, nel quale un messaggio di errore rivela l’esistenza di un documento segreto. L’informazione passa, e fra gli accessi registrati non compare nulla.
 
 Nel 1982 Joseph Goguen e José Meseguer proposero di cominciare dall’altro capo, cioè da quello che una persona riceve dal sistema, e di chiedere che non cambi qualunque cosa facciano coloro dai quali essa non deve apprendere nulla. La lezione espone la definizione; ne ricava un controllo da eseguire un comando alla volta; dimostra infine ciò che nella seconda lezione era stato annunciato, che cioè questa proprietà si riconosce soltanto confrontando fra loro più esecuzioni.
@@ -70,11 +72,11 @@ La seconda lezione ha dimostrato che nessun insieme di stati caratterizza la ris
 
 *Dimostrazione.* Si supponga che $E$ esista, e sia $r$ un’esecuzione qualunque del documento conteso. Si consideri un secondo sistema, che accetta gli stessi comandi, dà al primo comando di Bruno la prima delle risposte che compaiono in $r$, al secondo la seconda e così via, e risponde sempre `fatto` quando queste sono esaurite. Le sue risposte dipendono soltanto da quanti comandi Bruno ha dato, e la non interferenza è soddisfatta; tutte le sue esecuzioni appartengono quindi a $E$, e fra queste vi è $r$. Poiché $r$ era qualunque, ogni esecuzione del documento conteso appartiene a $E$, e anch’esso dovrebbe soddisfare la non interferenza, il che è falso. ∎
 
-La risposta `occupato` non rivela nulla in un sistema che la dia comunque; rivela qualcosa in uno che, senza Anna, avrebbe risposto altrimenti. Ne segue che un controllo il quale osservi un’esecuzione mentre si svolge, e la fermi quando esce da un insieme consentito, non può imporre esattamente questa proprietà. Può imporre una condizione più severa, ed è ciò che fa il modello di Bell e LaPadula. Rushby dimostrò che le sue regole sono sufficienti quando le risposte e gli effetti di un comando dipendono soltanto da oggetti che chi lo dà può leggere, e il comando modifica soltanto oggetti in cui può scrivere. Nel documento conteso l’oggetto trascurato è il blocco: Anna lo modifica e Bruno ne apprende il valore, e nessun livello assegnato al blocco permette entrambe le cose.
+La risposta `occupato` non rivela nulla in un sistema che la dia comunque; rivela qualcosa in uno che, senza Anna, avrebbe risposto altrimenti. Il lettore ritroverà qui la cassaforte della prima lezione dei Fondamenti, con le sue risposte innocenti una per una e rivelatrici tutte insieme. Ne segue che un controllo il quale osservi un’esecuzione mentre si svolge, e la fermi quando esce da un insieme consentito, non può imporre esattamente questa proprietà. Può imporre una condizione più severa, ed è ciò che fa il modello di Bell e LaPadula. Rushby dimostrò che le sue regole sono sufficienti quando le risposte e gli effetti di un comando dipendono soltanto da oggetti che chi lo dà può leggere, e il comando modifica soltanto oggetti in cui può scrivere. Nel documento conteso l’oggetto trascurato è il blocco: Anna lo modifica e Bruno ne apprende il valore, e nessun livello assegnato al blocco permette entrambe le cose.
 
 Le proprietà che riguardano insiemi di esecuzioni sono state chiamate **iperproprietà** da Clarkson e Schneider. La non interferenza è fra le più semplici, perché a smentirla bastano due esecuzioni. Queste si possono svolgere affiancate, in un sistema composto da due copie del primo, e la domanda diventa se si possa raggiungere uno stato in cui le risposte differiscono: è la forma delle domande che il laboratorio sa trattare.
 
-Nel programma il documento compare due volte. In `real` agiscono Anna e Bruno, in `purged` soltanto Bruno, e in ciascuna copia Bruno fa la stessa richiesta. Le copie non hanno nulla in comune, sicché non importa quale proceda per prima.
+Il trucco merita un commento: per parlare di due esecuzioni le si mette fianco a fianco dentro un’unica esecuzione più grande, e una domanda su insiemi di esecuzioni scende al livello di una domanda su una sola, al prezzo di raddoppiare il sistema. Nel programma il documento compare due volte. In `real` agiscono Anna e Bruno, in `purged` soltanto Bruno, e in ciascuna copia Bruno fa la stessa richiesta. Le copie non hanno nulla in comune, sicché non importa quale proceda per prima.
 
 ```esempio
 // Lo stesso documento in due copie: nella prima agisce anche Anna, nella seconda soltanto Bruno.
@@ -132,7 +134,7 @@ La lezione seguente applica la stessa definizione ai programmi, e mostra come un
 
 ## Esercizio: Il lettore cede il passo {#passo_ceduto}
 
-Il programma contiene le due copie del documento, un diritto `stopped`, che ricorda la lettura interrotta, e tre proprietà in più: Anna non deve leggere un documento che è stato cambiato, la scrittura di Bruno deve poter interrompere la sua lettura, e deve restare possibile anche dove Anna è assente. Si correggano i comandi in modo che tutte le proprietà siano rispettate.
+Il programma contiene le due copie del documento, un diritto `stopped`, che ricorda la lettura interrotta, e tre proprietà in più: Anna non deve leggere un documento che è stato cambiato, la scrittura di Bruno deve poter interrompere la sua lettura, e deve restare possibile anche dove Anna è assente. Il lettore corregga i comandi in modo che tutte le proprietà siano rispettate.
 
 ```inizio
 // Bruno viene respinto quando Anna legge.
@@ -261,7 +263,7 @@ Al posto di `refuse` si scriva un comando con le stesse variabili, per il docume
 
 ## Domanda: Un messaggio cifrato {#cifrato}
 
-Anna affida un messaggio al sistema, che lo cifra e lo trasmette su una rete osservata da Bruno. Si dica perché la non interferenza è violata, che cosa Bruno apprende anche se la cifratura è inviolabile, e in quali modi si può precisare la garanzia che si desidera.
+Anna affida un messaggio al sistema, che lo cifra e lo trasmette su una rete osservata da Bruno. Perché la non interferenza è violata, che cosa apprende Bruno anche se la cifratura è inviolabile, e in quali modi si può precisare la garanzia che si desidera?
 
 ```risposta
 Se Anna non invia nulla, sulla rete non passa nulla. La presenza di un testo cifrato basta quindi a distinguere le due esecuzioni, e la condizione è violata prima ancora di considerarne il contenuto. Con una cifratura inviolabile Bruno non ricava il messaggio, e apprende comunque che Anna ha trasmesso, quando, e all’incirca quanto.
@@ -273,7 +275,7 @@ Le precisazioni sono di due specie. Si può permettere il passaggio attraverso u
 
 ## Problema: Un contatore {#contatore}
 
-Un contatore contiene un numero da $0$ a $N - 1$ e parte da $0$; dopo $N - 1$ ricomincia da $0$. Il comando di Anna lo aumenta di $k$. Bruno ha due comandi: `avanza` lo aumenta di $1$, senza dare notizie, e `legge` risponde con il resto della divisione del contatore per $m$, dove $m$ è un divisore di $N$. Si determini per quali $k$ Anna non interferisce con Bruno. Si supponga poi che $N$ sia $6$, $k$ sia $2$, e che `legge` dica soltanto se il contatore è almeno $3$: si mostri che dallo stato iniziale la prima lettura successiva a un comando di Anna non rivela nulla, e che tuttavia Anna interferisce.
+Un contatore contiene un numero da $0$ a $N - 1$ e parte da $0$; dopo $N - 1$ ricomincia da $0$. Il comando di Anna lo aumenta di $k$. Bruno ha due comandi: `avanza` lo aumenta di $1$, senza dare notizie, e `legge` risponde con il resto della divisione del contatore per $m$, dove $m$ è un divisore di $N$. Il lettore determini per quali $k$ Anna non interferisce con Bruno. Supponiamo poi che $N$ sia $6$, $k$ sia $2$, e che `legge` dica soltanto se il contatore è almeno $3$: il lettore mostri che dallo stato iniziale la prima lettura successiva a un comando di Anna non rivela nulla, e che tuttavia Anna interferisce.
 
 ```svolgimento
 **Il resto.** Sia $q \sim q'$ quando $q$ e $q'$ hanno lo stesso resto nella divisione per $m$. La relazione è un’equivalenza, e possiede la prima proprietà della Proposizione 1 per definizione. Possiede la seconda, perché aumentando entrambi di $1$ i resti restano uguali; ciò vale anche quando il contatore ricomincia da $0$, dato che si sottrae $N$, che è un multiplo di $m$. La terza chiede che $q$ e $q + k$ abbiano lo stesso resto, e questo accade se e solo se $m$ divide $k$. In tal caso Anna non interferisce.

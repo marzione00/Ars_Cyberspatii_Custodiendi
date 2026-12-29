@@ -4,6 +4,8 @@ obiettivo: Riconoscere le due vie per cui un programma trasmette un segreto, ric
 simbolo: flusso
 fonti: J. S. Fenton, Memoryless Subsystems, 1974 | D. E. Denning, A Lattice Model of Secure Information Flow, 1976 | D. E. Denning, P. J. Denning, Certification of Programs for Secure Information Flow, 1977 | D. Volpano, G. Smith, C. Irvine, A Sound Type System for Secure Flow Analysis, 1996 | A. Sabelfeld, A. C. Myers, Language-Based Information-Flow Security, 2003 | A. Askarov, S. Hunt, A. Sabelfeld, D. Sands, Termination-Insensitive Noninterference Leaks More Than Just a Bit, 2008 | A. Russo, A. Sabelfeld, Dynamic vs. Static Flow-Sensitive Security Analysis, 2010 | M. Bishop, Computer Security: Art and Science, 2003, §§16.1–16.4
 ---
+Propongo al lettore una piccola sfida: scrivere un programma che copi un numero segreto in una variabile pubblica senza che il segreto compaia mai a destra di un assegnamento. Sembra impossibile, perché ogni valore che arriva in una variabile deve venire da qualche parte; il lettore cerchi la soluzione prima di trovarla qualche paragrafo più sotto, dove un ciclo di una riga la fornisce. La sfida contiene la difficoltà di questa lezione: un segreto non viaggia soltanto dentro i valori, viaggia anche dentro le decisioni.
+
 Nella lezione precedente la non interferenza è stata accertata confrontando coppie di stati, e il procedimento richiede che gli stati siano in numero finito. Quelli di un programma sono di solito troppi per esaminarli, e possono essere infiniti. Nel 1977 Dorothy e Peter Denning proposero di affidare il controllo al compilatore, che legge il testo una volta sola e non lo esegue. La prova che le loro regole bastano, rispetto a una definizione di non interferenza, fu data nel 1996 da Dennis Volpano, Geoffrey Smith e Cynthia Irvine.
 
 La lezione segue lo stesso cammino. Distingue le due vie per cui un segreto passa da una variabile a un’altra; adatta la definizione ai programmi; enuncia le regole e ne dimostra la correttezza; mostra infine perché ogni controllo di questo genere respinga anche programmi innocui, e perché lo si faccia prima dell’esecuzione.
@@ -116,7 +118,7 @@ same results | violazione 2
 | `y := 1` | non eseguita: $y$ vale $0$ | eseguita, con una condizione pubblica: $y$ vale $1$ |
 | alla fine | $y$ risulta pubblica e vale $0$ | $y$ risulta pubblica e vale $1$ |
 
-Quando $x$ non è $0$, a rivelarlo è l’assegnamento che manca. Chi segue una sola esecuzione non sa che cosa sarebbe accaduto nell’altra, ed è quanto la Proposizione 3 della lezione precedente faceva attendere; il compilatore, che legge entrambi i rami, lo sa. Un controllo durante l’esecuzione è possibile se i livelli delle variabili sono fissi e un assegnamento vietato viene ignorato, come nella macchina descritta da Fenton nel 1974; accetta più programmi del compilatore, perché giudica soltanto ciò che viene eseguito. Se invece i livelli seguono i valori, Russo e Sabelfeld dimostrarono nel 2010 che nessun controllo limitato all’esecuzione è insieme corretto e permissivo quanto un’analisi del testo che segua i valori allo stesso modo.
+Quando $x$ non è $0$, a rivelarlo è l’assegnamento che manca. È il cane di Sherlock Holmes che non abbaiò nella notte: il fatto rivelatore è ciò che non è accaduto, e chi guarda soltanto ciò che accade non può accorgersene. Chi segue una sola esecuzione non sa che cosa sarebbe accaduto nell’altra, ed è quanto la Proposizione 3 della lezione precedente faceva attendere; il compilatore, che legge entrambi i rami, lo sa. Un controllo durante l’esecuzione è possibile se i livelli delle variabili sono fissi e un assegnamento vietato viene ignorato, come nella macchina descritta da Fenton nel 1974; accetta più programmi del compilatore, perché giudica soltanto ciò che viene eseguito. Se invece i livelli seguono i valori, Russo e Sabelfeld dimostrarono nel 2010 che nessun controllo limitato all’esecuzione è insieme corretto e permissivo quanto un’analisi del testo che segua i valori allo stesso modo.
 
 ## Il segreto e l’arresto {#arresto}
 
@@ -161,7 +163,7 @@ La parte sui modelli termina qui. Il modulo 2 ne riprenderà i controlli nella f
 
 ## Esercizio: Un passaggio superfluo {#passaggio}
 
-Il programma aggiunge un premio a uno stipendio segreto e rende pubblico il premio. Usa `total` anche come appoggio, e il compilatore lo respinge, benché il suo valore finale non riveli nulla. Si scriva un programma che dia a tutte le variabili gli stessi valori finali, e che sia accettato.
+Il programma aggiunge un premio a uno stipendio segreto e rende pubblico il premio. Usa `total` anche come appoggio, e il compilatore lo respinge, benché il suo valore finale non riveli nulla. Il lettore scriva un programma che dia a tutte le variabili gli stessi valori finali, e che sia accettato.
 
 ```inizio
 // La variabile pubblica total contiene per un momento lo stipendio.
@@ -216,7 +218,7 @@ Una variabile può comparire a destra e a sinistra dello stesso assegnamento: `s
 
 ## Esercizio: La distanza dal codice {#distanza}
 
-Il programma misura di quanto il codice supera il tentativo, e lo scrive nella variabile segreta `gap`, che vale $0$ se non lo supera. Nel farlo cambia `guess`, che alla fine rivela il codice. Lo si riscriva in modo che `gap` riceva lo stesso valore e che `guess` conservi quello iniziale.
+Il programma misura di quanto il codice supera il tentativo, e lo scrive nella variabile segreta `gap`, che vale $0$ se non lo supera. Nel farlo cambia `guess`, che alla fine rivela il codice. Il lettore lo riscriva in modo che `gap` riceva lo stesso valore e che `guess` conservi quello iniziale.
 
 ```inizio
 // Il ciclo porta guess fino al codice.
@@ -274,7 +276,7 @@ La somma `guess + gap` prende il posto di `guess` nella condizione. In alternati
 
 ## Domanda: Fermarsi con un messaggio {#errore}
 
-Un controllo durante l’esecuzione, nel quale i livelli delle variabili sono fissi, incontra un assegnamento vietato. Si confrontino tre comportamenti: fermare il programma con un messaggio che tutti possono leggere; ignorare l’assegnamento e proseguire; ignorarlo e annotare l’accaduto in un registro.
+Un controllo durante l’esecuzione, nel quale i livelli delle variabili sono fissi, incontra un assegnamento vietato. Il lettore confronti tre comportamenti: fermare il programma con un messaggio che tutti possono leggere; ignorare l’assegnamento e proseguire; ignorarlo e annotare l’accaduto in un registro.
 
 ```risposta
 Il messaggio rivela che quell’istruzione è stata raggiunta, e quindi l’esito delle condizioni che la contengono. Se il programma è `if x = 0 then y := 1;`, con $x$ segreta e $y$ pubblica, il messaggio compare quando $x$ è $0$ e soltanto allora: il controllo stesso è diventato un canale. Fermare il programma senza dire nulla non basta, perché mancherebbero i risultati pubblici successivi, e la loro assenza direbbe la stessa cosa: è il passaggio attraverso l’arresto, che la definizione trascura.
@@ -286,7 +288,7 @@ Il registro permette di accorgersene, purché il suo livello domini quello delle
 
 ## Problema: Cicli senza segreti {#cicli}
 
-Alle regole se ne aggiunga una terza: la condizione di un ciclo ha il livello più basso del reticolo, e così il contesto in cui il ciclo si trova. Si dimostri che un programma accettato, da due memorie equivalenti per un livello $\ell$, si ferma in entrambi i casi o in nessuno. Si dia poi un programma innocuo, che si ferma sempre, accettato dalle prime due regole e respinto dalla terza.
+Alle regole se ne aggiunga una terza: la condizione di un ciclo ha il livello più basso del reticolo, e così il contesto in cui il ciclo si trova. Il lettore dimostri che un programma accettato, da due memorie equivalenti per un livello $\ell$, si ferma in entrambi i casi o in nessuno. Dia poi un programma innocuo, che si ferma sempre, accettato dalle prime due regole e respinto dalla terza.
 
 ```svolgimento
 **La dimostrazione.** Si mostra che, se un’istruzione si ferma a partire da $\mu$, si ferma anche a partire da ogni $\nu$ equivalente per $\ell$; scambiando le due memorie si ottiene la tesi. Si procede per induzione sul numero dei passi della prima esecuzione.

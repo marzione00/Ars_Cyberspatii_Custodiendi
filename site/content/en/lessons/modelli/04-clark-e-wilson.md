@@ -4,7 +4,7 @@ obiettivo: Protect data by means of verified procedures, recognise why an author
 simbolo: varco
 fonti: D. D. Clark, D. R. Wilson, A Comparison of Commercial and Military Computer Security Policies, 1987 | P. Hall, On Representatives of Subsets, 1935 | M. Bishop, Computer Security: Art and Science, 2003, §6.4 | R. Anderson, Security Engineering, 3rd ed., 2020, §12.2
 ---
-The previous lesson closed on the endorsement of data: the model of Biba entrusts it to trusted subjects, and does not say which checks they must carry out. Companies faced the problem long before computers. In double-entry bookkeeping every sum is written in two places, and two accounts that do not agree reveal an error; whoever orders goods, whoever records their arrival and whoever pays for them are different people. In 1987 David Clark and David Wilson, a computer scientist and an accountant, compared these customs with the military policies and derived from them a model that gives up levels.
+The previous lesson closed on the endorsement of data: the model of Biba entrusts it to trusted subjects, and does not say which checks they must carry out. Companies faced the problem long before computers. In double-entry bookkeeping every sum is written in two places, and two accounts that do not agree reveal an error: it is a deliberate redundancy, like the one the lesson on Shannon found in languages, put at the service of whoever checks rather than whoever deciphers; whoever orders goods, whoever records their arrival and whoever pays for them are different people. In 1987 David Clark and David Wilson, a computer scientist and an accountant, compared these customs with the military policies and derived from them a model that gives up levels.
 
 This lesson sets out its rules; it shows why the authorisation must bind three terms, and why the separation of duties requires remembering the past; finally it finds in the theory of computation the reason why some rules remain entrusted to people. The cases can be tried in the laboratory, with the language of permissions.
 
@@ -80,7 +80,7 @@ Each of the two pairs is lawful, and their combination is not. A third relation,
 
 *Proof.* Let the triples $(a, t, d)$, $(a, u, e)$ and $(b, t, e)$ be authorised, where $a$ and $b$ are people, $t$ and $u$ procedures, $d$ and $e$ data. The relations must contain all their pairs, and among these $(a, t)$, which comes from the first triple, $(a, e)$, which comes from the second, and $(t, e)$, which comes from the third. The triple $(a, t, e)$, which is not among those authorised, then turns out to be allowed as well. ∎
 
-The remedies are two. One can keep the list of the triples, as the model prescribes, or introduce a subject for every pair of person and procedure. The triples thus become pairs, between these new subjects and the data, and the access matrix is sufficient again. This is what is obtained in Unix by preparing distinct copies of the same procedure, each with its own users.
+Three friends can know each other two by two without ever having been together in the same room: the three pairwise relations are true, and the three-way fact never happened. The proposition says the same of authorizations, and the whole, here, cannot be derived from the parts taken two at a time. The remedies are two. One can keep the list of the triples, as the model prescribes, or introduce a subject for every pair of person and procedure. The triples thus become pairs, between these new subjects and the data, and the access matrix is sufficient again. This is what is obtained in Unix by preparing distinct copies of the same procedure, each with its own users.
 
 ## Separating duties {#compiti}
 
@@ -148,7 +148,7 @@ The next lesson returns to confidentiality, and defines it through what an obser
 
 ## Exercise: Two registers {#registri}
 
-The program is that of the triples, with two more properties: Anna must be able to modify the orders and Bruno the payroll. Correct the authorisations and the command so that all the properties are respected, without changing the people, the procedure and the registers.
+The program is that of the triples, with two more properties: Anna must be able to modify the orders and Bruno the payroll. Let the reader correct the authorizations and the command so that all the properties are respected, without changing the people, the procedure and the registers.
 
 ```inizio
 // Two clerks use the same procedure, each for their own register.
@@ -216,7 +216,7 @@ Declare a fourth right, for example `assigned`, write which register belongs to 
 
 ## Exercise: Two people {#persone}
 
-Correct the commands of the invoice so that nobody can perform both duties, whatever the order of the operations, and so that approval remains possible.
+Let the reader correct the commands of the invoice so that nobody can perform both duties, whatever the order of the operations, and so that approval remains possible.
 
 ```inizio
 // An invoice must be entered and then approved, and the two duties belong to different people.
@@ -289,7 +289,7 @@ After correcting `approve`, follow the violation that remains: whoever approves 
 
 ## Question: Who certifies {#certificatore}
 
-Rule E4 forbids whoever certifies a procedure to run it. Say which abuse it prevents, to which principle it corresponds, and why rule C4 remains necessary even when E4 is respected.
+Rule E4 forbids whoever certifies a procedure to run it. Which abuse does it prevent, to which principle does it correspond, and why does rule C4 remain necessary even when E4 is respected?
 
 ```risposta
 Whoever can certify a procedure and then start it has the whole system at their disposal alone: they write a program that transfers money to their own account, declare it correct, authorise themselves to use it and run it. Every check of enforcement is passed, because the list of the triples says that the operation is allowed.
@@ -301,7 +301,7 @@ It remains possible that whoever certifies makes a mistake, or comes to an agree
 
 ## Problem: Enough people {#sufficienti}
 
-A file requires $k$ operations, which must be carried out by $k$ different people, and each person is authorised for some operations. Say under which condition the file can be completed. Build an assignment with three people and three operations in which for every operation there is somebody authorised, and the file cannot be completed. Finally show that, even when the condition is satisfied, a wrong choice at the beginning can block the file, and say when this never happens.
+A file requires $k$ operations, which must be carried out by $k$ different people, and each person is authorised for some operations. Let the reader say under which condition the file can be completed, and build an assignment with three people and three operations in which for every operation there is somebody authorised, and the file cannot be completed. Finally let the reader show that, even when the condition is satisfied, a wrong choice at the beginning can block the file, and say when this never happens.
 
 ```svolgimento
 **The condition.** To complete the file means to choose for every operation an authorised person, without repetitions. If the choice is possible, however one takes $j$ operations there are at least $j$ people authorised to carry out at least one of them, namely those chosen. Philip Hall’s theorem, of 1935, states that the condition is also sufficient: if it holds for every group of operations, the choice exists.

@@ -4,6 +4,8 @@ obiettivo: Descrivere chi può fare che cosa e come i permessi cambiano, e stabi
 simbolo: tabella
 fonti: B. W. Lampson, Protection, 1971 | G. S. Graham, P. J. Denning, Protection: Principles and Practice, 1972 | M. A. Harrison, W. L. Ruzzo, J. D. Ullman, Protection in Operating Systems, 1976 | A. K. Jones, R. J. Lipton, L. Snyder, A Linear Time Algorithm for Deciding Security, 1976 | M. A. Harrison, W. L. Ruzzo, Monotonic Protection Systems, 1978 | M. V. Tripunitara, N. Li, The Foundational Work of Harrison-Ruzzo-Ullman Revisited, 2006 | M. Bishop, Computer Security: Art and Science, 2003, §§2.1–2.4, 3.1–3.3 | W. Stallings, L. Brown, Computer Security: Principles and Practice, 5th ed., 2024, §4.3
 ---
+Un regolamento d’ufficio può essere un calcolatore? La domanda sembra uno scherzo, e la risposta di questa lezione è che un regolamento abbastanza ricco è addirittura un calcolatore universale, e porta con sé tutti i limiti che Turing scoprì per i calcolatori. Prima di arrivarci conviene guardare da vicino un ufficio qualunque.
+
 Chi possiede un documento può di solito concederne la lettura a un collega, il quale, secondo le regole del sistema, potrà o non potrà concederla a sua volta. Ciascuna concessione è lecita ed è decisa da qualcuno che ne aveva il diritto; la loro successione può però condurre a uno stato che nessuno aveva previsto né voluto. Ci si chiede allora se, date le regole e la distribuzione iniziale dei permessi, sia possibile stabilire in anticipo se una certa persona potrà mai ottenere un certo diritto.
 
 La questione fu posta in forma matematica nel 1976 da Michael Harrison, Walter Ruzzo e Jeffrey Ullman, che vi diedero una risposta negativa: per le regole di forma generale nessun procedimento la decide. La lezione espone il loro modello, un caso in cui la previsione è possibile, la dimostrazione del caso generale e ciò che se ne può concludere.
@@ -76,7 +78,7 @@ In ogni stato raggiungibile un solo soggetto ha come diritto uno stato della mac
 Una macchina di Turing e la matrice che la imita. In alto il nastro, con la testina in ghiaccio; in basso la matrice, con le righe dei soggetti e le colonne degli oggetti. In ghiaccio le caselle appena cambiate, in rosso quella in cui il diritto f è trapelato.
 ```
 
-La dimostrazione usa in modo essenziale la creazione di soggetti, che fornisce un nastro senza limite, e comandi con più operazioni, che cambiano insieme simbolo e stato.
+La dimostrazione è un isomorfismo nel senso più letterale. A ogni configurazione della macchina corrisponde uno stato della matrice, a ogni passo un comando, e chi guardasse soltanto la matrice vedrebbe, senza saperlo, una macchina di Turing al lavoro, con i diritti nel ruolo dei simboli e i soggetti in quello delle celle del nastro. Il regolamento non era stato scritto per calcolare; calcola perché la sua forma lo permette, e la domanda sulla sicurezza eredita così l’indecidibilità della fermata. La dimostrazione usa in modo essenziale la creazione di soggetti, che fornisce un nastro senza limite, e comandi con più operazioni, che cambiano insieme simbolo e stato.
 
 ## Dove passa il confine {#confine}
 
@@ -131,7 +133,7 @@ La nozione di sicurezza qui impiegata riguarda inoltre la matrice, e non il prog
 
 ## Domanda: Liste e capacità {#liste}
 
-Un dipendente lascia un’organizzazione, e nello stesso giorno si scopre che un documento riservato è stato letto da troppe persone. Si dica quale delle due rappresentazioni della matrice, per colonne o per righe, renda più agevole ciascuno dei due interventi necessari, e perché.
+Un dipendente lascia un’organizzazione, e nello stesso giorno si scopre che un documento riservato è stato letto da troppe persone. Quale delle due rappresentazioni della matrice, per colonne o per righe, rende più agevole ciascuno dei due interventi necessari, e perché?
 
 ```risposta
 Per togliere al dipendente ogni permesso serve la riga della matrice che gli corrisponde. Con le capacità è raccolta in un solo luogo; con le liste occorre esaminare quelle di tutti gli oggetti, e una dimenticanza lascia aperto un accesso.
@@ -141,7 +143,7 @@ Per sapere chi legga il documento e restringerne l’accesso serve la colonna. C
 
 ## Problema: Un diritto che torna indietro {#take_grant}
 
-Nel sistema *take-grant* uno stato è un grafo, i cui archi sono etichettati con insiemi di diritti. Un soggetto $x$ con il diritto $t$ su $z$ può **prendere** ogni diritto che $z$ possiede; un soggetto $z$ con il diritto $g$ su $x$ può **concedergli** ogni diritto che possiede; ogni soggetto può **creare** un vertice nuovo e avere su di esso i diritti che vuole. Siano $x$ e $z$ due soggetti, e si supponga che $z$ abbia $t$ su $x$ e un diritto $\alpha$ su $y$. L’arco permette a $z$ di prendere da $x$, nel verso opposto a quello desiderato. Si mostri che, se i due collaborano, $x$ può ottenere $\alpha$ su $y$.
+Nel sistema *take-grant* uno stato è un grafo, i cui archi sono etichettati con insiemi di diritti. Un soggetto $x$ con il diritto $t$ su $z$ può **prendere** ogni diritto che $z$ possiede; un soggetto $z$ con il diritto $g$ su $x$ può **concedergli** ogni diritto che possiede; ogni soggetto può **creare** un vertice nuovo e avere su di esso i diritti che vuole. Siano $x$ e $z$ due soggetti, e supponiamo che $z$ abbia $t$ su $x$ e un diritto $\alpha$ su $y$. L’arco permette a $z$ di prendere da $x$, nel verso opposto a quello desiderato. Il lettore mostri che, se i due collaborano, $x$ può ottenere $\alpha$ su $y$.
 
 ```svolgimento
 Serve un vertice intermedio, sul quale entrambi abbiano un diritto. Bastano quattro passi.

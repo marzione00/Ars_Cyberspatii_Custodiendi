@@ -4,6 +4,8 @@ obiettivo: Describe who can do what and how permissions change, and establish wh
 simbolo: tabella
 fonti: B. W. Lampson, Protection, 1971 | G. S. Graham, P. J. Denning, Protection: Principles and Practice, 1972 | M. A. Harrison, W. L. Ruzzo, J. D. Ullman, Protection in Operating Systems, 1976 | A. K. Jones, R. J. Lipton, L. Snyder, A Linear Time Algorithm for Deciding Security, 1976 | M. A. Harrison, W. L. Ruzzo, Monotonic Protection Systems, 1978 | M. V. Tripunitara, N. Li, The Foundational Work of Harrison-Ruzzo-Ullman Revisited, 2006 | M. Bishop, Computer Security: Art and Science, 2003, §§2.1–2.4, 3.1–3.3 | W. Stallings, L. Brown, Computer Security: Principles and Practice, 5th ed., 2024, §4.3
 ---
+Can an office regulation be a computer? The question sounds like a joke, and the answer of this lesson is that a rich enough regulation is even a universal computer, and carries with it all the limits Turing discovered for computers. Before getting there it pays to look closely at an ordinary office.
+
 Whoever owns a document can usually allow a colleague to read it, and the colleague, according to the rules of the system, may or may not be able to pass the permission on. Each concession is lawful and is decided by somebody who had the right to decide it; their succession, however, can lead to a state that nobody had foreseen or wanted. The question then arises whether, given the rules and the initial distribution of the permissions, it is possible to establish in advance if a certain person will ever be able to obtain a certain right.
 
 The question was put in mathematical form in 1976 by Michael Harrison, Walter Ruzzo and Jeffrey Ullman, who gave it a negative answer: for rules of a general form no procedure decides it. This lesson sets out their model, a case in which the prediction is possible, the proof of the general case and what can be concluded from it.
@@ -78,7 +80,7 @@ In every reachable state a single subject has a state of the machine as a right,
 A Turing machine and the matrix that imitates it. Above, the tape, with the head in ice; below, the matrix, with the rows of the subjects and the columns of the objects. In ice the cells just changed, in red the one in which the right f has leaked.
 ```
 
-The proof makes essential use of the creation of subjects, which provides a tape without limit, and of commands with several operations, which change symbol and state together.
+The proof is an isomorphism in the most literal sense. To every configuration of the machine corresponds a state of the matrix, to every step a command, and whoever looked only at the matrix would see, without knowing it, a Turing machine at work, with rights in the role of symbols and subjects in that of the cells of the tape. The regulation was not written to compute; it computes because its form allows it, and the question of security thereby inherits the undecidability of halting. The proof makes essential use of the creation of subjects, which provides a tape without limit, and of commands with several operations, which change symbol and state together.
 
 ## Where the boundary runs {#confine}
 
@@ -133,7 +135,7 @@ The notion of safety used here concerns, moreover, the matrix, and not the progr
 
 ## Question: Lists and capabilities {#liste}
 
-An employee leaves an organisation, and on the same day it is discovered that a confidential document has been read by too many people. Say which of the two representations of the matrix, by columns or by rows, makes each of the two necessary interventions easier, and why.
+An employee leaves an organisation, and on the same day it is discovered that a confidential document has been read by too many people. Which of the two representations of the matrix, by columns or by rows, makes each of the two necessary interventions easier, and why?
 
 ```risposta
 To remove every permission from the employee one needs the row of the matrix that corresponds to them. With capabilities it is gathered in a single place; with lists those of all the objects must be examined, and one oversight leaves an access open.
@@ -143,7 +145,7 @@ To know who reads the document and to restrict access to it one needs the column
 
 ## Problem: A right that goes backwards {#take_grant}
 
-In the *take-grant* system a state is a graph, whose edges are labelled with sets of rights. A subject $x$ with the right $t$ over $z$ can **take** every right that $z$ possesses; a subject $z$ with the right $g$ over $x$ can **grant** it every right that it possesses; every subject can **create** a new vertex and have over it the rights it wants. Let $x$ and $z$ be two subjects, and suppose that $z$ has $t$ over $x$ and a right $\alpha$ over $y$. The edge allows $z$ to take from $x$, in the direction opposite to the desired one. Show that, if the two cooperate, $x$ can obtain $\alpha$ over $y$.
+In the *take-grant* system a state is a graph, whose edges are labelled with sets of rights. A subject $x$ with the right $t$ over $z$ can **take** every right that $z$ possesses; a subject $z$ with the right $g$ over $x$ can **grant** it every right that it possesses; every subject can **create** a new vertex and have over it the rights it wants. Let $x$ and $z$ be two subjects, and suppose that $z$ has $t$ over $x$ and a right $\alpha$ over $y$. The edge allows $z$ to take from $x$, in the direction opposite to the desired one. Let the reader show that, if the two cooperate, $x$ can obtain $\alpha$ over $y$.
 
 ```svolgimento
 An intermediate vertex is needed, over which both have a right. Four steps are enough.

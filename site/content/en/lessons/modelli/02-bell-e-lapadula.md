@@ -4,6 +4,8 @@ obiettivo: Establish which conditions prevent confidential information from movi
 simbolo: livelli
 fonti: C. Weissman, Security Controls in the ADEPT-50 Time-Sharing System, 1969 | J. P. Anderson, Computer Security Technology Planning Study, 1972 | D. E. Bell, L. J. LaPadula, Secure Computer System: Unified Exposition and Multics Interpretation, 1976 | D. E. Denning, A Lattice Model of Secure Information Flow, 1976 | J. McLean, A Comment on the “Basic Security Theorem” of Bell and LaPadula, 1985 | J. McLean, Reasoning About Security Models, 1987 | D. E. Bell, Concerning “Modeling” of Computer Security, 1988 | M. Bishop, Computer Security: Art and Science, 2003, §§5.1–5.4 | R. Anderson, Security Engineering, 3rd ed., 2020, §9.3
 ---
+A confidential piece of information resembles water: left to itself it looks for a way down, from those cleared to know it towards those who are not. The model of this lesson is a system of dams, which must stop it whatever the people and programs handling it do. The analogy holds as long as one speaks of directions, and it gives way on a point worth keeping in mind from the start: water flowing down leaves the basin it came from empty, while a copied piece of information also stays where it was, and nobody notices that it has passed.
+
 The previous lesson closed on a limit: whoever can read one document and write another can copy its content, without anything changing in the access matrix. The copy can also be made without the knowledge of the person who makes it. A program acts with the rights of the person who starts it, and if it contains hidden instructions, in which case it is called a **Trojan horse**, it can read the documents of that person and transcribe them where others will read them. The permissions decided by the owners, which are called **discretionary**, offer no defence, because every operation is among those granted.
 
 The problem became urgent at the end of the 1960s, when the military administrations of the United States wished to handle information of different confidentiality on the same computer. In 1972 a study by James Anderson recommended a control mechanism simple enough to be verified, and from 1973 David Bell and Leonard LaPadula built a mathematical model of it. This lesson proves what the model guarantees and under which hypotheses, and sets out the criticism addressed to it by John McLean, which concerns the very meaning of a definition of security.
@@ -54,6 +56,8 @@ Bell and LaPadula expressed the guarantee in another form. Their **basic securit
 
 In 1985 McLean observed that the induction makes no use of the content of the three properties. If the star property is replaced by the opposite condition, which allows writing only downwards, the theorem stays true with the same proof, and calls secure a system that discloses what it ought to keep. The theorem therefore shows that a property, whichever it is, is preserved; whether the property chosen corresponds to confidentiality is a distinct question, on which it gives no indication.
 
+It is the instructive case of a correct theorem that says less than its name promises. The proof manipulates the form of the definitions, and the form is the same whatever content is put into it: a theorem that stays true when the property it speaks of is reversed does not, in reality, speak of that property.
+
 ## System Z {#sistema_z}
 
 Two years later McLean gave the criticism a stronger form. **System Z** has a single rule: when a subject requests any access, all the subjects and all the objects are brought to the lowest level, the permission is written in the matrix and the access is granted.
@@ -83,6 +87,8 @@ One could look for a more demanding definition of secure state, which excludes S
 
 *Proof.* The run 1, 2, 1, 3, 4 is lawful, because $s$ writes before having read; if $Q$ existed, it would therefore contain all four states. The run 3, 4, 3, 1, 2 is made of the same states, and it too would thus be lawful; in this one, however, $s$ reads the secret document, goes down a level and writes to the confidential one. ∎
 
+The same pack of states, shuffled into another order, tells a different story, as the same letters make up “listen” and “silent”. A check that looks at the states one by one sees only the letters.
+
 Confidentiality thus depends on the order of the events, which can be taken into account in two ways. The first consists in placing conditions on the transitions from one state to another, as in Proposition 1. The second consists in keeping the history inside the state: if the current level can only go up, it remembers the highest of the levels read, and the comparison with the level of the object being written to becomes sufficient. This procedure, called the **high-water mark**, was already in use at the end of the 1960s in the ADEPT-50 system. Whoever has to go back to work at a lower level opens a new session, without any memory of the previous one, which the model treats as another subject.
 
 In the verification of programs a property of all the reachable states is called an **invariant**, and it is the simplest kind to check, one rule at a time. The absence of downward passages is instead a property of runs. Noninterference, which will be treated in a later lesson, is of a third kind, because it is recognised only by comparing several runs with one another.
@@ -99,7 +105,7 @@ There is finally an effect of prolonged use, observed by Anderson: since informa
 
 ## Question: Writing without reading {#verso_alto}
 
-The star property allows whoever works at the confidential level to append text to a secret document, which they cannot read. Say why confidentiality is not harmed by it, what harm can derive from it, and what is obtained by requiring the equality of the levels for every writing.
+The star property allows whoever works at the confidential level to append text to a secret document, which they cannot read. Why is confidentiality not harmed by it, what harm can derive from it, and what is obtained by requiring the equality of the levels for every writing?
 
 ```risposta
 The information passes from the confidential level to the secret one, which dominates it, as Proposition 1 allows: the writer learns nothing of the document, and whoever reads it was already authorised to know the text added.
@@ -111,7 +117,7 @@ With equality, required for example by the DG/UX system described by Bishop, the
 
 ## Problem: A level that can only go up {#piena}
 
-A system applies the high-water mark. A request to read is accepted if $\ell(o) \leq \ell(s)$ and the matrix allows it; the current level of $s$ then becomes the lowest among those that dominate both $c(s)$ and $\ell(o)$, and the writings that the new level does not allow are closed. A writing is accepted if $c(s) \leq \ell(o)$ and the matrix allows it. The levels of the objects are fixed. Show that, starting from a secure state, the hypotheses of Proposition 1 hold. Then determine at which level a subject works who, starting from the lowest, reads a secret document with the category of budgets and a confidential one with the category of staff. Finally establish how many times, at most, the current level of a subject can change if there are $h$ grades and $k$ categories.
+A system applies the high-water mark. A request to read is accepted if $\ell(o) \leq \ell(s)$ and the matrix allows it; the current level of $s$ then becomes the lowest among those that dominate both $c(s)$ and $\ell(o)$, and the writings that the new level does not allow are closed. A writing is accepted if $c(s) \leq \ell(o)$ and the matrix allows it. The levels of the objects are fixed. Let the reader show that, starting from a secure state, the hypotheses of Proposition 1 hold, then determine at which level a subject works who, starting from the lowest, reads a secret document with the category of budgets and a confidential one with the category of staff, and finally establish how many times, at most, the current level of a subject can change if there are $h$ grades and $k$ categories.
 
 ```svolgimento
 **The hypotheses.** The new current level dominates the previous one by construction, and therefore never goes down. It dominates $\ell(o)$, and the new reading respects the star property; so do the readings already in progress, because the level has gone up, and the writings that remain, because the others have been closed. Both $c(s)$ and $\ell(o)$ are dominated by $\ell(s)$; the new level, which is the lowest among those that dominate them both, is therefore dominated by $\ell(s)$ in its turn. The simple property follows from the star property, the discretionary one from the check on the matrix.

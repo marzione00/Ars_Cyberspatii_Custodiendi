@@ -4,6 +4,8 @@ obiettivo: Proteggere un dato da chi non merita fiducia, ricavare la garanzia da
 simbolo: livelli
 fonti: K. J. Biba, Integrity Considerations for Secure Computer Systems, 1977 | S. B. Lipner, Non-Discretionary Controls for Commercial Applications, 1982 | A. Sabelfeld, A. C. Myers, Language-Based Information-Flow Security, 2003 | Microsoft, Mandatory Integrity Control | M. Bishop, Computer Security: Art and Science, 2003, §§6.1–6.3 | R. Anderson, Security Engineering, 3rd ed., 2020, §9.3.5
 ---
+Nella xilografia di Escher intitolata «Giorno e notte» due stormi di uccelli, uno bianco e uno nero, volano in direzioni opposte, e ciascuno fa da sfondo all’altro: lo stesso disegno, letto scambiando la figura con il fondo, diventa un altro disegno. Questa lezione mostra che l’integrità sta alla riservatezza come uno stormo all’altro. Le regole sono le stesse, lette con l’ordine rovesciato, e insieme alle regole si rovesciano, già pronte, le dimostrazioni.
+
 Il modello di Bell e LaPadula permette a chi lavora a un livello basso di scrivere più in alto. La riservatezza non ne soffre; può soffrirne chi si affida a ciò che sta in alto. Un elettrocardiografo, nell’esempio di Anderson, conserva i valori della propria taratura, che ogni utente deve poter leggere e che soltanto un tecnico deve poter cambiare: qui importa chi scrive, e la segretezza non ha alcuna parte.
 
 La proprietà richiesta si chiama **integrità**. Kenneth Biba ne propose un modello nel 1975, presso lo stesso istituto in cui lavoravano Bell e LaPadula, e lo pubblicò in forma riveduta nel 1977. La lezione mostra che il modello si ricava dal precedente rovesciando un ordine, insieme alle sue dimostrazioni; confronta le tre politiche che Biba descrisse; esamina infine ciò che il rovesciamento non può dare, perché un dato si può guastare anche quando nulla di estraneo lo raggiunge.
@@ -29,7 +31,7 @@ Le due condizioni sono quelle della proprietà stella, con i termini scambiati, 
 
 *Dimostrazione.* Per la lettura la proprietà stella chiede che in $L'$ il livello del soggetto domini quello dell’oggetto, e questo in $L$ si scrive $i(s) \leq i(o)$. Per la scrittura chiede che in $L'$ il livello dell’oggetto domini quello del soggetto, e questo in $L$ si scrive $i(o) \leq i(s)$. Sono le due regole della tabella. ∎
 
-Ogni enunciato della lezione precedente che dipenda soltanto dall’ordine si traduce quindi in un enunciato sull’integrità, e la dimostrazione vale per entrambi. Quello sui passaggi di informazione diventa il seguente: se ogni accesso rispetta la politica stretta, i livelli degli oggetti sono fissi e quello di ogni soggetto non sale mai, un’informazione che può passare da $o$ a $o'$ verifica
+Ogni enunciato della lezione precedente che dipenda soltanto dall’ordine si traduce quindi in un enunciato sull’integrità, e la dimostrazione vale per entrambi. Il procedimento ha un precedente illustre in geometria proiettiva, dove scambiando ovunque le parole «punto» e «retta» da ogni teorema se ne ottiene un altro, con la dimostrazione già scritta. Qui la parola da scambiare è «domina». Quello sui passaggi di informazione diventa il seguente: se ogni accesso rispetta la politica stretta, i livelli degli oggetti sono fissi e quello di ogni soggetto non sale mai, un’informazione che può passare da $o$ a $o'$ verifica
 
 $$i(o') \leq i(o)$$
 
@@ -95,7 +97,7 @@ Nel 1987 David Clark e David Wilson partirono da questo punto, osservando come l
 
 ## Domanda: Un documento e un programma {#scaricato}
 
-In un sistema che applica la politica ad anelli, con la regola di avvio descritta nel testo, si ricevono dalla rete un programma e un documento, entrambi al livello basso. Un utente, che lavora al livello medio, avvia il primo e apre il secondo con il proprio programma di scrittura. Si dica che cosa è garantito nei due casi, e come si potrebbe estendere al secondo la protezione del primo.
+In un sistema che applica la politica ad anelli, con la regola di avvio descritta nel testo, si ricevono dalla rete un programma e un documento, entrambi al livello basso. Un utente, che lavora al livello medio, avvia il primo e apre il secondo con il proprio programma di scrittura. Che cosa è garantito nei due casi, e come si potrebbe estendere al secondo la protezione del primo?
 
 ```risposta
 Il programma ricevuto viene avviato al minore dei due livelli, quello basso. Può leggere i documenti dell’utente, perché la politica ad anelli non limita la lettura, e non può modificarli. L’integrità dei documenti è salva; la loro riservatezza dipende da altri controlli, per esempio sull’accesso alla rete.
@@ -107,7 +109,7 @@ La protezione si estende applicando anche alla lettura il livello di magra, oppu
 
 ## Problema: Sviluppo, uso, revisione {#azienda}
 
-Un’azienda ha tre gruppi di persone e quattro oggetti: il codice in sviluppo, il codice in uso, i dati e il registro delle operazioni. Gli utenti devono leggere il codice in uso, leggere e modificare i dati, aggiungere righe al registro senza leggerlo. Gli sviluppatori devono leggere e modificare il codice in sviluppo e aggiungere righe al registro, e non avere altri accessi. I revisori devono leggere ogni cosa e non scrivere nulla. Si assegnino i livelli, con due gradi e due categorie per la riservatezza e tre gradi per l’integrità, in modo che i modelli di Bell e LaPadula e di Biba permettano questi accessi e nessun altro. Si dica poi quale operazione necessaria all’azienda resti esclusa.
+Un’azienda ha tre gruppi di persone e quattro oggetti: il codice in sviluppo, il codice in uso, i dati e il registro delle operazioni. Gli utenti devono leggere il codice in uso, leggere e modificare i dati, aggiungere righe al registro senza leggerlo. Gli sviluppatori devono leggere e modificare il codice in sviluppo e aggiungere righe al registro, e non avere altri accessi. I revisori devono leggere ogni cosa e non scrivere nulla. Il lettore assegni i livelli, con due gradi e due categorie per la riservatezza e tre gradi per l’integrità, in modo che i modelli di Bell e LaPadula e di Biba permettano questi accessi e nessun altro. Dica poi quale operazione necessaria all’azienda resti esclusa.
 
 ```svolgimento
 Le categorie di riservatezza sono «uso» e «sviluppo», e separano i primi due gruppi. I revisori leggono tutto, e hanno quindi il grado alto e tutte le categorie; il registro, che gli altri non devono leggere, sta al loro stesso livello. Quanto all’integrità, chi legge ogni cosa deve avere un’integrità dominata da quella di ogni oggetto: ai revisori spetta il grado più basso, inferiore a quello del registro, che altrimenti potrebbero modificare. Il codice in uso sta più in alto degli utenti, che lo leggono e non devono alterarlo.

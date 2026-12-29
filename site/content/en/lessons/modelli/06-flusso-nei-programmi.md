@@ -4,6 +4,8 @@ obiettivo: Recognise the two ways by which a program transmits a secret, derive 
 simbolo: flusso
 fonti: J. S. Fenton, Memoryless Subsystems, 1974 | D. E. Denning, A Lattice Model of Secure Information Flow, 1976 | D. E. Denning, P. J. Denning, Certification of Programs for Secure Information Flow, 1977 | D. Volpano, G. Smith, C. Irvine, A Sound Type System for Secure Flow Analysis, 1996 | A. Sabelfeld, A. C. Myers, Language-Based Information-Flow Security, 2003 | A. Askarov, S. Hunt, A. Sabelfeld, D. Sands, Termination-Insensitive Noninterference Leaks More Than Just a Bit, 2008 | A. Russo, A. Sabelfeld, Dynamic vs. Static Flow-Sensitive Security Analysis, 2010 | M. Bishop, Computer Security: Art and Science, 2003, §§16.1–16.4
 ---
+I propose a small challenge to the reader: to write a program that copies a secret number into a public variable without the secret ever appearing on the right of an assignment. It seems impossible, since every value that arrives in a variable must come from somewhere; let the reader look for the solution before finding it a few paragraphs below, where a one-line loop supplies it. The challenge contains the difficulty of this lesson: a secret travels not only inside values, but also inside decisions.
+
 In the previous lesson non-interference was ascertained by comparing pairs of states, and the procedure requires that the states be finite in number. Those of a program are usually too many to be examined, and can be infinite. In 1977 Dorothy and Peter Denning proposed to entrust the check to the compiler, which reads the text only once and does not run it. The proof that their rules are enough, with respect to a definition of non-interference, was given in 1996 by Dennis Volpano, Geoffrey Smith and Cynthia Irvine.
 
 This lesson follows the same path. It distinguishes the two ways by which a secret passes from one variable to another; it adapts the definition to programs; it states the rules and proves their correctness; finally it shows why every check of this kind refuses harmless programs as well, and why it is carried out before the run.
@@ -116,7 +118,7 @@ same results | violazione 2
 | `y := 1` | not run: $y$ is $0$ | run, with a public condition: $y$ is $1$ |
 | at the end | $y$ turns out public and is $0$ | $y$ turns out public and is $1$ |
 
-When $x$ is not $0$, what reveals it is the assignment that is missing. Whoever follows a single run does not know what would have happened in the other, and this is what Proposition 3 of the previous lesson led one to expect; the compiler, which reads both branches, does know. A check during the run is possible if the levels of the variables are fixed and a forbidden assignment is ignored, as in the machine described by Fenton in 1974; it accepts more programs than the compiler, because it judges only what is run. If on the other hand the levels follow the values, Russo and Sabelfeld proved in 2010 that no check limited to the run is at once correct and as permissive as an analysis of the text that follows the values in the same way.
+When $x$ is not $0$, what reveals it is the assignment that is missing. It is Sherlock Holmes’s dog that did not bark in the night: the revealing fact is what did not happen, and whoever watches only what happens cannot notice it. Whoever follows a single run does not know what would have happened in the other, and this is what Proposition 3 of the previous lesson led one to expect; the compiler, which reads both branches, does know. A check during the run is possible if the levels of the variables are fixed and a forbidden assignment is ignored, as in the machine described by Fenton in 1974; it accepts more programs than the compiler, because it judges only what is run. If on the other hand the levels follow the values, Russo and Sabelfeld proved in 2010 that no check limited to the run is at once correct and as permissive as an analysis of the text that follows the values in the same way.
 
 ## The secret and halting {#arresto}
 
@@ -161,7 +163,7 @@ The part on models ends here. Module 2 will take up its controls again in the fo
 
 ## Exercise: A superfluous passage {#passaggio}
 
-The program adds a bonus to a secret salary and makes the bonus public. It also uses `total` as a temporary store, and the compiler refuses it, although its final value reveals nothing. Write a program that gives all the variables the same final values, and that is accepted.
+The program adds a bonus to a secret salary and makes the bonus public. It also uses `total` as a temporary store, and the compiler refuses it, although its final value reveals nothing. Let the reader write a program that gives all the variables the same final values, and that is accepted.
 
 ```inizio
 // The public variable total contains the salary for a moment.
@@ -216,7 +218,7 @@ A variable can appear on the right and on the left of the same assignment: `sala
 
 ## Exercise: The distance from the code {#distanza}
 
-The program measures by how much the code exceeds the guess, and writes it in the secret variable `gap`, which is $0$ if the code does not exceed it. In doing so it changes `guess`, which at the end reveals the code. Rewrite it so that `gap` receives the same value and `guess` keeps the initial one.
+The program measures by how much the code exceeds the guess, and writes it in the secret variable `gap`, which is $0$ if the code does not exceed it. In doing so it changes `guess`, which at the end reveals the code. Let the reader rewrite it so that `gap` receives the same value and `guess` keeps the initial one.
 
 ```inizio
 // The loop takes guess up to the code.
@@ -274,7 +276,7 @@ The sum `guess + gap` takes the place of `guess` in the condition. Alternatively
 
 ## Question: Stopping with a message {#errore}
 
-A check during the run, in which the levels of the variables are fixed, meets a forbidden assignment. Compare three behaviours: stopping the program with a message that everybody can read; ignoring the assignment and going on; ignoring it and noting the event in a log.
+A check during the run, in which the levels of the variables are fixed, meets a forbidden assignment. Let the reader compare three behaviours: stopping the program with a message that everybody can read; ignoring the assignment and going on; ignoring it and noting the event in a log.
 
 ```risposta
 The message reveals that the statement was reached, and therefore the outcome of the conditions that contain it. If the program is `if x = 0 then y := 1;`, with $x$ secret and $y$ public, the message appears when $x$ is $0$ and only then: the check itself has become a channel. Stopping the program without saying anything is not enough, because the public results that follow would be missing, and their absence would say the same thing: it is the passage through halting, which the definition neglects.
@@ -286,7 +288,7 @@ The log allows one to notice it, provided that its level dominates that of the c
 
 ## Problem: Loops without secrets {#cicli}
 
-Let a third rule be added: the condition of a loop has the lowest level of the lattice, and so does the context in which the loop lies. Prove that an accepted program, from two memories equivalent for a level $\ell$, halts in both cases or in neither. Then give a harmless program, which always halts, accepted by the first two rules and refused by the third.
+Let a third rule be added: the condition of a loop has the lowest level of the lattice, and so does the context in which the loop lies. Let the reader prove that an accepted program, from two memories equivalent for a level $\ell$, halts in both cases or in neither, and then give a harmless program, which always halts, accepted by the first two rules and refused by the third.
 
 ```svolgimento
 **The proof.** One shows that, if a statement halts starting from $\mu$, it also halts starting from every $\nu$ equivalent for $\ell$; exchanging the two memories gives the thesis. One proceeds by induction on the number of steps of the first run.

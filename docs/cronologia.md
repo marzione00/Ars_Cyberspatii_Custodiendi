@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.34.0
+
+Seconda lezione del modulo 3, «Il tempo di calcolo»: l’elevamento a potenza che rivela l’esponente e l’idea di Kocher, l’attacco a distanza di Brumley e Boneh a OpenSSL; il confronto che si ferma al primo errore e la verifica HMAC di Keyczar, con la dimostrazione della probabilità di ricostruire il segreto e del costo lineare nella lunghezza, misurata dal nuovo esperimento `confronto`; il rumore della rete secondo Crosby, Wallach e Riedi e le richieste concorrenti di Van Goethem e colleghi. Una domanda sul ritardo casuale e un problema sull’etichetta di venti byte.
+
 ## 0.33.0
 
 Si apre il modulo 3, Canali laterali, con la lezione «Il confinamento di Lampson»: il servizio che non deve trasmettere i dati del cliente, le vie d’uscita e le tre specie di canali, le quattro regole; il tempo come canale secondo Lipner, i canali di memoria e di tempo, il quanto di KVM/370; la capacità secondo Millen, con la dimostrazione che il canale binario simmetrico porta $1 - H(p)$ bit per uso, misurata dal nuovo esperimento `canale` con una misura o tre per bit; le soglie dei criteri del 1985, il quanto fisso e il tempo sfocato. Una domanda sulla bolletta e un problema sul quanto di dieci millisecondi. I calcoli dei canali laterali sono in `crypto/side.mjs`, gli esperimenti in `experiments/channels/`. Il banco passa alla frase tutti i campi della misura, e `tests/browser/experiments.py` accetta cursori con passo frazionario.

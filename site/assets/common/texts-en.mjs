@@ -19,6 +19,18 @@ export default {
   // common/theme-button.mjs
   'Tema scuro': 'Dark theme',
   'Tema chiaro': 'Light theme',
+  // experiments/channels/comparison.mjs
+  'Ogni carattere': 'Each character',
+  '16 valori': '16 values',
+  '256 valori': '256 values',
+  'Caratteri del segreto': 'Characters of the secret',
+  'Differenza di tempo': 'Time difference',
+  'Misure per candidato': 'Measurements per candidate',
+  'Prove per ogni punto': 'Trials for each point',
+  'esponente delle misure': 'exponent of the measurements',
+  'probabilità di riuscita': 'probability of success',
+  'Con {0} caratteri, una differenza di {1} deviazioni standard e {2} misure per candidato, il segreto viene ricostruito con frequenza {3}, con un errore standard di {4}; la teoria prevede {5}.':
+    'With {0} characters, a difference of {1} standard deviations and {2} measurements per candidate, the secret is recovered with frequency {3}, with a standard error of {4}; the theory predicts {5}.',
   // experiments/channels/covert.mjs
   'Ogni bit': 'Each bit',
   'una misura': 'one measurement',
@@ -37,7 +49,6 @@ export default {
   'un’impronta data': 'a given digest',
   'Bit dell’impronta': 'Digest bits',
   'Impronte calcolate': 'Digests computed',
-  'Prove per ogni punto': 'Trials for each point',
   'esponente delle impronte calcolate': 'exponent of the digests computed',
   probabilità: 'probability',
   'In {0} prove, calcolando {1} impronte di {2} bit, la ricerca riesce con frequenza {3}, con un errore standard di {4}; la teoria prevede {5}.':

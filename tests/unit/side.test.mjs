@@ -3,8 +3,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generator } from '../../site/assets/crypto/random.mjs';
-import { covert, entropy, normal, phi } from '../../site/assets/crypto/side.mjs';
+import { comparison, covert, entropy, normal, phi, rightCharacter } from '../../site/assets/crypto/side.mjs';
 import { carried, error, experiment, predicted } from '../../site/assets/experiments/channels/covert.mjs';
+import {
+  experiment as comparisonBench,
+  predicted as predictedComparison,
+} from '../../site/assets/experiments/channels/comparison.mjs';
 
 test('i numeri normali hanno media 0 e varianza 1, e la ripartizione ha i valori delle tavole', () => {
   const next = generator(11);
@@ -49,4 +53,36 @@ test('il canale di tempo: errori e informazione seguono la Proposizione 1, e i n
   const made = experiment();
   const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
   assert.deepEqual(made.measure(values, 2), made.measure(values, 2));
+});
+
+test('il confronto che si ferma presto: la Proposizione 1 e i numeri del problema sull’etichetta di venti byte', () => {
+  // Senza segnale si indovina a caso; con un segnale enorme sempre.
+  assert.ok(Math.abs(rightCharacter(16, 0) - 1 / 16) < 1e-6);
+  assert.ok(Math.abs(rightCharacter(256, 0) - 1 / 256) < 1e-6);
+  assert.ok(rightCharacter(256, 12) > 0.999999);
+  // Con due candidati l’integrale vale Φ(s/√2).
+  for (const s of [0.5, 1, 2]) assert.ok(Math.abs(rightCharacter(2, s) - phi(s / Math.SQRT2)) < 1e-6);
+  for (const [alphabet, length, signal, measures] of [
+    ['16', 4, 0.25, 6],
+    ['16', 4, 0.25, 8],
+    ['256', 2, 0.25, 8],
+    ['16', 2, 0.5, 2],
+  ]) {
+    const values = { alphabet, length, signal, measures, trials: 3000 };
+    const p = comparison(values, generator(measures + length)) / values.trials;
+    const expected = predictedComparison(values);
+    assert.ok(Math.abs(p - expected) < 0.03, `${JSON.stringify(values)}: ${p} invece di ${expected}`);
+  }
+  // Il problema: separazione 5,36 per 0,99, dunque circa 2900 misure con δ/σ = 0,1.
+  assert.ok(rightCharacter(256, 5.35) < 0.99 && rightCharacter(256, 5.37) > 0.99);
+  const k = (5.355 / 0.1) ** 2;
+  assert.ok(Math.abs(k - 2868) < 2);
+  assert.ok(Math.abs(20 * 256 * k - 1.47e7) < 1e5);
+  assert.ok(Math.abs(0.99 ** 20 - 0.818) < 0.001);
+  assert.ok(Math.abs(20 * 256 * 4 * k - 5.87e7) < 1e5);
+  assert.ok(Math.abs(2 ** 159 / 7.3e47 - 1) < 0.01);
+  assert.ok(Math.abs(10 / Math.sqrt(12) - 2.89) < 0.01);
+  const made = comparisonBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
 });

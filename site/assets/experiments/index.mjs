@@ -5,6 +5,7 @@ const EXPERIMENTS = {
   canale: () => import('./channels/covert.mjs').then(module => module.experiment()),
   chiave: () => import('./crypto/key.mjs').then(module => module.experiment()),
   compleanno: () => import('./crypto/birthday.mjs').then(module => module.experiment()),
+  confronto: () => import('./channels/comparison.mjs').then(module => module.experiment()),
   etichetta: () => import('./crypto/tag.mjs').then(module => module.experiment()),
   lamport: () => import('./crypto/lamport.mjs').then(module => module.experiment()),
   logaritmo: () => import('./crypto/logarithm.mjs').then(module => module.experiment()),

@@ -412,6 +412,20 @@ Sono scritti per la lezione le due proposizioni con le dimostrazioni, la variant
 
 Sono scritti per la lezione la Proposizione 1 con la dimostrazione, il canale con soglia e rumore normale, l’esperimento, la domanda e il problema. `tests/unit/side.test.mjs` controlla i numeri normali e la funzione di ripartizione, confronta gli errori misurati con quelli previsti per una misura e per tre, e ricalcola i numeri del problema.
 
+## Fonti della lezione sul tempo di calcolo
+
+| Affermazione | Fonte |
+|---|---|
+| L’elevamento a potenza scorrendo l’esponente, una moltiplicazione in più per ogni bit a uno | Bishop, §17.1, pp. 441–442, figura 17-1 |
+| La durata delle moltiplicazioni dipende dagli operandi; l’esponente indovinato un bit alla volta, controllando la varianza | P. C. Kocher, CRYPTO 1996; Anderson, §19.4.1, p. 651 |
+| La chiave RSA di 1024 bit da OpenSSL 0.9.7 con circa un milione di richieste in circa due ore, fra due edifici con tre router; l’accecamento non attivato dal modulo di Apache | D. Brumley, D. Boneh, USENIX Security 2003, nella [versione in rete](https://www.usenix.org/legacy/event/sec03/tech/brumley/brumley_html/index.html); Anderson, §19.4.1, p. 651 |
+| Keyczar: l’uguaglianza di Python e `Arrays.equals` di Java nella verifica HMAC, le firme falsificabili, la differenza misurata sulla stessa macchina | N. Lawson, 26 maggio 2009, [messaggio](https://groups.google.com/g/keyczar-discuss/c/VXHsoJSLKhM) alla lista Keyczar Discuss e resoconto su Threatpost |
+| La password di un microcontrollore ricavata un byte alla volta dalla traccia del consumo | Anderson, §19.4.2, p. 652, figura 19.10 |
+| Differenze di 15–100 µs attraverso Internet e di circa 100 ns in rete locale | S. A. Crosby, D. S. Wallach, R. H. Riedi, *ACM TISSEC* 12 (3), 2009, dal sommario |
+| Le richieste nello stesso pacchetto, l’ordine delle risposte, 100 ns attraverso Internet, un miglioramento di circa cento volte | T. Van Goethem, C. Pöpper, W. Joosen, M. Vanhoef, USENIX Security 2020, dal sommario |
+
+Sono scritti per la lezione la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/side.test.mjs` controlla l’integrale nei casi noti, con due candidati e senza segnale, confronta l’attacco simulato con la teoria e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -526,7 +540,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.4.1.1, 5.4.3.1, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2, 5.7.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 9.6.3, 12.2, 12.4.3, 19.4, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.4.1.1, 5.4.3.1, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2, 5.7.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 9.6.3, 12.2, 12.4.3, 19.4–19.4.2, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -545,7 +559,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 13, 14, 16 | serrature, contatori, stampa di sicurezza | esempi |
 | 15 (pp. 529–548) | autenticazione incondizionata, controllo condiviso | Crittografia |
 | 17 (pp. 571–598) | biometria, errori dei due tipi | Accessi, Rilevamento |
-| 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | **Canali laterali 1** (§19.4), Canali laterali |
+| 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | **Canali laterali 1** (§19.4), **Canali laterali 2** (§§19.4.1, 19.4.2), Canali laterali |
 | 20 (pp. 667–698) | Signal, Tor, moduli hardware, registri distribuiti | Crittografia, Reti |
 | 21 (pp. 699–736) | instradamento, nomi, negazione del servizio, malware, certificati | Reti, Rilevamento, **Fondamenti 4** (§§21.3.1, 21.6) |
 | 22 (pp. 737–776) | telefoni, applicazioni | Reti, Accessi, **Fondamenti 2** (§22.4.1.3) |
@@ -586,7 +600,7 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 12 (pp. 309–338) | password, domanda e risposta, biometria | Accessi |
 | 13 (pp. 341–352) | gli otto principi di Saltzer e Schroeder, con esempi | **Fondamenti 2** |
 | 14–16 (pp. 353–438) | identità, liste e capacità, flusso dell’informazione nei programmi | **Accessi 2** (§15.2), Accessi, **Modelli 6** |
-| 17 (pp. 439–474) | confinamento, canali nascosti | **Canali laterali 1** (§§17.1, 17.3) |
+| 17 (pp. 439–474) | confinamento, canali nascosti | **Canali laterali 1** (§§17.1, 17.3), **Canali laterali 2** (§17.1) |
 | 18–21 (pp. 477–610) | garanzia, metodi formali, valutazione | Fondamenti |
 | 22 (pp. 613–643) | programmi ostili, teoria | Rilevamento; Ars Cybernetica |
 | 23–25 (pp. 645–770) | vulnerabilità, registri, rilevamento | **Accessi 4** (§23.3.1), Rilevamento |

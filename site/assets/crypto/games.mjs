@@ -1,6 +1,7 @@
 // The games of the lessons on cryptography. Each one is played many times with numbers from a generator, and returns
 // what an experiment counts.
 import { below, word } from './random.mjs';
+import { truncated } from './sha256.mjs';
 import { encrypt, subkeys } from './toy.mjs';
 
 /**
@@ -37,4 +38,29 @@ export function indistinguishability({ bits, tries, games, mode }, next) {
     if (guess === hidden) won++;
   }
   return won;
+}
+
+/**
+ * The birthday game and the search for a preimage, on the first `bits` bits of SHA-256. For each of `trials` sequences of
+ * inputs, the number of digests computed until two coincide, or with mode 'preimage' until one equals a target chosen at
+ * random; Infinity when `limit` digests do not suffice.
+ */
+export function firstHits({ bits, trials, mode, limit }, next) {
+  const counts = [];
+  for (let trial = 0; trial < trials; trial++) {
+    const prefix = word(next);
+    const target = below(next, 2 ** bits);
+    const seen = new Set();
+    let found = Infinity;
+    for (let i = 0; i < limit; i++) {
+      const digest = truncated(prefix, i, bits);
+      if (mode === 'preimage' ? digest === target : seen.has(digest)) {
+        found = i + 1;
+        break;
+      }
+      seen.add(digest);
+    }
+    counts.push(found);
+  }
+  return counts;
 }

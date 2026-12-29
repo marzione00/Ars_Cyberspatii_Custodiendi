@@ -284,6 +284,22 @@ Sono scritti per la lezione il programma di xterm, la proposizione sulle corse e
 
 Sono scritti per la lezione le due proposizioni con le dimostrazioni, il calcolo del simbolo di Jacobi nell’RSA dei libri di testo, il cifrario in miniatura e l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` controlla che il cifrario sia una permutazione e che chiavi diverse diano cifrature diverse, che il gioco dia vantaggio $1$ contro la cifratura deterministica e $2^t / 2^n$ con il valore casuale, e che la misura dipenda soltanto dai valori; `tests/browser/experiments.py` muove cursori e scelte nella pagina.
 
+## Fonti della lezione sulle funzioni di impronta
+
+| Affermazione | Fonte |
+|---|---|
+| Le tre resistenze e le loro relazioni; la resistenza alle collisioni che garantisce quella alle controimmagini, a meno di una piccola perdita, per le funzioni che comprimono molto | P. Rogaway, T. Shrimpton, FSE 2004, LNCS 3017 |
+| L’oracolo casuale con il folletto e i dadi; la classe di trenta studenti e i ventitré; il sistema biometrico con una confusione su un milione e ventimila persone, la prima confusione dopo poco più di mille iscritti; il messaggio scambiato dalla libreria | Anderson, §§5.3, 5.3.1, 5.3.1.2, pp. 156–159 |
+| La compressione costruita da un cifrario a blocchi con la somma dello stato; MD4 nel 1998, MD5 nel 2004, i $2^{69}$ passi di Wang, Yin e Yu, i $2^{60}$ calcoli di oggi, la collisione di Amsterdam e Google del febbraio 2017, i prefissi scelti di Leurent e Peyrin nel 2020; SHA-3 normata nel 2015; le prove dei tribunali | Anderson, §5.6.1, pp. 181–183 |
+| La costruzione iterata e la sua dimostrazione | R. C. Merkle, CRYPTO 1989; I. B. Damgård, CRYPTO 1989, LNCS 435 |
+| La ricerca di collisioni senza memoria, con i punti distinti | P. C. van Oorschot, M. J. Wiener, *Journal of Cryptology* 12 (1), 1999 |
+| Il metodo dell’oracolo casuale | M. Bellare, P. Rogaway, ACM CCS 1993 |
+| Schemi sicuri nel modello dell’oracolo e insicuri con ogni funzione concreta | R. Canetti, O. Goldreich, S. Halevi, STOC 1998 |
+| I prefissi scelti per MD5 nel 2007, l’autorità di certificazione falsa del 2008; Flame annunciato il 28 maggio 2012, il certificato ottenuto dal servizio di licenze di Microsoft che firmava con MD5, la variante sconosciuta; l’esclusione di MD5 dal 15 gennaio 2009 | CWI, [comunicato del 2012](https://www.cwi.nl/en/news/2012/cwi-cryptanalist-discovers-new-cryptographic-attack-variant-in-flame-spy-malware/); M. Stevens, [«Counter-cryptanalysis»](https://ir.cwi.nl/pub/22243/22243B.pdf), CRYPTO 2013; M. Stevens, *Communications of the ACM*, [intervista](https://cacm.acm.org/?p=224855); Microsoft, [avviso 2718704](https://www.microsoft.com/en-us/msrc/blog/2012/06/flame-malware-collision-attack-explained/) |
+| SHA-256 | NIST FIPS 180-4, 2015 |
+
+Sono scritti per la lezione le due proposizioni con le dimostrazioni, l’argomento del punto fisso, l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` confronta SHA-256 con quella di Node, la versione accorciata con l’inizio di quella completa, le frequenze dell’esperimento con la teoria, e i limiti della Proposizione 1 con il prodotto esatto.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -398,7 +414,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.3, 5.5.1–5.5.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.3, 5.5.1–5.5.3, 5.6.1, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -406,7 +422,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 2 (pp. 17–62) | gli avversari: Stati, criminalità, dilettanti; attribuzione | Fondamenti, Conflitto |
 | 3 (pp. 63–118) | psicologia, inganno, password | **Accessi 1** (§§3.4.4.6, 3.4.9.1), Accessi |
 | 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
-| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
+| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), **Crittografia 2** (§§5.3.1, 5.6.1), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | **Accessi 2** (§§6.2.2–6.2.4, 6.4.3), **Accessi 3** (§§6.2.12, 6.3) |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |

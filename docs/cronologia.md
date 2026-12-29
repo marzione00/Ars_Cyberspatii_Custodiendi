@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.27.0
+
+Seconda lezione della Crittografia, «Funzioni di impronta»: le tre resistenze e le loro relazioni secondo Rogaway e Shrimpton, l’uso per impegnarsi su un valore e per firmare; il limite del compleanno con la dimostrazione dei due estremi, misurato dall’esperimento `compleanno` sulle prime cifre di SHA-256, calcolata nel browser dal nuovo `crypto/sha256.mjs`, per le collisioni e per le controimmagini; la ricerca senza memoria di van Oorschot e Wiener; la costruzione di Merkle e Damgård con la sua dimostrazione, il punto fisso che la lunghezza esclude e l’estensione dell’impronta; l’oracolo casuale come ipotesi e il risultato di Canetti, Goldreich e Halevi; le funzioni che hanno ceduto, i prefissi scelti, l’autorità di certificazione falsa del 2008 e Flame. Una domanda sul sistema biometrico di Anderson e un problema sui minatori di bitcoin.
+
 ## 0.26.0
 
 Si apre la parte **Crittografia**, con un nuovo strumento: l’**esperimento**, un banco con cursori che gioca molte volte una partita, misura e confronta con la teoria su un grafico. Il blocco `esperimento` delle lezioni lo richiama per nome; i calcoli stanno nella nuova cartella `crypto/`, il banco e il grafico in `experiments/`, e una nuova prova nel browser muove cursori e scelte. La prima lezione, «Cifrari e indistinguibilità»: la sicurezza semantica e il gioco di Goldwasser e Micali, la dimostrazione che nessuno schema deterministico lo supera, il libro dei codici elettronico, il modo a contatore e la cifratura probabilistica con il simbolo di Jacobi conservato dall’RSA dei libri di testo; la sicurezza concreta, con una proposizione sul vantaggio di chi prova le chiavi, misurata dall’esperimento `chiave` su un cifrario in miniatura; asintotico e concreto, il limite del NIST sul modo GCM. Una domanda sul valore che si ripete e un problema sulle chiavi del DES e di AES.

@@ -19,6 +19,17 @@ export default {
   // common/theme-button.mjs
   'Tema scuro': 'Dark theme',
   'Tema chiaro': 'Light theme',
+  // experiments/crypto/birthday.mjs
+  'Che cosa si cerca': 'What is sought',
+  'due impronte uguali': 'two equal digests',
+  'un’impronta data': 'a given digest',
+  'Bit dell’impronta': 'Digest bits',
+  'Impronte calcolate': 'Digests computed',
+  'Prove per ogni punto': 'Trials for each point',
+  'esponente delle impronte calcolate': 'exponent of the digests computed',
+  probabilità: 'probability',
+  'In {0} prove, calcolando {1} impronte di {2} bit, la ricerca riesce con frequenza {3}, con un errore standard di {4}; la teoria prevede {5}.':
+    'In {0} trials, computing {1} digests of {2} bits, the search succeeds with frequency {3}, with a standard error of {4}; the theory predicts {5}.',
   // experiments/crypto/key.mjs
   'Bit della chiave': 'Key bits',
   'Chiavi provate': 'Keys tried',

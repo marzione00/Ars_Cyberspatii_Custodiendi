@@ -1,10 +1,17 @@
 // The calculations of the experiments on cryptography: the generator, the cipher in miniature, the indistinguishability
-// game against the theory, and the ticks of the charts.
+// game against the theory, SHA-256 and the birthday game, and the ticks of the charts.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { indistinguishability } from '../../site/assets/crypto/games.mjs';
+import { createHash } from 'node:crypto';
+import { firstHits, indistinguishability } from '../../site/assets/crypto/games.mjs';
 import { below, generator, seedOf, word } from '../../site/assets/crypto/random.mjs';
+import { sha256, truncated } from '../../site/assets/crypto/sha256.mjs';
 import { decrypt, encrypt, subkeys } from '../../site/assets/crypto/toy.mjs';
+import {
+  experiment as birthday,
+  predicted as predictedHits,
+  reach,
+} from '../../site/assets/experiments/crypto/birthday.mjs';
 import { advantage, experiment, predicted } from '../../site/assets/experiments/crypto/key.mjs';
 import { ticks } from '../../site/assets/experiments/engine/chart.mjs';
 
@@ -75,4 +82,60 @@ test('le tacche degli assi', () => {
   assert.deepEqual(ticks(-0.2, 1), [-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1]);
   assert.deepEqual(ticks(0, 1), [0, 0.2, 0.4, 0.6, 0.8, 1]);
   assert.ok(ticks(0, 12).length <= 7);
+});
+
+test('SHA-256 coincide con quella di Node, e la versione corta con l’inizio di quella completa', () => {
+  const hex = words => [...words].map(word => word.toString(16).padStart(8, '0')).join('');
+  for (const text of ['', 'abc', 'a'.repeat(55), 'a'.repeat(56), 'a'.repeat(64), 'a'.repeat(1000)])
+    assert.equal(
+      hex(sha256(new TextEncoder().encode(text))),
+      createHash('sha256').update(text).digest('hex'),
+      `${text.length} caratteri`,
+    );
+  for (const [first, second] of [
+    [0, 0],
+    [7, 12345],
+    [0xffffffff, 0x80000000],
+  ]) {
+    const bytes = new Uint8Array(8);
+    new DataView(bytes.buffer).setUint32(0, first);
+    new DataView(bytes.buffer).setUint32(4, second);
+    for (const n of [8, 20, 32]) assert.equal(truncated(first, second, n), sha256(bytes)[0] >>> (32 - n));
+  }
+});
+
+test('il compleanno: le frequenze misurate seguono la Proposizione 1 e la probabilità di una controimmagine', () => {
+  const made = birthday();
+  for (const values of [
+    { mode: 'collision', bits: 16, trials: 500, x: 7 },
+    { mode: 'collision', bits: 16, trials: 500, x: 8 },
+    { mode: 'collision', bits: 20, trials: 500, x: 10 },
+    { mode: 'preimage', bits: 10, trials: 500, x: 10 },
+  ]) {
+    const { value, error } = made.measure(values, 0);
+    const expected = predictedHits(values);
+    assert.ok(
+      Math.abs(value - expected) <= 4 * Math.max(error, 0.02),
+      `${JSON.stringify(values)}: ${value} invece di ${expected}`,
+    );
+  }
+  // I limiti della proposizione, calcolati esattamente con il prodotto.
+  for (const [q, N] of [
+    [23, 365],
+    [30, 365],
+    [100, 2 ** 16],
+  ]) {
+    let none = 1;
+    for (let i = 1; i < q; i++) none *= 1 - i / N;
+    const P = 1 - none;
+    assert.ok(1 - Math.exp((-q * (q - 1)) / (2 * N)) <= P && P <= (q * (q - 1)) / (2 * N), `${q}, ${N}`);
+  }
+  assert.ok(predictedHits({ mode: 'collision', bits: Math.log2(365), x: Math.log2(23) }) > 0.5);
+  assert.equal(reach({ bits: 16, mode: 'collision' }), 11);
+  assert.equal(reach({ bits: 10, mode: 'preimage' }), 12);
+  const counts = firstHits({ bits: 8, trials: 50, mode: 'collision', limit: 2 ** 9 }, generator(1));
+  assert.ok(
+    counts.every(count => count >= 2 && count <= 257),
+    'al più 257 impronte di 8 bit senza ripetizioni',
+  );
 });

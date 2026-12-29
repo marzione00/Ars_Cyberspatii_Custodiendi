@@ -565,6 +565,24 @@ Sono scritti per la lezione il modello della coalizione, la Proposizione 1 con l
 
 **Passi da non riprendere.** L’articolo di Englehardt e Narayanan scrive «AdNexus» fra le sei organizzazioni; la lezione nomina soltanto le prime quattro.
 
+## Fonti della lezione sulla riservatezza differenziale
+
+| Affermazione | Fonte |
+|---|---|
+| L’87% della popolazione probabilmente unico per codice postale, sesso e data di nascita, sui dati del 1990; la lista elettorale | L. Sweeney, [*Simple Demographics Often Identify People Uniquely*](https://dataprivacylab.org/projects/identifiability/paper1.pdf), Carnegie Mellon University, 2000 |
+| Il 63% sui dati del 2000 | P. Golle, [*Revisiting the Uniqueness of Simple Demographics in the US Population*](https://crypto.stanford.edu/~pgolle/papers/census.pdf), WPES 2006 |
+| La ricostruzione da risposte a somme di sottoinsiemi con errore molto più piccolo di $\sqrt{n}$ | I. Dinur, K. Nissim, PODS 2003, secondo Anderson, §11.3 |
+| Le 34 tabelle, le cinque variabili, il 70% degli isolati, 97 milioni di persone | J. M. Abowd e altri, [*A Simulated Reconstruction and Reidentification Attack on the 2010 U.S. Census*](https://arxiv.org/abs/2312.11283), 2023 |
+| L’articolo del 2006, il rumore calibrato sulla sensibilità, la composizione; $\varepsilon = 1000$ come pubblicazione dei dati grezzi | C. Dwork, F. McSherry, K. Nissim, A. Smith, TCC 2006; Anderson, §11.3 |
+| La ruota che indica il gruppo con probabilità $p$ | S. L. Warner, *Journal of the American Statistical Association* 60, 1965, nella [copia in rete](https://uvammm.github.io/docs/randomizedresponse.pdf) |
+| Il bilancio di 19,61, di cui 17,14 per le persone e 2,47 per le abitazioni, deciso il 9 giugno 2021; i 12,2 dei dati di prova di aprile | U.S. Census Bureau, [comunicato del 9 giugno 2021](https://www.census.gov/newsroom/press-releases/2021/2020-census-key-parameters.html) |
+| I conteggi esatti per scelta, fra cui la popolazione di ogni stato | U.S. Census Bureau, [*Comparing Differential Privacy With Older Disclosure Avoidance Methods*](https://www.census.gov/content/dam/Census/library/factsheets/2021/comparing-differential-privacy-with-older-disclosure-avoidance-methods.pdf), 2021 |
+| La protezione più difficile da conoscere con valori così alti | National Academies of Sciences, Engineering, and Medicine, [*Assessing the 2020 Census: Final Report*](https://www.nationalacademies.org/read/27150/chapter/23), 2023, appendice F |
+
+Sono scritti per la lezione la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/web.test.mjs` confronta l’attaccante simulato con le formule, controlla che la risposta casuale tocchi il limite e che il rumore di Laplace resti sotto, e ricalcola i numeri del problema e della domanda.
+
+**Passi da non riprendere.** Anderson, §11.3, scrive il fattore della definizione come $1 + \varepsilon$; l’articolo del 2006 e la lezione usano $e^{\varepsilon}$, che per $\varepsilon$ piccolo gli è vicino. Anderson riferisce anche una prima stima del Census Bureau, circa il 38% delle variabili ricostruite esattamente per poco meno del 20% della popolazione; la lezione usa il risultato pubblicato da Abowd e dai colleghi.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

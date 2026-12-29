@@ -2,6 +2,7 @@
 import { Bench } from './engine/bench.mjs';
 
 const EXPERIMENTS = {
+  appartenenza: () => import('./web/membership.mjs').then(module => module.experiment()),
   avvelenamento: () => import('./network/poisoning.mjs').then(module => module.experiment()),
   cache: () => import('./channels/cache.mjs').then(module => module.experiment()),
   canale: () => import('./channels/covert.mjs').then(module => module.experiment()),

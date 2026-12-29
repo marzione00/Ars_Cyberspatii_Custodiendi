@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.45.0
+
+Quarta lezione del modulo 5, «La riservatezza differenziale», che completa il modulo: l’unicità dei dati demografici secondo Sweeney e Golle, la ricostruzione di Dinur e Nissim e quella dei dati del censimento del 2010; la definizione, il meccanismo di Laplace e la composizione; la dimostrazione del limite che la definizione impone a ogni attaccante, raggiunto dalla risposta casuale e non dal rumore di Laplace, misurata dal nuovo esperimento `appartenenza`; il bilancio del censimento del 2020. Una domanda sulla ruota di Warner e un problema su dieci domande.
+
 ## 0.44.0
 
 Terza lezione del modulo 5, «Tracciamento e consenso»: il tracciatore e il cookie di terza parte, la sincronizzazione degli identificativi e l’osservatore passivo che ricostruisce la navigazione; la dimostrazione della frazione della navigazione che una coalizione riunisce e del limite di un sito con i cookie divisi, misurata dal nuovo esperimento `tracciamento`; il blocco di Safari, la protezione di Firefox e l’impronta che attraversa la divisione; la direttiva, il regolamento, la sentenza Planet49, le linee guida del 2020 e le misure dei banner. Una domanda su un banner che vale la navigazione come consenso e un problema sulle sei organizzazioni.

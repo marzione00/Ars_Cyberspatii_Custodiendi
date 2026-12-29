@@ -5,13 +5,17 @@ import assert from 'node:assert/strict';
 import { generator } from '../../site/assets/crypto/random.mjs';
 import { phi } from '../../site/assets/crypto/side.mjs';
 import {
+  bound,
   compressed,
   compression,
+  membered,
+  membership,
   sniffed,
   sniffing,
   tracked,
   tracking,
 } from '../../site/assets/crypto/web.mjs';
+import { experiment as membershipBench } from '../../site/assets/experiments/web/membership.mjs';
 import { experiment as trackingBench } from '../../site/assets/experiments/web/tracking.mjs';
 import { experiment as compressionBench } from '../../site/assets/experiments/web/compression.mjs';
 import { experiment as historyBench } from '../../site/assets/experiments/web/history.mjs';
@@ -110,6 +114,41 @@ test('il tracciamento: la Proposizione 1, i cookie divisi e i numeri del problem
     assert.ok(tracked({ cookies: 'partitioned', trackers, presence: 0.1, visits: 50 }) <= 0.02);
   }
   const made = trackingBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('la riservatezza differenziale: la Proposizione 1, il limite e i numeri del problema e della domanda', () => {
+  for (const [mechanism, epsilon] of [
+    ['laplace', 0.1],
+    ['laplace', 1],
+    ['laplace', 3],
+    ['randomized', 0.5],
+    ['randomized', 2],
+  ]) {
+    const values = { mechanism, epsilon, trials: 40000 };
+    const p = membership(values, generator(Math.round(epsilon * 10))) / values.trials;
+    assert.ok(
+      Math.abs(p - membered(values)) < 0.01,
+      `${JSON.stringify(values)}: ${p} invece di ${membered(values)}`,
+    );
+  }
+  // Il limite: la risposta casuale lo raggiunge, il rumore di Laplace resta sotto.
+  for (let epsilon = 0.1; epsilon <= 3; epsilon += 0.1) {
+    assert.ok(membered({ mechanism: 'laplace', epsilon }) < bound(epsilon));
+    assert.equal(membered({ mechanism: 'randomized', epsilon }), bound(epsilon));
+  }
+  // Il problema.
+  const laplace = epsilon => membered({ mechanism: 'laplace', epsilon });
+  assert.ok(Math.abs(laplace(0.1) - 0.524) < 0.001 && Math.abs(bound(0.1) - 0.525) < 0.001);
+  assert.ok(Math.abs(Math.SQRT2 / 0.1 - 14.1) < 0.05 && Math.abs(Math.SQRT2 - 1.41) < 0.005);
+  assert.ok(Math.abs(laplace(1) - 0.697) < 0.001 && Math.abs(bound(1) - 0.731) < 0.001);
+  assert.ok(Math.abs(bound(10 * 0.1) - 0.731) < 0.001);
+  assert.ok(Math.abs(1 - 1 / (1 + Math.exp(-17.14)) - 3.6e-8) < 0.05e-8);
+  // La domanda: la ruota di Warner con probabilità 3/4.
+  assert.ok(Math.abs(Math.log(3) - 1.1) < 0.005 && Math.abs(bound(Math.log(3)) - 0.75) < 1e-12);
+  for (const pi of [0, 0.2, 0.7]) assert.ok(Math.abs(2 * (0.75 * pi + 0.25 * (1 - pi)) - 0.5 - pi) < 1e-12);
+  const made = membershipBench();
   const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
   assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
 });

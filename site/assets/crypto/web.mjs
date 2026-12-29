@@ -141,3 +141,38 @@ export function tracked({ cookies, trackers, presence, visits }) {
   const missed = (1 - presence) ** trackers;
   return cookies === 'partitioned' ? (1 - missed ** visits) / visits : 1 - missed;
 }
+
+/** A draw of Laplace noise with the given scale, by inverting its distribution function. */
+function laplace(next, scale) {
+  const u = next() - 0.5;
+  return -scale * Math.sign(u) * Math.log(1 - 2 * Math.abs(u));
+}
+
+/**
+ * Membership in the data, lesson 4 of module 5. The attacker knows every record but one person’s, who is in the data
+ * with probability one half, and sees one answer. With the Laplace mechanism the answer is the count plus noise of
+ * scale 1/ε, and the attacker answers “in” when it exceeds the midpoint; with randomized response the person’s bit is
+ * reported truthfully with probability e^ε/(1 + e^ε), and the attacker believes it. Returns the right answers.
+ */
+export function membership({ mechanism, epsilon, trials }, next) {
+  const truth = Math.exp(epsilon) / (1 + Math.exp(epsilon));
+  let right = 0;
+  for (let trial = 0; trial < trials; trial++) {
+    const inside = next() < 0.5;
+    const says =
+      mechanism === 'randomized'
+        ? next() < truth
+          ? inside
+          : !inside
+        : (inside ? 1 : 0) + laplace(next, 1 / epsilon) > 0.5;
+    if (says === inside) right++;
+  }
+  return right;
+}
+
+/** The bound of Proposition 1 for every mechanism with parameter ε. */
+export const bound = epsilon => Math.exp(epsilon) / (1 + Math.exp(epsilon));
+
+/** Proposition 1: 1 − e^(−ε/2)/2 for the Laplace mechanism, the bound itself for randomized response. */
+export const membered = ({ mechanism, epsilon }) =>
+  mechanism === 'randomized' ? bound(epsilon) : 1 - Math.exp(-epsilon / 2) / 2;

@@ -206,6 +206,16 @@ export default {
   'risposte giuste': 'right answers',
   'Misurando {0} risorse con un vantaggio della cache di {1} deviazioni standard, la pagina indovina se il sito è stato visitato con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
     'Measuring {0} resources with an advantage of the cache of {1} standard deviations, the page guesses whether the site was visited with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
+  // experiments/web/membership.mjs
+  'Il meccanismo': 'The mechanism',
+  'rumore di Laplace': 'Laplace noise',
+  'risposta casuale': 'randomized response',
+  'Parametro ε': 'Parameter ε',
+  'parametro ε': 'parameter ε',
+  'Con la risposta casuale e ε = {0}, l’attaccante indovina se la persona è nei dati con frequenza {1}, con un errore standard di {2}; la teoria prevede {3}, uguale al limite della definizione.':
+    'With randomized response and ε = {0}, the attacker guesses whether the person is in the data with frequency {1}, with a standard error of {2}; the theory predicts {3}, equal to the bound of the definition.',
+  'Con il rumore di Laplace e ε = {0}, l’attaccante indovina se la persona è nei dati con frequenza {1}, con un errore standard di {2}; la teoria prevede {3}, sotto il limite {4} della definizione.':
+    'With Laplace noise and ε = {0}, the attacker guesses whether the person is in the data with frequency {1}, with a standard error of {2}; the theory predicts {3}, below the bound {4} of the definition.',
   // experiments/web/tracking.mjs
   'I cookie di terze parti': 'Third-party cookies',
   'sono comuni': 'are shared',

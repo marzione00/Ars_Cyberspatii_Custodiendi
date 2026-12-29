@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.24.0
+
+Terza lezione del modulo 2, «Processi, contenitori e macchine virtuali»: i due stati dei primi calcolatori, gli anelli di Multics e dell’80286; le tre proprietà di Popek e Goldberg e la loro condizione sulle istruzioni sensibili e privilegiate, con la dimostrazione; le diciassette istruzioni del Pentium contate da Robin e Irvine e il caso di `POPF`; la traduzione al volo, la paravirtualizzazione e il supporto dei processori; il contenitore come processo che condivide il nucleo, e il demone di Docker come vice, scritto nel linguaggio dei permessi. Un esercizio chiede di correggere il demone senza togliergli i privilegi, e accetta due soluzioni; una domanda su un errore del nucleo nei contenitori e nelle macchine virtuali e un problema sul costo delle trappole.
+
 ## 0.23.0
 
 Seconda lezione del modulo 2, «Liste di accesso e capacità»: le due forme della matrice viste da un programma in esecuzione, i permessi di Unix, il bit *setuid* e il descrittore di file come capacità; il vice confuso di Hardy, con il compilatore della Tymshare scritto nel linguaggio dei permessi; una proposizione sul vice che usa soltanto capacità ricevute, con la sua dimostrazione per induzione; l’esempio di Boebert sulla proprietà stella e i rimedi riportati da Bishop; la revoca per indirezione di Redell e Fabry; Capsicum. Un esercizio chiede di riscrivere il compilatore con le capacità; una domanda sulla regola ospedaliera descritta da Anderson e un problema sulla revoca di una capacità ceduta di mano in mano.

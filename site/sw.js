@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '0.23.0';
+const VERSION = '0.24.0';
 const PREFIX = `cyberspatii-custodiendi ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -183,7 +183,8 @@ const SUMS = {
   'content/en/lessons/1/indice.json': '6odoyBOFeyEeIyc0MqOZAPUVVrg77zbphx2Fqx3uQPs=',
   'content/en/lessons/2/01-autenticazione.md': 'fyZQf9UcZBXvt3fm2GzFOlKCIMFdkd9XHIf7vIGDINc=',
   'content/en/lessons/2/02-capacita.md': '9v4iyF+54AS27CDX+Qbqp171+iDl7x3caWnAaPmpRpE=',
-  'content/en/lessons/2/indice.json': 'j4p1u5qEzd2EexzBHYyIjyV8QEu43X9qxJgfriEtO6U=',
+  'content/en/lessons/2/03-isolamento.md': 'uVA/fl4dlnTxohIGKyhtjksIkCMJ6Qx3e9ZppO5MRL8=',
+  'content/en/lessons/2/indice.json': 'L7lMuXNJbWNJan2eOik4A26/x9d1qIPUEjqY4bmFbtI=',
   'content/en/lessons/modelli/01-matrice-degli-accessi.md': 'Vj5kv7W66jbhxjalDmDR/FybYNgmhhUMG40HeUYT7Is=',
   'content/en/lessons/modelli/02-bell-e-lapadula.md': 'oijqzB/aWeXXO2NplxHNnMrwA2If6gsh4wTPHzwhAP0=',
   'content/en/lessons/modelli/03-biba.md': '+SjW434CVyRw6S6roboRGO5nr6eaI8TTj0IRkuldbxI=',
@@ -215,7 +216,8 @@ const SUMS = {
   'content/it/lessons/1/indice.json': '8PvZQL7iSFysoQKwOS6/qochkMHDZunqE7LZ3AXIH5c=',
   'content/it/lessons/2/01-autenticazione.md': 'gNSO1PtywVHdyUmCMD/Mpjl3z2vIs2/CF9uN44i6uaE=',
   'content/it/lessons/2/02-capacita.md': 'ujgsF2ycMJn2ebVKEMSMyALCz/jZS0XHbJs2NDXfBFI=',
-  'content/it/lessons/2/indice.json': 'BrB0CEMA1E4BPX1d1GBWnhYp/ahjzhPc63AdkqyiZj4=',
+  'content/it/lessons/2/03-isolamento.md': 'o+LCITtEf8/02M6n1VFEUmy77XFsvffh7mIMCnq/AC4=',
+  'content/it/lessons/2/indice.json': 'VNW6palKn9Ez0oiy8hGtXWJuCoj6HK/+jUOG4qiug3c=',
   'content/it/lessons/modelli/01-matrice-degli-accessi.md': '0hcptHUpn0Poxvb83VXaPyCkrfpg+40IzthOWy/b0dk=',
   'content/it/lessons/modelli/02-bell-e-lapadula.md': '86mJ0pbsuRs2hF8hL3fb4eGRdZFIRAJyQOzliIBigQU=',
   'content/it/lessons/modelli/03-biba.md': 'eZ1oNxqPEPRys7ILLfnt35KZpUHggwwkR91HB0duCHg=',
@@ -230,12 +232,12 @@ const SUMS = {
   'content/it/lessons/origini/05-morris.md': '2ZvoUUdoj5RYXKftWrK+WJTIly1kkDSh/GGcJF4m1nw=',
   'content/it/lessons/origini/06-ciberspazio.md': 'Q2+223BKFPtwVrWyk/HwDGcfuVYr324NrHsPd9wX+00=',
   'content/it/lessons/origini/indice.json': 'AgSz4X2czIZm56G7XVVnmP+7Uu3mzimiB+XxRCk9ZDw=',
-  'crediti.html': 'FX2dzCxFa+XeHANWQ01A1kOlf4k/CjuwCpvMyEspKyo=',
-  'en/credits.html': 'FktV6+9YybNF+YVO+vgw3Dv3MvxqGFg+Fs3yaEaF6Kc=',
-  'en/index.html': 'dBYMykKmn1bOPrt3R5ag3UJ+vy31TMW+hoR1aOEbXKY=',
+  'crediti.html': 'uG8VTcGIA5zYiflp4Ryerc7U0Bxf/f/QAd3ahgXtKdM=',
+  'en/credits.html': 'MUZSt6ehYM54PXh/ef6uWfOTik4ZZvP5LCzVNHDVz5A=',
+  'en/index.html': '961aHKOCEs4/12e+UBBBdblz4A1p+DMpuKvmtpOXVWw=',
   'en/lab.html': 'XkDzfAFOeMiWv8Do/8aq+1n4viG3UzDl0mZON5CqtE0=',
   'en/manifest.webmanifest': 'dsnS3bmjOietCg7Rvk7WeLaZap832kxXmIVkMeViU9Q=',
-  'index.html': 'hj1eQtL8WZ1dwfXuXf+70ZBnS5Tl1RvfNzSO1R7iqS0=',
+  'index.html': '1pUoNmgdhyUMdfnn6cCfwVlJUedHeQjK2yFoGk0uIYY=',
   'lab.html': 'sEuivHUVpnXHfl2squBfNI7eBxcOZus0919dI0UXYV8=',
   'manifest.webmanifest': 'Evr2Kpz+jRoBqT+PYTgdabuMwlwUiQbhgWJq9PQTo78=',
 };

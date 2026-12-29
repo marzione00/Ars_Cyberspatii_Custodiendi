@@ -243,6 +243,19 @@ Sono scritti per la lezione la proposizione sull’ordine ottimo dei tentativi e
 
 Sono scritti per la lezione i due programmi, la proposizione sul vice e la sua dimostrazione, l’esercizio, la risposta alla domanda nella parte sul costo e il problema. `tests/unit/capabilities.test.mjs` confronta su esecuzioni casuali un vice che usa soltanto le capacità ricevute con uno che apre con l’unione delle due autorità, controlla i due esempi, il rimedio di *take-grant* e la soluzione dell’esercizio, e ricostruisce l’albero delle cessioni del problema.
 
+## Fonti della lezione su processi, contenitori e macchine virtuali
+
+| Affermazione | Fonte |
+|---|---|
+| I due stati dei primi calcolatori IBM; gli anelli di Multics; l’80286 con anelli e porte; la virtualizzazione dell’IBM negli anni Sessanta; VMware ESX e Xen nel 2003; il supporto Intel dal 2006 e il sistema ospite nel proprio livello; il codice del monitor più piccolo come questione da verificare | Anderson, §§6.2.12, 6.3, 6.3.1, pp. 225–229 |
+| Il contenitore come processo ospite isolato che condivide il nucleo; spazi dei nomi, filtri delle chiamate di sistema | Anderson, §6.2.12, p. 226 |
+| Le tre proprietà del monitor; istruzioni privilegiate e sensibili; il teorema sull’inclusione delle sensibili fra le privilegiate | G. J. Popek, R. P. Goldberg, *Communications of the ACM* 17 (7), 1974, pp. 412–421 |
+| Diciassette istruzioni del Pentium sensibili e non privilegiate, fra cui `POPF` | J. S. Robin, C. E. Irvine, 9th USENIX Security Symposium, 2000, nella [copia](https://www.usenix.org/legacy/events/sec2000/full_papers/robin/robin.pdf) di USENIX |
+| Il demone che richiede i privilegi di amministratore salvo il modo senza privilegi; soltanto persone fidate devono comandarlo; il montaggio della radice dell’ospite; i gruppi di controllo che non impediscono l’accesso ai dati di un altro contenitore; gli spazi dei nomi degli utenti | Docker, [Docker Engine security](https://docs.docker.com/engine/security/) |
+| Il monitor sull’hardware e quello dentro un sistema operativo | Stallings e Brown, §12.8 |
+
+Sono scritti per la lezione la dimostrazione nella forma data, il programma del demone, l’esercizio con le due soluzioni accettate, la domanda e il problema. `tests/unit/isolation.test.mjs` costruisce una piccola macchina con modo utente e supervisore e un monitor che emula le trappole, e verifica su programmi casuali l’equivalenza quando ogni istruzione sensibile è privilegiata e la sua caduta quando `popf` non provoca la trappola; controlla poi il demone, le due soluzioni e i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -357,7 +370,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 6.2.2–6.2.4, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -366,7 +379,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 3 (pp. 63–118) | psicologia, inganno, password | **Accessi 1** (§§3.4.4.6, 3.4.9.1), Accessi |
 | 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
 | 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
-| 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | **Accessi 2** (§§6.2.2–6.2.4, 6.4.3), Accessi |
+| 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | **Accessi 2** (§§6.2.2–6.2.4, 6.4.3), **Accessi 3** (§§6.2.12, 6.3) |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |
 | 9 (pp. 315–340) | rapporto Anderson, Bell e LaPadula, Biba, canali nascosti | **Modelli 2**, Origini |
@@ -446,7 +459,7 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 
 ## Stallings e Brown, *Computer Security: Principles and Practice*
 
-W. Stallings, L. Brown, 5ª ed., Pearson, 2024. È un panorama aggiornato e descrittivo, utile per norme, sistemi reali e terminologia; la parte formale si riduce al modello di Bell e LaPadula. La copia consultata è un’edizione elettronica senza le pagine della stampa, e i rinvii sono quindi ai paragrafi. Sono stati letti i §§1.4, 1.5, 3.1, 4.1–4.3, 4.5 e 14.3, parte dei §§2.1, 3.2 e 3.4, il paragrafo sulla frequenza di base nel §8.2 e il §23.1 fino ai domini; degli altri è stato consultato l’indice.
+W. Stallings, L. Brown, 5ª ed., Pearson, 2024. È un panorama aggiornato e descrittivo, utile per norme, sistemi reali e terminologia; la parte formale si riduce al modello di Bell e LaPadula. La copia consultata è un’edizione elettronica senza le pagine della stampa, e i rinvii sono quindi ai paragrafi. Sono stati letti i §§1.4, 1.5, 3.1, 4.1–4.3, 4.5 e 14.3, parte dei §§2.1, 3.2, 3.4 e 12.8, il paragrafo sulla frequenza di base nel §8.2 e il §23.1 fino ai domini; degli altri è stato consultato l’indice.
 
 | Paragrafi | Argomento | Dove serve |
 |---|---|---|
@@ -460,7 +473,7 @@ W. Stallings, L. Brown, 5ª ed., Pearson, 2024. È un panorama aggiornato e desc
 | 8 | rilevamento, frequenza di base, esche | Rilevamento |
 | 9 | filtri, prevenzione | Reti |
 | 10, 11 | memoria, programmazione sicura | rinvio ad Ars Programmandi e SistemiLab |
-| 12, 13 | sistemi operativi, macchine virtuali, nuvola, dispositivi connessi | Accessi |
+| 12, 13 | sistemi operativi, macchine virtuali, nuvola, dispositivi connessi | **Accessi 3** (§12.8), Accessi |
 | 14–19 | gestione del rischio, controlli, personale, registri, diritto ed etica | **Fondamenti 3** (§14.3), Conflitto |
 | 22–24 | TLS, IPsec, Kerberos, X.509, reti senza fili | Reti, Protocolli |
 

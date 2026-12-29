@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const PREFIX = `cyberspatii-custodiendi ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -210,8 +210,8 @@ const SUMS = {
   'content/en/lessons/0/03-il-rischio.md': 'niL10bUt5lP17QPhy+IOxfguxSKY3Xz2xARz/OvLk0I=',
   'content/en/lessons/0/04-di-chi-ci-si-fida.md': 'HGENsLVsfU4lmXLyH+CLvGAPJbeTa2lrMf/NEMQ7lc0=',
   'content/en/lessons/0/indice.json': 'LUfZkmfg0/OuG8MPbI/9JwKv/x/iNqN2O+B7ZdlDpPI=',
-  'content/en/lessons/1/01-needham-schroeder.md': 'pKLmHELPPK4JSp3hXOkIPh1VTyDMqz+XkSxT/Ktpdzk=',
-  'content/en/lessons/1/02-domanda-e-risposta.md': 'Ylh77BPGP4qNc4Ir6IJHCQmjA3pgdo9yqL9YqW74y90=',
+  'content/en/lessons/1/01-needham-schroeder.md': 'vKVT+VmiTVQHh0ovwvVTq1Nb3TPLBxBLdIpyQnsDCaw=',
+  'content/en/lessons/1/02-domanda-e-risposta.md': 'SJDmf/jv7Evs4kE/W0vkoQUjLNKx7Dht8xOIZ1E8Oks=',
   'content/en/lessons/1/03-server-fidati.md': 'jqJG4gys2QyvZO6aL54XD99XTOLjR5TTVa4dnNKZupY=',
   'content/en/lessons/1/04-woo-e-lam.md': 'bvZtSeaeVx0OAbPhbkdULwvD/YftDPg2mwNijcA7TyY=',
   'content/en/lessons/1/05-diffie-e-hellman.md': '71CgrvuIHCPY22k1uyu7FoOEqGbyoc644gT/Hm0kIXg=',
@@ -279,8 +279,8 @@ const SUMS = {
   'content/it/lessons/0/03-il-rischio.md': 'ETSdVPV5azjKrdGZod6eWq0dRu8Lrpfrw16H+gjdRgU=',
   'content/it/lessons/0/04-di-chi-ci-si-fida.md': 'Xg6C2CCwhEIKsNM6lw7CxTe8lm1tSrayBpLviAsCpy4=',
   'content/it/lessons/0/indice.json': 'KHMhlj83O+Y5gG34Xz4nb/2KDQsINCkfx84d6qGlTuk=',
-  'content/it/lessons/1/01-needham-schroeder.md': 'AaN4DLVwVeUkLlu9ba8CASUDElFvNNU1iRjSIrvM3fs=',
-  'content/it/lessons/1/02-domanda-e-risposta.md': 'E2At1ETLtSZDAyudJLPwTT2ZzwasaWwMIN1bDeUnYlk=',
+  'content/it/lessons/1/01-needham-schroeder.md': 'bKvq6FBKeUOzzmDg3GngEuixogUQ4L7VffiQkDKnEEQ=',
+  'content/it/lessons/1/02-domanda-e-risposta.md': 'iq4GI9dvHBzzfp5UEEg1APDK1NjtIFYMjalAYx0Vl9g=',
   'content/it/lessons/1/03-server-fidati.md': '2oBkezT/XYXFvmCpdrrRJ5UZl7dan2amLmT1fOTI9IQ=',
   'content/it/lessons/1/04-woo-e-lam.md': 'G3XNcCRvvFQxbKSZ14cFnXb4GFrWmtrAuzzgefyFINk=',
   'content/it/lessons/1/05-diffie-e-hellman.md': 'WsDB9zW+sL9TYBCpHY6jj7asS+0tfSurOZg/25DExqg=',
@@ -340,10 +340,10 @@ const SUMS = {
   'content/it/lessons/origini/05-morris.md': 'dhGKtH+qS3MIM11H70hCjI8dTxJpbJvOTgIsNtBR/f4=',
   'content/it/lessons/origini/06-ciberspazio.md': 'Q2+223BKFPtwVrWyk/HwDGcfuVYr324NrHsPd9wX+00=',
   'content/it/lessons/origini/indice.json': 'AgSz4X2czIZm56G7XVVnmP+7Uu3mzimiB+XxRCk9ZDw=',
-  'crediti.html': 'i0/70RcbwcyBD7BNeRe/4RR+/YFGfA1zu1gaPuBThbo=',
-  'en/credits.html': '1R3VDrGkm162lvbN0bwOCN82M6JOYFGyHepEb0QNFow=',
+  'crediti.html': 'e9s+NJKo+P/e0HoTxnE3a464g4T71ENM9K/wSx36cwY=',
+  'en/credits.html': '3Igjvm7hv0HRRQ3ud7hRz4ABS3l3Bkzy0XPGKJgzjnQ=',
   'en/index.html': 'HCNy4rwHE0WQzVB9/Hsl2ANW2YHEFhaZQa+x99y8pm8=',
-  'en/indexes.html': '8Edhi6su7yB47/UTV1P7LsGSX4G77XjB/87JjitgeDE=',
+  'en/indexes.html': '9SZm8FuPg7nWNYri62AuHJwXRFvNz9568E8IEom8TTc=',
   'en/lab.html': '4Xa8D26jT3Ge3pHsykY27Zfi3IpXqBBmYLBa6QBGYsA=',
   'en/manifest.webmanifest': 'dsnS3bmjOietCg7Rvk7WeLaZap832kxXmIVkMeViU9Q=',
   'index.html': '5cZTjz/DaPRGKYc/gJF89mZ7e1C3aQsAC1jJpoDxKGU=',

@@ -2,6 +2,12 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.1.0
+
+Il sito adotta la maniera di Douglas R. Hofstadter in «Gödel, Escher, Bach», fissata nella guida di stile: una voce che ragiona insieme al lettore, il problema mostrato in miniatura prima della definizione, i livelli di descrizione, le analogie svolte e delimitate, l’autoriferimento dove la materia lo contiene. Ogni parte si aprirà con un dialogo fra Alice, Bob ed Eve.
+
+Le prime lezioni riscritte sono quella campione, sul protocollo di Needham e Schroeder, e quella su domanda e risposta. Il dialogo «Canone con voce in prestito» mette in scena l’attacco di Lowe come un canone in cui Eve non pronuncia una sola battuta propria, e la lezione accosta l’indecidibilità della sicurezza all’asimmetria fra teoremi e non teoremi di un sistema formale. Nella seconda l’attacco per riflessione diventa un cappio, in cui un partecipante risponde alla propria domanda, e l’attacco con i ripetitori un’uscita dal sistema formale, perché la distanza non appartiene all’alfabeto dei messaggi. Programmi, formule, proposizioni ed esiti restano quelli verificati. Le altre lezioni seguono parte per parte.
+
 ## 1.0.0
 
 Prima versione completa. Le undici parti hanno le loro cinquantacinque lezioni, in italiano e in inglese, con tre linguaggi, venticinque esperimenti, undici figure animate e la pagina del glossario, degli indici e della bibliografia.

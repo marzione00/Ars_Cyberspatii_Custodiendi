@@ -4,25 +4,27 @@ obiettivo: Tell a recent answer from a recorded one, understand the reflection a
 simbolo: scambio
 fonti: R. Anderson, Security Engineering, 3rd ed., 2020, §§4.2–4.3 | Y. Desmedt, C. Goutier, S. Bengio, Special Uses and Abuses of the Fiat–Shamir Passport Protocol, 1988 | S. Brands, D. Chaum, Distance-Bounding Protocols, 1994 | A. Francillon, B. Danev, S. Čapkun, Relay Attacks on Passive Keyless Entry and Start Systems in Modern Cars, 2011 | S. Arora, B. Barak, Computational Complexity: A Modern Approach, 2009, §8.1
 ---
-The first remote controls for cars, in use until the middle of the 1990s, transmitted a fixed number, which the vehicle compared with the one it had stored. Ross Anderson describes their two weaknesses. The number was short: with 16 bits there are $2^{16} = 65536$ codes, and a device that tries ten of them per second takes on average
+I shall begin with a small puzzle. A car remote control always transmits the same number, and the car opens when it recognizes it. The number has 16 bits, and a thief owns a device that tries ten codes a second. How long must the thief wait? Let the reader make an estimate before reading the answer, and then ask whether the wait would change in a car park with a hundred cars.
+
+Remotes of this kind were in use until the mid-nineties, and Ross Anderson describes their two weaknesses. The first is shortness: with 16 bits there are $2^{16} = 65536$ codes, and whoever tries ten a second needs on average
 
 $$\frac{65537}{2} \cdot \frac{1}{10} \approx 3277 \; \text{s}$$
 
-that is, 55 minutes, to open a given vehicle; in a car park with a hundred vehicles, whose codes are different and chosen at random, the first door opens on average after $65537/101 \approx 649$ attempts, a little over a minute. The manufacturers replied by lengthening the number to 32 bits, which made the search impracticable. The second weakness remained intact: a receiver hidden nearby could record the signal and repeat it later, whatever its length.
+that is, 55 minutes, to open one particular car; in a car park with a hundred cars, whose codes are different and chosen at random, the first door opens on average after $65537/101 \approx 649$ attempts, a little over a minute. The manufacturers responded by extending the number to 32 bits, and in so doing made the search impractical. The second weakness was left intact, and it belongs to another level: a receiver hidden nearby could record the signal and replay it later, whatever its length. Lengthening the number strengthens the lock and leaves the door open to whoever has listened.
 
-A password that does not change proves only that somebody, at some moment, transmitted it. This lesson examines how a recent proof is obtained, which mistake makes it forgeable again, and what it does not say even when it is correct.
+A password that never changes proves only that somebody, at some moment, transmitted it. In this lesson we shall see how a recent proof is obtained, which mistake makes it forgeable again, by making a participant answer its own challenge, and what the proof does not say even when it is correct.
 
 ## A different message each time {#contatore}
 
-The first remedy consists in encrypting, with a shared key, a value that changes at every transmission:
+The first remedy is to encrypt, with a shared key, a value that changes at every transmission:
 
 $$A \to B : \{A, N_a\}_{k_{AB}}$$
 
-The adversary, who does not possess the key, is unable to compose (2) and can nevertheless keep a copy of it. The introductory lesson of the Foundations shows with a program that the repetition succeeds, and that $B$ can notice it only by remembering the values already received. Remembering has a cost. If $N_a$ is random the memory grows with the number of transmissions; if it is a counter the last value is enough, but some deviation must be allowed, since the remote control can be pressed far from the vehicle, and the deviation opens other possibilities, which the problem at the foot of the page invites the reader to calculate.
+The adversary, who does not possess the key, is unable to compose (2) and yet can keep a copy of it. The introductory lesson of the Foundations shows with a program that the replay succeeds, and that $B$ can notice it only by remembering the values already received. Remembering has a cost. If $N_a$ is random, memory grows with the number of transmissions; if it is a counter, the last value suffices, but a certain slack has to be allowed, since the remote may be pressed far from the car, and the slack opens other possibilities, which the problem at the bottom of the page invites the reader to compute.
 
 ## The challenge {#domanda}
 
-The second remedy entrusts the choice of the new value to whoever needs to be certain of it. $B$ sends a nonce, and accepts only an answer that contains it:
+The second remedy turns the roles around: the choice of the fresh value belongs to whoever needs to be sure of it. $B$ sends a nonce, and accepts only an answer that contains it:
 
 $$B \to A : N_b$$
 
@@ -50,9 +52,9 @@ sessions 2;
 B authenticates A on Nb once | nessuno
 ```
 
-The outcome can be justified in three steps. $B$ concludes only if it receives $\{A, N_b\}_{k_{AB}}$; the key belongs to $A$ and to $B$, and $B$ in this protocol composes no messages of that form, so that the message is the work of $A$; the value $N_b$ did not exist before $B$ generated it, and therefore $A$ composed the message after the challenge. $B$ has nothing to remember beyond the session in progress, and the challenge can travel in the clear, because knowing it does not help to answer. The procedure is found in ignition-blocking devices, in telephone cards and in the code generators of banks.
+The outcome is justified in three steps, which are worth numbering because one of them will come back to trouble us. First: $B$ concludes only if it receives $\{A, N_b\}_{k_{AB}}$. Second: the key belongs to $A$ and $B$, and in this protocol $B$ composes no messages of that form, so the message is the work of $A$. Third: the value $N_b$ did not exist before $B$ generated it, and therefore $A$ composed the message after the challenge. $B$ need remember nothing beyond the current session, and the challenge may travel in the clear, because knowing it does not help to answer. The procedure is found in immobilizers, in telephone cards and in the code generators of banks.
 
-In the symbolic model the nonce is new by definition. A real value has $n$ bits, and the same guarantee becomes a probability.
+In the symbolic model the nonce is fresh by definition, like a symbol the game guarantees it has never written before. A real value has $n$ bits, and the same guarantee becomes a probability.
 
 **Proposition.** If $B$ chooses the challenge uniformly among $2^n$ values, independently of everything that happened before, an adversary who cannot compose answers and has recorded $q$ of them succeeds in getting one accepted with probability at most $q/2^n$.
 
@@ -63,7 +65,7 @@ With $n = 64$ and a billion recorded answers the probability is about $5.4 \cdot
 
 ## The reflection {#riflessione}
 
-The second of the three steps contains a condition that is easily lost. Suppose that $A$ too wishes to ascertain the identity of $B$, and that two exchanges like the previous one are joined, one in each direction:
+The second of the three steps contains a condition that is easy to lose sight of: $B$ composes no messages of the form it expects. Suppose that $A$, too, wants to make sure of the identity of $B$, and let us join two exchanges like the previous one, one in each direction:
 
 $$A \to B : A, N_a$$
 
@@ -97,9 +99,9 @@ sessions 2;
 B authenticates A on Nb | attacco 5
 ```
 
-In the attack $A$ is absent. The adversary introduces itself to $B$ as $A$, receives the challenge $N_b$ and cannot answer it; it then opens a second session, again under the name of $A$, and puts to $B$ that very challenge. $B$ composes the answer, as the protocol prescribes, and the adversary carries it back to the first session. This is called a **reflection attack**, since what is returned to the participant is what the participant itself has produced. The assumption that $B$ composed no messages of the form expected from $A$ became false when the two exchanges were joined, although each of the two was correct by itself.
+In the attack $A$ is absent, and the reader may enjoy looking for it before reading the explanation. The adversary introduces itself to $B$ as $A$, receives the challenge $N_b$ and cannot answer it; it then opens a second session, again under the name of $A$, and puts to $B$ that very challenge. $B$ composes the answer, as the protocol prescribes, and the adversary carries it back to the first session. This is called a **reflection attack**, since what is returned to the participant is what the participant itself has produced. It is a looped figure: $B$ asks and answers, and its own voice, sent back as if by a mirror, sounds to it like the voice of $A$. The assumption of the second step became false when the two exchanges were joined, although each of the two was correct by itself; the property belonged to the pair of protocols, and neither possessed it in isolation.
 
-The correction consists in making the answers of the two participants different. It is enough for each to include its own name:
+The correction is to make the answers of the two participants different, so that the mirror returns a recognizable image. It is enough for each to include its own name:
 
 ```esempio vista=beliefs
 // The same crossed challenges, with the name of whoever answers.
@@ -130,23 +132,23 @@ A authenticates B on Na | nessuno
 B authenticates A on Nb | nessuno
 ```
 
-The rule coincides with the one that Abadi and Needham drew from Lowe’s attack: whatever is needed to interpret a message must be written in the message.
+The rule coincides with the one Abadi and Needham drew from Lowe’s attack: whatever is needed to interpret a message must be written in the message.
 
 ## What the answer does not say {#distanza}
 
-Cars with automatic opening question the key without the owner pressing any button, and open when they receive the correct answer. The protocol is the one of formulas (3) and (4), the key is in the house, and yet the car can be opened by a stranger.
+Cars with keyless entry query the key without the owner pressing any button, and open when they receive the correct answer. The protocol is that of formulas (3) and (4), the key is inside the house, and yet the car can be opened by a stranger. How is that possible, if the cryptography holds?
 
 ```figura nome=ripetitore
-Two devices, in red, carry the challenge and the response between the car B and the key A, which are far apart. In amber the messages, which nobody alters.
+Two devices, in red, carry the challenge and the answer between the car B and the key A, which are far apart. In amber the messages, which nobody alters.
 ```
 
-In the sense of the property verified above no attack has taken place: $A$ received the challenge of $B$ and answered it, and $B$ rightly concludes that $A$ has taken part. What is false is the further inference that the answer comes from nearby, and no cryptography can support it, because the distance does not appear in the message. In 2011 Aurélien Francillon, Boris Danev and Srdjan Čapkun examined ten models by eight manufacturers, and showed that carrying the signals succeeded with the key up to fifty metres away. The idea had been known to cryptographers since 1987, when Yvo Desmedt, Claude Goutier and Samy Bengio turned it against an identification protocol.
+In the sense of the property verified above no attack has taken place: $A$ received the challenge of $B$ and answered it, and $B$ concludes, rightly, that $A$ took part. What is false is the further inference that the answer comes from nearby, and no cryptography can support it, because distance does not appear in the message. Here the adversary steps out of the formal system in the simplest possible way: the word “near” does not belong to the alphabet of symbols, and so no derivation can speak of it. Aurélien Francillon, Boris Danev and Srdjan Čapkun examined in 2011 ten models from eight manufacturers, and showed that relaying the signals succeeded with the key up to fifty metres away. The idea had been known to cryptographers since 1987, when Yvo Desmedt, Claude Goutier and Samy Bengio turned it against an identification protocol.
 
-Information about the distance can be obtained from time. If an interval $t$ passes between the sending of the challenge and the arrival of the response, of which $A$ spends $t_A$ in computing, the signal has travelled twice the distance $d$ at a speed not greater than that of light, and therefore
+To bring distance back inside the system one needs a symbol that measures it, and physics offers one: time. If between sending the challenge and the arrival of the answer an interval $t$ elapses, of which $A$ spends $t_A$ computing, the signal has travelled twice the distance $d$ at a speed no greater than that of light, and so
 
 $$d \leq \frac{c \, (t - t_A)}{2}$$
 
-An answer that arrives within 20 milliseconds guarantees only that $A$ is within about 3000 kilometres; an error of one microsecond in the estimate of $t_A$ is worth 150 metres; to distinguish 10 centimetres one must measure two thirds of a nanosecond. A cipher is too slow and too irregular to be computed in the middle of the measurement. In 1993 Stefan Brands and David Chaum proposed to separate the two phases: the participants first prepare the answers, then exchange $n$ challenges of a single bit, each with an immediate answer whose time is measured. Whoever stands half-way must answer before knowing the correct bit, and guesses the whole sequence with probability
+An answer arriving within 20 milliseconds guarantees only that $A$ is within about 3000 kilometres; an error of one microsecond in the estimate of $t_A$ is worth 150 metres; to tell 10 centimetres apart one must measure two thirds of a nanosecond. A cipher is too slow and too irregular to be computed in the middle of the measurement. Stefan Brands and David Chaum proposed in 1993 to separate the two phases: the participants first prepare the answers, then exchange $n$ challenges of a single bit, each with an immediate answer whose time is measured. Whoever stands halfway must answer before knowing the correct bit, and guesses the whole sequence with probability
 
 $$p = 2^{-n}$$
 
@@ -154,39 +156,39 @@ which for $n = 20$ is less than one in a million.
 
 ## The counterpart in the theory of computation {#computazione}
 
-Messages (3) and (4) are an elementary case of an **interactive proof**, in which a verifier puts questions to someone who claims to know something. The unpredictability of the questions is essential in that theory too. If the verifier is deterministic, whoever must convince it can compute all its questions in advance and hand over the entire conversation at once, which becomes a certificate: the problems that can be proved in this way are exactly those of the class **NP**, and interaction adds nothing. The remote control with a fixed code is a verifier of this type, and the recording is its certificate.
+Messages (3) and (4) are an elementary case of an **interactive proof**, in which a verifier puts questions to someone who claims to know something. The unpredictability of the questions is essential in that theory as well, and a thought experiment shows why. If the verifier is deterministic, whoever must convince it can compute all its questions in advance and hand over the whole conversation at once, which becomes a certificate: the problems that can be proved in this way are exactly those of the class **NP**, and interaction adds nothing. The fixed-code remote is a verifier of this kind, and the recording is its certificate. A conversation that can be written out entirely before it begins is, on close inspection, a monologue.
 
-The same theory clarifies the limit met above. An interactive proof establishes that on the other side there is somebody able to answer, and the argument remains valid if the questions are forwarded to a third party. The attack of 1987 indeed concerned a protocol that reveals nothing of the secret to those who listen to it: even the strongest of guarantees on the secret leaves unknown the place where the secret is.
+The same theory clarifies the limit met above. An interactive proof establishes that at the other end there is someone able to answer, and the reasoning remains valid if the questions are passed on to a third party. The attack of 1987 indeed concerned a protocol that reveals nothing of the secret to whoever listens: even the strongest of guarantees about the secret leaves unknown the place where the secret is.
 
 ## Meaning and limits of the result {#limiti}
 
-The absence of attacks reported above concerns two sessions per participant and a key that belongs only to $A$ and to $B$. The second point is often disregarded: Anderson reports a manufacturer that used one and the same master key for millions of vehicles, so that extracting the key from a single specimen compromised all the others. The laboratory also supposes that the challenges are unpredictable, whereas a defective generator brings the protocol back to the case of the fixed code.
+The absence of attacks reported above concerns two sessions per participant and a key that belongs only to $A$ and $B$. The second point is often disregarded: Anderson reports a manufacturer that used one and the same master key for millions of cars, so that extracting the key from a single specimen compromised all the others. The laboratory moreover assumes that the challenges are unpredictable, while a faulty generator brings the protocol back to the fixed-code case: the challenges can once again be written out in advance, and the conversation becomes a monologue again.
 
 ## Question: The energy meter {#contatore_energia}
 
-A domestic prepayment meter accepts encrypted codes, each corresponding to a quantity of energy, and rejects a code only if it is equal to the last one received. A customer buys two codes of small value. Say what the customer can obtain, which property has been neglected, and how one could remedy it without unlimited memory.
+A prepaid household meter accepts encrypted codes, each corresponding to a quantity of energy, and rejects a code only if it equals the last one received. A customer buys two codes of small value. What can the customer obtain, which property was overlooked, and how could it be remedied without an unbounded memory?
 
 ```risposta
-The customer enters the two codes in alternation, and each time the meter finds a value different from the last: the energy obtained has no limit. The case is real, and Anderson attributes it to a model widespread in South Africa. The codes are authentic, since the supplier composed them, and what is missing is the correspondence between every acceptance and a distinct purchase, which in the laboratory is written with `once`.
+The customer enters the two codes in alternation, and each time the meter finds a value different from the last: the energy obtained has no limit. The case is real, and Anderson attributes it to a model widespread in South Africa. The codes are authentic, since the supplier composed them; what is missing is the correspondence between every acceptance and a distinct purchase, which in the laboratory is written with `once`. The meter checks who wrote the code and forgets to count how many times it has already read it.
 
-Remembering all the codes received would solve the problem with a growing memory. If the supplier includes in every code a number that grows with each purchase, the meter can keep only the highest one received and reject those that do not exceed it; in exchange, whoever buys two codes must enter them in the right order. A challenge from the meter, as in (3), is not practicable, because the device does not communicate with the supplier.
+Remembering all the codes received would solve the problem with a growing memory. If the supplier includes in every code a number that grows with every purchase, the meter can keep only the highest received and reject those that do not exceed it; in exchange, whoever buys two codes must enter them in the right order. A challenge from the meter, as in (3), is not practicable, because the device does not communicate with the supplier.
 ```
 
 ## Problem: The minimum number of codes {#finestra}
 
-A remote control transmits an encrypted 16-bit counter, which after 65535 starts again from 0. The lock remembers the last valid value $v$. If the value received exceeds $v$ by a number between 1 and 16 it opens at once; if it exceeds it by a number between 17 and 32767 it opens only when it receives, immediately afterwards, the next value as well. Anderson observes that a thief in possession of the codes for 0, 1, 20000, 20001, 40000 and 40001 can open the lock for ever. Verify the statement and determine the minimum number of codes that is enough.
+A remote transmits an encrypted 16-bit counter, which after 65535 starts again from 0. The lock remembers the last valid value $v$. If the value received exceeds $v$ by a number between 1 and 16 it opens at once; if it exceeds it by a number between 17 and 32767 it opens only when it receives, immediately afterwards, the next value as well. Anderson observes that a thief holding the codes for 0, 1, 20000, 20001, 40000 and 40001 can open the lock forever. Let the reader verify the claim and determine the minimum number of codes that suffices.
 
 ```svolgimento
-After code 1, code 20000 exceeds the last value by 19999, and 20001, which follows it, opens the lock. From 20001 to 40000 the deviation is again 19999. From 40001 to 0 the deviation is $65536 - 40001 = 25535$, also less than 32767, and code 1 opens again. The cycle can be repeated without end.
+After code 1, code 20000 exceeds the last value by 19999 and 20001, which follows it, opens the lock. From 20001 to 40000 the deviation is again 19999. From 40001 to 0 the deviation is $65536 - 40001 = 25535$, also below 32767, and code 1 opens again. The cycle can be repeated without end: the counter, which was meant only to grow, goes round in a circle like Escher’s staircase, climbing at every step and coming back to where it started.
 
 **Four codes are enough.** Take 0, 1, 32768 and 32769. From 1 to 32768 the deviation is 32767, the greatest allowed; from 32769 to 0 it is $65536 - 32769 = 32767$.
 
-**Three are not enough.** With a finite number of codes the values of the last valid code end up repeating, and between one repetition and the next the counter must have completed at least one lap, that is, 65536 steps. An advance is of at most 16 steps, or else it requires two consecutive codes $x$ and $x + 1$, and then it is at most $32767 + 1 = 32768$. Among three codes, if none is consecutive to another, a lap has at most $3 \cdot 16 = 48$ steps. If there is only one consecutive pair, it can be reached only from the third code, because from $x + 1$ to $x$ the deviation would be 65535; the lap has at most $32768 + 16 = 32784$ steps. If the codes are $x$, $x + 1$ and $x + 2$, every return to a pair would require a deviation of at least 65534. In no case are 65536 steps reached. ∎
+**Three are not enough.** With a finite number of codes the values of the last valid code end up repeating, and between one repetition and the next the counter must have completed at least one lap, that is, 65536 steps. An advance is at most 16 steps, or else it requires two consecutive codes $x$ and $x + 1$, and then it is at most $32767 + 1 = 32768$. Among three codes, if none is consecutive to another, a lap has at most $3 \cdot 16 = 48$ steps. If there is only one consecutive pair, it can be reached only from the third code, because from $x + 1$ to $x$ the deviation would be 65535; the lap has at most $32768 + 16 = 32784$ steps. If the codes are $x$, $x + 1$ and $x + 2$, every return to a pair would require a deviation of at least 65534. In no case are 65536 steps reached. ∎
 ```
 
 ## Exercise: An answer that anybody can compose {#pubblica}
 
-In the program $A$ answers the challenge of $B$ by encrypting it with the public key of $B$. The search finds an attack in two messages, in which $A$ does not appear. Modify the answer so that the property holds, keeping the two messages.
+In the program $A$ answers the challenge of $B$ by encrypting it with the public key of $B$. The search finds an attack in two messages, in which $A$ does not appear. Let the reader change the answer so that the property holds, keeping the two messages.
 
 ```inizio
 // A challenge that A answers with the public key of B.
@@ -235,10 +237,10 @@ A -> B : A, Nb;
 B authenticates A on Nb;
 ```
 ```suggerimento
-The public key of $B$ is known to everybody. What is needed is a key that the adversary does not possess.
+The public key of $B$ is known to all, so anybody can compose the answer. A key is needed that the adversary does not possess.
 ```
 ```suggerimento
-With the signature of $A$ on the challenge alone an attack in four messages remains: $E$ puts to $A$ the challenge received from $B$, and $A$ signs in the belief that it is answering $E$.
+With the signature of $A$ on the challenge alone an attack in four messages remains: $E$ puts to $A$ the challenge received from $B$, and $A$ signs believing it is answering $E$.
 ```
 ```regola messaggi=2
 The protocol must keep two messages.

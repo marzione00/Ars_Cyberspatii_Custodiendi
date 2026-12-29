@@ -58,6 +58,12 @@ export default {
   'esponente delle operazioni': 'exponent of the operations',
   'Con un modulo di {0} bit servono in media {1} operazioni del gruppo, cioè 2 elevato a {2}, con un errore standard di {3} nell’esponente; la teoria prevede circa {4}.':
     'With a modulus of {0} bits it takes on average {1} group operations, that is 2 to the power {2}, with a standard error of {3} in the exponent; the theory predicts about {4}.',
+  // experiments/crypto/switching.mjs
+  'Bit del blocco': 'Block bits',
+  'Domande alla scatola': 'Questions to the box',
+  'esponente delle domande': 'exponent of the questions',
+  'Con blocchi di {0} bit e {1} domande, il vantaggio misurato è {2}, con un errore standard di {3}; la teoria prevede {4}.':
+    'With blocks of {0} bits and {1} questions, the measured advantage is {2}, with a standard error of {3}; the theory predicts {4}.',
   // experiments/crypto/tag.mjs
   'La chiave è servita': 'The key has served',
   'per un solo messaggio': 'for one message only',

@@ -194,3 +194,27 @@ export function logarithms({ bits, trials, method }, next) {
   }
   return operations;
 }
+
+/**
+ * The switching game: a box answers 2^queries distinct questions on blocks of `bits` bits, either as a random function or
+ * as a random permutation, chosen by a hidden coin. The adversary says «function» if two answers coincide. A permutation
+ * never repeats an answer, so only the function needs to be drawn. Returns the games won.
+ */
+export function switching({ bits, queries, trials }, next) {
+  const q = Math.min(2 ** queries, 2 ** bits);
+  let won = 0;
+  for (let trial = 0; trial < trials; trial++) {
+    const isFunction = below(next, 2) === 1;
+    let repeated = false;
+    if (isFunction) {
+      const seen = new Set();
+      for (let i = 0; i < q && !repeated; i++) {
+        const answer = below(next, 2 ** bits);
+        repeated = seen.has(answer);
+        seen.add(answer);
+      }
+    }
+    if (repeated === isFunction) won++;
+  }
+  return won;
+}

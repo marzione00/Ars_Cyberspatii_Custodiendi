@@ -11,6 +11,7 @@ import {
   lamport,
   logarithms,
   primeBelow,
+  switching,
 } from '../../site/assets/crypto/games.mjs';
 import { below, generator, seedOf, word } from '../../site/assets/crypto/random.mjs';
 import { sha256, truncated } from '../../site/assets/crypto/sha256.mjs';
@@ -21,6 +22,10 @@ import {
   reach,
 } from '../../site/assets/experiments/crypto/birthday.mjs';
 import { advantage, experiment, predicted } from '../../site/assets/experiments/crypto/key.mjs';
+import {
+  experiment as switchingBench,
+  predicted as predictedSwitching,
+} from '../../site/assets/experiments/crypto/switching.mjs';
 import {
   experiment as logarithmBench,
   predicted as predictedOperations,
@@ -293,4 +298,28 @@ test('la Proposizione 1: nel gruppo intero la parità degli esponenti si legge, 
   }
   const advantage = (2 * won) / games - 1;
   assert.ok(Math.abs(advantage - 0.5) < 0.03, String(advantage));
+});
+
+test('lo scambio fra permutazione e funzione: il vantaggio segue il compleanno e resta sotto q(q − 1)/2^(n+1)', () => {
+  for (const values of [
+    { bits: 16, queries: 7, trials: 4000 },
+    { bits: 16, queries: 8, trials: 4000 },
+    { bits: 12, queries: 6, trials: 4000 },
+  ]) {
+    const { value, error } = advantage(switching(values, generator(seedOf(values))), values.trials);
+    const expected = predictedSwitching(values);
+    assert.ok(
+      Math.abs(value - expected) <= 4 * Math.max(error, 0.016),
+      `${JSON.stringify(values)}: ${value} invece di ${expected}`,
+    );
+    const q = 2 ** values.queries;
+    assert.ok(expected <= (q * (q - 1)) / 2 ** (values.bits + 1) + 1e-12, 'il limite della Proposizione 1');
+  }
+  const made = switchingBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+  // Il problema: blocchi di 64 bit.
+  const q = 785e9 / 8;
+  assert.ok(Math.abs((q * q) / 2 ** 65 - 261) < 1);
+  assert.ok(Math.abs((1.1774 * 2 ** 32 * 8) / 1e9 - 40.5) < 0.1);
 });

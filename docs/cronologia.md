@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.31.0
+
+Sesta lezione della Crittografia, «Dimostrazioni per riduzione»: che cosa afferma una dimostrazione di sicurezza e quando una riduzione è stretta; il risultato di Luby e Rackoff; il passaggio fra permutazioni e funzioni casuali con la dimostrazione per evento cattivo, la lacuna trovata da Bellare e Rogaway e i giochi scritti come programmi, misurato dal nuovo esperimento `scambio`; la riduzione completa del modo a contatore con gli ibridi, il prezzo della dimensione del blocco e Sweet32; Koblitz e Menezes, il modello standard e l’oracolo casuale, il caso di OAEP e CryptoVerif. Una domanda su una riduzione inefficiente e un problema sui blocchi di 64 bit.
+
 ## 0.30.0
 
 Quinta lezione della Crittografia, «Lo scambio di chiavi e il logaritmo discreto»: le tre ipotesi e il loro ordine, ElGamal e la segretezza in avanti; la dimostrazione che nel gruppo intero dei numeri modulo un primo il problema decisionale si vince con vantaggio un mezzo, e il sottogruppo di ordine primo; i passi piccoli e grandi di Shanks con la dimostrazione, misurati dall’esperimento `logaritmo` contro la ricerca esaustiva; Pollard, Pohlig e Hellman, il limite di Shoup; il calcolo dell’indice e Logjam, le curve ellittiche, ML-KEM; il significato delle ipotesi e la scelta dei parametri. Una domanda sull’attacco con gli elementi di ordine piccolo e un problema sulle tabelle impossibili.

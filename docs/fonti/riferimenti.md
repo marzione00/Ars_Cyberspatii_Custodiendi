@@ -360,6 +360,24 @@ Sono scritti per la lezione le tre proposizioni con le dimostrazioni, il calcolo
 
 Sono scritti per la lezione le due proposizioni con le dimostrazioni, la descrizione del metodo rho, l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` controlla che il generatore trovato abbia ordine $p - 1$, che i costi misurati seguano le due rette, che i passi grandi restino fra $m + 1$ e $2m + 1$ operazioni, e gioca ventimila partite del problema decisionale nel gruppo intero, con vantaggio vicino a $1/2$.
 
+## Fonti della lezione sulle dimostrazioni per riduzione
+
+| Affermazione | Fonte |
+|---|---|
+| La forma tipica di una dimostrazione: un algoritmo probabilistico che impara ciò che non dovrebbe darebbe un discriminatore efficiente per una primitiva già fidata; la sicurezza $(t, \varepsilon)$ | Anderson, §5.3, pp. 155–156 |
+| Il modo a contatore e la sua riduzione al cifrario a blocchi, il vantaggio concreto | M. Bellare, A. Desai, E. Jokipii, P. Rogaway, FOCS 1997 |
+| Tre giri di Feistel con funzioni casuali danno una permutazione indistinguibile, quattro resistono anche alle inverse | M. Luby, C. Rackoff, *SIAM Journal on Computing* 17 (2), 1988; Anderson, §5.4.3.1, p. 173 |
+| La dimostrazione diffusa del passaggio fra permutazioni e funzioni condizionava in modo scorretto; i giochi scritti come programmi | M. Bellare, P. Rogaway, EUROCRYPT 2006 |
+| I blocchi di 16 bit e la coincidenza dopo poche centinaia di blocchi; i blocchi di 64 e 128 bit | Anderson, §5.4.1.1, p. 166 |
+| Sweet32: circa 785 gigabyte di traffico in un tempo fra 19 e 38 ore, il cookie recuperato | K. Bhargavan, G. Leurent, ACM CCS 2016 |
+| Il triplo DES vietato per cifrare dopo il 31 dicembre 2023 | NIST SP 800-131A Rev. 2, 2019 |
+| Le perdite delle riduzioni e i modelli lontani dal sistema reale | N. Koblitz, A. Menezes, *Journal of Cryptology* 20 (1), 2007 |
+| La lacuna nella dimostrazione di OAEP | V. Shoup, CRYPTO 2001 |
+| OAEP sicuro sotto l’ipotesi RSA, con una riduzione meno stretta | E. Fujisaki, T. Okamoto, D. Pointcheval, J. Stern, CRYPTO 2001 |
+| CryptoVerif | B. Blanchet, IEEE S&P 2006 |
+
+Sono scritti per la lezione le due proposizioni con le dimostrazioni, l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` controlla che il vantaggio misurato dall’esperimento `scambio` segua la previsione e resti sotto il limite della Proposizione 1, e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -474,7 +492,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2, 5.7.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.4.1.1, 5.4.3.1, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2, 5.7.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -482,7 +500,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 2 (pp. 17–62) | gli avversari: Stati, criminalità, dilettanti; attribuzione | Fondamenti, Conflitto |
 | 3 (pp. 63–118) | psicologia, inganno, password | **Accessi 1** (§§3.4.4.6, 3.4.9.1), Accessi |
 | 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
-| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), **Crittografia 2** (§§5.3.1, 5.6.1), **Crittografia 3** (§§5.2.4, 5.5.2, 5.5.5, 5.5.6), **Crittografia 4** (§§5.3.5, 5.6.2, 5.7.2.3), **Crittografia 5** (§§5.7.2, 5.7.3), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
+| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), **Crittografia 2** (§§5.3.1, 5.6.1), **Crittografia 3** (§§5.2.4, 5.5.2, 5.5.5, 5.5.6), **Crittografia 4** (§§5.3.5, 5.6.2, 5.7.2.3), **Crittografia 5** (§§5.7.2, 5.7.3), **Crittografia 6** (§§5.3, 5.4.1.1, 5.4.3.1), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | **Accessi 2** (§§6.2.2–6.2.4, 6.4.3), **Accessi 3** (§§6.2.12, 6.3) |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |

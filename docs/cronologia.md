@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.47.0
+
+Seconda lezione del modulo 6, «La frequenza di base»: la fallacia nella forma clinica riportata da Stallings e Brown; la dimostrazione, con il teorema di Bayes, della frazione degli allarmi veri e della condizione perché siano in maggioranza, misurata dal nuovo esperimento `frequenza`; il limite imposto dalla capacità dell’operatore; i numeri di Axelsson e la scelta dell’unità di evento. Una domanda su due rilevatori e un problema sul registro di Axelsson. Le scelte dell’esperimento `profilo` diventano «con coda lunga» ed «equiprobabili».
+
 ## 0.46.0
 
 Si apre il modulo 6, Rilevamento, con la lezione «Tracce di esecuzione e chiamate di sistema»: abuso e anomalia secondo Denning e Anderson; il teorema di Rice, con la dimostrazione, e il risultato di Cohen sui virus come limite di ogni rilevatore; il profilo di Forrest fatto di finestre di chiamate e l’attacco per imitazione di Wagner e Soto; la dimostrazione della probabilità di falso allarme di un profilo appreso da un campione finito e della stima di Good e Turing, misurate dal nuovo esperimento `profilo`. Una domanda sulle finestre più lunghe e un problema su dodici finestre rare. I calcoli del rilevamento sono in `crypto/detection.mjs`, gli esperimenti in `experiments/detection/`.

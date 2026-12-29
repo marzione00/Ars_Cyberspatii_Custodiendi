@@ -598,6 +598,16 @@ Sono scritti per la lezione la dimostrazione del teorema di Rice nella forma qui
 
 **Passi da non riprendere.** Il testo dell’articolo di Forrest dà per le intrusioni con finestre di lunghezza 6 un intervallo che non coincide con la sua tabella 3; la lezione usa la tabella.
 
+## Fonti della lezione sulla frequenza di base
+
+| Affermazione | Fonte |
+|---|---|
+| L’esame corretto nell’87% dei casi, la malattia nell’1% della popolazione, il 93,7% di positivi falsi; la risposta del 13% e i medici sotto il 50% | Stallings e Brown, appendice I, che riprende lo studio di M. Piattelli-Palmarini |
+| La fallacia della frequenza di base nel rilevamento delle intrusioni | Stallings e Brown, §8.2 |
+| L’esame corretto nel 99% dei casi e la malattia in una persona su diecimila; il milione di registrazioni al giorno, le due intrusioni contate per una o due, le dieci registrazioni per intrusione, la frequenza di base $2 \cdot 10^{-5}$; i due terzi con rilevamento perfetto e il 58% con $0{,}7$, al tasso di falsi allarmi di uno su centomila; il tasso di falsi allarmi come fattore limitante; l’operatore che tollera circa la metà di allarmi falsi e rischia di perdere fiducia | S. Axelsson, [*The Base-Rate Fallacy and the Difficulty of Intrusion Detection*](https://www.profsandhu.com/cs6393_s20/p186-axelsson.pdf), *ACM Transactions on Information and System Security* 3 (3), 2000, pp. 186–205, §§4, 5 e 8 |
+
+Sono scritti per la lezione la Proposizione 1 con la dimostrazione, il calcolo della capacità dell’operatore, l’esperimento, la domanda e il problema. `tests/unit/detection.test.mjs` confronta gli allarmi simulati con la formula, controlla la soglia della maggioranza e ricalcola i numeri di Axelsson, della domanda e del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

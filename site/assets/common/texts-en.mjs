@@ -137,6 +137,15 @@ export default {
   'esponente dei tentativi': 'exponent of the attempts',
   'Con il modulo {0} e {1} tentativi, la falsificazione riesce con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
     'With modulus {0} and {1} attempts, forgery succeeds with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
+  // experiments/detection/base.mjs
+  'Eventi ostili al giorno': 'Hostile events a day',
+  'Tasso di rilevamento': 'Detection rate',
+  'Esponente k': 'Exponent k',
+  'Giorni per ogni punto': 'Days for each point',
+  'esponente k dei falsi allarmi': 'exponent k of the false alarms',
+  'allarmi veri': 'true alarms',
+  'Con {0} eventi ostili su un milione al giorno, un tasso di rilevamento di {1} e un tasso di falsi allarmi di 10 alla −{2}, gli allarmi veri sono una frazione {3} del totale, con un errore standard di {4}; la teoria prevede {5}.':
+    'With {0} hostile events out of one million a day, a detection rate of {1} and a false alarm rate of 10 to the −{2}, the true alarms are a share {3} of the total, with a standard error of {4}; the theory predicts {5}.',
   // experiments/detection/profile.mjs
   'Le finestre normali': 'The normal windows',
   'con coda lunga': 'long-tailed',

@@ -12,6 +12,7 @@ const EXPERIMENTS = {
   confronto: () => import('./channels/comparison.mjs').then(module => module.experiment()),
   etichetta: () => import('./crypto/tag.mjs').then(module => module.experiment()),
   finestra: () => import('./network/replay.mjs').then(module => module.experiment()),
+  frequenza: () => import('./detection/base.mjs').then(module => module.experiment()),
   inondazione: () => import('./network/flood.mjs').then(module => module.experiment()),
   lamport: () => import('./crypto/lamport.mjs').then(module => module.experiment()),
   logaritmo: () => import('./crypto/logarithm.mjs').then(module => module.experiment()),

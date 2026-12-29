@@ -55,3 +55,43 @@ export const falseAlarm = ({ shape, types, observed }) =>
 /** The mean of the Good–Turing estimate: the sum of p(1 − p)^(N − 1). */
 export const goodTuring = ({ shape, types, observed }) =>
   windows(shape, types).reduce((sum, p) => sum + p * (1 - p) ** (observed - 1), 0);
+
+/** A Poisson draw with the given mean, as a sum of draws with mean at most 500 by Knuth’s method. */
+function poisson(next, mean) {
+  let count = 0;
+  for (let left = mean; left > 0; left -= 500) {
+    const limit = Math.exp(-Math.min(left, 500));
+    for (let product = next(); product > limit; product *= next()) count++;
+  }
+  return count;
+}
+
+/** The events of a day in the lesson on the base rate, after Axelsson: one million. */
+const EVENTS = 1e6;
+
+/**
+ * The base rate, lesson 2 of module 6. Every day `EVENTS` events pass before the detector, of which on average
+ * `intrusions` are hostile; the detector raises an alarm on a hostile event with probability `detection`, and on a
+ * normal one with probability 10^−`exponent`. Returns, over the days, the true alarms and all the alarms.
+ */
+export function alarms({ intrusions, detection, exponent, days }, next) {
+  const rate = 10 ** -exponent;
+  let real = 0;
+  let total = 0;
+  for (let day = 0; day < days; day++) {
+    const hostile = poisson(next, intrusions);
+    let caught = 0;
+    for (let i = 0; i < hostile; i++) if (next() < detection) caught++;
+    const wrong = poisson(next, rate * (EVENTS - hostile));
+    real += caught;
+    total += caught + wrong;
+  }
+  return { real, total };
+}
+
+/** Proposition 1: the share of true alarms, dπ / (dπ + f(1 − π)). */
+export function trueShare({ intrusions, detection, exponent }) {
+  const base = intrusions / EVENTS;
+  const rate = 10 ** -exponent;
+  return (detection * base) / (detection * base + rate * (1 - base));
+}

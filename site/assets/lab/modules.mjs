@@ -75,6 +75,7 @@ export const MODULES = [
     title: it`Ciò che un sistema rivela senza dirlo`,
     use: it`Tempi, consumi, cache, esecuzione speculativa.`,
     about: it`L’informazione che sfugge attraverso il tempo di calcolo, il consumo e lo stato condiviso del processore, dal problema del confinamento di Lampson agli attacchi alla cifratura e all’esecuzione speculativa.`,
+    ready: true,
   },
   {
     id: '4',

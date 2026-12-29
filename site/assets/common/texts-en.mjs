@@ -19,6 +19,18 @@ export default {
   // common/theme-button.mjs
   'Tema scuro': 'Dark theme',
   'Tema chiaro': 'Light theme',
+  // experiments/channels/covert.mjs
+  'Ogni bit': 'Each bit',
+  'una misura': 'one measurement',
+  'tre misure': 'three measurements',
+  'Ritardo del mittente': 'Delay of the sender',
+  'Bit per ogni punto': 'Bits for each point',
+  'ritardo in deviazioni standard': 'delay in standard deviations',
+  'bit per misura': 'bits per measurement',
+  'Con un ritardo di {0} deviazioni standard e tre misure per bit, il ricevitore sbaglia una frazione {1} dei bit; il canale porta {2} bit per misura, con un errore standard di {3}; la teoria prevede {4}.':
+    'With a delay of {0} standard deviations and three measurements per bit, the receiver gets a fraction {1} of the bits wrong; the channel carries {2} bits per measurement, with a standard error of {3}; the theory predicts {4}.',
+  'Con un ritardo di {0} deviazioni standard e una misura per bit, il ricevitore sbaglia una frazione {1} dei bit; il canale porta {2} bit per misura, con un errore standard di {3}; la teoria prevede {4}.':
+    'With a delay of {0} standard deviations and one measurement per bit, the receiver gets a fraction {1} of the bits wrong; the channel carries {2} bits per measurement, with a standard error of {3}; the theory predicts {4}.',
   // experiments/crypto/birthday.mjs
   'Che cosa si cerca': 'What is sought',
   'due impronte uguali': 'two equal digests',

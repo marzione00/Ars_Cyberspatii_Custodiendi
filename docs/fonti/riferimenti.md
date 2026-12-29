@@ -398,6 +398,20 @@ Sono scritti per la lezione le due proposizioni con le dimostrazioni, l’esperi
 
 Sono scritti per la lezione le due proposizioni con le dimostrazioni, la variante malleabile di ElGamal e il percorso dell’attacco, l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` confronta il gioco della lunghezza con la Proposizione 2 nei due riempimenti, controlla le due formule e il riempimento medio, e ricalcola i numeri del problema.
 
+## Fonti della lezione sul confinamento di Lampson
+
+| Affermazione | Fonte |
+|---|---|
+| Il servizio che non deve trasmettere i dati del cliente; le sette vie d’uscita, dalla memoria al carico del sistema; le tre specie di canali; le quattro regole; il costo dell’imposizione e la riduzione della capacità | B. W. Lampson, *Communications of the ACM* 16 (10), 1973, pp. 613–615, nella [copia dell’autore](https://bwlampson.site/11-Confinement/WebPage.html) |
+| Il tempo come canale condiviso da tutti i processi, chiuso soltanto dall’isolamento | S. B. Lipner, ACM SOSP 1975, secondo Bishop, §17.1, p. 441 |
+| Le definizioni di canale nascosto, di memoria e di tempo, rumoroso e silenzioso; il quanto di KVM/370; il braccio del disco | Bishop, §§17.1, 17.3, pp. 440–447 |
+| La capacità come massimo dell’informazione mutua; la non interferenza sufficiente e non necessaria; il bit sommato a un rumore uniforme | J. K. Millen, IEEE S&P 1987, secondo Bishop, §§17.3.2.1–17.3.2.2, pp. 462–465 |
+| Il quanto fisso in KVM; il tempo sfocato sulla VAX: interruzioni a intervalli casuali, orologio arrotondato al decimo di secondo, notifiche ritardate | Bishop, §17.3.3, pp. 467–468; W.-M. Hu, IEEE S&P 1991 |
+| Cento bit al secondo come capacità alta, la velocità dei terminali; un bit al secondo accettabile; la registrazione oltre un bit ogni dieci secondi | DoD 5200.28-STD, 1985, §8, nella [copia](https://www.kernel.org/pub/linux/libs/security/Orange-Linux/refs/Orange/OrangeI-II-8.html) dell’archivio del kernel Linux |
+| Un bit al secondo tollerabile per una fotografia satellitare e non per una chiave; la crittografia in apparati separati; gli orologi casuali | Anderson, §9.6.3, p. 333; §19.4, pp. 650–651 |
+
+Sono scritti per la lezione la Proposizione 1 con la dimostrazione, il canale con soglia e rumore normale, l’esperimento, la domanda e il problema. `tests/unit/side.test.mjs` controlla i numeri normali e la funzione di ripartizione, confronta gli errori misurati con quelli previsti per una misura e per tre, e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -512,7 +526,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.4.1.1, 5.4.3.1, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2, 5.7.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.4.1.1, 5.4.3.1, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2, 5.7.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 9.6.3, 12.2, 12.4.3, 19.4, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -524,14 +538,14 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | **Accessi 2** (§§6.2.2–6.2.4, 6.4.3), **Accessi 3** (§§6.2.12, 6.3) |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |
-| 9 (pp. 315–340) | rapporto Anderson, Bell e LaPadula, Biba, canali nascosti | **Modelli 2**, Origini |
+| 9 (pp. 315–340) | rapporto Anderson, Bell e LaPadula, Biba, canali nascosti | **Modelli 2**, Origini, **Canali laterali 1** (§9.6.3) |
 | 10 (pp. 341–374) | compartimenti, reticoli, muraglia cinese, cartelle cliniche | Modelli |
 | 11 (pp. 375–404) | controllo dell’inferenza, riservatezza differenziale | Web |
 | 12 (pp. 405–470) | contabilità, Clark e Wilson, carte di pagamento | **Modelli 4**, Protocolli |
 | 13, 14, 16 | serrature, contatori, stampa di sicurezza | esempi |
 | 15 (pp. 529–548) | autenticazione incondizionata, controllo condiviso | Crittografia |
 | 17 (pp. 571–598) | biometria, errori dei due tipi | Accessi, Rilevamento |
-| 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | Canali laterali |
+| 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | **Canali laterali 1** (§19.4), Canali laterali |
 | 20 (pp. 667–698) | Signal, Tor, moduli hardware, registri distribuiti | Crittografia, Reti |
 | 21 (pp. 699–736) | instradamento, nomi, negazione del servizio, malware, certificati | Reti, Rilevamento, **Fondamenti 4** (§§21.3.1, 21.6) |
 | 22 (pp. 737–776) | telefoni, applicazioni | Reti, Accessi, **Fondamenti 2** (§22.4.1.3) |
@@ -557,7 +571,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 
 ## Bishop, *Computer Security: Art and Science*
 
-M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, i capitoli 5 e 6, i §§8.1–8.3, i §§10.1–10.2, il §15.2, i §§16.1, 16.3 e 16.4, i §§23.3.1, 23.4.5.1 e 29.5.3.3 e il capitolo 13; degli altri è stato consultato l’indice.
+M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, i capitoli 5 e 6, i §§8.1–8.3, i §§10.1–10.2, il §15.2, i §§16.1, 16.3 e 16.4, i §§17.1 e 17.3, i §§23.3.1, 23.4.5.1 e 29.5.3.3 e il capitolo 13; degli altri è stato consultato l’indice.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -572,7 +586,7 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 12 (pp. 309–338) | password, domanda e risposta, biometria | Accessi |
 | 13 (pp. 341–352) | gli otto principi di Saltzer e Schroeder, con esempi | **Fondamenti 2** |
 | 14–16 (pp. 353–438) | identità, liste e capacità, flusso dell’informazione nei programmi | **Accessi 2** (§15.2), Accessi, **Modelli 6** |
-| 17 (pp. 439–474) | confinamento, canali nascosti | Canali laterali |
+| 17 (pp. 439–474) | confinamento, canali nascosti | **Canali laterali 1** (§§17.1, 17.3) |
 | 18–21 (pp. 477–610) | garanzia, metodi formali, valutazione | Fondamenti |
 | 22 (pp. 613–643) | programmi ostili, teoria | Rilevamento; Ars Cybernetica |
 | 23–25 (pp. 645–770) | vulnerabilità, registri, rilevamento | **Accessi 4** (§23.3.1), Rilevamento |

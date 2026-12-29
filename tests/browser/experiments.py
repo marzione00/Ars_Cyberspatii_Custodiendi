@@ -20,10 +20,8 @@ def exercise(figure, where):
     first = finished(figure)
     assert first, where
     slider = figure.locator('input[data-sweep]')
-    low, high = int(slider.get_attribute('min')), int(slider.get_attribute('max'))
-    expect(figure.locator('.chart .point')).to_have_count(
-        (high - low) // int(slider.get_attribute('step')) + 1
-    )
+    low, high, step = (float(slider.get_attribute(name)) for name in ('min', 'max', 'step'))
+    expect(figure.locator('.chart .point')).to_have_count(round((high - low) / step) + 1)
     slider.focus()
     slider.press('ArrowLeft')
     slider.dispatch_event('change')

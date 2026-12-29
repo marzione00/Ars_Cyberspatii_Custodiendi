@@ -5,7 +5,8 @@
 //              for a choice; max may be a function of the values, show writes a value
 //   sweep      the id of the slider whose range the chart shows
 //   axis       { x, y, low, high }: the names of the two axes, the interval of the measured quantity
-//   measure(values, seed)   { value, error }: an estimate and its standard error, from numbers that depend on the seed
+//   measure(values, seed)   { value, error }: an estimate and its standard error, from numbers that depend on the seed;
+//                           any other field reaches the sentence
 //   theory(values)          what the theory predicts; it accepts a value of the sweep between two steps
 //   sentence(values, measured, predicted)   the comparison in words
 //
@@ -106,14 +107,10 @@ export class Bench {
     const points = [];
     this.node.dataset.measuring = 'true';
     for (const value of order) {
-      const { value: measured, error } = experiment.measure(at(value), round);
-      points.push({ at: value, value: measured, error });
+      const result = experiment.measure(at(value), round);
+      points.push({ at: value, value: result.value, error: result.error });
       if (value === chosen)
-        this.sentence.textContent = experiment.sentence(
-          this.values,
-          { value: measured, error },
-          experiment.theory(this.values),
-        );
+        this.sentence.textContent = experiment.sentence(this.values, result, experiment.theory(this.values));
       this.chart.draw({ from, to, curve, points, chosen });
       await new Promise(done => setTimeout(done));
       // A bench that has left the page stops; one that has not yet arrived goes on.

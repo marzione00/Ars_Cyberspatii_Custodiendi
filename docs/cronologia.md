@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.33.0
+
+Si apre il modulo 3, Canali laterali, con la lezione «Il confinamento di Lampson»: il servizio che non deve trasmettere i dati del cliente, le vie d’uscita e le tre specie di canali, le quattro regole; il tempo come canale secondo Lipner, i canali di memoria e di tempo, il quanto di KVM/370; la capacità secondo Millen, con la dimostrazione che il canale binario simmetrico porta $1 - H(p)$ bit per uso, misurata dal nuovo esperimento `canale` con una misura o tre per bit; le soglie dei criteri del 1985, il quanto fisso e il tempo sfocato. Una domanda sulla bolletta e un problema sul quanto di dieci millisecondi. I calcoli dei canali laterali sono in `crypto/side.mjs`, gli esperimenti in `experiments/channels/`. Il banco passa alla frase tutti i campi della misura, e `tests/browser/experiments.py` accetta cursori con passo frazionario.
+
 ## 0.32.0
 
 Settima lezione della Crittografia, «Modello simbolico e modello computazionale»: le due descrizioni della cifratura e i punti in cui divergono; il teorema di Abadi e Rogaway e la dimostrazione per ibridi della variante con caselle che ricordano chiave e lunghezza, con il ruolo dell’assenza di cicli; la lunghezza, il riconoscimento delle frasi nelle telefonate cifrate e la dimostrazione che a parità di costo il riempimento casuale rivela più di quello a multipli, misurata dal nuovo esperimento `lunghezza`; le chiavi che cifrano sé stesse e la sicurezza KDM; l’attacco di Warinschi e Millen alla versione corretta di Needham e Schroeder con un cifrario malleabile, la sicurezza sotto testo cifrato scelto e i limiti di XOR; le due strade per colmare la distanza. Una domanda su una chiave cifrata con sé stessa e un problema sul riempimento di quaranta risposte. Con questa lezione la Crittografia è completa.

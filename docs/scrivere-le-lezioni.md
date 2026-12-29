@@ -37,6 +37,7 @@ I blocchi delimitati da tre accenti gravi hanno un nome che ne indica il ruolo:
 | `esempio vista=nome` | al rallentatore si apre nella vista indicata: `knowledge`, `deduction`, `beliefs` per un protocollo, `matrix`, `commands` per un sistema di permessi, `memory`, `rules` per un programma con variabili segrete |
 | `uscita` | l’esito dell’esempio che precede, una riga per proprietà |
 | `figura nome=intermediario` | figura animata; il contenuto è la didascalia. I nomi sono in `site/assets/figures/index.mjs` |
+| `esperimento nome=chiave` | esperimento con cursori, che misura e confronta con la teoria; il contenuto è la didascalia. I nomi sono in `site/assets/experiments/index.mjs` |
 
 L’esito si scrive sempre, con le proprietà nell’ordine del programma e il numero dei messaggi dell’attacco:
 

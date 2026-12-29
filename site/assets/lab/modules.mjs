@@ -33,6 +33,7 @@ export const MODULES = [
     title: it`La crittografia e le sue dimostrazioni`,
     use: it`Cifrari, impronte, firme, giochi e riduzioni.`,
     about: it`Le costruzioni della crittografia moderna e il significato di una dimostrazione di sicurezza: definizioni per mezzo di giochi, riduzioni a problemi difficili, distanza fra lo schema e la sua realizzazione.`,
+    ready: true,
   },
   {
     id: 'modelli',

@@ -56,6 +56,8 @@ L’ultimo passaggio serve dopo **ogni** modifica a `site/`: senza, il browser r
 
 **Una figura.** Un file nella cartella del suo modulo, in `figures/`, con una funzione che restituisce `{ scene, steps, show }`: la scena disegnata, una frase per ogni momento, e `show(k, t)`, che dispone la scena nel momento `k` mentre `t` va da 0 a 1. `show()` dipende soltanto dai suoi argomenti, così ogni momento si raggiunge da qualunque altro. Ciò che la figura mostra viene esportato, e `tests/unit/figures.test.mjs` lo confronta con i risultati della ricerca. Una riga in `figures/index.mjs` le dà il nome.
 
+**Un esperimento.** Un file in `experiments/`, nella cartella della sua parte, con una funzione che restituisce `{ params, sweep, axis, measure, theory, sentence }`: i cursori e le scelte, il cursore che il grafico percorre, i nomi degli assi, la misura con il suo errore standard, la previsione della teoria e la frase che le confronta (il formato è descritto in `experiments/engine/bench.mjs`). I calcoli stanno in una cartella che non conosce la pagina, come `crypto/`. La misura dipende soltanto dai valori e dal numero delle prove, così una prova unitaria può confrontarla con la teoria. Una riga in `experiments/index.mjs` le dà il nome; `tests/browser/experiments.py` muove i cursori di ogni esperimento delle lezioni.
+
 **Una parte del sito.** Una voce in `lab/modules.mjs`, con l’identificativo che compare negli indirizzi e un numero (`null` per una parte che ne è priva), un simbolo, un blocco nella pagina di ingresso; quando ha lezioni, una cartella e `ready: true`.
 
 ## Convenzioni
@@ -77,9 +79,9 @@ Alcuni valori interni sono in italiano perché stanno nei file delle lezioni o n
 | Dove | Valori |
 |---|---|
 | Intestazioni e `indice.json` | `titolo`, `obiettivo`, `simbolo`, `fonti` |
-| Blocchi delle lezioni | `esempio`, `uscita`, `figura`, `inizio`, `soluzione`, `sbagliata`, `suggerimento`, `regola`, `risposta`, `svolgimento`: vedi [Scrivere le lezioni](scrivere-le-lezioni.md) |
+| Blocchi delle lezioni | `esempio`, `uscita`, `figura`, `esperimento`, `inizio`, `soluzione`, `sbagliata`, `suggerimento`, `regola`, `risposta`, `svolgimento`: vedi [Scrivere le lezioni](scrivere-le-lezioni.md) |
 | Esiti | `attacco`, `nessuno` |
-| Figure e simboli | i nomi di `figures/index.mjs` e di `tools/symbols.py` |
+| Figure, esperimenti e simboli | i nomi di `figures/index.mjs`, di `experiments/index.mjs` e di `tools/symbols.py` |
 
 ## Prove
 

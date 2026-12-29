@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.26.0
+
+Si apre la parte **Crittografia**, con un nuovo strumento: l’**esperimento**, un banco con cursori che gioca molte volte una partita, misura e confronta con la teoria su un grafico. Il blocco `esperimento` delle lezioni lo richiama per nome; i calcoli stanno nella nuova cartella `crypto/`, il banco e il grafico in `experiments/`, e una nuova prova nel browser muove cursori e scelte. La prima lezione, «Cifrari e indistinguibilità»: la sicurezza semantica e il gioco di Goldwasser e Micali, la dimostrazione che nessuno schema deterministico lo supera, il libro dei codici elettronico, il modo a contatore e la cifratura probabilistica con il simbolo di Jacobi conservato dall’RSA dei libri di testo; la sicurezza concreta, con una proposizione sul vantaggio di chi prova le chiavi, misurata dall’esperimento `chiave` su un cifrario in miniatura; asintotico e concreto, il limite del NIST sul modo GCM. Una domanda sul valore che si ripete e un problema sulle chiavi del DES e di AES.
+
 ## 0.25.0
 
 Quarta lezione del modulo 2, «Il monitor di riferimento nel sistema reale», che completa il modulo: i moduli di sicurezza di Linux e la verifica statica dei loro ganci; il difetto di xterm descritto da Bishop, scritto nel linguaggio dei permessi; una proposizione sulle corse fra controllo e uso, con la dimostrazione, e i due rimedi del riferimento fissato e del passo indivisibile; il controllo ripetuto di Dean e Hu e l’attacco di Borisov e colleghi con i labirinti di cartelle; le letture doppie nella memoria del nucleo. Un esercizio chiede di correggere xterm, e accetta due soluzioni; una domanda sul descrittore come causa e rimedio e un problema sulle quindici corse.

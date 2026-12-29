@@ -73,7 +73,7 @@ test('every export is used by another module of the site or by a test', () => {
   );
   assert.deepEqual(left, []);
 });
-// common ← protocol, permissions, flows, models ← figures ← home, lab: what is shared knows nobody, and the calculations do not
+// common ← protocol, permissions, flows, models, crypto ← figures, experiments ← home, lab: what is shared knows nobody, and the calculations do not
 // know the page that shows them.
 test('the parts of the site depend on each other in one direction', () => {
   const allowed = {
@@ -82,9 +82,11 @@ test('the parts of the site depend on each other in one direction', () => {
     permissions: ['common', 'permissions'],
     flows: ['common', 'flows'],
     models: ['common', 'models'],
+    crypto: ['common', 'crypto'],
     figures: ['common', 'models', 'figures'],
+    experiments: ['common', 'crypto', 'experiments'],
     home: ['common', 'protocol', 'permissions', 'figures', 'home'],
-    lab: ['common', 'protocol', 'permissions', 'flows', 'figures', 'lab'],
+    lab: ['common', 'protocol', 'permissions', 'flows', 'figures', 'experiments', 'lab'],
   };
   for (const url of site)
     for (const [from] of about(url).imported) {

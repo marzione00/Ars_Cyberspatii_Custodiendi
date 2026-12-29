@@ -9,6 +9,7 @@ LAB = 'lab.html?modulo='
 LESSON = '1&lezione=01-needham-schroeder'
 RIGHTS = 'modelli&lezione=04-clark-e-wilson'
 FLOWS = 'modelli&lezione=06-flusso-nei-programmi'
+EXPERIMENT = 'crittografia&lezione=01-indistinguibilita'
 PLACES = [
     ('', None),
     ('crediti.html', None),
@@ -33,6 +34,7 @@ PLACES = [
     (LAB + FLOWS, '#view-memory'),
     (LAB + FLOWS, '#view-rules'),
     (LAB + FLOWS, '#panel-path .example .tools button:last-child'),
+    (LAB + EXPERIMENT, None),
 ]
 
 
@@ -81,6 +83,9 @@ def main():
                         page.goto(base + address)
                         if 'lab.html' in address:
                             page.wait_for_selector('html[data-ready=true]')
+                        # An experiment is judged when it has measured every point of its chart.
+                        if 'crittografia' in address:
+                            page.wait_for_selector('.experiment[data-measuring=false]', timeout=60000)
                         if control:
                             page.evaluate('s => document.querySelector(s).click()', control)
                         page.wait_for_timeout(150)

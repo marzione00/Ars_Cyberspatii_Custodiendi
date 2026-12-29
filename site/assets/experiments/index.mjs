@@ -1,0 +1,12 @@
+// The experiments by name, as the lessons call them. Each one is loaded when a page shows it: see engine/bench.mjs.
+import { Bench } from './engine/bench.mjs';
+
+const EXPERIMENTS = {
+  chiave: () => import('./crypto/key.mjs').then(module => module.experiment()),
+};
+export const NAMES = Object.keys(EXPERIMENTS);
+
+/** The node of an experiment, with the caption written by the lesson. */
+export async function experimentNode(name, caption) {
+  return new Bench(await EXPERIMENTS[name](), caption).node;
+}

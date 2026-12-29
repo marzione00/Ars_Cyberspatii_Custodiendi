@@ -6,7 +6,7 @@ Il sito espone la sicurezza informatica come disciplina che possiede definizioni
 
 In [Ars Computandi Quantica](https://github.com/marzione00/Ars_Computandi_Quantica) il lettore scrive un circuito e lo segue una porta alla volta. Qui l’oggetto corrispondente è il protocollo, che si segue un messaggio alla volta; allo stato quantistico corrisponde la conoscenza dei partecipanti e dell’avversario. La domanda posta a ogni protocollo è se uno stato vietato sia raggiungibile, e la stessa domanda ritorna per la matrice degli accessi, dove a cambiare sono i permessi: per i Modelli il laboratorio ha un secondo linguaggio, nel quale si seguono i comandi, e un terzo, nel quale si confrontano le esecuzioni di un programma.
 
-Il rilevamento e la misura della riservatezza hanno natura statistica: per quelle parti sono previsti esperimenti con cursori, come nei siti gemelli.
+Il rilevamento e la misura della riservatezza hanno natura statistica, come il vantaggio di un avversario nei giochi della crittografia: per quelle parti il laboratorio ha gli esperimenti, banchi con cursori che giocano molte volte una partita e confrontano la misura con la teoria.
 
 ## Il percorso
 
@@ -14,7 +14,7 @@ Il rilevamento e la misura della riservatezza hanno natura statistica: per quell
 |---|---|---|---|
 | **Fondamenti** | **che cosa significa «sicuro»**; **i principi di Saltzer e Schroeder**; **il rischio e i suoi limiti**; **di chi ci si fida, da Thompson alle autorità di certificazione** | che cosa significa decidere se un sistema è sicuro | lettura, linguaggio dei permessi |
 | **Origini** | **Kerckhoffs e la separazione fra metodo e chiave**; **Shannon e il segreto**; **Multics e il rapporto Anderson**; **La chiave pubblica**; **Il verme di Morris**; **Da Wiener a Gibson, la parola ciberspazio** | informazione, calcolo, automi che si riproducono | lettura |
-| **Crittografia** | cifrari e indistinguibilità; funzioni di impronta; autenticazione dei messaggi; firme; scambio di chiavi; dimostrazioni per riduzione; il divario fra modello simbolico e modello computazionale | funzioni unidirezionali, riduzioni dal caso medio | esperimenti |
+| **Crittografia** | **cifrari e indistinguibilità**; funzioni di impronta; autenticazione dei messaggi; firme; scambio di chiavi; dimostrazioni per riduzione; il divario fra modello simbolico e modello computazionale | funzioni unidirezionali, riduzioni dal caso medio | esperimenti |
 | **Modelli** | **matrice degli accessi e teorema di Harrison, Ruzzo e Ullman**; **Bell e LaPadula**; **Biba**; **Clark e Wilson**; **non interferenza**; **il flusso dell’informazione nei programmi** | indecidibilità della sicurezza, raggiungibilità | linguaggi dei permessi e dei flussi |
 | **1 Protocolli** | **Needham e Schroeder**; **domanda e risposta**; **server fidati e Kerberos**; **Woo e Lam, i messaggi che non si possono aprire**; **Diffie e Hellman**; **TLS 1.3** | NP-completezza e indecidibilità della ricerca; il logaritmo discreto | linguaggio dei protocolli |
 | **2 Accessi** | **identità e autenticazione delle persone**; **liste di accesso e capacità**; **processi, contenitori e macchine virtuali**; **il monitor di riferimento nel sistema reale** | dal modello alla realizzazione | linguaggio dei permessi |

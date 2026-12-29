@@ -48,7 +48,7 @@ def every(page, base, language):
             count = (folder / lesson['file']).read_text().count('```figura')
             ready(page, base + place.format(module, lesson['file'][:-3]))
             expect(page.locator('.figure .scene')).to_have_count(count)
-            for figure in page.locator('.figure').all():
+            for figure in page.locator('.figure:not(.experiment)').all():
                 steps += moments(figure, (language, lesson['file'], figures))
                 figures += 1
     report(f'{language}: {figures} figure, {steps} momenti disegnati nella loro cornice')

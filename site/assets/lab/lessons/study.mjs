@@ -1,6 +1,7 @@
 // The panel on the left: the path of a module and its lessons.
 import { button, el, markup, symbol } from '../../common/dom.mjs';
 import { LANG, both, it } from '../../common/i18n.mjs';
+import { experimentNode } from '../../experiments/index.mjs';
 import { figureNode } from '../../figures/index.mjs';
 import { READY, called } from '../modules.mjs';
 import { check } from './check.mjs';
@@ -216,13 +217,14 @@ export class Study {
     if (block.kind === 'example') return this.example(block);
     if (block.kind === 'exercise') return this.exercise(block);
     if (block.kind === 'question') return this.question(block);
-    return this.figure(block);
+    if (block.kind === 'experiment') return this.figure(block, experimentNode);
+    return this.figure(block, figureNode);
   }
-  /** A figure takes its place when its module has arrived; the caption is there at once. */
-  figure({ name, text }) {
+  /** A figure or an experiment takes its place when its module has arrived; the caption is there at once. */
+  figure({ name, text }, made) {
     const place = el('figure', { class: 'figure waiting' }, el('figcaption', {}, text));
     this.figures.push(
-      figureNode(name, text).then(
+      made(name, text).then(
         node => place.replaceWith(node),
         () => place.classList.remove('waiting'),
       ),

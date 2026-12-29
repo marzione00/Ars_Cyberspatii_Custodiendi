@@ -27,13 +27,15 @@ site/sw.js              uso senza rete e impronte dei file conservati
 site/SHA256SUMS         impronte di tutti i file pubblicati
 ```
 
-Il codice è diviso in otto parti. Ognuna conosce soltanto quelle elencate dopo di lei, e una prova lo controlla (`tests/unit/modules.test.mjs`).
+Il codice è diviso in dieci parti. Ognuna conosce soltanto quelle elencate dopo di lei, e una prova lo controlla (`tests/unit/modules.test.mjs`).
 
 | Cartella di `site/assets/` | Contenuto | Può usare |
 |---|---|---|
-| `lab/` | il laboratorio | `protocol/`, `permissions/`, `flows/`, `figures/`, `common/` |
+| `lab/` | il laboratorio | `protocol/`, `permissions/`, `flows/`, `figures/`, `experiments/`, `common/` |
 | `home/` | pagina di ingresso, stile delle pagine di solo testo | `protocol/`, `permissions/`, `figures/`, `common/` |
 | `figures/` | le figure animate delle lezioni | `models/`, `common/` |
+| `experiments/` | gli esperimenti delle lezioni: il banco con i cursori, il grafico, le definizioni | `crypto/`, `common/` |
+| `crypto/` | i calcoli degli esperimenti di crittografia: il generatore con seme, il cifrario in miniatura, i giochi | `common/` |
 | `models/` | la matrice degli accessi, la macchina di Turing che essa imita, i livelli di Bell e LaPadula, le politiche di Biba, le macchine e la non interferenza | `common/` |
 | `protocol/` | il linguaggio dei protocolli: lettura, deduzioni, ricerca, esecuzione, disegno | `common/` |
 | `permissions/` | il linguaggio dei permessi: lettura, ricerca, esecuzione, disegno | `common/` |
@@ -79,6 +81,18 @@ Lingue (`i18n.mjs`, `texts-en.mjs`), elementi della pagina (`dom.mjs`), numeri (
 ### `models/`
 
 `access.mjs` esegue i comandi di Harrison, Ruzzo e Ullman su una matrice e dice quali diritti trapelano; `turing.mjs` traduce una macchina di Turing in comandi e la segue passo per passo. La figura `turing` mostra i momenti così calcolati, e `tests/unit/models.test.mjs` confronta matrice e macchina su trecento macchine casuali. `levels.mjs` contiene i livelli, le tre proprietà di Bell e LaPadula, il sistema Z, e calcola dove può essere arrivata un’informazione al termine di un’esecuzione. `integrity.mjs` contiene le tre politiche di Biba. `interference.mjs` esegue macchine che rispondono a dei comandi, e dice se ciò che fa una persona può essere notato da un’altra, esaminando coppie di stati. Le figure usano questi modelli; il linguaggio dei permessi è scritto a parte, e una prova confronta la sua ricerca con `access.mjs`.
+
+### `experiments/` e `crypto/`
+
+| Cartella o file | Contenuto |
+|---|---|
+| `experiments/engine/bench.mjs` | il banco: cursori e scelte, misura di ogni punto del grafico, frase che confronta misura e teoria, comando per altre prove |
+| `experiments/engine/chart.mjs` | il grafico: curva della teoria, punti misurati con l’intervallo di due errori standard |
+| `experiments/index.mjs` | i nomi con cui le lezioni richiamano gli esperimenti, ciascuno caricato quando serve |
+| `experiments/crypto/` | gli esperimenti della parte Crittografia, uno per file: valori, misura, teoria, frase |
+| `crypto/random.mjs` | il generatore Mulberry32 e il seme ricavato dai valori, perché gli stessi valori diano la stessa misura |
+| `crypto/toy.mjs` | il cifrario in miniatura: blocchi di 32 bit, quattro giri di Feistel, chiavi fino a 20 bit |
+| `crypto/games.mjs` | i giochi delle lezioni, ciascuno giocato molte volte |
 
 ### `figures/`
 

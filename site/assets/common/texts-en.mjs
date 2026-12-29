@@ -19,6 +19,20 @@ export default {
   // common/theme-button.mjs
   'Tema scuro': 'Dark theme',
   'Tema chiaro': 'Light theme',
+  // experiments/crypto/key.mjs
+  'Bit della chiave': 'Key bits',
+  'Chiavi provate': 'Keys tried',
+  'Partite per ogni punto': 'Games for each point',
+  Cifratura: 'Encryption',
+  'con un valore casuale': 'with a random value',
+  deterministica: 'deterministic',
+  'esponente delle chiavi provate': 'exponent of the keys tried',
+  vantaggio: 'advantage',
+  'Con {0} partite il vantaggio misurato è {1}, con un errore standard di {2}; la teoria prevede {3}.':
+    'With {0} games the measured advantage is {1}, with a standard error of {2}; the theory predicts {3}.',
+  // experiments/engine/bench.mjs
+  'Grafico: {0} secondo {1}': 'Chart: {0} against {1}',
+  'Altre prove': 'More trials',
   // figures/engine/player.mjs
   Indietro: 'Back',
   Passo: 'Step',

@@ -1,0 +1,3 @@
+[
+  {"file":"01-indistinguibilita.md","titolo":"Ciphers and indistinguishability","obiettivo":"Define the security of a cipher by means of a game between the one who encrypts and an adversary with limited resources, measure the adversary’s advantage as a function of the work it does, and prove why no deterministic scheme passes the game.","simbolo":"confronto","fonti":["S. Goldwasser, S. Micali, Probabilistic Encryption, Journal of Computer and System Sciences 28 (2), 1984","M. Bellare, A. Desai, E. Jokipii, P. Rogaway, A Concrete Security Treatment of Symmetric Encryption, FOCS, 1997","NIST SP 800-38D, Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC, 2007","R. Anderson, Security Engineering, 3rd ed., 2020, §§5.3, 5.5.1, 5.5.3"]}
+]

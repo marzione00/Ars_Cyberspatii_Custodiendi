@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { SITE, read } from '../support/files.mjs';
 import { mathMarkup } from '../../site/assets/common/math.mjs';
+import { NAMES as EXPERIMENTS } from '../../site/assets/experiments/index.mjs';
 import { NAMES } from '../../site/assets/figures/index.mjs';
 import { languageOf } from '../../site/assets/lab/languages/index.mjs';
 import { check } from '../../site/assets/lab/lessons/check.mjs';
@@ -27,6 +28,8 @@ for (const language of ['it', 'en'])
       for (const block of every(readLesson(read(file)).blocks)) {
         if (block.kind === 'figure')
           assert.ok(NAMES.includes(block.name) && block.text, `${file}: ${block.name}`);
+        if (block.kind === 'experiment')
+          assert.ok(EXPERIMENTS.includes(block.name) && block.text, `${file}: ${block.name}`);
         if (block.kind === 'question') assert.ok(block.answer.split(' ').length > 60, `${file}#${block.id}`);
         if (block.kind === 'example') {
           const where = `${file}: ${block.text.split('\n')[0]}`;

@@ -3,6 +3,7 @@
 //   { kind: 'text', text }
 //   { kind: 'example', text, view, expected }   expected: the lines of the block «uscita», { claim, verdict, length }
 //   { kind: 'figure', name, text }            text: the caption
+//   { kind: 'experiment', name, text }        an experiment with sliders, and its caption
 //   { kind: 'question', id, title, blocks, answer, worked }   answer: the text of the block «risposta»; worked: it is a
 //                                             problem to be solved on paper, and the answer is the block «svolgimento»
 //   { kind: 'exercise', id, title, blocks, start, solution, wrong, hints, rules }
@@ -115,6 +116,7 @@ function readBlocks(source) {
     if (name === 'esempio') target.push({ kind: 'example', text: body, view: given.vista ?? null });
     else if (name === 'uscita') target.findLast(one => one.kind === 'example').expected = expectation(body);
     else if (name === 'figura') target.push({ kind: 'figure', name: given.nome, text: body });
+    else if (name === 'esperimento') target.push({ kind: 'experiment', name: given.nome, text: body });
     else if (name === 'risposta' || name === 'svolgimento') exercise.answer = body;
     else if (name === 'inizio') exercise.start = body;
     else if (name === 'soluzione') exercise.solution = body;

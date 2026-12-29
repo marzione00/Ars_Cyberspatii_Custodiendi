@@ -270,6 +270,20 @@ Sono scritti per la lezione la dimostrazione nella forma data, il programma del 
 
 Sono scritti per la lezione il programma di xterm, la proposizione sulle corse e la sua dimostrazione, l’esercizio con le due soluzioni accettate, la domanda e il problema. `tests/unit/races.test.mjs` prova la proposizione per ogni momento che l’avversario può scegliere, simula il controllo ripetuto sotto l’ipotesi di indipendenza, controlla xterm, le due soluzioni e il controllo raddoppiato, e ricalcola i numeri del problema.
 
+## Fonti della lezione su cifrari e indistinguibilità
+
+| Affermazione | Fonte |
+|---|---|
+| La sicurezza semantica e il suo legame con l’indistinguibilità; la cifratura probabilistica a un bit alla volta con i residui quadratici | S. Goldwasser, S. Micali, *Journal of Computer and System Sciences* 28 (2), 1984, pp. 270–299; la versione del 1982 negli atti di STOC |
+| Il premio Turing del 2012 a Goldwasser e Micali | ACM, A. M. Turing Award |
+| Le versioni del gioco con molte coppie di messaggi, la loro equivalenza con perdita proporzionale al numero delle richieste, il vantaggio contro i modi d’uso in funzione delle risorse | M. Bellare, A. Desai, E. Jokipii, P. Rogaway, 38th FOCS, 1997 |
+| I messaggi della stessa lunghezza perché i cifrari non nascondono la lunghezza; l’attacco dell’ora di pranzo; la sicurezza $(t, \varepsilon)$; i minatori di bitcoin, 68 bit in dieci minuti, 80 bit in circa un mese, 128 bit $2^{48}$ volte tanto | Anderson, §5.3, pp. 155–156, 162–163 |
+| Il libro dei codici elettronico, il pinguino, il sistema di posta con il blocco degli zeri | Anderson, §5.5.1, pp. 176–177 |
+| Il modo a contatore, la sequenza riusata e Venona, l’importo cambiato in un ordine di pagamento | Anderson, §5.5.3, p. 178 |
+| Il limite di $2^{32}$ cifrature con valori iniziali casuali e la probabilità di ripetizione non superiore a $2^{-32}$ | NIST SP 800-38D, 2007, §8.3; NIST, [avviso di revisione](https://csrc.nist.gov/pubs/sp/800/38/d/r1/iprd) |
+
+Sono scritti per la lezione le due proposizioni con le dimostrazioni, il calcolo del simbolo di Jacobi nell’RSA dei libri di testo, il cifrario in miniatura e l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` controlla che il cifrario sia una permutazione e che chiavi diverse diano cifrature diverse, che il gioco dia vantaggio $1$ contro la cifratura deterministica e $2^t / 2^n$ con il valore casuale, e che la misura dipenda soltanto dai valori; `tests/browser/experiments.py` muove cursori e scelte nella pagina.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -384,7 +398,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.3, 5.5.1–5.5.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -392,7 +406,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 2 (pp. 17–62) | gli avversari: Stati, criminalità, dilettanti; attribuzione | Fondamenti, Conflitto |
 | 3 (pp. 63–118) | psicologia, inganno, password | **Accessi 1** (§§3.4.4.6, 3.4.9.1), Accessi |
 | 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
-| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
+| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | **Accessi 2** (§§6.2.2–6.2.4, 6.4.3), **Accessi 3** (§§6.2.12, 6.3) |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |

@@ -42,7 +42,7 @@ A university hosts on `https://uni.example` its mail service and, on port 8080 o
 **What to do.** Services of different trust must be put on different hosts, and session cookies must be marked secure and limited to the host that set them; the same-origin policy alone is not enough, because cookies follow a wider boundary.
 ```
 
-## Problem: How many resources {#risorse}
+## Problem: The number of resources {#risorse}
 
 A resource in the cache is faster on average by half a standard deviation. Compute with Proposition 1 the probability that the page guesses the visit by measuring one resource, four and sixteen, and how many resources are needed to guess with probability $0.99$. What changes with the divided cache?
 

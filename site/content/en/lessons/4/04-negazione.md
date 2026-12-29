@@ -45,7 +45,7 @@ Explain why the queue of half-open connections violates Anderson’s rule, why i
 **SYN cookies.** The server encodes the state in its own initial number and keeps nothing until the client confirms with a number that only whoever received the SYN-ACK can know. The cost of a forged SYN is reduced to one answer, and the queue does not fill up.
 ```
 
-## Problem: A server with 1024 places {#posti}
+## Problem: Erlang’s formula {#posti}
 
 A server keeps half-open connections in 1024 places, each for a timeout of 30 seconds. Compute, with Erlang’s formula, the fraction of honest clients refused when forged SYNs are on average 1024 per timeout; how many SYNs per second suffice to refuse 1% of them and how many to refuse half.
 

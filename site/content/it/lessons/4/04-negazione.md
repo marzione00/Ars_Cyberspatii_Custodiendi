@@ -45,7 +45,7 @@ Spiega perché la coda delle connessioni aperte a metà viola la regola di Ander
 **I SYN cookie.** Il server codifica lo stato nel proprio numero iniziale e non conserva nulla finché il cliente non conferma con un numero che soltanto chi ha ricevuto il SYN-ACK può conoscere. Il costo di un SYN falso si riduce a una risposta, e la coda non si riempie.
 ```
 
-## Problema: Un server con 1024 posti {#posti}
+## Problema: La formula di Erlang {#posti}
 
 Un server conserva le connessioni aperte a metà in 1024 posti, ciascuno per un tempo d’attesa di 30 secondi. Calcola, con la formula di Erlang, la frazione di clienti onesti respinti quando i SYN falsi sono in media 1024 per tempo d’attesa; quanti SYN al secondo bastano per respingerne l’1% e quanti per respingerne la metà.
 

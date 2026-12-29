@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.43.0
+
+Seconda lezione del modulo 5, «Sessioni e richieste falsificate»: la sessione come gettone al portatore, l’entropia, gli attributi Secure e HttpOnly e la fissazione; la richiesta falsificata, il gettone legato alla sessione, le intestazioni Origin e Referer e l’attributo SameSite; CRIME e BREACH, con la dimostrazione della probabilità con cui l’attaccante indovina un carattere attraverso il riempimento casuale e dell’inutilità di ogni strategia con il segreto mascherato, misurata dal nuovo esperimento `compressione`. Una domanda sugli attributi Secure e HttpOnly e un problema sul prezzo del riempimento. I titoli di due problemi diventano «Il numero delle risorse» e «La formula di Erlang».
+
 ## 0.42.0
 
 Si apre il modulo 5, Web, con la lezione «La stessa origine»: l’origine secondo la RFC 6454 e la politica che la usa come confine; l’incorporamento, CORS e il confine più largo dei cookie della RFC 6265; la storia rivelata dal tempo della cache secondo Felten e Schneider, con la dimostrazione dell’accuratezza della regola migliore e dell’inutilità di ogni regola con la cache divisa, misurata dal nuovo esperimento `storia`; la divisione della cache in Safari, Chrome e Firefox. Una domanda su due porte dello stesso host e un problema su quante risorse servono. I calcoli del web sono in `crypto/web.mjs`, gli esperimenti in `experiments/web/`.

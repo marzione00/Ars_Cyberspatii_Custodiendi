@@ -42,7 +42,7 @@ Un’università ospita su `https://uni.example` il servizio di posta e, sulla p
 **Che cosa fare.** Servizi di fiducia diversa vanno messi su host diversi, e i cookie di sessione vanno marcati come sicuri e limitati all’host che li ha impostati; la politica della stessa origine, da sola, non basta, perché i cookie seguono un confine più largo.
 ```
 
-## Problema: Quante risorse {#risorse}
+## Problema: Il numero delle risorse {#risorse}
 
 Una risorsa nella cache è più veloce in media di mezza deviazione standard. Calcola con la Proposizione 1 la probabilità che la pagina indovini la visita misurando una risorsa, quattro e sedici, e quante risorse servono per indovinare con probabilità $0{,}99$. Che cosa cambia con la cache divisa?
 

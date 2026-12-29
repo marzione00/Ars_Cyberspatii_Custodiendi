@@ -7,6 +7,7 @@ const EXPERIMENTS = {
   canale: () => import('./channels/covert.mjs').then(module => module.experiment()),
   chiave: () => import('./crypto/key.mjs').then(module => module.experiment()),
   compleanno: () => import('./crypto/birthday.mjs').then(module => module.experiment()),
+  compressione: () => import('./web/compression.mjs').then(module => module.experiment()),
   confronto: () => import('./channels/comparison.mjs').then(module => module.experiment()),
   etichetta: () => import('./crypto/tag.mjs').then(module => module.experiment()),
   finestra: () => import('./network/replay.mjs').then(module => module.experiment()),

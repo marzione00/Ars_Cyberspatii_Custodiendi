@@ -185,6 +185,17 @@ export default {
     'With a single perspective and {0}% of the routes hijacked, the adversary obtains the certificate with frequency {1}, with a standard error of {2}; the theory predicts {3}.',
   'Con {0} prospettive remote e il {1}% delle vie dirottate, l’avversario ottiene il certificato con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
     'With {0} remote perspectives and {1}% of the routes hijacked, the adversary obtains the certificate with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
+  // experiments/web/compression.mjs
+  'allunga la risposta': 'pads the response',
+  'maschera il segreto': 'masks the secret',
+  'Riempimento massimo': 'Maximum padding',
+  'Richieste per carattere': 'Requests per character',
+  'richieste per carattere': 'requests per character',
+  'carattere indovinato': 'character guessed',
+  'Con il segreto mascherato a ogni risposta e {0} richieste per ciascuno dei sedici caratteri possibili, l’attaccante indovina il carattere con frequenza {1}, con un errore standard di {2}; la teoria prevede {3}, un sedicesimo.':
+    'With the secret masked at every response and {0} requests for each of the sixteen possible characters, the attacker guesses the character with frequency {1}, with a standard error of {2}; the theory predicts {3}, one sixteenth.',
+  'Con un riempimento casuale da 0 a {0} byte e {1} richieste per ciascuno dei sedici caratteri possibili, l’attaccante indovina il carattere del segreto con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
+    'With a random padding from 0 to {0} bytes and {1} requests for each of the sixteen possible characters, the attacker guesses the character of the secret with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
   // experiments/web/history.mjs
   'La cache del browser': 'The browser cache',
   'è comune a tutti i siti': 'is common to all sites',

@@ -22,3 +22,91 @@ export function sniffing({ partition, gap, resources, trials }, next) {
 /** The accuracy of Proposition 1: Φ(δ√k / 2), or one half when the cache is partitioned. */
 export const sniffed = ({ partition, gap, resources }) =>
   partition === 'partitioned' ? 0.5 : phi((gap * Math.sqrt(resources)) / 2);
+
+/**
+ * The compression oracle of BREACH, lesson 2 of module 5. The response reflects the attacker’s guess next to a secret,
+ * and the guess that matches the next character of the secret makes the compressed response one byte shorter. The
+ * server adds a padding of 0 to `padding` bytes, drawn at every response, and with `defence` set to `masked` it also
+ * masks the secret with a fresh pad, so that a guess matches the masked text only by chance, with probability one in
+ * `candidates`. The attacker sends `requests` requests for each candidate character and chooses the one with the
+ * smallest total length, ties broken at random. Returns the right choices.
+ */
+export function compression({ defence, padding, requests, trials, candidates = 16 }, next) {
+  let right = 0;
+  for (let trial = 0; trial < trials; trial++) {
+    const secret = Math.floor(next() * candidates);
+    let best = Infinity;
+    let ties = 0;
+    let chosen = -1;
+    for (let guess = 0; guess < candidates; guess++) {
+      let total = 0;
+      for (let r = 0; r < requests; r++) {
+        const match = defence === 'masked' ? Math.floor(next() * candidates) === guess : guess === secret;
+        total += (match ? 0 : 1) + Math.floor(next() * (padding + 1));
+      }
+      if (total < best) {
+        best = total;
+        ties = 1;
+        chosen = guess;
+      } else if (total === best) {
+        ties++;
+        if (next() * ties < 1) chosen = guess;
+      }
+    }
+    if (chosen === secret) right++;
+  }
+  return right;
+}
+
+const sums = new Map();
+/** The distribution of the sum of n paddings, each uniform from 0 to `padding`, kept for the next call. */
+function paddingSum(padding, n) {
+  if (!sums.has(padding)) sums.set(padding, [[1]]);
+  const list = sums.get(padding);
+  while (list.length <= n) {
+    const last = list[list.length - 1];
+    const next = new Array(last.length + padding).fill(0);
+    let window = 0;
+    for (let s = 0; s < next.length; s++) {
+      if (s < last.length) window += last[s];
+      if (s - padding - 1 >= 0) window -= last[s - padding - 1];
+      next[s] = window / (padding + 1);
+    }
+    list.push(next);
+  }
+  return list[n];
+}
+
+/**
+ * The probability of Proposition 1 for a whole number of requests: the right candidate has total t with probability
+ * D(t); each of the others has a total equal to t with probability a and greater with probability b, and a tie with k
+ * of them is won with probability 1/(k + 1).
+ */
+function rightChoice(padding, n, candidates) {
+  const others = candidates - 1;
+  const d = paddingSum(padding, n);
+  const tail = new Array(d.length + 1).fill(0);
+  for (let s = d.length - 1; s >= 0; s--) tail[s] = tail[s + 1] + d[s];
+  const binomial = [1];
+  for (let k = 1; k <= others; k++) binomial.push((binomial[k - 1] * (others - k + 1)) / k);
+  let p = 0;
+  for (let t = 0; t < d.length; t++) {
+    const u = t - n;
+    const a = u >= 0 && u < d.length ? d[u] : 0;
+    const b = u + 1 <= 0 ? 1 : u + 1 < tail.length ? tail[u + 1] : 0;
+    let win = 0;
+    for (let k = 0; k <= others; k++) win += (binomial[k] * a ** k * b ** (others - k)) / (k + 1);
+    p += d[t] * win;
+  }
+  return p;
+}
+
+/** Proposition 1, with the requests interpolated between whole numbers for the curve; one in m with the mask. */
+export function compressed({ defence, padding, requests, candidates = 16 }) {
+  if (defence === 'masked') return 1 / candidates;
+  const low = Math.max(1, Math.floor(requests));
+  const high = Math.max(1, Math.ceil(requests));
+  const share = requests - low;
+  const pLow = rightChoice(padding, low, candidates);
+  return high === low ? pLow : pLow * (1 - share) + rightChoice(padding, high, candidates) * share;
+}

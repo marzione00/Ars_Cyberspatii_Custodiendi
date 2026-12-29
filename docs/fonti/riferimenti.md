@@ -530,6 +530,22 @@ Sono scritti per la lezione il modello della coda, la Proposizione 1 con la dimo
 
 Sono scritti per la lezione il modello delle misure normali, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/web.test.mjs` confronta la pagina simulata con la formula, controlla la cache divisa e ricalcola i numeri del problema.
 
+## Fonti della lezione su sessioni e richieste falsificate
+
+| Affermazione | Fonte |
+|---|---|
+| I 64 bit di entropia, i 585 anni con diecimila tentativi al secondo e centomila sessioni; Secure, HttpOnly e SameSite; la rigenerazione all’accesso contro la fissazione; SameSite come difesa in profondità | OWASP, [*Session Management Cheat Sheet*](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) |
+| Il collegamento al bonifico, il cookie valido, il gettone come codice invisibile calcolato sul cookie, il controllo del Referer | Anderson, §6.2.10.2 |
+| La richiesta falsificata al nono posto nell’elenco del 2022 | Stallings e Brown, tabella 11.1 |
+| Chrome 80 nel febbraio 2020, la sospensione di aprile, la ripresa di luglio con Chrome 84 | Chromium, [*SameSite Updates*](https://www.chromium.org/updates/same-site) |
+| L’articolo generale del 2002 | J. Kelsey, FSE 2002, *LNCS* 2365, pp. 263–276, secondo Gluck, Harris e Prado |
+| CRIME a ekoparty nel 2012 e la compressione di TLS disattivata; BREACH a Black Hat nell’agosto 2013; gli ingredienti e le capacità dell’attaccante; Outlook Web Access, circa il 95% dei tentativi, spesso in meno di trenta secondi; il riempimento casuale e l’errore standard che decresce come l’inverso della radice; la maschera di Tom Berson; le altre difese | Y. Gluck, N. Harris, A. Prado, [*BREACH: Reviving the CRIME Attack*](https://css.csail.mit.edu/6.566/2014/readings/breach.pdf), 2013 |
+| Circa mille richieste per un gettone di 32 caratteri esadecimali | CERT/CC, [VU#987798](https://kb.cert.org/vuls/id/987798), 2013 |
+
+Sono scritti per la lezione il modello dell’oracolo, la Proposizione 1 con la dimostrazione, la proporzione fra il costo e la varianza del riempimento, verificata sui valori calcolati, l’esperimento, la domanda e il problema. `tests/unit/web.test.mjs` confronta l’attaccante simulato con la formula, controlla la maschera e ricalcola i numeri del problema.
+
+**Passi da non riprendere.** Anderson, §6.2.10.2, descrive la politica della stessa origine come comunicazione con l’indirizzo IP da cui il codice proviene: l’origine è la terna di schema, host e porta della RFC 6454.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

@@ -3,14 +3,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generator } from '../../site/assets/crypto/random.mjs';
+import { phi } from '../../site/assets/crypto/side.mjs';
 import {
   alarms,
+  bestThreshold,
   falseAlarm,
   goodTuring,
   profiling,
+  thresholdCost,
+  thresholding,
   trueShare,
   windows,
 } from '../../site/assets/crypto/detection.mjs';
+import { experiment as thresholdBench } from '../../site/assets/experiments/detection/threshold.mjs';
 import { experiment as baseBench } from '../../site/assets/experiments/detection/base.mjs';
 import { experiment as profileBench } from '../../site/assets/experiments/detection/profile.mjs';
 
@@ -94,6 +99,57 @@ test('la frequenza di base: la Proposizione 1, i numeri di Axelsson, la domanda 
   assert.ok(Math.abs(share(0.99, 0.01, 1e-4) - 0.0098) < 0.0001);
   assert.ok(Math.abs(0.01 * 99999 - 1000) < 1);
   const made = baseBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('la soglia: il costo atteso, la soglia migliore, la curva ROC e i numeri del problema', () => {
+  for (const threshold of [-1, 0, 1, 2, 3.5]) {
+    const values = { separation: 2, hostile: 10, cost: 50, threshold, events: 200000 };
+    const { sum } = thresholding(values, generator(Math.round(threshold * 8) + 20));
+    const mean = sum / values.events;
+    assert.ok(
+      Math.abs(mean - thresholdCost(values)) < 0.01,
+      `${threshold}: ${mean} invece di ${thresholdCost(values)}`,
+    );
+  }
+  // La Proposizione 2: la soglia della formula è il minimo trovato numericamente.
+  for (const [separation, hostile, cost] of [
+    [2, 10, 50],
+    [1, 50, 3],
+    [3.5, 2, 200],
+  ]) {
+    const best = bestThreshold({ separation, hostile, cost });
+    let found = -10;
+    let least = Infinity;
+    for (let t = -10; t <= 10; t += 0.0005) {
+      const c = thresholdCost({ separation, hostile, cost, threshold: t });
+      if (c < least) [least, found] = [c, t];
+    }
+    assert.ok(Math.abs(found - best) < 0.002);
+  }
+  // Il problema.
+  const best = bestThreshold({ separation: 2, hostile: 10, cost: 50 });
+  assert.ok(Math.abs(best - 1.342) < 0.001);
+  assert.ok(Math.abs(1 - phi(best) - 0.09) < 0.001 && Math.abs(1 - phi(best - 2) - 0.745) < 0.001);
+  const raw = t => 0.99 * (1 - phi(t)) + 0.5 * phi(t - 2);
+  assert.ok(Math.abs(raw(best) - 0.217) < 0.001 && Math.abs(raw(1) - 0.236) < 0.001);
+  assert.ok(Math.abs(raw(1) / raw(best) - 1.09) < 0.005);
+  const dearer = bestThreshold({ separation: 2, hostile: 10, cost: 500 });
+  assert.ok(Math.abs(dearer - 0.19) < 0.001);
+  assert.ok(Math.abs(1 - phi(dearer) - 0.42) < 0.005 && Math.abs(1 - phi(dearer - 2) - 0.965) < 0.001);
+  assert.ok(Math.abs(phi(2 / Math.SQRT2) - 0.921) < 0.001);
+  // La forma della curva: il rilevamento a un falso allarme ogni cento e ogni mille eventi.
+  const inverse = p => {
+    let [low, high] = [-10, 10];
+    for (let i = 0; i < 100; i++)
+      [low, high] = phi((low + high) / 2) < p ? [(low + high) / 2, high] : [low, (low + high) / 2];
+    return (low + high) / 2;
+  };
+  const detected = (f, delta) => 1 - phi(inverse(1 - f) - delta);
+  assert.ok(Math.abs(detected(0.01, 2) - 0.37) < 0.005 && Math.abs(detected(0.01, 4) - 0.95) < 0.005);
+  assert.ok(Math.abs(detected(0.001, 2) - 0.14) < 0.005 && Math.abs(detected(0.001, 4) - 0.82) < 0.005);
+  const made = thresholdBench();
   const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
   assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
 });

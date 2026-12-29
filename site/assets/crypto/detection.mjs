@@ -1,4 +1,5 @@
 // The games of the detection lessons, module 6: calculations only, with numbers from a seeded generator.
+import { normal, phi } from './side.mjs';
 
 /** The probabilities of `types` kinds of window: equal, or proportional to 1/i as in Zipf’s law. */
 export function windows(shape, types) {
@@ -94,4 +95,38 @@ export function trueShare({ intrusions, detection, exponent }) {
   const base = intrusions / EVENTS;
   const rate = 10 ** -exponent;
   return (detection * base) / (detection * base + rate * (1 - base));
+}
+
+/**
+ * The threshold, lesson 3 of module 6. The score of a normal event is normal with mean 0, that of a hostile event
+ * normal with mean `separation`, both with unit deviation; on average `hostile` events in a thousand are hostile. The
+ * detector raises an alarm above `threshold`; a false alarm costs 1 and a missed hostile event costs `cost`. Returns,
+ * over the events, the sum of the costs and of their squares, in units of the cost of being always wrong.
+ */
+export function thresholding({ separation, hostile, cost, threshold, events }, next) {
+  const base = hostile / 1000;
+  const worst = 1 - base + cost * base;
+  let sum = 0;
+  let squares = 0;
+  for (let event = 0; event < events; event++) {
+    const bad = next() < base;
+    const score = (bad ? separation : 0) + normal(next);
+    const loss = bad ? (score > threshold ? 0 : cost) : score > threshold ? 1 : 0;
+    sum += loss / worst;
+    squares += (loss / worst) ** 2;
+  }
+  return { sum, squares };
+}
+
+/** The expected cost of a threshold, in units of the cost of being always wrong. */
+export function thresholdCost({ separation, hostile, cost, threshold }) {
+  const base = hostile / 1000;
+  const worst = 1 - base + cost * base;
+  return ((1 - base) * (1 - phi(threshold)) + cost * base * phi(threshold - separation)) / worst;
+}
+
+/** Proposition 2: the threshold of least expected cost, δ/2 + ln(c_FP(1 − π) / (c_FN π)) / δ. */
+export function bestThreshold({ separation, hostile, cost }) {
+  const base = hostile / 1000;
+  return separation / 2 + Math.log((1 - base) / (cost * base)) / separation;
 }

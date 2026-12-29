@@ -156,6 +156,16 @@ export default {
   'falsi allarmi': 'false alarms',
   'Dopo {0} finestre osservate, una finestra normale nuova manca dal profilo con probabilità media {1}, con un errore standard di {2}; la teoria prevede {3}, e la stima di Good e Turing, calcolata sul solo addestramento, dà {4}.':
     'After {0} observed windows, a new normal window is missing from the profile with mean probability {1}, with a standard error of {2}; the theory predicts {3}, and the estimate of Good and Turing, computed on the training alone, gives {4}.',
+  // experiments/detection/threshold.mjs
+  'Separazione δ': 'Separation δ',
+  'Ostili su mille eventi': 'Hostile per thousand',
+  'Costo di una mancanza': 'Cost of a miss',
+  Soglia: 'Threshold',
+  'Eventi per ogni punto': 'Events for each point',
+  soglia: 'threshold',
+  'costo relativo': 'relative cost',
+  'Con la soglia a {0}, il costo medio per evento è una frazione {1} di quello di sbagliare sempre, con un errore standard di {2}; la teoria prevede {3}, e la soglia di costo minimo è {4}.':
+    'With the threshold at {0}, the mean cost per event is a share {1} of that of always being wrong, with a standard error of {2}; the theory predicts {3}, and the threshold of minimum cost is {4}.',
   // experiments/engine/bench.mjs
   'Grafico: {0} secondo {1}': 'Chart: {0} against {1}',
   'Altre prove': 'More trials',

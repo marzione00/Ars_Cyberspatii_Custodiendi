@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.48.0
+
+Terza lezione del modulo 6, «La scelta della soglia»: la curva ROC dalla teoria della rilevazione dei segnali alla valutazione del 1998; il lemma di Neyman e Pearson con la dimostrazione, il caso dei punteggi normali, l’area sotto la curva secondo Hanley e McNeil e la forma esplicita della curva; il costo atteso e la dimostrazione della soglia che lo rende minimo, misurata dal nuovo esperimento `soglia`; l’avversario che si adatta. Una domanda su due curve che si incrociano e un problema sul prezzo di una mancanza.
+
 ## 0.47.0
 
 Seconda lezione del modulo 6, «La frequenza di base»: la fallacia nella forma clinica riportata da Stallings e Brown; la dimostrazione, con il teorema di Bayes, della frazione degli allarmi veri e della condizione perché siano in maggioranza, misurata dal nuovo esperimento `frequenza`; il limite imposto dalla capacità dell’operatore; i numeri di Axelsson e la scelta dell’unità di evento. Una domanda su due rilevatori e un problema sul registro di Axelsson. Le scelte dell’esperimento `profilo` diventano «con coda lunga» ed «equiprobabili».

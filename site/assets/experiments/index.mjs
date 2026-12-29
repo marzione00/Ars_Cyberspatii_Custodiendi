@@ -20,6 +20,7 @@ const EXPERIMENTS = {
   profilo: () => import('./detection/profile.mjs').then(module => module.experiment()),
   prospettive: () => import('./network/validation.mjs').then(module => module.experiment()),
   scambio: () => import('./crypto/switching.mjs').then(module => module.experiment()),
+  soglia: () => import('./detection/threshold.mjs').then(module => module.experiment()),
   speculazione: () => import('./channels/speculation.mjs').then(module => module.experiment()),
   storia: () => import('./web/history.mjs').then(module => module.experiment()),
   tracciamento: () => import('./web/tracking.mjs').then(module => module.experiment()),

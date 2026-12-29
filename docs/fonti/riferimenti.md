@@ -608,6 +608,18 @@ Sono scritti per la lezione la dimostrazione del teorema di Rice nella forma qui
 
 Sono scritti per la lezione la Proposizione 1 con la dimostrazione, il calcolo della capacità dell’operatore, l’esperimento, la domanda e il problema. `tests/unit/detection.test.mjs` confronta gli allarmi simulati con la formula, controlla la soglia della maggioranza e ricalcola i numeri di Axelsson, della domanda e del problema.
 
+## Fonti della lezione sulla scelta della soglia
+
+| Affermazione | Fonte |
+|---|---|
+| Il lemma del 1933 | J. Neyman, E. S. Pearson, *Philosophical Transactions of the Royal Society A* 231, 1933, pp. 289–337 |
+| La teoria della rilevazione dei segnali del 1954 | W. W. Peterson, T. G. Birdsall, W. C. Fox, *Transactions of the IRE Professional Group on Information Theory* 4, 1954, pp. 171–212 |
+| L’area sotto la curva come probabilità che un caso positivo abbia un punteggio più alto di uno negativo | J. A. Hanley, B. J. McNeil, *Radiology* 143, 1982, pp. 29–36 |
+| La valutazione del 1998 del Lincoln Laboratory con le curve ROC confrontate per dominanza; il costo atteso | J. W. Ulvila, J. E. Gaffney, [*Evaluation of Intrusion Detection Systems*](https://nvlpubs.nist.gov/nistpubs/jres/108/6/j86ulv.pdf), *Journal of Research of NIST* 108, 2003, pp. 453–473 |
+| Le misure riunite in un quadro comune; l’avversario che si adatta | A. A. Cárdenas, J. S. Baras, K. Seamon, [*A Framework for the Evaluation of Intrusion Detection Systems*](https://user.eng.umd.edu/~baras/publications/papers/2005/05-37.pdf), IEEE S&P 2006 |
+
+Sono scritti per la lezione la dimostrazione del lemma nella forma qui data, il caso dei punteggi normali, la Proposizione 2 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/detection.test.mjs` confronta i costi simulati con la formula, cerca numericamente il minimo e lo confronta con la soglia della Proposizione 2, e ricalcola i numeri della curva e del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

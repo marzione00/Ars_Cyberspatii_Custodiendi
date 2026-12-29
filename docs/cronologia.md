@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.39.0
+
+Seconda lezione del modulo 4, «Filtri e reti private»: filtri di pacchetti, gateway di circuito e proxy applicativi secondo Anderson; la semantica della prima corrispondenza e il divieto in mancanza di permesso; ingresso, uscita e RFC 2827; la zona demilitarizzata, le reti piccole e BeyondCorp; IPsec, IKE e la finestra contro le ripetizioni della RFC 4303, con la dimostrazione della probabilità di rifiutare un pacchetto onesto ritardato, misurata dal nuovo esperimento `finestra`. Una domanda sulla regola in fondo e un problema sul raddoppio della finestra.
+
 ## 0.38.0
 
 Si apre il modulo 4, Reti, con la lezione «Nomi e instradamento»: i sistemi autonomi e BGP senza controllo degli annunci, il dirottamento di YouTube del 2008 e la regola del prefisso più lungo, RPKI e i suoi limiti; il risolutore, l’identificativo di 16 bit e l’attacco di Kaminsky con nomi sempre nuovi, con la dimostrazione della durata media delle gare, misurata dal nuovo esperimento `avvelenamento` con e senza porta casuale; DNSSEC. Una domanda sul prefisso più specifico e un problema sulle gare di Kaminsky. I calcoli delle reti sono in `crypto/network.mjs`, gli esperimenti in `experiments/network/`.

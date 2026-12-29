@@ -150,6 +150,16 @@ export default {
   'probabilità di avvelenare': 'probability of poisoning',
   'Con {0} risposte false per gara e {1} gare, la memoria del risolutore viene avvelenata con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
     'With {0} forged answers per race and {1} races, the resolver’s cache is poisoned with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
+  // experiments/network/replay.mjs
+  Finestra: 'Window',
+  '32 pacchetti': '32 packets',
+  '64 pacchetti': '64 packets',
+  'Ritardo medio, in intervalli': 'Mean delay, in intervals',
+  'Pacchetti per ogni punto': 'Packets for each point',
+  'ritardo medio': 'mean delay',
+  'pacchetti onesti rifiutati': 'honest packets rejected',
+  'Con una finestra di {0} pacchetti e un ritardo medio di {1} intervalli, il destinatario rifiuta una frazione {2} dei pacchetti onesti, con un errore standard di {3}; la teoria prevede {4}.':
+    'With a window of {0} packets and a mean delay of {1} intervals, the receiver rejects a fraction {2} of the honest packets, with a standard error of {3}; the theory predicts {4}.',
   // figures/engine/player.mjs
   Indietro: 'Back',
   Passo: 'Step',

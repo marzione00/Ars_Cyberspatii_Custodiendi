@@ -23,3 +23,50 @@ export function poisoning({ protection, forged, races, trials }, next) {
 /** The probability of Proposition 1: at least one race won among R. */
 export const poisoned = ({ protection, forged, races }) =>
   1 - (1 - Math.min(1, forged / guesses(protection))) ** (2 ** races);
+
+/**
+ * The anti-replay window of lesson 2 of module 4, after RFC 4303. Packets leave one per interval, numbered in order,
+ * and each one is delayed by an exponential time with mean `delay` intervals. The receiver keeps the highest number
+ * received and rejects a packet more than `window` places behind it. Returns the rejected packets and those counted,
+ * leaving out the last ones, which have fewer followers than in a long stream.
+ */
+export function replay({ window, delay, packets }, next) {
+  const size = Number(window);
+  const tail = Math.ceil(size + 40 * delay + 10);
+  const total = packets + tail;
+  const arrivals = Array.from({ length: total }, (_, i) => [
+    i + (delay > 0 ? -delay * Math.log(1 - next()) : 0),
+    i,
+  ]);
+  arrivals.sort((a, b) => a[0] - b[0]);
+  let highest = -1;
+  let rejected = 0;
+  for (const [, number] of arrivals) {
+    if (number <= highest - size) {
+      if (number < packets) rejected++;
+    } else highest = Math.max(highest, number);
+  }
+  return { rejected, counted: packets };
+}
+
+/**
+ * The probability that a packet is rejected in a long stream: a packet delayed by x is rejected if one sent k ≥ W
+ * places later, delayed by less than x − k, has already arrived. Integrating over the exponential delay x:
+ * 1 − ∫ (1/d) e^(−x/d) ∏_{W ≤ k < x} e^(−(x − k)/d) dx, with Simpson’s rule.
+ */
+export function rejection({ window, delay }) {
+  const size = Number(window);
+  if (delay <= 0) return 0;
+  const high = size + 60 * delay;
+  const steps = 6000;
+  const width = (high - size) / steps;
+  let sum = 0;
+  for (let i = 0; i <= steps; i++) {
+    const x = size + i * width;
+    let exponent = 0;
+    for (let k = size; k < x; k++) exponent += (x - k) / delay;
+    const weight = i === 0 || i === steps ? 1 : i % 2 ? 4 : 2;
+    sum += (weight * Math.exp(-x / delay) * (1 - Math.exp(-exponent))) / delay;
+  }
+  return (sum * width) / 3;
+}

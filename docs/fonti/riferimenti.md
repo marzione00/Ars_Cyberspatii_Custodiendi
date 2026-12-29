@@ -479,6 +479,17 @@ Sono scritti per la lezione le tre regole, la Proposizione 1 con la dimostrazion
 
 Sono scritti per la lezione la Proposizione 1 con la dimostrazione, l’ipotesi di circa $2^{15}$ porte, l’esperimento, la domanda e il problema. `tests/unit/network.test.mjs` confronta le gare simulate con la formula, controlla la media della legge geometrica e ricalcola i numeri del problema.
 
+## Fonti della lezione su filtri e reti private
+
+| Affermazione | Fonte |
+|---|---|
+| Il nome dalla paratia dell’automobile; il dibattito aperto a metà degli anni Novanta; filtri di pacchetti, gateway di circuito e proxy applicativi; i frammenti; HTTPS e i filtri della posta; ingresso e uscita; i server affittati per gli attacchi per riflessione; la zona demilitarizzata, le reti piccole, BeyondCorp | Anderson, §21.4.1, pp. 717–720 |
+| Il filtro d’ingresso dei fornitori | RFC 2827, 2000 |
+| L’associazione di sicurezza, IKE, le impostazioni predefinite a 1024 bit dedotte dalle rivelazioni di Snowden | Anderson, §21.5.2.4, pp. 729–730 |
+| La finestra contro le ripetizioni: almeno 32, predefinita 64; rifiuto dei duplicati e dei numeri a sinistra; aggiornamento dopo la verifica dell’integrità | RFC 4303, §3.4.3 |
+
+Sono scritti per la lezione la semantica della prima corrispondenza, il modello dei ritardi esponenziali, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/network.test.mjs` confronta il flusso simulato con l’integrale e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

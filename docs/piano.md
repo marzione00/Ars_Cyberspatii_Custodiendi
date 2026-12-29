@@ -46,7 +46,7 @@ Il sito rinvia, senza ripeterli, agli argomenti già esposti nei siti gemelli.
 - [x] Modulo 1 completo
 - [x] Fondamenti completi
 - [x] Origini complete
-- [ ] Modulo 2
+- [x] Modulo 2
 - [ ] Crittografia, poi moduli 3 e 4
 - [ ] Moduli 5, 6 e 7
 - [ ] Glossario illustrato, indici e bibliografia ragionata, ricavati dalle lezioni

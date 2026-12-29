@@ -256,6 +256,20 @@ Sono scritti per la lezione i due programmi, la proposizione sul vice e la sua d
 
 Sono scritti per la lezione la dimostrazione nella forma data, il programma del demone, l’esercizio con le due soluzioni accettate, la domanda e il problema. `tests/unit/isolation.test.mjs` costruisce una piccola macchina con modo utente e supervisore e un monitor che emula le trappole, e verifica su programmi casuali l’equivalenza quando ogni istruzione sensibile è privilegiata e la sua caduta quando `popf` non provoca la trappola; controlla poi il demone, le due soluzioni e i numeri del problema.
 
+## Fonti della lezione sul monitor di riferimento nel sistema reale
+
+| Affermazione | Fonte |
+|---|---|
+| I moduli di sicurezza di Linux: ganci prima delle operazioni su oggetti protetti, politiche in moduli caricati | C. Wright, C. Cowan, S. Smalley, J. Morris, G. Kroah-Hartman, 11th USENIX Security Symposium, 2002, pp. 17–31 |
+| La verifica statica della posizione dei ganci; vulnerabilità potenziali fra cui controllo e uso su variabili diverse; una vulnerabilità mostrata sfruttabile | X. Zhang, A. Edwards, T. Jaeger, 11th USENIX Security Symposium, 2002, pp. 33–48, nella [copia](https://www.usenix.org/legacy/events/sec02/full_papers/zhang/zhang_html/index.html) di USENIX |
+| xterm come amministratore in alcune versioni di Unix; `access` seguita da `open`; il nome risolto a ogni uso; il collegamento al file delle password; il conto di amministratore senza password | Bishop, §23.3.1, pp. 661–662 |
+| La correzione: aprire il file e controllare proprietario e permessi attraverso il descrittore | Bishop, §29.5.3.3, pp. 898–899 |
+| `access` da evitare; ridurre l’identità effettiva a quella reale e poi aprire | Linux man-pages, [access(2)](https://manpages.debian.org/bookworm/manpages-dev/access.2.en.html) |
+| La proposta di Dean e Hu: $k$ ripetizioni con verifica dello stesso file, $2k + 1$ corse, $k = 7$; la probabilità per corsa non superiore a $0{,}12$ su un multiprocessore; i labirinti; 92 su cento su FreeBSD, 98 su Linux, cento su Solaris; `access` da non usare mai nei programmi privilegiati | N. Borisov, R. Johnson, N. Sastry, D. Wagner, 14th USENIX Security Symposium, 2005, pp. 303–314, nella [copia](https://static.usenix.org/event/sec05/tech/full_papers/borisov/borisov_html/races.html) di USENIX, che riassume D. Dean, A. J. Hu, 13th USENIX Security Symposium, 2004 |
+| Novanta letture doppie nel nucleo di Linux; sei difetti nuovi in Linux, FreeBSD e Android, tre sfruttabili | P. Wang, J. Krinke, K. Lu, G. Li, S. Dodier-Lazaro, 26th USENIX Security Symposium, 2017, [sommario](https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/wang-pengfei) |
+
+Sono scritti per la lezione il programma di xterm, la proposizione sulle corse e la sua dimostrazione, l’esercizio con le due soluzioni accettate, la domanda e il problema. `tests/unit/races.test.mjs` prova la proposizione per ogni momento che l’avversario può scegliere, simula il controllo ripetuto sotto l’ipotesi di indipendenza, controlla xterm, le due soluzioni e il controllo raddoppiato, e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -415,7 +429,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 
 ## Bishop, *Computer Security: Art and Science*
 
-M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, i capitoli 5 e 6, i §§8.1–8.3, i §§10.1–10.2, il §15.2, i §§16.1, 16.3 e 16.4 e il capitolo 13; degli altri è stato consultato l’indice.
+M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una scansione. La seconda, del 2018, ha capitoli e pagine diversi, e i rinvii del sito vanno intesi alla prima. È il manuale più utile per i modelli formali, con enunciati e dimostrazioni. Sono stati letti i §§2.3–2.7 e 3.1–3.3.1, i capitoli 5 e 6, i §§8.1–8.3, i §§10.1–10.2, il §15.2, i §§16.1, 16.3 e 16.4, i §§23.3.1, 23.4.5.1 e 29.5.3.3 e il capitolo 13; degli altri è stato consultato l’indice.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -433,7 +447,7 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 | 17 (pp. 439–474) | confinamento, canali nascosti | Canali laterali |
 | 18–21 (pp. 477–610) | garanzia, metodi formali, valutazione | Fondamenti |
 | 22 (pp. 613–643) | programmi ostili, teoria | Rilevamento; Ars Cybernetica |
-| 23–25 (pp. 645–770) | vulnerabilità, registri, rilevamento | Rilevamento |
+| 23–25 (pp. 645–770) | vulnerabilità, registri, rilevamento | **Accessi 4** (§23.3.1), Rilevamento |
 | 32 (pp. 935–940) | entropia | Crittografia |
 
 **Passi da non riprendere.**

@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.25.0
+
+Quarta lezione del modulo 2, «Il monitor di riferimento nel sistema reale», che completa il modulo: i moduli di sicurezza di Linux e la verifica statica dei loro ganci; il difetto di xterm descritto da Bishop, scritto nel linguaggio dei permessi; una proposizione sulle corse fra controllo e uso, con la dimostrazione, e i due rimedi del riferimento fissato e del passo indivisibile; il controllo ripetuto di Dean e Hu e l’attacco di Borisov e colleghi con i labirinti di cartelle; le letture doppie nella memoria del nucleo. Un esercizio chiede di correggere xterm, e accetta due soluzioni; una domanda sul descrittore come causa e rimedio e un problema sulle quindici corse.
+
 ## 0.24.0
 
 Terza lezione del modulo 2, «Processi, contenitori e macchine virtuali»: i due stati dei primi calcolatori, gli anelli di Multics e dell’80286; le tre proprietà di Popek e Goldberg e la loro condizione sulle istruzioni sensibili e privilegiate, con la dimostrazione; le diciassette istruzioni del Pentium contate da Robin e Irvine e il caso di `POPF`; la traduzione al volo, la paravirtualizzazione e il supporto dei processori; il contenitore come processo che condivide il nucleo, e il demone di Docker come vice, scritto nel linguaggio dei permessi. Un esercizio chiede di correggere il demone senza togliergli i privilegi, e accetta due soluzioni; una domanda su un errore del nucleo nei contenitori e nelle macchine virtuali e un problema sul costo delle trappole.

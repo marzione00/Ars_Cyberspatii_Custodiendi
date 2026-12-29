@@ -47,7 +47,7 @@
       <div class="group" role="group" aria-label="Systems">
         <span aria-hidden="true">Systems</span>
         <a href="lab.html?module=1">Protocols</a>
-        <span class="soon">Access</span>
+        <a href="lab.html?module=2">Access</a>
         <span class="soon">Side channels</span>
         <span class="soon">Networks</span>
         <span class="soon">Web</span>
@@ -123,15 +123,15 @@
         </div>
         <figure data-program="agent A, B;&#10;nonce Na by A;&#10;nonce Nb by B;&#10;A -&gt; B : {Na, A}pk(B);&#10;B -&gt; A : {Na, Nb}pk(A);&#10;A -&gt; B : {Nb}pk(B);&#10;B authenticates A on Nb;"></figure>
       </li>
-      <li class="soon">
+      <li>
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#varco"/></svg></span>
         <div>
           <p class="eyebrow">Module 2</p>
-          <h3>Access control and isolation</h3>
+          <h3><a href="lab.html?module=2">Access control and isolation</a></h3>
           <p class="use">Identities, permissions, processes, virtual machines.</p>
           <p>From the model to its implementation: permissions and capabilities in operating systems, the management of identities, the boundaries between processes and between machines, the reference monitor and the conditions it must satisfy.</p>
         </div>
-        <span class="state">in preparation</span>
+        <figure data-language="permissions" data-program="subject user, bank, fake;&#10;object pw, session;&#10;right knows, trusts, opens;&#10;user knows pw;&#10;user trusts bank;&#10;command lure(u) then u trusts fake;&#10;command type(u, s) if u knows pw and u trusts s then s knows pw;&#10;command login(p) if p knows pw then p opens session;&#10;never fake opens session;"></figure>
       </li>
       <li class="soon">
         <span class="stand"><svg class="symbol" width="70" height="70" aria-hidden="true"><use href="../assets/images/symbols.svg#emissione"/></svg></span>
@@ -192,7 +192,7 @@
         <p>The laboratory has three languages, with few instructions each. The first describes a protocol: who takes part, which values are fresh, the messages, the properties. The second, in the Models part, describes permissions and commands; the third, programs with secret and public variables. A guide lists the instructions and puts them in the program; the drawing follows the text while you write it.</p>
       </div>
     </section>
-    <p class="note">The attacks shown act on abstract models, and no program of the site communicates with other systems. The site is under construction: the first twenty-two lessons are published.</p>
+    <p class="note">The attacks shown act on abstract models, and no program of the site communicates with other systems. The site is under construction: the first twenty-three lessons are published.</p>
     <p class="note" role="status" id="offline" hidden></p>
   </main>
   <footer class="signature">

@@ -23,6 +23,7 @@ import { protocols } from './protocols.mjs';
 const ALL = [protocols, permissions, flows];
 const OF = {
   modelli: permissions,
+  2: permissions,
   'modelli/06-flusso-nei-programmi': flows,
   '0/02-saltzer-e-schroeder': permissions,
 };

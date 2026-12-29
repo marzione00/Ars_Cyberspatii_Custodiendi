@@ -63,6 +63,8 @@ export const MODULES = [
     title: it`Controllo degli accessi e isolamento`,
     use: it`Identità, permessi, processi, macchine virtuali.`,
     about: it`Dal modello alla realizzazione: permessi e capacità nei sistemi operativi, gestione delle identità, confini fra processi e fra macchine, il monitor di riferimento e le condizioni che deve rispettare.`,
+
+    ready: true,
   },
   {
     id: '3',

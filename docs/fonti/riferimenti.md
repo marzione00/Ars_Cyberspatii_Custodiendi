@@ -213,6 +213,20 @@ Sono scritti per la lezione la lettura degli elenchi di fiducia come mappa, la p
 
 Sono scritti per la lezione la dimostrazione nella forma data, la lettura del programma Python come nastro letto due volte, i casi di $t$, l’argomento sui punti fissi infiniti, il confronto fra le definizioni, la domanda e il problema. `tests/unit/recursion.test.mjs` esegue la costruzione della dimostrazione in un piccolo linguaggio di espressioni interpretato dalla prova, per tre scelte di $t$, e controlla che la riga di Python stampi sé stessa.
 
+## Fonti della lezione sull’autenticazione delle persone
+
+| Affermazione | Fonte |
+|---|---|
+| Ciò che la persona sa, possiede, è e fa | Stallings e Brown, §3.1 |
+| Impronte con sale e funzione lenta | Anderson, §3.4.9.1; Stallings e Brown, §3.2 |
+| La soglia, la frequenza di falsa corrispondenza e quella di falsa non corrispondenza | Stallings e Brown, §3.4 |
+| Quasi settanta milioni di password di Yahoo! raccolte nel 2011; circa un conto su cento con dieci tentativi; meno di 10 bit contro chi prova in rete e circa 20 contro chi prova sul proprio calcolatore; l’entropia minima e le metriche di indovinamento parziale | J. Bonneau, «The Science of Guessing», IEEE Symposium on Security and Privacy, 2012 |
+| Almeno 15 caratteri per una password usata da sola, 8 con un secondo fattore; il limite dei tentativi falliti con tetto di cento consecutivi; il confronto con gli elenchi di password compromesse; il cambio soltanto in caso di furto | NIST, [SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), versione finale del luglio 2025 |
+| La Web Authentication raccomandata dal W3C il 4 marzo 2019; credenziali legate al sito, origine inserita dal browser | W3C, [annuncio](https://www.w3.org/blog/2019/03/web-authentication-level-1-is-a-w3c-recommendation) e [specifica](https://www.w3.org/TR/webauthn-1/) |
+| I consigli delle banche contro i siti contraffatti, aggirati uno dopo l’altro; il rimedio nel progetto | Anderson, §3.4.4.6, pp. 102–103 |
+
+Sono scritti per la lezione la proposizione sull’ordine ottimo dei tentativi e la sua dimostrazione per scambio, il modello del sito contraffatto nel linguaggio dei permessi, l’esercizio, la domanda e il problema. `tests/unit/authentication.test.mjs` confronta la proposizione con la ricerca esaustiva su distribuzioni casuali, controlla i numeri del problema e verifica che togliendo alla soluzione il nome del sito, o lasciando che la firma raggiunga un sito diverso, il sito contraffatto torni ad aprire la sessione.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -327,13 +341,13 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
 | 1 (pp. 3–16) | politica, meccanismo, garanzia, incentivo; definizioni | **Fondamenti 1** |
 | 2 (pp. 17–62) | gli avversari: Stati, criminalità, dilettanti; attribuzione | Fondamenti, Conflitto |
-| 3 (pp. 63–118) | psicologia, inganno, password | Accessi |
+| 3 (pp. 63–118) | psicologia, inganno, password | **Accessi 1** (§§3.4.4.6, 3.4.9.1), Accessi |
 | 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
 | 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | Accessi |
@@ -416,13 +430,13 @@ M. Bishop, Pearson, 2003: è la **prima** edizione, in ristampa, letta da una sc
 
 ## Stallings e Brown, *Computer Security: Principles and Practice*
 
-W. Stallings, L. Brown, 5ª ed., Pearson, 2024. È un panorama aggiornato e descrittivo, utile per norme, sistemi reali e terminologia; la parte formale si riduce al modello di Bell e LaPadula. La copia consultata è un’edizione elettronica senza le pagine della stampa, e i rinvii sono quindi ai paragrafi. Sono stati letti i §§1.4, 1.5, 4.1–4.3, 4.5 e 14.3, parte del 2.1, il paragrafo sulla frequenza di base nel §8.2 e il §23.1 fino ai domini; degli altri è stato consultato l’indice.
+W. Stallings, L. Brown, 5ª ed., Pearson, 2024. È un panorama aggiornato e descrittivo, utile per norme, sistemi reali e terminologia; la parte formale si riduce al modello di Bell e LaPadula. La copia consultata è un’edizione elettronica senza le pagine della stampa, e i rinvii sono quindi ai paragrafi. Sono stati letti i §§1.4, 1.5, 3.1, 4.1–4.3, 4.5 e 14.3, parte dei §§2.1, 3.2 e 3.4, il paragrafo sulla frequenza di base nel §8.2 e il §23.1 fino ai domini; degli altri è stato consultato l’indice.
 
 | Paragrafi | Argomento | Dove serve |
 |---|---|---|
 | 1.4–1.6 | principi di progetto, superfici e alberi di attacco | **Fondamenti 2** (§1.4), **Fondamenti 3** (§1.5) |
 | 2, 20, 21 | cifrari, impronte, chiavi pubbliche | Crittografia |
-| 3 | autenticazione delle persone, biometria | Accessi |
+| 3 | autenticazione delle persone, biometria | **Accessi 1** (§§3.1, 3.2, 3.4) |
 | 4 | DAC, MAC, ruoli, attributi, identità federate | **Modelli 1**, Accessi |
 | 5 | basi di dati, iniezioni, inferenza | Web |
 | 6 | programmi ostili | Rilevamento |

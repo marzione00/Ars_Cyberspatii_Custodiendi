@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.22.0
+
+Si apre il modulo 2, «Controllo degli accessi e isolamento», con la lezione «Identità e autenticazione delle persone»: identificazione e autenticazione, i quattro tipi di prova, una proposizione sull’ordine ottimo dei tentativi con la sua dimostrazione per scambio, l’entropia minima e i dati di Bonneau sulle password di Yahoo!, le linee guida del NIST del 2025, la soglia delle caratteristiche fisiche, il sito contraffatto che inoltra password e codice monouso, scritto nel linguaggio dei permessi, e la firma legata al nome del sito della Web Authentication; l’argomento di Anderson contro l’addestramento come rimedio. Un esercizio chiede di correggere l’accesso alla banca senza far riconoscere il sito alla banca; una domanda sulla scadenza periodica delle password e un problema che confronta i tentativi in rete con quelli sul proprio calcolatore. Il modulo ha la sua scheda e il suo disegno nella pagina d’ingresso.
+
 ## 0.21.0
 
 Sesta lezione delle Origini, «Da Wiener a Gibson, la parola ciberspazio», che completa il modulo: la cibernetica di Wiener e gli automi di von Neumann, con rinvio ad Ars Cybernetica; il secondo teorema di ricorsione di Kleene con la sua dimostrazione e i casi del programma che stampa sé stesso, del virus, dell’argomento di Cohen e del compilatore di Thompson; i punti fissi infiniti e le varianti dei virus; le restrizioni indicate da Cohen; la parola di Gibson, la dichiarazione di Barlow, le definizioni del Dipartimento della Difesa statunitense, la NATO a Varsavia e il decreto-legge italiano del 2021. Una domanda su un linguaggio senza virus e un problema su un rilevatore impossibile.

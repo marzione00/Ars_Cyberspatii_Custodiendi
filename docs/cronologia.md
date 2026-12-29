@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.53.0
+
+La lezione «Le norme», terza del modulo 7: la Convenzione di Budapest e la Convenzione delle Nazioni Unite contro il crimine informatico; il Manuale di Tallinn 2.0 come interpretazione del diritto esistente; le undici norme volontarie del 2015 e la risoluzione 70/237; la dimostrazione che la moderazione reciproca, sostenuta dalla regola del grilletto, regge esattamente quando il peso del futuro supera una soglia che cresce al diminuire della probabilità di attribuire un attacco. Una domanda sulle norme che non obbligano e un problema sull’ombra del futuro.
+
 ## 0.52.0
 
 La lezione «L’attribuzione», seconda del modulo 7: il modello Q di Rid e Buchanan con i livelli tattico, operativo e strategico e la comunicazione; APT1 e l’ipotesi alternativa che Mandiant nominava; la dimostrazione che le quote si moltiplicano per i rapporti di verosimiglianza e che un indizio falsificabile con probabilità $q$ pesa al più $1/q$; Olympic Destroyer, l’intestazione contraffatta e le attribuzioni dei governi statunitense e britannico. Una domanda sull’ipotesi improbabile e un problema su tre indizi.

@@ -42,3 +42,26 @@ test('l’attribuzione: le quote si moltiplicano, un indizio falsificabile pesa 
   assert.equal(0.25 * 3 * 2 * 5, 7.5);
   assert.ok(Math.abs(probability(7.5) - 0.88) < 0.005);
 });
+
+test('le norme: la soglia della moderazione con attribuzione incerta, e i numeri del problema', () => {
+  const threshold = (T, R, P, a) => (T - R) / (T - R + a * (R - P));
+  // Restraint forever against one attack followed by the rule: the deviation gains exactly when δ is below the threshold.
+  const gain = (T, R, P, a, delta) => T + (delta * (a * P + (1 - a) * R)) / (1 - delta) - R / (1 - delta);
+  for (const [T, R, P] of [
+    [5, 3, 1],
+    [4, 3, 0],
+    [10, 2, 1],
+  ])
+    for (const a of [1, 0.6, 0.25, 0.05]) {
+      const delta = threshold(T, R, P, a);
+      assert.ok(Math.abs(gain(T, R, P, a, delta)) < 1e-9);
+      if (delta < 0.99) assert.ok(gain(T, R, P, a, delta + 0.01) < 0);
+      assert.ok(gain(T, R, P, a, delta - 0.01) > 0);
+    }
+  assert.ok(Math.abs(threshold(5, 3, 1, 1) - (5 - 3) / (5 - 1)) < 1e-12);
+  assert.ok(threshold(5, 3, 1, 1e-9) > 0.999999);
+  assert.equal(threshold(5, 3, 1, 1), 0.5);
+  assert.ok(Math.abs(threshold(5, 3, 1, 0.5) - 0.667) < 0.001);
+  assert.ok(Math.abs(threshold(5, 3, 1, 0.25) - 0.8) < 1e-12);
+  assert.ok(Math.abs(threshold(5, 3, 1, 1 / 3) - 0.75) < 1e-12);
+});

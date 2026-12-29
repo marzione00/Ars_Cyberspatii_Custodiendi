@@ -679,6 +679,20 @@ Sono scritti per la lezione la Proposizione 1 con la dimostrazione, la discussio
 
 **Passi da non riprendere.** L’articolo di Dark Reading riferisce soltanto che un’intestazione era stata contraffatta; la corrispondenza esatta con i campioni di Lazarus viene dall’analisi pubblicata da Kaspersky.
 
+## Fonti della lezione sulle norme
+
+| Affermazione | Fonte |
+|---|---|
+| L’apertura alla firma a Budapest il 23 novembre 2001, l’entrata in vigore il 1° luglio 2004, i reati e i poteri di indagine | Consiglio d’Europa, Convenzione sulla criminalità informatica, STE n. 185 |
+| L’adozione senza votazione del 24 dicembre 2024 con la risoluzione 79/243; l’apertura alla firma ad Hanoi il 25 ottobre 2025; l’entrata in vigore novanta giorni dopo la quarantesima ratifica | UNODC, [pagina della Convenzione](https://unodc.org/unodc/en/cybercrime/convention/home.html); [comunicato del Presidente dell’Assemblea generale](https://www.un.org/pga/79/2024/12/24/press-release-un-general-assembly-adopts-landmark-convention-on-cybercrime), 24 dicembre 2024; [UN News](https://news.un.org/en/story/2025/10/1166182), ottobre 2025 |
+| Il primo manuale del 2013, il Manuale di Tallinn 2.0 del 2017, le 154 regole con i commenti che registrano i disaccordi | M. N. Schmitt (a cura di), *Tallinn Manual 2.0 on the International Law Applicable to Cyber Operations*, Cambridge University Press, 2017 |
+| Il manuale che sosterrebbe l’accusa anche contro un paese della NATO | Anderson, §23.8.4 |
+| Il rapporto del luglio 2015, i venti Stati, le norme volontarie e non vincolanti, fra cui quelle sulle infrastrutture critiche | Nazioni Unite, [A/70/174](https://www.dfat.gov.au/sites/default/files/ungge-2015-a70174.pdf), 22 luglio 2015, §13 |
+| La risoluzione del 23 dicembre 2015 che invita gli Stati a lasciarsi guidare dal rapporto | Nazioni Unite, [A/RES/70/237](https://digitallibrary.un.org/record/815989/files/A_RES_70_237-EN.pdf) |
+| I tornei, i pagamenti 5, 3, 1 e 0, l’ombra del futuro | R. Axelrod, *The Evolution of Cooperation*, Basic Books, 1984 |
+
+Sono scritti per la lezione il modello del grilletto con attribuzione incerta, la Proposizione 1 con la dimostrazione, la domanda e il problema. `tests/unit/conflict.test.mjs` controlla che alla soglia la deviazione non guadagni né perda, che sotto la soglia convenga e sopra no, e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

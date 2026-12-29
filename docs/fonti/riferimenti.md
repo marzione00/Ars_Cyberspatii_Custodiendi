@@ -155,6 +155,28 @@ Sono scritti per la lezione la proposizione nella forma data e la sua dimostrazi
 
 Sono scritti per la lezione la lettura delle tre condizioni come risposta a tre modi di aggirare la protezione, la dimostrazione della proposizione, il caso logaritmico, le due conseguenze per la sicurezza, la domanda e il conto della chiave di 72 bit. `tests/unit/multics.test.mjs` controlla le righe e le colonne della tabella, il limite su intensità scelte, su intensità casuali e con una simulazione delle prove, il caso logaritmico e tutti i numeri della domanda e del problema.
 
+## Fonti della lezione sulla chiave pubblica
+
+| Affermazione | Fonte |
+|---|---|
+| La gestione delle chiavi come problema delle forze armate; il rapporto dei Bell Laboratories dell’ottobre 1944 sul rumore aggiunto dal destinatario; il rapporto di Ellis del gennaio 1970 e la dimostrazione di esistenza con le tabelle; Cocks il 20 novembre 1973, $N = PQ$ e $C = M^N \bmod N$; Williamson il 21 gennaio 1974 e il 10 agosto 1976; lo scambio di Diffie e Hellman uguale a quello di Williamson salvo la restrizione a $q$ primo | J. H. Ellis, [*The History of Non-Secret Encryption*](https://www.cryptocellar.org/cesg/ellis.pdf), CESG; il rapporto di Williamson nella [copia](https://webarchive.nationalarchives.gov.uk/ukgwa/20081022185524mp_/http://www.cesg.gov.uk/publications/media/secenc.pdf) degli archivi nazionali britannici; C. Cocks, [presentazione](https://iacr.org/conferences/eurocrypt2008/sessions/CliffordCocks_20080417.pdf) a Eurocrypt 2008 |
+| La sezione del GCHQ che progettava i cifrari per il governo e le forze armate | D. Campbell, *Times Higher Education*, «Going to war over prime numbers» |
+| La pubblicazione del dicembre 1997, Ellis morto pochi giorni prima | B. Schneier, [*The Secret Story of Non-Secret Encryption*](https://www.schneier.com/essays/archives/1998/04/the_secret_story_of.html), 1998; la data di morte, 25 novembre 1997, dalle biografie correnti |
+| Il segreto che impedì l’uso, la distribuzione elettronica delle chiavi nel ministero della Difesa dal 1992, la firma digitale non inventata nel GCHQ | Anderson, cap. 5, p. 205 |
+| La proposta di Merkle per il corso di Hoffman nell’autunno 1974, il rifiuto, l’invio alle *Communications of the ACM* nell’agosto 1975, il giudizio del revisore, la pubblicazione dopo quasi tre anni | R. Merkle, [pagina sul 1974](https://www.merkle.com/1974/) |
+| Il metodo degli enigmi, gli identificatori e le chiavi ricavati da due chiavi segrete, la soluzione di circa $N/2$ enigmi da parte di chi ascolta, il lavoro che cresce come il quadrato, l’esempio dei 30 bit, la congettura di un metodo esponenziale e la nota sul sistema con Hellman; ricevuto nell’agosto 1975, rivisto nel settembre 1977 | R. C. Merkle, *Communications of the ACM* 21 (4), 1978, pp. 294–299, dalla [copia](https://ralphmerkle.com/1974/PuzzlesAsPublished.pdf) dell’autore |
+| Il sistema dello zaino rotto da Shamir nel 1982 | A. Shamir, «A Polynomial Time Algorithm for Breaking the Basic Merkle-Hellman Cryptosystem», FOCS 1982 e Crypto ’82 |
+| Impagliazzo e Rudich (STOC 1989), il limite di ordine $n^2$ con un oracolo casuale | B. Barak, M. Mahmoody, [CRYPTO 2009](https://www.iacr.org/archive/crypto2009/56770369/56770369.pdf) e [arXiv:0801.3669](https://arxiv.org/abs/0801.3669) |
+| Il cifrario a chiave pubblica, la funzione con botola, la firma digitale | W. Diffie, M. E. Hellman, *IEEE Transactions on Information Theory* 22 (6), 1976, pp. 644–654; la concezione della funzione con botola senza esempi, secondo l’articolo di RSA |
+| RSA: ricevuto il 4 aprile 1977; $d$ scelto per primo; l’esempio con $p = 47$, $q = 59$, $d = 157$, $e = 17$ e il blocco 920 che diventa 948; la tabella con l’algoritmo di Schroeppel e un microsecondo per operazione | R. L. Rivest, A. Shamir, L. Adleman, [*Communications of the ACM* 21 (2), 1978](https://people.csail.mit.edu/rivest/Rsapaper.pdf), pp. 120–126 |
+| La sfida su *Scientific American* nell’agosto 1977, il premio di cento dollari, i quaranta milioni di miliardi di anni | Stallings e Brown, §2.3; M. Gardner, *Scientific American* 237 (2), 1977 |
+| La stima di Rivest per 125 cifre a un nanosecondo, il suo ricordo mancante e l’ipotesi del metodo rho; il 2 aprile 1994; circa 600 contributori e più di 1600 macchine; 4000–6000 MIPS-anni; il crivello quadratico con due grandi primi; la conclusione sui moduli di 512 bit | D. Atkins, M. Graff, A. K. Lenstra, P. C. Leyland, ASIACRYPT 1994, nella [copia](https://people.math.wisc.edu/~nboston/10.1.1.45.8977.pdf) dell’Università del Wisconsin; il valore di RSA-129 e i fattori nell’[annuncio](https://diswww.mit.edu/charon.mit.edu/ca/5422) del 1994 |
+| RSA-130 nel 1996 con il crivello dei campi di numeri e circa un quinto del lavoro | Stallings e Brown, §21.4, tabella 21.2 |
+| La lettera di Meyer del luglio 1977, il convegno di Ithaca, gli articoli presentati dai relatori | M. B. Wallerstein, in [*Scientific Communication and National Security*](https://www.nationalacademies.org/read/253/chapter/14), National Academies, 1982; Senato degli Stati Uniti, [rapporto](https://www.intelligence.senate.gov/sites/default/files/publications/95nsa.pdf) del 1978 |
+| I primi standard post-quantistici del NIST, 13 agosto 2024 | [NIST](https://www.nist.gov/news-events/news/2024/08/announcing-approval-three-federal-information-processing-standards-fips) |
+
+Sono scritti per la lezione la proposizione sugli enigmi nella forma data e la sua dimostrazione, la lettura della botola nei due sensi, la ragione della correttezza di RSA, il sistema di Cocks come caso $e = n$, l’equivalenza fra $(p-1)(q-1)$ e i fattori, la domanda con il confronto fra la stima divulgata e la tabella dell’articolo, e il problema. `tests/unit/publickey.test.mjs` controlla la proposizione esattamente su piccoli casi e con una simulazione, l’esempio di RSA e il sistema di Cocks su ogni messaggio minore di 2773, i fattori di RSA-129 e tutti i numeri della domanda e del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -383,6 +405,7 @@ W. Stallings, L. Brown, 5ª ed., Pearson, 2024. È un panorama aggiornato e desc
 |---|---|---|
 | 2.1 | il 3DES sarebbe una scelta appropriata «for decades to come», se contasse soltanto la sicurezza, per la chiave di 168 bit | il NIST ne ha vietato l’uso per cifrare dopo il 31 dicembre 2023 e ha ritirato la norma SP 800-67 il 1º gennaio 2024; pesano il blocco di 64 bit e una robustezza effettiva di circa 112 bit |
 | 4.3 | presenta la matrice e cita Harrison, Ruzzo e Ullman | non accenna al risultato di indecidibilità: per quello si usa Bishop |
+| 21.4 | nella tabella 21.2 il numero di 129 cifre ha 428 bit | 428 bit spettano a $10^{129}$; RSA-129 vale circa $1{,}14 \cdot 10^{128}$ e ha 426 bit, come controlla `tests/unit/publickey.test.mjs` |
 | intero volume | | nel testo non compaiono esecuzione speculativa (Spectre, Meltdown) né riservatezza differenziale: per i moduli 3 e 5 servono altre fonti |
 
 ## Biblioteca di riferimento

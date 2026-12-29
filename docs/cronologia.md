@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.19.0
+
+Quarta lezione delle Origini, «La chiave pubblica»: la cifratura non segreta di Ellis, Cocks e Williamson nel GCHQ, gli enigmi di Merkle con una proposizione sul lavoro atteso di chi ascolta e i risultati di Impagliazzo e Rudich e di Barak e Mahmoody sul limite quadratico, i concetti di Diffie e Hellman, la costruzione di RSA con la ragione per cui la decifrazione funziona e l’esempio dell’articolo, la sfida di Gardner e la fattorizzazione di RSA-129, la lettera di Meyer. Una domanda sulla stima del 1977 e un problema sul costo degli enigmi.
+
 ## 0.18.0
 
 Terza lezione delle Origini, «Multics e il rapporto Anderson»: l’incidente del file delle password in CTSS, la protezione in Multics secondo Saltzer, i rapporti di Ware e di James Anderson, il monitor di riferimento con le sue tre condizioni, il limite di Bishop e Bloomfield sui guasti residui dopo le prove, con la sua dimostrazione e il caso delle intensità distribuite in scala logaritmica, la valutazione di Karger e Schell con la tabella delle ore spese per ogni attacco e le due botole, il libro arancione, la classe B2 e seL4. Una domanda sulle prove di penetrazione e un problema sull’esempio di Ross Anderson dell’attaccante e del difensore.

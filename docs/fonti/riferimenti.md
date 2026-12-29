@@ -438,6 +438,18 @@ Sono scritti per la lezione la Proposizione 1 con la dimostrazione, l’esperime
 
 Sono scritti per la lezione il modello dell’attacco con letture di disturbo uniformi, la Proposizione 1 con la dimostrazione, il calcolo esatto con il principio di inclusione ed esclusione, l’esperimento, la domanda e il problema. `tests/unit/side.test.mjs` confronta l’attacco simulato con la probabilità esatta, controlla che questa stia sopra il limite e ricalcola i numeri del problema.
 
+## Fonti della lezione sull’esecuzione speculativa
+
+| Affermazione | Fonte |
+|---|---|
+| Percival 2005, le mancanze di AES in un altro filo d’esecuzione; Acıiçmez, Koç e Seifert, la chiave dal predittore dei salti; Meltdown e Spectre scoperte da più gruppi e comunicate ai produttori; la riprogettazione annunciata da Intel e Arm, fino al 15% di prestazioni con alcuni carichi; gli strumenti di verifica che controllano il risultato e non il tempo | Anderson, §19.4.5, pp. 657–659 |
+| La riga `if (x < array1_size) y = array2[array1[x] * 512];`, l’addestramento del predittore, `array1_size` fuori dalla cache, il byte riletto con Flush+Reload; la lettura dello spazio di indirizzi del browser da JavaScript | P. Kocher et al., IEEE S&P 2019, e le diapositive della presentazione |
+| La gara fra lettura e controllo dei privilegi; l’intera memoria fisica su Linux e OS X; fino a 503 KB/s; KAISER, nato contro gli attacchi a KASLR | M. Lipp et al., USENIX Security 2018, nella [versione arXiv](https://arxiv.org/abs/1801.01207) |
+| `performance.now()` da 5 a 20 µs e `SharedArrayBuffer` disattivato il 4 gennaio 2018, misure parziali e temporanee; la stessa funzione disattivata da Edge e Chrome | Mozilla, [MFSA 2018-01](https://www.mozilla.org/en-US/security/advisories/mfsa2018-01/) e il blog di sicurezza del 3 gennaio 2018; messaggio alla lista webkit-dev del 5 gennaio 2018 |
+| La disuguaglianza per somme di termini limitati | W. Hoeffding, *Journal of the American Statistical Association* 58, 1963 |
+
+Sono scritti per la lezione il modello dei tentativi con speculazione e rumore, la Proposizione 1 con la dimostrazione, il calcolo esatto, l’esperimento, la domanda e il problema. `tests/unit/side.test.mjs` controlla i casi estremi e la barriera, confronta la lettura simulata con la probabilità esatta e con il limite, e ricalcola i numeri del problema.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -552,7 +564,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.4.1.1, 5.4.3.1, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2, 5.7.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 9.6.3, 12.2, 12.4.3, 19.4–19.4.2, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.4.1.1, 5.4.3.1, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2, 5.7.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 9.6.3, 12.2, 12.4.3, 19.4–19.4.2, 19.4.5, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -571,7 +583,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 13, 14, 16 | serrature, contatori, stampa di sicurezza | esempi |
 | 15 (pp. 529–548) | autenticazione incondizionata, controllo condiviso | Crittografia |
 | 17 (pp. 571–598) | biometria, errori dei due tipi | Accessi, Rilevamento |
-| 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | **Canali laterali 1** (§19.4), **Canali laterali 2** (§§19.4.1, 19.4.2), **Canali laterali 3** (§19.4.1), Canali laterali |
+| 18, 19 (pp. 599–666) | resistenza alla manomissione, canali laterali | **Canali laterali 1** (§19.4), **Canali laterali 2** (§§19.4.1, 19.4.2), **Canali laterali 3** (§19.4.1), **Canali laterali 4** (§19.4.5), Canali laterali |
 | 20 (pp. 667–698) | Signal, Tor, moduli hardware, registri distribuiti | Crittografia, Reti |
 | 21 (pp. 699–736) | instradamento, nomi, negazione del servizio, malware, certificati | Reti, Rilevamento, **Fondamenti 4** (§§21.3.1, 21.6) |
 | 22 (pp. 737–776) | telefoni, applicazioni | Reti, Accessi, **Fondamenti 2** (§22.4.1.3) |

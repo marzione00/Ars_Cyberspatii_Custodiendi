@@ -12,6 +12,7 @@ const EXPERIMENTS = {
   logaritmo: () => import('./crypto/logarithm.mjs').then(module => module.experiment()),
   lunghezza: () => import('./crypto/length.mjs').then(module => module.experiment()),
   scambio: () => import('./crypto/switching.mjs').then(module => module.experiment()),
+  speculazione: () => import('./channels/speculation.mjs').then(module => module.experiment()),
 };
 export const NAMES = Object.keys(EXPERIMENTS);
 

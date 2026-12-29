@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.36.0
+
+Quarta lezione del modulo 3, «L’esecuzione speculativa»: le istruzioni eseguite in anticipo e le righe che restano nella cache; la prima variante di Spectre e la lettura dal JavaScript; Meltdown e KAISER; la dimostrazione, con la disuguaglianza di Hoeffding, di quanti tentativi bastano per leggere un byte, misurata dal nuovo esperimento `speculazione` con e senza barriera; le barriere, i cronometri ridotti dei browser e il punto cieco della verifica dei processori. Una domanda sul cronometro meno preciso e un problema su metà delle speculazioni.
+
 ## 0.35.0
 
 Terza lezione del modulo 3, «La cache»: la cache condivisa fra processi isolati, l’osservazione di Kelsey, Schneier, Wagner e Hall; le tabelle di AES e i bit alti della chiave rivelati dal primo giro; Evict+Time e Prime+Probe secondo Osvik, Shamir e Tromer, il lavoro di Bernstein, Flush+Reload di Yarom e Falkner; la dimostrazione di quante cifrature bastano, con il limite $1 - (L-1)q^N$, misurata dal nuovo esperimento `cache` contro la probabilità esatta per inclusione ed esclusione. Una domanda sulle pagine condivise e un problema sulle righe della tabella.

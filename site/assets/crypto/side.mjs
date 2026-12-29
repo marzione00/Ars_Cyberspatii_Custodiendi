@@ -138,3 +138,67 @@ export function cacheSuccess({ lines, others, encryptions }) {
   }
   return Math.min(1, Math.max(0, success));
 }
+
+/** The binomial probabilities of 0 … n successes with probability p, computed by recurrence. */
+function binomial(n, p) {
+  const values = new Array(n + 1).fill(0);
+  if (p <= 0) values[0] = 1;
+  else if (p >= 1) values[n] = 1;
+  else {
+    values[0] = (1 - p) ** n;
+    for (let k = 1; k <= n; k++) values[k] = (values[k - 1] * (n - k + 1) * p) / (k * (1 - p));
+  }
+  return values;
+}
+
+/**
+ * The speculative read of lesson 4 of module 3. In each attempt the speculation opens with probability `speculation`
+ * (zero behind a fence) and loads the line of the probe array that encodes the secret byte; every line, the right one
+ * included, is also found hot by noise with probability `noise`. After `attempts` attempts the attacker keeps the value
+ * whose line was hot most often, choosing at random among ties. Returns the bytes recovered among `trials`.
+ */
+export function speculativeRead({ mitigation, speculation, noise, attempts, trials }, next) {
+  const opens = mitigation === 'fence' ? 0 : speculation / 100;
+  const hot = noise / 100;
+  const counts = new Array(256);
+  let found = 0;
+  for (let trial = 0; trial < trials; trial++) {
+    const secret = Math.floor(next() * 256);
+    counts.fill(0);
+    for (let a = 0; a < attempts; a++) {
+      const loaded = next() < opens;
+      for (let value = 0; value < 256; value++)
+        if ((loaded && value === secret) || next() < hot) counts[value]++;
+    }
+    const top = Math.max(...counts);
+    const best = [];
+    counts.forEach((count, value) => count === top && best.push(value));
+    if (best[Math.floor(next() * best.length)] === secret) found++;
+  }
+  return found;
+}
+
+/**
+ * The exact probability of success of speculativeRead. The right line is hot T times, T binomial with probability
+ * s + (1 − s)f; each of the 255 others W times, W binomial with probability f. With x = P(W = c) and y = P(W < c), the
+ * chance of winning with c, ties included, is ((x + y)^256 − y^256) / (256 x), the mean of (x + y)^k y^(255 − k).
+ */
+export function speculativeSuccess({ mitigation, speculation, noise, attempts }) {
+  const s = mitigation === 'fence' ? 0 : speculation / 100;
+  const f = noise / 100;
+  const right = binomial(attempts, s + (1 - s) * f);
+  const wrong = binomial(attempts, f);
+  let below = 0;
+  let success = 0;
+  for (let c = 0; c <= attempts; c++) {
+    const x = wrong[c];
+    const y = below;
+    // ((x + y)^256 − y^256) / (256 x), written as a sum of positive terms to avoid cancellation.
+    let win = 0;
+    for (let k = 0; k < 256; k++) win += (x + y) ** k * y ** (255 - k);
+    win /= 256;
+    success += right[c] * win;
+    below += x;
+  }
+  return Math.min(1, Math.max(0, success));
+}

@@ -52,6 +52,18 @@ export default {
     'With a delay of {0} standard deviations and three measurements per bit, the receiver gets a fraction {1} of the bits wrong; the channel carries {2} bits per measurement, with a standard error of {3}; the theory predicts {4}.',
   'Con un ritardo di {0} deviazioni standard e una misura per bit, il ricevitore sbaglia una frazione {1} dei bit; il canale porta {2} bit per misura, con un errore standard di {3}; la teoria prevede {4}.':
     'With a delay of {0} standard deviations and one measurement per bit, the receiver gets a fraction {1} of the bits wrong; the channel carries {2} bits per measurement, with a standard error of {3}; the theory predicts {4}.',
+  // experiments/channels/speculation.mjs
+  'Dopo il controllo': 'After the check',
+  'nessuna barriera': 'no fence',
+  'una barriera': 'a fence',
+  'Speculazioni riuscite, %': 'Successful speculations, %',
+  'Righe calde per rumore, %': 'Lines hot by noise, %',
+  Tentativi: 'Attempts',
+  tentativi: 'attempts',
+  'Con la barriera e {0} tentativi, il byte segreto viene trovato con frequenza {1}, con un errore standard di {2}; la teoria prevede {3}, cioè una scelta a caso.':
+    'With the fence and {0} attempts, the secret byte is found with frequency {1}, with a standard error of {2}; the theory predicts {3}, that is a random choice.',
+  'Con il {0}% di speculazioni riuscite, il {1}% di righe calde per rumore e {2} tentativi, il byte segreto viene trovato con frequenza {3}, con un errore standard di {4}; la teoria prevede {5}.':
+    'With {0}% of successful speculations, {1}% of lines hot by noise and {2} attempts, the secret byte is found with frequency {3}, with a standard error of {4}; the theory predicts {5}.',
   // experiments/crypto/birthday.mjs
   'Che cosa si cerca': 'What is sought',
   'due impronte uguali': 'two equal digests',

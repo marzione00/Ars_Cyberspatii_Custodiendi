@@ -12,9 +12,16 @@ import {
   normal,
   phi,
   rightCharacter,
+  speculativeRead,
+  speculativeSuccess,
 } from '../../site/assets/crypto/side.mjs';
 import { carried, error, experiment, predicted } from '../../site/assets/experiments/channels/covert.mjs';
 import { bound, experiment as cacheBench } from '../../site/assets/experiments/channels/cache.mjs';
+import {
+  bound as hoeffding,
+  experiment as speculationBench,
+  predicted as predictedSpeculation,
+} from '../../site/assets/experiments/channels/speculation.mjs';
 import {
   experiment as comparisonBench,
   predicted as predictedComparison,
@@ -123,6 +130,50 @@ test('la cache: l’attacco sul primo giro segue la probabilità esatta e sta so
   assert.ok(cacheSuccess({ lines: '16', others: 35, encryptions: 59 }) < 0.99);
   assert.ok(cacheSuccess({ lines: '16', others: 35, encryptions: 60 }) >= 0.99);
   const made = cacheBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('la lettura speculativa: la probabilità esatta, il limite di Hoeffding e i numeri del problema', () => {
+  const none = { mitigation: 'none', speculation: 40, noise: 10 };
+  assert.ok(Math.abs(speculativeSuccess({ ...none, attempts: 0 }) - 1 / 256) < 1e-9);
+  assert.ok(Math.abs(speculativeSuccess({ ...none, mitigation: 'fence', attempts: 20 }) - 1 / 256) < 1e-9);
+  assert.equal(speculativeSuccess({ mitigation: 'none', speculation: 100, noise: 0, attempts: 1 }), 1);
+  for (const [mitigation, speculation, noise, attempts] of [
+    ['none', 40, 10, 6],
+    ['none', 40, 10, 12],
+    ['fence', 40, 10, 20],
+    ['none', 20, 30, 40],
+  ]) {
+    const values = { mitigation, speculation, noise, attempts, trials: 3000 };
+    const p = speculativeRead(values, generator(attempts + speculation)) / values.trials;
+    const expected = speculativeSuccess(values);
+    assert.ok(Math.abs(p - expected) < 0.03, `${JSON.stringify(values)}: ${p} invece di ${expected}`);
+    assert.ok(expected >= hoeffding(values) - 1e-9);
+  }
+  // Il problema: i limiti 157 e 627, i valori esatti 38 e 125.
+  const enough = gap => Math.ceil((2 * Math.log(25500)) / gap ** 2);
+  assert.deepEqual([enough(0.36), enough(0.18)], [157, 627]);
+  const first = speculation => {
+    let attempts = 1;
+    while (speculativeSuccess({ mitigation: 'none', speculation, noise: 10, attempts }) < 0.99) attempts++;
+    return attempts;
+  };
+  assert.deepEqual([first(40), first(20)], [38, 125]);
+  // La curva cresce sempre: nessuna cancellazione per molti tentativi.
+  let previous = 0;
+  for (let attempts = 0; attempts <= 120; attempts += 4) {
+    const now = speculativeSuccess({ ...none, attempts });
+    assert.ok(now >= previous - 1e-12, `${attempts}`);
+    previous = now;
+  }
+  // La curva passa anche fra due numeri interi di tentativi.
+  const between = predictedSpeculation({ ...none, attempts: 6.5 });
+  assert.ok(
+    between > speculativeSuccess({ ...none, attempts: 6 }) &&
+      between < speculativeSuccess({ ...none, attempts: 7 }),
+  );
+  const made = speculationBench();
   const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
   assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
 });

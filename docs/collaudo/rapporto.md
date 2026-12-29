@@ -5,7 +5,7 @@ Verifica locale del 29 dicembre 2026, in Chromium su Linux. Il controllo complet
 | Verifica | Esito e perimetro |
 |---|---|
 | Forma del codice | Prettier, ESLint e Ruff senza segnalazioni. |
-| Prove unitarie | 214 superate: deduzioni, i tre linguaggi, ricerca, lezioni, figure, traduzioni, pagine, moduli, robustezza. |
+| Prove unitarie | 219 superate: deduzioni, i tre linguaggi, ricerca, lezioni, figure, traduzioni, pagine, glossario e indici, moduli, robustezza. |
 | Deduzioni | 6.000 casi generati a caso, confrontati con un secondo procedimento scritto a parte. |
 | Elementi di un gruppo | Le deduzioni con l’elevamento a potenza confrontate, su 4.000 casi casuali, con un secondo procedimento che applica la regola a un insieme finito di elementi; su 120 protocolli costruiti attorno a uno scambio di Diffie e Hellman gli esiti non cambiano offrendo all’avversario anche gli elementi ascoltati elevati al suo esponente, e così su altri 494 in un confronto più lungo. |
 | Parti che non si possono aprire | Su 150 protocolli casuali, per ogni proprietà contro la quale la ricerca non trova attacchi, non ne trova neppure una seconda che prova in ogni posizione tutti i termini; la seconda non sempre giunge al termine. In un confronto più ampio, su circa 1.900 protocolli, anche con due sessioni, nessuna differenza. |
@@ -21,10 +21,10 @@ Verifica locale del 29 dicembre 2026, in Chromium su Linux. Il controllo complet
 | Figure | `tests/browser/figures.py`: 11 figure e 63 momenti per ciascuna lingua; avvio, pausa e ripresa. |
 | Esperimenti | `tests/browser/experiments.py`: in ogni lingua ogni esperimento misura tutti i punti del grafico, senza valori mancanti, e misura di nuovo dopo un cursore mosso con la tastiera, ogni scelta e una richiesta di altre prove. |
 | Inglese | `tests/browser/english.py`: nessuna parola italiana in pagine, lezioni, viste, esercizi e guida. |
-| Accessibilità | `tests/browser/accessibility.py`: axe-core in 24 situazioni, due temi e due larghezze, senza violazioni; comandi con la tastiera. |
+| Accessibilità | `tests/browser/accessibility.py`: axe-core in 26 situazioni, due temi e due larghezze, senza violazioni; comandi con la tastiera. |
 | Sicurezza | `tests/browser/attacks.py`: testo ostile, 11 valori in cinque parti dell’indirizzo, programmi oltre i limiti nei tre linguaggi, script modificati, pagina incorniciata. |
 | Uso senza rete | `tests/browser/offline.py`: apertura dopo la prima visita, copie alterate sostituite, passaggio a una versione nuova. |
-| Integrità | SHA-256 di 277 file pubblicati e SRI di 54 risorse locali. |
+| Integrità | SHA-256 di 289 file pubblicati e SRI di 70 risorse locali. |
 | Sito pubblicato | Pubblicato il 29 dicembre 2026; letta la pagina di ingresso. Il resto del [protocollo](protocollo.md) è da eseguire. |
 | Dispositivi veri | Da eseguire: le misure del telefono sono state emulate. |
 

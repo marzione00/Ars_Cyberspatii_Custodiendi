@@ -3,7 +3,7 @@
 //
 // A new release arrives with a new number: the browser downloads it beside the old one, which goes on serving the open
 // pages, and uses it when they have all been closed.
-const VERSION = '0.54.0';
+const VERSION = '0.55.0';
 const PREFIX = `cyberspatii-custodiendi ${new URL(self.registration.scope).pathname} `;
 const NAME = PREFIX + VERSION;
 const SCOPE = self.registration.scope;
@@ -147,7 +147,7 @@ const SUMS = {
   'assets/fonts/ibm-plex-mono-600.woff2': 'DR8LjQciIk4y6fKCYb3IbHkRW+c0RK5ezrc5dqG834M=',
   'assets/fonts/ibm-plex-sans-400.woff2': 'O2RpkdMAVak6TsxJlxPUNHlTp0qUfsq0NatyBwy9qw4=',
   'assets/fonts/ibm-plex-sans-600.woff2': 'iWCFHWkcBU7TjiWb3PGmGQ0Ve0ID7VuzLGMqhj+47C8=',
-  'assets/home/home.css': 'TQtUXwxdsh8xkfnxr72GZ9pCpRfOitqa4d9XjrxuV1Y=',
+  'assets/home/home.css': '22cLhzrVgiOmywjEpHfV8TDzzco5DIThL6iGbq8nDNA=',
   'assets/home/home.mjs': 'U7NCe85YvyL5prnBRdPlKgSMjD62D7K8U/J5+WnPKGk=',
   'assets/images/icon-192.png': 'wUVoSrwUBgpmFey+tXLcxqzeJM6c6X9ojO69alAWwVQ=',
   'assets/images/icon-512.png': 'QHGsxL2SMBa/U8OQQ3+J/uSTsrxHIzB080hwkNrdqVI=',
@@ -340,12 +340,14 @@ const SUMS = {
   'content/it/lessons/origini/05-morris.md': '2ZvoUUdoj5RYXKftWrK+WJTIly1kkDSh/GGcJF4m1nw=',
   'content/it/lessons/origini/06-ciberspazio.md': 'Q2+223BKFPtwVrWyk/HwDGcfuVYr324NrHsPd9wX+00=',
   'content/it/lessons/origini/indice.json': 'AgSz4X2czIZm56G7XVVnmP+7Uu3mzimiB+XxRCk9ZDw=',
-  'crediti.html': '/clSh04nsNDHv0e+F3ab4TrXmwMFtfjHo0u4GtJB43M=',
-  'en/credits.html': 'xXhD3Wkv8+NaUAAnU8rnI4hrQlxQ8CS2yFOPAXr3sR4=',
-  'en/index.html': 'o8wCypRClIUoDaxkwUmh1Y8pmA1yXwB1p/8bysIhqts=',
+  'crediti.html': 'Ln7PoolAbPJv9LmdzRfPLkEngQyb6BY868Tr1V6/0KU=',
+  'en/credits.html': '+qHkAX5mvwbEAF1DvyadgLwmXrV5TyyV2HdiMbHYt+0=',
+  'en/index.html': '0Iii4yBe2fIEltZIzNvPXfI26WJXSN+epb0ptubKHqc=',
+  'en/indexes.html': '8Edhi6su7yB47/UTV1P7LsGSX4G77XjB/87JjitgeDE=',
   'en/lab.html': '4Xa8D26jT3Ge3pHsykY27Zfi3IpXqBBmYLBa6QBGYsA=',
   'en/manifest.webmanifest': 'dsnS3bmjOietCg7Rvk7WeLaZap832kxXmIVkMeViU9Q=',
-  'index.html': 'UDVf9+3x9JM4wT09KpLkRnIYDY5VI8GKo7vylDR1b04=',
+  'index.html': 'DGbhE7myTsB9H/5m8z5dYUWcNRsjp0ORUrevOra8b98=',
+  'indici.html': '84gPalJc/wOgyKwREiGxjM0U9ANI2irS0BQzZxCWM0M=',
   'lab.html': 'qdBVZ0RtsANbugwhOHL/4epZPI3BniMOBRyahwpuiR0=',
   'manifest.webmanifest': 'Evr2Kpz+jRoBqT+PYTgdabuMwlwUiQbhgWJq9PQTo78=',
 };

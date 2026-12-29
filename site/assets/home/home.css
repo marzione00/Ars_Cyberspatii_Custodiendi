@@ -355,3 +355,83 @@
   height: auto;
   max-height: 190px;
 }
+/* The page of the glossary, the indexes and the bibliography: drawn from the lessons by tools/indices.mjs. */
+.indexes h3 {
+  margin: 26px 0 6px;
+  font-size: 1.15rem;
+  color: var(--accent);
+  scroll-margin-top: 16px;
+}
+.indexes h4 {
+  margin: 20px 0 4px;
+  font-size: 1rem;
+  color: var(--bright);
+}
+.indexes .letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin-top: 14px;
+}
+.indexes .letters a {
+  min-width: 32px;
+  min-height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+}
+.indexes dl > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 16px;
+}
+.indexes dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--bright);
+}
+.indexes dd {
+  margin: 4px 0 0 36px;
+}
+.indexes dd p + p {
+  margin-top: 4px;
+}
+.indexes dd .formula {
+  overflow-x: auto;
+}
+.indexes .where {
+  font-size: 0.94rem;
+  color: var(--muted);
+}
+.indexes .symbol {
+  flex: none;
+  color: var(--accent);
+}
+.indexes .lessons {
+  list-style: none;
+  padding: 0;
+}
+.indexes .lessons li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.indexes .lessons li + li {
+  margin-top: 0;
+}
+.indexes .lessons .name {
+  font-weight: 600;
+}
+.indexes .works cite {
+  font-style: normal;
+  color: var(--bright);
+}
+.indexes .works p {
+  font-size: 0.94rem;
+  color: var(--soft);
+}

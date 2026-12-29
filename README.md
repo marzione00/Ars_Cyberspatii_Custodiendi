@@ -1,4 +1,4 @@
-# Ars Cyberspatii Custodiendi 0.54.0
+# Ars Cyberspatii Custodiendi 0.55.0
 
 *Quis custodiet ipsos custodes?*
 
@@ -20,6 +20,7 @@ Libro online sulla sicurezza informatica, con un laboratorio nel browser. Chi lo
 - **Ricerca degli attacchi.** Per ogni proprietà dichiarata il laboratorio visita tutti gli stati raggiungibili con le sessioni previste, e restituisce un attacco fra i più brevi oppure l’assenza di attacchi entro quei limiti.
 - **Quattro viste.** Le proprietà, la conoscenza di ciascuno, le deduzioni dell’avversario, la distanza fra ciò che un partecipante crede e ciò che accade.
 - **Figure animate.** Scene isometriche che seguono un meccanismo un momento alla volta.
+- **Glossario, indici e bibliografia.** Una pagina ricavata dalle lezioni: le parole che esse introducono, ciascuna con la frase che la introduce e il collegamento al paragrafo, l’indice delle lezioni e le opere citate, dai manuali alle fonti primarie.
 
 Gli attacchi agiscono su modelli astratti: nessun programma del sito comunica con altri sistemi. [Uso responsabile](docs/uso-responsabile.md)
 

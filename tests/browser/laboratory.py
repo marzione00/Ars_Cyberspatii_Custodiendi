@@ -256,7 +256,7 @@ def exercises(page, base):
 def phone(base):
     with chromium(viewport={'width': 360, 'height': 740}, has_touch=True, is_mobile=True) as context:
         page = watched(context, base)
-        for address in ('', 'crediti.html', 'en/', LESSON):
+        for address in ('', 'crediti.html', 'indici.html', 'en/', LESSON):
             page.goto(base + address)
             page.wait_for_timeout(600)
             # A page wider than the phone widens innerWidth as well: the comparison is with the width of the device.

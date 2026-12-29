@@ -13,8 +13,10 @@ EXPERIMENT = 'crittografia&lezione=01-indistinguibilita'
 PLACES = [
     ('', None),
     ('crediti.html', None),
+    ('indici.html', None),
     ('en/', None),
     ('en/credits.html', None),
+    ('en/indexes.html', None),
     (LAB + '1', None),
     (LAB + '1&sezione=guida', None),
     (LAB + LESSON, None),

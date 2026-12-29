@@ -19,7 +19,8 @@ Come si modifica il progetto è spiegato in [Sviluppo](sviluppo.md).
 ## Il sito
 
 ```
-site/*.html             le pagine: scelta del modulo (index), laboratorio (lab), licenza e crediti (crediti)
+site/*.html             le pagine: scelta del modulo (index), laboratorio (lab), licenza e crediti (crediti),
+                        glossario, indici e bibliografia (indici)
 site/en/                le stesse pagine in inglese, scritte da uno strumento
 site/content/it/, en/   lessons/, una cartella per ogni parte pronta; la guida
 site/assets/            il codice delle pagine
@@ -146,5 +147,6 @@ La struttura di una pagina e il codice esistono una volta sola; in inglese cambi
 | Pagine | `site/*.html` | `site/en/*.html`, scritte da `tools/english_pages.mjs` con le traduzioni di `tools/english_pages.json` |
 | Testi del codice | nel codice, segnati con `` it`…` `` | `site/assets/common/texts-en.mjs` |
 | Lezioni e guida | `site/content/it/` | `site/content/en/`, con gli stessi nomi di file |
+| Glossario, indici e bibliografia | `site/indici.html`, scritta da `tools/indices.mjs` con le lezioni italiane | `site/en/indexes.html`, scritta dallo stesso strumento con le lezioni inglesi |
 
 La scelta della lingua porta alla pagina corrispondente, con la stessa lezione. I parametri degli indirizzi si leggono in entrambe le lingue: `modulo` o `module`, `lezione` o `lesson`, `sezione` o `section`, `paragrafo` o `part`, `linguaggio` o `language`, `lettura` o `reading`.

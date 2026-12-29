@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.55.0
+
+La pagina «Glossario, indici e bibliografia», in italiano e in inglese, ricavata dalle lezioni da `tools/indices.mjs` e scritta nella cornice della pagina dei crediti. Il glossario raccoglie le parole che le lezioni scrivono in grassetto dove le introducono, ciascuna con la frase che la introduce, il disegno della lezione e il collegamento al paragrafo; `tools/glossario.json` dà la voce completa dove il grassetto copre una parte del nome. L’indice elenca le lezioni modulo per modulo con il loro obiettivo. La bibliografia riunisce le opere delle righe delle fonti: prima i manuali citati da almeno tre lezioni, con le parti usate da ciascuna, poi le fonti primarie secondo il modulo in cui compaiono la prima volta. La pagina di ingresso e i piè di pagina vi conducono; le prove delle pagine, dell’accessibilità, degli attacchi e del telefono la comprendono, e `tests/unit/indices.test.mjs` controlla che sia aggiornata, che comprenda ogni parola, ogni lezione e ogni fonte, e che ogni collegamento porti a una lezione e a un paragrafo esistenti.
+
 ## 0.54.0
 
 La lezione «La natura del conflitto nel ciberspazio», quarta e ultima del modulo 7, che con essa è completo: la tesi di Rid, per cui gli attacchi visti finora sono sabotaggio, spionaggio e sovversione, e l’obiezione di Gartzke sulla durata dei danni; Stuxnet e l’attacco alla rete elettrica ucraina del 2015; la dimostrazione, in una versione semplificata del modello di Axelrod e Iliev, che una capacità consumata dall’uso va conservata finché l’occasione supera una soglia che cresce con la persistenza. Una domanda su sabotaggio e guerra e un problema sulla posta e la pazienza.

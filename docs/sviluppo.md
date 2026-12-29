@@ -29,13 +29,14 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 | `python3 tools/check.py --browser` | anche le prove in Chromium |
 | `python3 tools/check.py --browser laboratory offline` | soltanto le prove indicate |
 
-`npm run refresh` chiama quattro strumenti, che si possono usare anche da soli.
+`npm run refresh` chiama cinque strumenti, che si possono usare anche da soli.
 
 | Strumento | Effetto |
 |---|---|
 | `node tools/translations.mjs` | mette in ordine `texts-en.mjs`, toglie le traduzioni inutili, elenca quelle che mancano |
 | `node tools/lesson_index.mjs` | ricava dalle intestazioni gli indici delle lezioni, nelle due lingue |
 | `node tools/english_pages.mjs` | riscrive le pagine in inglese; si ferma se una frase non ha traduzione |
+| `node tools/indices.mjs` | ricava dalle lezioni il glossario, l’indice delle lezioni e la bibliografia, nelle due lingue, dentro la cornice della pagina dei crediti |
 | `python3 tools/verify_release.py --refresh` | riscrive `site/SHA256SUMS`, gli attributi `integrity` e la tabella in fondo a `site/sw.js` |
 
 L’ultimo passaggio serve dopo **ogni** modifica a `site/`: senza, il browser rifiuta i file cambiati. `python3 tools/symbols.py` ridisegna i simboli.

@@ -29,6 +29,8 @@ fonti: G. Lowe, An Attack on the Needham–Schroeder Public-Key Authentication P
 
 Sono ammessi titoli, grassetto, corsivo, elenchi, tabelle, citazioni, codice e formule fra `$`, o fra `$$` su una riga propria. Collegamenti, immagini e HTML restano testo. Ogni colonna di una tabella ha un nome.
 
+Il grassetto segna la parola che la lezione introduce, e la frase che lo contiene diventa la sua voce nel glossario, con il disegno della lezione e il collegamento al paragrafo; per questo la frase deve bastare a dire che cosa la parola significa. Le etichette in grassetto che terminano con un punto, come quelle delle proposizioni e delle risposte, e il grassetto delle tabelle restano fuori. Quando il grassetto copre soltanto una parte del nome, o un plurale, `tools/glossario.json` indica la voce sotto cui la parola compare, oppure la esclude con `null`; una chiave della forma `modulo/file.md:parola` vale per una sola lezione. Le fonti dell’intestazione formano la bibliografia: la parte citata, come `§2.2.5`, `ch. 5` o `pp. 4–37`, chiude la voce dopo una virgola, così due lezioni che citano lo stesso libro vi compaiono sotto la stessa voce, mentre due edizioni restano distinte.
+
 I blocchi delimitati da tre accenti gravi hanno un nome che ne indica il ruolo:
 
 | Blocco | Effetto |

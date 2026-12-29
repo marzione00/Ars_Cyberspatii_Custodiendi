@@ -12,7 +12,16 @@ from urllib.parse import quote, urlsplit
 from playwright.sync_api import expect
 from served import SITE, chromium, ready, report, serve, watched
 
-PAGES = ('', 'crediti.html', 'lab.html', 'en/', 'en/credits.html', 'en/lab.html')
+PAGES = (
+    '',
+    'crediti.html',
+    'indici.html',
+    'lab.html',
+    'en/',
+    'en/credits.html',
+    'en/indexes.html',
+    'en/lab.html',
+)
 TAKEN = 'window.__preso'
 HOSTILE = [
     '__proto__',

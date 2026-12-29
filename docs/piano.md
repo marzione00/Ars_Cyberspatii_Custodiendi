@@ -53,5 +53,5 @@ Il sito rinvia, senza ripeterli, agli argomenti già esposti nei siti gemelli.
 - [x] Modulo 5
 - [x] Modulo 6
 - [x] Modulo 7
-- [ ] Glossario illustrato, indici e bibliografia ragionata, ricavati dalle lezioni
+- [x] Glossario illustrato, indici e bibliografia ragionata, ricavati dalle lezioni
 - [ ] Ingresso del sito fra i moduli del sito personale dell’autore

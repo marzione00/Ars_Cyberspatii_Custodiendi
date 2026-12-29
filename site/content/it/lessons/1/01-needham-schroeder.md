@@ -4,61 +4,21 @@ obiettivo: Stabilire che cosa un protocollo garantisce davanti a un avversario c
 simbolo: scambio
 fonti: R. M. Needham, M. D. Schroeder, Using Encryption for Authentication in Large Networks of Computers, 1978 | D. Dolev, A. C. Yao, On the Security of Public Key Protocols, 1983 | M. Burrows, M. Abadi, R. Needham, A Logic of Authentication, 1989 | G. Lowe, An Attack on the Needham–Schroeder Public-Key Authentication Protocol, 1995 | G. Lowe, Breaking and Fixing the Needham–Schroeder Public-Key Protocol Using FDR, 1996 | M. Abadi, R. Needham, Prudent Engineering Practice for Cryptographic Protocols, 1996 | N. Durgin, P. Lincoln, J. Mitchell, A. Scedrov, Undecidability of Bounded Security Protocols, 1999 | M. Rusinowitch, M. Turuani, Protocol Insecurity with Finite Number of Sessions Is NP-complete, 2001 | H. M. D. Santos, Cybersecurity: A Practical Engineering Approach, 2022, §2.5.4
 ---
-## Dialogo: Canone con voce in prestito {#dialogo}
-
-**Bob.** Alice, ho trovato il modo di sapere con certezza che sto parlando con te, anche attraverso un tubo che passa per la stanza di chiunque.
-
-**Alice.** Il tubo passa per la stanza di Eve, se non sbaglio.
-
-**Bob.** Di Eve o di chiunque altro, poco importa. Ognuno di noi ha una cassetta di buste: una busta per Bob la può chiudere chiunque, ma la può aprire soltanto Bob. Tu mi mandi un numero inventato sul momento, insieme al tuo nome, in una busta per Bob. Io ti restituisco il tuo numero e ci aggiungo un numero mio, in una busta per Alice. Tu mi restituisci il mio numero, in una busta per Bob. Chi altri potrebbe conoscere il mio numero, se non chi ha aperto la busta che avevo chiuso per te?
-
-**Alice.** Tre buste, due numeri, e nessuna busta aperta da chi non doveva. Sembra un canone a due voci: tu riprendi la mia frase e la porti avanti, poi io riprendo la tua.
-
-**Eve.** Posso unirmi? Un canone a due voci sopporta benissimo una terza voce, purché sappia aspettare il suo turno.
-
-**Bob.** La terza voce di un canone ripete la melodia delle altre. Io invece ascolto un numero nuovo, che prima non conosceva nessuno; ripeterlo non serve a inventarlo.
-
-**Eve.** Facciamo una prova. Alice, oggi scriveresti a me invece che a Bob? Sono una persona come le altre, con la mia cassetta di buste.
-
-**Alice.** Volentieri. Ecco un numero e il nome di Alice, in una busta per Eve.
-
-**Eve.** *(apre la busta e ne ricopia il contenuto)* Ecco un numero e il nome di Alice, in una busta per Bob.
-
-**Bob.** Il nome di Alice. Allora rispondo ad Alice: il suo numero e il mio, in una busta per Alice.
-
-**Eve.** *(passa ad Alice la busta senza aprirla, perché non potrebbe, e tace)*
-
-**Alice.** Dentro c’è il mio numero, dunque questa è la risposta di Eve. Ecco il tuo numero, in una busta per Eve.
-
-**Eve.** *(apre e ricopia)* Ecco il tuo numero, in una busta per Bob.
-
-**Bob.** È proprio il mio numero. Dunque ho parlato con Alice.
-
-**Alice.** Ma io non ti ho scritto una sola riga.
-
-**Bob.** Eppure qualcuno ha aperto la busta che avevo chiuso per te.
-
-**Alice.** L’ho aperta io. Credevo che venisse da Eve.
-
-**Eve.** Durante il gioco non ho detto una sola parola mia. Rileggete le mie battute: ognuna è una battuta di Alice con il destinatario cambiato, oppure una busta passata di mano in silenzio. Perfino «ecco il tuo numero», detto da Alice a me e da me a Bob, ha cambiato padrone senza cambiare parole. In un canone la stessa frase, entrando un tempo dopo, risuona sopra un’altra armonia e cambia senso. La tua risposta, Bob, non diceva chi l’avesse chiusa, e Alice l’ha messa sopra l’armonia sbagliata.
-
-**Bob.** E se nella busta avessi scritto anche il mio nome?
-
-**Alice.** L’avrei aperta e avrei pensato: questa non viene da Eve. E mi sarei fermata.
-
-**Eve.** E io sarei rimasta senza battute, perché non ne ho mai avuta una che fosse soltanto mia.
-
 ## Tre buste e diciassette anni {#buste}
 
-Il travestimento del dialogo è leggero. Le buste che chiunque può chiudere e soltanto il destinatario può aprire sono la cifratura a chiave pubblica; i numeri inventati per l’occasione sono i nonce; Eve è la rete. Il protocollo di Bob porta i nomi di Roger Needham e Michael Schroeder, che nel dicembre del 1978 posero una questione resa pressante dall’estensione delle reti: come due interlocutori lontani, collegati da un mezzo che chiunque può ascoltare e alterare, possano accertare ciascuno l’identità dell’altro. Il loro articolo proponeva due famiglie di protocolli, una fondata sulle chiavi segrete, dalla quale deriva l’impianto di Kerberos, e una sulle chiavi pubbliche, la cui idea era stata pubblicata soltanto due anni prima. Il secondo protocollo fu studiato per diciassette anni, anche con la logica che Burrows, Abadi e lo stesso Needham avevano costruito a questo scopo, prima che Gavin Lowe mostrasse, nel 1995, la mossa di Eve.
+Cominciamo con un gioco. Ciascun giocatore possiede una cassetta di buste speciali: una busta intestata a una persona la può chiudere chiunque, e la può aprire soltanto quella persona. Due giocatori, $A$ e $B$, comunicano attraverso un tubo che passa per la stanza di un terzo, $E$, il quale legge ciò che non è chiuso, trattiene, ricopia e spedisce buste a suo piacere. $A$ manda a $B$, in una busta per $B$, un numero inventato sul momento insieme al proprio nome; $B$ risponde con il numero di $A$ e un numero suo, in una busta per $A$; $A$ restituisce il numero di $B$, in una busta per $B$. Alla fine ciascuno conclude di avere parlato con l’altro: chi altri potrebbe conoscere un numero chiuso in una busta che soltanto il destinatario sa aprire?
 
-Vorrei che il lettore notasse un fatto che il dialogo lascia soltanto intravedere: in tutta la scena nessuna busta viene forzata. L’attacco non viola alcun cifrario, e per questo il caso è diventato il punto di partenza dell’analisi dei protocolli. La sicurezza di uno scambio si decide a un livello superiore a quello delle serrature, il livello in cui i messaggi acquistano un significato.
+Il lettore cerchi il punto debole prima di proseguire. Due indizi: $E$ è un giocatore come gli altri, con le sue buste, e $A$ può decidere liberamente di scrivergli; la soluzione non richiede di forzare alcuna busta, e ha la forma di un canone, nel quale ogni messaggio che $E$ invia è un messaggio appena composto da un altro, ricopiato con il solo destinatario cambiato.
+
+Il travestimento è leggero. Le buste che chiunque può chiudere e soltanto il destinatario può aprire sono la cifratura a chiave pubblica; i numeri inventati per l’occasione sono i nonce; il terzo che sta in mezzo al tubo è la rete. Il protocollo porta i nomi di Roger Needham e Michael Schroeder, che nel dicembre del 1978 posero una questione resa pressante dall’estensione delle reti: come due interlocutori lontani, collegati da un mezzo che chiunque può ascoltare e alterare, possano accertare ciascuno l’identità dell’altro. Il loro articolo proponeva due famiglie di protocolli, una fondata sulle chiavi segrete, dalla quale deriva l’impianto di Kerberos, e una sulle chiavi pubbliche, la cui idea era stata pubblicata soltanto due anni prima. Il secondo protocollo fu studiato per diciassette anni, anche con la logica che Burrows, Abadi e lo stesso Needham avevano costruito a questo scopo, prima che Gavin Lowe mostrasse, nel 1995, la mossa di $E$.
+
+Vorrei che il lettore notasse un fatto che resterà vero anche dopo la soluzione: nel gioco nessuna busta viene forzata. L’attacco non viola alcun cifrario, e per questo il caso è diventato il punto di partenza dell’analisi dei protocolli. La sicurezza di uno scambio si decide a un livello superiore a quello delle serrature, il livello in cui i messaggi acquistano un significato.
 
 ## I protocolli e i nonce {#nonce}
 
 Diamo ai pezzi del gioco i loro nomi. Un **protocollo** è una successione di messaggi che ciascun partecipante compone e controlla secondo regole note a tutti. Scriviamo $A \to B : m$ per dire che $A$ invia a $B$ il messaggio $m$, e $\{m\}_{pk(B)}$ per il messaggio cifrato con la chiave pubblica di $B$, che si apre soltanto con la chiave privata corrispondente, $sk(B)$. Un **nonce** è un numero generato per l’occasione, imprevedibile e usato una volta sola: chi lo ritrova in una risposta sa che questa è stata composta dopo la propria domanda, e da qualcuno che ha potuto leggerla.
 
-Trascurando i quattro messaggi con i quali i partecipanti ottengono da un server le chiavi pubbliche, il protocollo di Bob ne comprende tre:
+Trascurando i quattro messaggi con i quali i partecipanti ottengono da un server le chiavi pubbliche, il protocollo del gioco ne comprende tre:
 
 $$A \to B : \{N_a, A\}_{pk(B)}$$
 
@@ -98,11 +58,11 @@ A authenticates B on Na | nessuno
 B authenticates A on Nb | attacco 6
 ```
 
-La ricerca trova un attacco contro due delle tre proprietà, e il lettore sa già quale. Resta da capire come lo trovi una macchina che non sa nulla di buste e di canoni; per questo occorre precisare che cosa si conceda all’avversario.
+La ricerca trova un attacco contro due delle tre proprietà, e il lettore che ha risolto il gioco sa già quali. Resta da capire come lo trovi una macchina che non sa nulla di buste e di canoni; per questo occorre precisare che cosa si conceda all’avversario.
 
 ## L’avversario {#avversario}
 
-Il modello in uso risale a Danny Dolev e Andrew Yao, che lo esposero nel 1983, e somiglia molto a Eve. L’avversario, qui indicato con $E$, coincide con la rete: ascolta ogni messaggio, può trattenerlo, inviarlo a un altro destinatario, comporne di nuovi. È inoltre un utente come gli altri, con un nome e una coppia di chiavi, sicché un partecipante onesto può scegliere di parlare con lui; nel dialogo Alice scrive a Eve senza alcuna imprudenza. La crittografia è considerata perfetta, e di un messaggio cifrato l’avversario conosce il contenuto soltanto se possiede la chiave che lo apre.
+Il modello in uso risale a Danny Dolev e Andrew Yao, che lo esposero nel 1983, e somiglia molto al terzo del gioco. L’avversario, qui indicato con $E$, coincide con la rete: ascolta ogni messaggio, può trattenerlo, inviarlo a un altro destinatario, comporne di nuovi. È inoltre un utente come gli altri, con un nome e una coppia di chiavi, sicché un partecipante onesto può scegliere di parlare con lui; nel gioco, $A$ che scrive a $E$ non commette alcuna imprudenza. La crittografia è considerata perfetta, e di un messaggio cifrato l’avversario conosce il contenuto soltanto se possiede la chiave che lo apre.
 
 Ciò che l’avversario sa fare si lascia descrivere come un piccolo sistema formale, un gioco tipografico in cui da certe stringhe se ne ricavano altre. Sia $T$ l’insieme dei termini che l’avversario conosce, e scriviamo $T \vdash m$ quando può ricavarne $m$. Le regole che **compongono** un termine sono
 
@@ -122,7 +82,7 @@ Il segreto della proposizione sta nel separare le due direzioni del gioco. Le re
 
 ## L’attacco di Lowe {#attacco}
 
-Rivediamo ora la scena del dialogo senza travestimenti. L’attacco ha inizio quando $A$ sceglie liberamente di parlare con $E$, come potrebbe fare con un qualsiasi servizio della rete. $E$ apre il messaggio ricevuto, che era destinato a lui, lo cifra di nuovo per $B$ e si presenta come $A$.
+Ecco la soluzione del gioco, senza travestimenti. L’attacco ha inizio quando $A$ sceglie liberamente di parlare con $E$, come potrebbe fare con un qualsiasi servizio della rete. $E$ apre il messaggio ricevuto, che era destinato a lui, lo cifra di nuovo per $B$ e si presenta come $A$.
 
 ```figura nome=intermediario
 L’attacco di Lowe in sei messaggi. In ambra i messaggi composti dai partecipanti onesti, in rosso quelli inviati dall’avversario; le targhe riportano ciò che ciascuno crede.
@@ -136,11 +96,11 @@ La garanzia offerta ad $A$ resta invece valida, e la ricerca non trova attacchi 
 
 ## La correzione {#correzione}
 
-Nel dialogo Bob trova da solo la riparazione, ed è quella che propose Lowe. La risposta di $B$ non dice da chi provenga, e $A$ la attribuisce a chi si aspetta; basta aggiungervi il nome del mittente:
+La riparazione è semplice, e il lettore può trovarla prima di leggerla: è quella che propose Lowe. La risposta di $B$ non dice da chi provenga, e $A$ la attribuisce a chi si aspetta; basta aggiungervi il nome del mittente:
 
 $$B \to A : \{N_a, N_b, B\}_{pk(A)}$$
 
-Quando $E$ inoltra la (6), $A$ vi legge il nome di $B$ dove si aspetta quello di $E$, e interrompe la sessione prima di restituire $N_b$. Eve, come aveva previsto, resta senza battute.
+Quando $E$ inoltra la (6), $A$ vi legge il nome di $B$ dove si aspetta quello di $E$, e interrompe la sessione prima di restituire $N_b$. Al terzo non resta alcun messaggio da ricopiare che serva al suo scopo.
 
 ```esempio vista=beliefs
 // Il protocollo di Needham e Schroeder con la correzione proposta da Lowe.
@@ -172,7 +132,7 @@ A authenticates B on Na | nessuno
 B authenticates A on Nb | nessuno
 ```
 
-Abadi e Needham ne ricavarono in seguito una regola di progetto: quando l’identità di un partecipante è necessaria a interpretare un messaggio, il messaggio deve nominarla. La prima versione del protocollo lasciava il nome al contesto, cioè a una supposizione del destinatario, e l’attacco consiste nel far corrispondere lo stesso messaggio a due contesti diversi, come la frase che nel canone del dialogo cambia senso secondo la voce che la intona. L’analogia vale fin qui e non oltre: in musica il cambiamento di senso è voluto, ed è anzi il piacere del canone, mentre in un protocollo è un errore. Un messaggio che nomina il proprio autore porta con sé il proprio contesto, e smette di potersi trapiantare altrove.
+Abadi e Needham ne ricavarono in seguito una regola di progetto: quando l’identità di un partecipante è necessaria a interpretare un messaggio, il messaggio deve nominarla. La prima versione del protocollo lasciava il nome al contesto, cioè a una supposizione del destinatario, e l’attacco consiste nel far corrispondere lo stesso messaggio a due contesti diversi, come la frase che in un canone cambia senso secondo la voce che la intona. L’analogia vale fin qui e non oltre: in musica il cambiamento di senso è voluto, ed è anzi il piacere del canone, mentre in un protocollo è un errore. Un messaggio che nomina il proprio autore porta con sé il proprio contesto, e smette di potersi trapiantare altrove.
 
 L’assenza di attacchi riportata sopra riguarda una sessione per ciascun partecipante, e il lettore farà bene a chiedersi se un attacco più lungo, con molte sessioni intrecciate, non possa sfuggire alla ricerca. Nel 1996 Lowe dimostrò che per questo protocollo il caso piccolo è sufficiente, perché da un attacco con un numero qualsiasi di sessioni se ne potrebbe ricavare uno nel sistema ridotto che aveva esaminato in modo automatico.
 
@@ -200,7 +160,7 @@ La simmetria si rompe nel contenuto dei messaggi: la (1) contiene il nome del mi
 
 ## Esercizio: Una firma per un solo destinatario {#destinatario}
 
-Con la chiave privata si può firmare: chiunque è in grado di aprire $\{m\}_{sk(A)}$ con la chiave pubblica di $A$, e soltanto $A$ può averlo composto. Nel programma $A$ invia a $B$ un numero firmato, e $B$ vorrebbe concluderne che $A$ si è rivolto a lui. La ricerca trova però un attacco in due messaggi, che consiglio di seguire prima di proseguire: è il canone del dialogo ridotto a una sola battuta.
+Con la chiave privata si può firmare: chiunque è in grado di aprire $\{m\}_{sk(A)}$ con la chiave pubblica di $A$, e soltanto $A$ può averlo composto. Nel programma $A$ invia a $B$ un numero firmato, e $B$ vorrebbe concluderne che $A$ si è rivolto a lui. La ricerca trova però un attacco in due messaggi, che consiglio di seguire prima di proseguire: è il canone del gioco ridotto a un solo messaggio.
 
 Il lettore modifichi il messaggio in modo che la proprietà valga, senza aggiungerne altri.
 
@@ -248,7 +208,7 @@ B authenticates A on Na;
 Conviene aprire la vista **Convinzioni** durante l’attacco: $A$ firma il numero per $E$, e la stessa firma viene consegnata a $B$.
 ```
 ```suggerimento
-Cifrare la firma con la chiave pubblica di $B$ non basta, perché $E$ può aprire il messaggio destinato a lui e cifrarne di nuovo il contenuto, come Eve ricopiava le buste nel dialogo. Occorre che la firma stessa dica per chi è stata apposta.
+Cifrare la firma con la chiave pubblica di $B$ non basta, perché $E$ può aprire il messaggio destinato a lui e cifrarne di nuovo il contenuto, come $E$ ricopiava le buste nel gioco. Occorre che la firma stessa dica per chi è stata apposta.
 ```
 ```regola messaggi=1
 Il protocollo deve conservare un solo messaggio.

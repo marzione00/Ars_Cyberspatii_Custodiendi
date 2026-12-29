@@ -13,15 +13,9 @@ Il sito segue la maniera di Douglas R. Hofstadter in «Gödel, Escher, Bach»: u
 - **Le analogie svolte.** Musica, disegno, biologia e linguaggio forniscono analogie a condizione che vengano svolte per intero e delimitate: il testo dice dove l’analogia regge e dove si rompe.
 - **L’autoriferimento.** Dove la materia lo contiene, come nel compilatore di Thompson, nei virus di Cohen o nei limiti della decidibilità, il testo ne mostra la struttura a cappio e la collega a Gödel e a Turing.
 - **Il rigore.** Ogni affermazione è dimostrata, calcolata in un caso esplicito oppure attribuita a una fonte. Quando una dimostrazione viene omessa, il testo lo dichiara e rinvia al luogo in cui si trova. Un termine tecnico è definito prima di essere usato e conserva lo stesso nome in tutto il sito.
-- **Il gioco sotto controllo.** Giochi di parole e titoli tratti dalle forme musicali sono ammessi nei dialoghi e nei titoli; nessuno di essi tocca la precisione di un enunciato.
+- **Il gioco sotto controllo.** Enigmi, giochi di parole e piccole scene sono ammessi quando preparano un’idea; nessuno di essi tocca la precisione di un enunciato. Le lezioni non contengono dialoghi.
 - **Le esclusioni.** Restano escluse le formule stereotipate: l’antitesi del tipo «non A, ma B» usata come ornamento, le chiuse sentenziose, le serie ternarie a effetto, i puntini di sospensione e le lineette. È escluso il lessico militare quando descrive un fatto tecnico; il conflitto fra Stati è un argomento del modulo 7 e conserva là i propri termini.
 - Una lezione dei moduli comprende di norma da 700 a 1400 parole, esclusi formule, programmi ed esercizi; nelle parti Fondamenti, Origini, Crittografia e Modelli da 1500 a 2000.
-
-## I dialoghi
-
-Ogni parte si apre con un dialogo, posto in testa alla sua prima lezione, come in «Gödel, Escher, Bach» un dialogo precede ogni capitolo. I personaggi sono quelli della letteratura crittografica: Alice e Bob, i partecipanti onesti, ed Eve, che ascolta la rete e corrisponde all’avversario $E$ delle lezioni; Trent, il terzo di cui ci si fida, entra quando la parte ne ha bisogno.
-
-Il dialogo presenta in forma di conversazione l’idea centrale della parte, e la sua forma la imita: nel dialogo dei protocolli una battuta ritorna in un contesto che ne cambia il senso, come il messaggio inoltrato nell’attacco di Lowe. Il titolo richiama una forma musicale. Il dialogo non contiene affermazioni tecniche che la parte non dimostri o non attribuisca a una fonte, e le battute sono introdotte dal nome in grassetto seguito dal punto.
 
 ## Impianto di una lezione
 

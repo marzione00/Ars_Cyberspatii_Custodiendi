@@ -4,61 +4,21 @@ obiettivo: Establish what a protocol guarantees before an adversary who controls
 simbolo: scambio
 fonti: R. M. Needham, M. D. Schroeder, Using Encryption for Authentication in Large Networks of Computers, 1978 | D. Dolev, A. C. Yao, On the Security of Public Key Protocols, 1983 | M. Burrows, M. Abadi, R. Needham, A Logic of Authentication, 1989 | G. Lowe, An Attack on the Needham–Schroeder Public-Key Authentication Protocol, 1995 | G. Lowe, Breaking and Fixing the Needham–Schroeder Public-Key Protocol Using FDR, 1996 | M. Abadi, R. Needham, Prudent Engineering Practice for Cryptographic Protocols, 1996 | N. Durgin, P. Lincoln, J. Mitchell, A. Scedrov, Undecidability of Bounded Security Protocols, 1999 | M. Rusinowitch, M. Turuani, Protocol Insecurity with Finite Number of Sessions Is NP-complete, 2001 | H. M. D. Santos, Cybersecurity: A Practical Engineering Approach, 2022, §2.5.4
 ---
-## Dialogue: Canon with a borrowed voice {#dialogo}
-
-**Bob.** Alice, I have found a way to know for certain that I am talking to you, even through a tube that runs through anybody’s room.
-
-**Alice.** The tube runs through Eve’s room, unless I am mistaken.
-
-**Bob.** Eve’s or anybody else’s, it makes no difference. Each of us keeps a box of envelopes: an envelope for Bob can be sealed by anyone, but it can be opened only by Bob. You send me a number made up on the spot, together with your name, in an envelope for Bob. I send you back your number and add a number of my own, in an envelope for Alice. You send me back my number, in an envelope for Bob. Who else could know my number, if not whoever opened the envelope I had sealed for you?
-
-**Alice.** Three envelopes, two numbers, and no envelope opened by the wrong hands. It sounds like a canon for two voices: you take up my phrase and carry it on, then I take up yours.
-
-**Eve.** May I join in? A canon for two voices can bear a third one perfectly well, as long as it knows how to wait for its turn.
-
-**Bob.** The third voice of a canon repeats the melody of the others. What I am listening for is a new number, one nobody knew before; repeating it is no way of inventing it.
-
-**Eve.** Let us try. Alice, would you write to me today instead of to Bob? I am a person like the others, with my own box of envelopes.
-
-**Alice.** Gladly. Here is a number and the name of Alice, in an envelope for Eve.
-
-**Eve.** *(opens the envelope and copies its contents)* Here is a number and the name of Alice, in an envelope for Bob.
-
-**Bob.** The name of Alice. Then I answer Alice: her number and mine, in an envelope for Alice.
-
-**Eve.** *(hands Alice the envelope without opening it, since she could not, and says nothing)*
-
-**Alice.** My number is inside, so this is Eve’s answer. Here is your number, in an envelope for Eve.
-
-**Eve.** *(opens and copies)* Here is your number, in an envelope for Bob.
-
-**Bob.** It is my number indeed. So I have been talking to Alice.
-
-**Alice.** But I have not written you a single line.
-
-**Bob.** And yet somebody opened the envelope I had sealed for you.
-
-**Alice.** I opened it. I thought it came from Eve.
-
-**Eve.** During the game I did not say a single word of my own. Read my lines again: each one is a line of Alice’s with the receiver changed, or an envelope passed on in silence. Even “here is your number”, said by Alice to me and by me to Bob, changed owner without changing a word. In a canon the same phrase, coming in one beat later, sounds over a different harmony and changes its meaning. Your answer, Bob, did not say who had sealed it, and Alice set it over the wrong harmony.
-
-**Bob.** And if I had written my name in the envelope as well?
-
-**Alice.** I would have opened it and thought: this does not come from Eve. And I would have stopped.
-
-**Eve.** And I would have been left without lines, since I never had one that was entirely mine.
-
 ## Three envelopes and seventeen years {#buste}
 
-The disguise in the dialogue is thin. Envelopes that anyone can seal and only the receiver can open are public-key encryption; numbers made up for the occasion are nonces; Eve is the network. Bob’s protocol bears the names of Roger Needham and Michael Schroeder, who in December 1978 raised a question that the growth of networks was making pressing: how two distant parties, connected by a medium that anyone can listen to and alter, can each ascertain the identity of the other. Their article proposed two families of protocols, one based on secret keys, from which the design of Kerberos derives, and one on public keys, an idea that had been published only two years earlier. The second protocol was studied for seventeen years, with the help also of the logic that Burrows, Abadi and Needham himself had built for the purpose, before Gavin Lowe showed, in 1995, Eve’s move.
+Let us begin with a game. Each player owns a box of special envelopes: an envelope addressed to a person can be sealed by anyone, and can be opened only by that person. Two players, $A$ and $B$, communicate through a tube that runs through the room of a third, $E$, who reads whatever is not sealed and holds back, copies and sends envelopes at will. $A$ sends $B$, in an envelope for $B$, a number made up on the spot together with its own name; $B$ answers with the number of $A$ and a number of its own, in an envelope for $A$; $A$ returns the number of $B$, in an envelope for $B$. At the end each concludes that it has been talking to the other: who else could know a number sealed in an envelope that only the receiver can open?
 
-I would like the reader to notice something the dialogue only hints at: in the whole scene no envelope is forced. The attack breaks no cipher, and for this reason the case has become the starting point of the analysis of protocols. The security of an exchange is decided at a level above that of the locks, the level at which messages acquire a meaning.
+Let the reader look for the weak point before going on. Two hints: $E$ is a player like the others, with envelopes of its own, and $A$ may freely decide to write to it; the solution requires forcing no envelope, and it has the shape of a canon, in which every message $E$ sends is a message just composed by someone else, copied with only the receiver changed.
+
+The disguise is thin. Envelopes that anyone can seal and only the receiver can open are public-key encryption; numbers made up for the occasion are nonces; the third party in the middle of the tube is the network. The protocol bears the names of Roger Needham and Michael Schroeder, who in December 1978 raised a question that the growth of networks was making pressing: how two distant parties, connected by a medium that anyone can listen to and alter, can each ascertain the identity of the other. Their article proposed two families of protocols, one based on secret keys, from which the design of Kerberos derives, and one on public keys, an idea that had been published only two years earlier. The second protocol was studied for seventeen years, with the help also of the logic that Burrows, Abadi and Needham himself had built for the purpose, before Gavin Lowe showed, in 1995, the move of $E$.
+
+I would like the reader to notice a fact that will remain true after the solution: in the game no envelope is forced. The attack breaks no cipher, and for this reason the case has become the starting point of the analysis of protocols. The security of an exchange is decided at a level above that of the locks, the level at which messages acquire a meaning.
 
 ## Protocols and nonces {#nonce}
 
 Let us give the pieces of the game their names. A **protocol** is a succession of messages that each participant composes and checks according to rules known to all. We write $A \to B : m$ to say that $A$ sends the message $m$ to $B$, and $\{m\}_{pk(B)}$ for the message encrypted with the public key of $B$, which can be opened only with the corresponding private key, $sk(B)$. A **nonce** is a number generated for the occasion, unpredictable and used only once: whoever finds it in an answer knows that the answer was composed after the question, and by somebody who was able to read it.
 
-Leaving aside the four messages with which the participants obtain the public keys from a server, Bob’s protocol consists of three:
+Leaving aside the four messages with which the participants obtain the public keys from a server, the protocol of the game consists of three:
 
 $$A \to B : \{N_a, A\}_{pk(B)}$$
 
@@ -98,11 +58,11 @@ A authenticates B on Na | nessuno
 B authenticates A on Nb | attacco 6
 ```
 
-The search finds an attack on two of the three properties, and the reader already knows which. What remains to understand is how a machine that knows nothing of envelopes and canons manages to find it; for that we must state precisely what the adversary is granted.
+The search finds an attack on two of the three properties, and the reader who solved the game already knows which. What remains to understand is how a machine that knows nothing of envelopes and canons manages to find it; for that we must state precisely what the adversary is granted.
 
 ## The adversary {#avversario}
 
-The model in use goes back to Danny Dolev and Andrew Yao, who set it out in 1983, and it looks very much like Eve. The adversary, here called $E$, coincides with the network: it hears every message, and can keep it back, send it to another receiver, compose new ones. It is moreover a user like the others, with a name and a pair of keys, so that an honest participant may choose to talk to it; in the dialogue Alice writes to Eve without any imprudence. Cryptography is taken to be perfect, and the adversary knows the contents of an encrypted message only if it possesses the key that opens it.
+The model in use goes back to Danny Dolev and Andrew Yao, who set it out in 1983, and it looks very much like the third player of the game. The adversary, here called $E$, coincides with the network: it hears every message, and can keep it back, send it to another receiver, compose new ones. It is moreover a user like the others, with a name and a pair of keys, so that an honest participant may choose to talk to it; in the game, $A$ commits no imprudence by writing to $E$. Cryptography is taken to be perfect, and the adversary knows the contents of an encrypted message only if it possesses the key that opens it.
 
 What the adversary can do lends itself to being described as a small formal system, a typographical game in which certain strings yield others. Let $T$ be the set of the terms that the adversary knows, and write $T \vdash m$ when it can derive $m$ from them. The rules that **compose** a term are
 
@@ -122,7 +82,7 @@ The secret of the proposition lies in keeping the two directions of the game apa
 
 ## Lowe’s attack {#attacco}
 
-Let us now watch the scene of the dialogue without disguises. The attack begins when $A$ freely chooses to talk to $E$, as it might with any service on the network. $E$ opens the message it received, which was meant for it, encrypts it again for $B$ and presents itself as $A$.
+Here is the solution of the game, without disguises. The attack begins when $A$ freely chooses to talk to $E$, as it might with any service on the network. $E$ opens the message it received, which was meant for it, encrypts it again for $B$ and presents itself as $A$.
 
 ```figura nome=intermediario
 Lowe’s attack in six messages. In amber the messages composed by the honest participants, in red those sent by the adversary; the tags show what each one believes.
@@ -136,11 +96,11 @@ The guarantee offered to $A$, on the other hand, still holds, and the search fin
 
 ## The correction {#correzione}
 
-In the dialogue Bob finds the repair by himself, and it is the one Lowe proposed. The answer of $B$ does not say whom it comes from, and $A$ attributes it to the party it expects; it is enough to add the name of the sender:
+The repair is simple, and the reader can find it before reading it: it is the one Lowe proposed. The answer of $B$ does not say whom it comes from, and $A$ attributes it to the party it expects; it is enough to add the name of the sender:
 
 $$B \to A : \{N_a, N_b, B\}_{pk(A)}$$
 
-When $E$ forwards (6), $A$ reads in it the name of $B$ where it expects that of $E$, and breaks off the session before returning $N_b$. Eve, as she foresaw, is left without lines.
+When $E$ forwards (6), $A$ reads in it the name of $B$ where it expects that of $E$, and breaks off the session before returning $N_b$. The third party is left with no message to copy that serves its purpose.
 
 ```esempio vista=beliefs
 // The protocol of Needham and Schroeder with the correction proposed by Lowe.
@@ -172,7 +132,7 @@ A authenticates B on Na | nessuno
 B authenticates A on Nb | nessuno
 ```
 
-Abadi and Needham later drew from it a rule of design: when the identity of a participant is needed to interpret a message, the message must name it. The first version of the protocol left the name to the context, that is, to a supposition of the receiver, and the attack consists in making the same message correspond to two different contexts, like the phrase that in the canon of the dialogue changes its meaning according to the voice that sings it. The analogy holds this far and no further: in music the change of meaning is intended, and is indeed the pleasure of the canon, while in a protocol it is a mistake. A message that names its own author carries its own context with it, and can no longer be transplanted elsewhere.
+Abadi and Needham later drew from it a rule of design: when the identity of a participant is needed to interpret a message, the message must name it. The first version of the protocol left the name to the context, that is, to a supposition of the receiver, and the attack consists in making the same message correspond to two different contexts, like the phrase that in a canon changes its meaning according to the voice that sings it. The analogy holds this far and no further: in music the change of meaning is intended, and is indeed the pleasure of the canon, while in a protocol it is a mistake. A message that names its own author carries its own context with it, and can no longer be transplanted elsewhere.
 
 The absence of attacks reported above concerns one session for each participant, and the reader would do well to ask whether a longer attack, with many interleaved sessions, might escape the search. In 1996 Lowe proved that for this protocol the small case is enough, because from an attack with any number of sessions one could derive one in the reduced system he had examined automatically.
 
@@ -200,7 +160,7 @@ The symmetry breaks in the contents of the messages: (1) contains the name of th
 
 ## Exercise: A signature for one receiver only {#destinatario}
 
-With a private key one can sign: anybody is able to open $\{m\}_{sk(A)}$ with the public key of $A$, and only $A$ can have composed it. In the program $A$ sends $B$ a signed number, and $B$ would like to conclude that $A$ has addressed it. The search, however, finds an attack in two messages, which I recommend following before going on: it is the canon of the dialogue reduced to a single line.
+With a private key one can sign: anybody is able to open $\{m\}_{sk(A)}$ with the public key of $A$, and only $A$ can have composed it. In the program $A$ sends $B$ a signed number, and $B$ would like to conclude that $A$ has addressed it. The search, however, finds an attack in two messages, which I recommend following before going on: it is the canon of the game reduced to a single message.
 
 Let the reader change the message so that the property holds, without adding others.
 
@@ -248,7 +208,7 @@ B authenticates A on Na;
 It pays to open the view **Beliefs** during the attack: $A$ signs the number for $E$, and the same signature is delivered to $B$.
 ```
 ```suggerimento
-Encrypting the signature with the public key of $B$ is not enough, because $E$ can open the message meant for it and encrypt its contents again, as Eve copied the envelopes in the dialogue. The signature itself must say for whom it was made.
+Encrypting the signature with the public key of $B$ is not enough, because $E$ can open the message meant for it and encrypt its contents again, as $E$ copied the envelopes in the game. The signature itself must say for whom it was made.
 ```
 ```regola messaggi=1
 The protocol must keep a single message.

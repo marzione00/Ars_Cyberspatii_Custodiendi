@@ -1,4 +1,4 @@
-# Ars Cyberspatii Custodiendi 1.1.0
+# Ars Cyberspatii Custodiendi 1.2.0
 
 *Quis custodiet ipsos custodes?*
 

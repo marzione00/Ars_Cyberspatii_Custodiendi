@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 1.2.0
+
+La parte «Protocolli e autenticazione» è interamente riscritta nella maniera di Hofstadter. Le lezioni 1.3–1.6 aprono con un enigma o con una scena: la lettera di presentazione senza data per il biglietto di Kerberos, la piazza in cui due sconosciuti costruiscono un segreto parlando ad alta voce per Diffie e Hellman, lo stretto di una fuga per TLS 1.3, in cui rientrano tutti gli elementi del modulo. La conoscenza comune diventa una torre senza cima, accostata alla regressione della Tartaruga di Lewis Carroll; l’attacco Selfie un esempio di autoriferimento; la sequenza contro il ritorno a TLS 1.2 un messaggio che esiste soltanto per chi sa cercarlo. Dei Fondamenti sono riscritte le prime tre lezioni: la cassaforte promessa al silenzio, le cui quattro risposte innocenti nascondono la parola d’ordine in un acrostico, introduce la definizione e le iperproprietà; l’elenco del portinaio introduce i principi di Saltzer e Schroeder; il cassiere che pesa più della frode da cinquanta milioni introduce la perdita attesa. Il dialogo che apriva la lezione campione è tolto: il sito non ha dialoghi, e la scena delle buste è diventata un gioco in prosa, con un enigma per il lettore. Programmi, formule, proposizioni ed esiti restano quelli verificati.
+
 ## 1.1.0
 
 Il sito adotta la maniera di Douglas R. Hofstadter in «Gödel, Escher, Bach», fissata nella guida di stile: una voce che ragiona insieme al lettore, il problema mostrato in miniatura prima della definizione, i livelli di descrizione, le analogie svolte e delimitate, l’autoriferimento dove la materia lo contiene. Ogni parte si aprirà con un dialogo fra Alice, Bob ed Eve.

@@ -7,14 +7,19 @@ import { phi } from '../../site/assets/crypto/side.mjs';
 import {
   alarms,
   bestThreshold,
+  explained,
+  explaining,
   falseAlarm,
   goodTuring,
   profiling,
+  score,
+  shapley,
   thresholdCost,
   thresholding,
   trueShare,
   windows,
 } from '../../site/assets/crypto/detection.mjs';
+import { experiment as explanationBench } from '../../site/assets/experiments/detection/explanation.mjs';
 import { experiment as thresholdBench } from '../../site/assets/experiments/detection/threshold.mjs';
 import { experiment as baseBench } from '../../site/assets/experiments/detection/base.mjs';
 import { experiment as profileBench } from '../../site/assets/experiments/detection/profile.mjs';
@@ -150,6 +155,57 @@ test('la soglia: il costo atteso, la soglia migliore, la curva ROC e i numeri de
   assert.ok(Math.abs(detected(0.01, 2) - 0.37) < 0.005 && Math.abs(detected(0.01, 4) - 0.95) < 0.005);
   assert.ok(Math.abs(detected(0.001, 2) - 0.14) < 0.005 && Math.abs(detected(0.001, 4) - 0.82) < 0.005);
   const made = thresholdBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('la spiegazione: i valori di Shapley, la Proposizione 1 e i numeri del problema', () => {
+  for (const lambda of [0.5, 1, 2]) {
+    const { values, variances } = shapley('interactions', lambda);
+    const expected = [
+      1 + lambda / 2 + lambda / 3,
+      1 + lambda / 2 + lambda / 3,
+      0.5 + lambda / 2,
+      0.5 + lambda / 2 + lambda / 3,
+      0.25,
+    ];
+    values.forEach((v, i) => assert.ok(Math.abs(v - expected[i]) < 1e-12));
+    // La ripartizione esatta del punteggio.
+    assert.ok(
+      Math.abs(
+        values.reduce((a, b) => a + b, 0) -
+          (score(31, 'interactions', lambda) - score(0, 'interactions', lambda)),
+      ) < 1e-12,
+    );
+    assert.ok(Math.abs(score(31, 'interactions', lambda) - (3.25 + 3 * lambda)) < 1e-12);
+    // La varianza della terza caratteristica e la media delle cinque.
+    assert.ok(Math.abs(variances[2] - lambda ** 2 / 4) < 1e-12);
+    assert.ok(Math.abs(variances.reduce((a, b) => a + b, 0) / 5 - lambda ** 2 / 2) < 1e-12);
+  }
+  const additive = shapley('additive', 2);
+  additive.variances.forEach(v => assert.ok(Math.abs(v) < 1e-12));
+  assert.deepEqual(
+    additive.values.map(v => Math.round(v * 1e9) / 1e9),
+    [1, 1, 0.5, 0.5, 0.25],
+  );
+  for (const [model, interaction, orders] of [
+    ['interactions', 1, 1],
+    ['interactions', 1, 11],
+    ['interactions', 3, 5],
+    ['additive', 2, 5],
+  ]) {
+    const values = { model, interaction, orders, trials: 3000 };
+    const { sum } = explaining(values, generator(orders + 7));
+    const rms = Math.sqrt(sum / values.trials);
+    assert.ok(
+      Math.abs(rms - explained(values)) < 0.03,
+      `${JSON.stringify(values)}: ${rms} invece di ${explained(values)}`,
+    );
+  }
+  // Il problema: con λ = 2 servono 201 ordini.
+  const error = orders => explained({ model: 'interactions', interaction: 2, orders });
+  assert.ok(error(200) >= 0.1 - 1e-12 && error(201) < 0.1);
+  const made = explanationBench();
   const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
   assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
 });

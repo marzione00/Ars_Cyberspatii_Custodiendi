@@ -130,3 +130,90 @@ export function bestThreshold({ separation, hostile, cost }) {
   const base = hostile / 1000;
   return separation / 2 + Math.log((1 - base) / (cost * base)) / separation;
 }
+
+/** The weights of the five characteristics of an event in the lesson on explanations. */
+const WEIGHTS = [1, 1, 0.5, 0.5, 0.25];
+
+/**
+ * The score of the detector in the lesson on explanations when only the characteristics in `present` (a bit mask) are
+ * present. The additive model sums their weights; the model with interactions adds `interaction` for the first two
+ * together, for the third and the fourth together, and for the first, the second and the fourth together.
+ */
+export function score(present, model, interaction) {
+  const has = i => (present >> i) & 1;
+  let total = 0;
+  for (let i = 0; i < WEIGHTS.length; i++) if (has(i)) total += WEIGHTS[i];
+  if (model === 'interactions') {
+    if (has(0) && has(1)) total += interaction;
+    if (has(2) && has(3)) total += interaction;
+    if (has(0) && has(1) && has(3)) total += interaction;
+  }
+  return total;
+}
+
+/** Every order of the five characteristics. */
+const ORDERS = (function orders(rest) {
+  if (rest.length === 0) return [[]];
+  return rest.flatMap((first, index) =>
+    orders([...rest.slice(0, index), ...rest.slice(index + 1)]).map(order => [first, ...order]),
+  );
+})([0, 1, 2, 3, 4]);
+
+/** The marginal contribution of every characteristic along an order, starting from the empty set. */
+function contributions(order, model, interaction) {
+  const out = new Array(WEIGHTS.length);
+  let present = 0;
+  for (const i of order) {
+    const before = score(present, model, interaction);
+    present |= 1 << i;
+    out[i] = score(present, model, interaction) - before;
+  }
+  return out;
+}
+
+/** The Shapley values of the five characteristics, and the variance of each contribution over the orders. */
+export function shapley(model, interaction) {
+  const n = WEIGHTS.length;
+  const mean = new Array(n).fill(0);
+  const square = new Array(n).fill(0);
+  for (const order of ORDERS) {
+    const c = contributions(order, model, interaction);
+    for (let i = 0; i < n; i++) {
+      mean[i] += c[i] / ORDERS.length;
+      square[i] += c[i] ** 2 / ORDERS.length;
+    }
+  }
+  return { values: mean, variances: mean.map((m, i) => square[i] - m * m) };
+}
+
+/**
+ * The explanation, lesson 4 of module 6. The event has all five characteristics, and the explanation estimates the
+ * Shapley value of each from `orders` orders drawn at random. Returns, over the trials, the mean squared error of the
+ * estimates averaged over the characteristics, and the sum of its squares.
+ */
+export function explaining({ model, interaction, orders, trials }, next) {
+  const { values } = shapley(model, interaction);
+  const n = WEIGHTS.length;
+  let sum = 0;
+  let squares = 0;
+  for (let trial = 0; trial < trials; trial++) {
+    const estimate = new Array(n).fill(0);
+    for (let k = 0; k < orders; k++) {
+      const order = ORDERS[Math.floor(next() * ORDERS.length)];
+      const c = contributions(order, model, interaction);
+      for (let i = 0; i < n; i++) estimate[i] += c[i] / orders;
+    }
+    let error = 0;
+    for (let i = 0; i < n; i++) error += (estimate[i] - values[i]) ** 2 / n;
+    sum += error;
+    squares += error * error;
+  }
+  return { sum, squares };
+}
+
+/** Proposition 1: the root of the mean squared error, the square root of the mean variance divided by m. */
+export function explained({ model, interaction, orders }) {
+  const { variances } = shapley(model, interaction);
+  const mean = variances.reduce((a, b) => a + b, 0) / variances.length;
+  return Math.sqrt(Math.max(0, mean) / orders);
+}

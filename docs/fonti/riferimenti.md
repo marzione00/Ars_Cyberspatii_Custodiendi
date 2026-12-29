@@ -620,6 +620,19 @@ Sono scritti per la lezione la Proposizione 1 con la dimostrazione, il calcolo d
 
 Sono scritti per la lezione la dimostrazione del lemma nella forma qui data, il caso dei punteggi normali, la Proposizione 2 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/detection.test.mjs` confronta i costi simulati con la formula, cerca numericamente il minimo e lo confronta con la soglia della Proposizione 2, e ricalcola i numeri della curva e del problema.
 
+## Fonti della lezione sulla spiegazione delle decisioni
+
+| Affermazione | Fonte |
+|---|---|
+| I sistemi che non si possono interpretare, difficili da verificare e da proteggere; sei metodi, quattro sistemi per i programmi ostili e le vulnerabilità; i criteri generali e quelli della sicurezza | A. Warnecke, D. Arp, C. Wressnegger, K. Rieck, [*Evaluating Explanation Methods for Deep Learning in Security*](https://arxiv.org/abs/1906.02108), IEEE EuroS&P 2020 |
+| LIME e l’approssimazione locale con un modello interpretabile | M. T. Ribeiro, S. Singh, C. Guestrin, ACM KDD 2016 |
+| L’unificazione di più metodi intorno ai valori di Shapley | S. M. Lundberg, S.-I. Lee, NeurIPS 2017 |
+| Il valore e la sua unicità sotto le quattro proprietà | L. S. Shapley, *Annals of Mathematics Studies* 28, 1953, pp. 307–317 |
+| La stima su ordini estratti a caso | E. Štrumbelj, I. Kononenko, *Knowledge and Information Systems* 41, 2014, pp. 647–665 |
+| L’impalcatura che riconosce gli eventi artificiali e mostra un modello innocuo | D. Slack, S. Hilgard, E. Jia, S. Singh, H. Lakkaraju, [*Fooling LIME and SHAP*](https://arxiv.org/abs/1911.02508), AAAI/ACM AIES 2020 |
+
+Sono scritti per la lezione il modello delle cinque caratteristiche, la Proposizione 1 con la dimostrazione, l’esperimento, la domanda e il problema. `tests/unit/detection.test.mjs` calcola i valori di Shapley su tutti i 120 ordini, li confronta con le formule del problema, controlla la ripartizione esatta e le varianze, e confronta la stima simulata con la Proposizione 1.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |

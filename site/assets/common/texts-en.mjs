@@ -146,6 +146,18 @@ export default {
   'allarmi veri': 'true alarms',
   'Con {0} eventi ostili su un milione al giorno, un tasso di rilevamento di {1} e un tasso di falsi allarmi di 10 alla −{2}, gli allarmi veri sono una frazione {3} del totale, con un errore standard di {4}; la teoria prevede {5}.':
     'With {0} hostile events out of one million a day, a detection rate of {1} and a false alarm rate of 10 to the −{2}, the true alarms are a share {3} of the total, with a standard error of {4}; the theory predicts {5}.',
+  // experiments/detection/explanation.mjs
+  'Il modello': 'The model',
+  'con interazioni': 'with interactions',
+  additivo: 'additive',
+  'Peso delle interazioni': 'Weight of interactions',
+  'Ordini estratti': 'Orders drawn',
+  'ordini estratti': 'orders drawn',
+  'errore della spiegazione': 'error of the explanation',
+  'Con il modello additivo e {0} ordini estratti, la radice dell’errore quadratico medio della spiegazione è {1}: ogni ordine dà gli stessi contributi, e la teoria prevede {2}.':
+    'With the additive model and {0} orders drawn, the square root of the mean squared error of the explanation is {1}: every order gives the same contributions, and the theory predicts {2}.',
+  'Con interazioni di peso {0} e {1} ordini estratti, la radice dell’errore quadratico medio della spiegazione è {2}, con un errore standard di {3}; la teoria prevede {4}.':
+    'With interactions of weight {0} and {1} orders drawn, the square root of the mean squared error of the explanation is {2}, with a standard error of {3}; the theory predicts {4}.',
   // experiments/detection/profile.mjs
   'Le finestre normali': 'The normal windows',
   'con coda lunga': 'long-tailed',

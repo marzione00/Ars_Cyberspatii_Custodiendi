@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.49.0
+
+Quarta lezione del modulo 6, «La spiegazione delle decisioni»: perché un allarme deve dire su che cosa si fonda; LIME e i valori di Shapley, con le quattro proprietà e il riferimento da cui dipendono; la dimostrazione dell’errore della stima su ordini casuali, nullo per un punteggio additivo, misurata dal nuovo esperimento `spiegazione`; le spiegazioni manipolabili secondo Slack e i colleghi e i criteri di Warnecke e dei colleghi. Una domanda sulla spiegazione più semplice e un problema sulla varianza di una caratteristica.
+
 ## 0.48.0
 
 Terza lezione del modulo 6, «La scelta della soglia»: la curva ROC dalla teoria della rilevazione dei segnali alla valutazione del 1998; il lemma di Neyman e Pearson con la dimostrazione, il caso dei punteggi normali, l’area sotto la curva secondo Hanley e McNeil e la forma esplicita della curva; il costo atteso e la dimostrazione della soglia che lo rende minimo, misurata dal nuovo esperimento `soglia`; l’avversario che si adatta. Una domanda su due curve che si incrociano e un problema sul prezzo di una mancanza.

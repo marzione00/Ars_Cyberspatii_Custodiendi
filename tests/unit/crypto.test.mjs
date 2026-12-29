@@ -3,7 +3,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { firstHits, forgery, indistinguishability, primeBelow } from '../../site/assets/crypto/games.mjs';
+import {
+  firstHits,
+  forgery,
+  indistinguishability,
+  lamport,
+  primeBelow,
+} from '../../site/assets/crypto/games.mjs';
 import { below, generator, seedOf, word } from '../../site/assets/crypto/random.mjs';
 import { sha256, truncated } from '../../site/assets/crypto/sha256.mjs';
 import { decrypt, encrypt, subkeys } from '../../site/assets/crypto/toy.mjs';
@@ -13,6 +19,10 @@ import {
   reach,
 } from '../../site/assets/experiments/crypto/birthday.mjs';
 import { advantage, experiment, predicted } from '../../site/assets/experiments/crypto/key.mjs';
+import {
+  experiment as lamportBench,
+  predicted as predictedLamport,
+} from '../../site/assets/experiments/crypto/lamport.mjs';
 import {
   experiment as tag,
   predicted as predictedForgery,
@@ -169,4 +179,57 @@ test('il codice di una volta: la falsificazione riesce con probabilità q/p, e s
       .sentence(values, made.measure(values, 0), made.theory(values))
       .includes(String(primeBelow(values.bits))),
   );
+});
+
+test('la firma di Lamport usata più volte: la frequenza segue (1 − 2^−s)^n', () => {
+  for (const values of [
+    { bits: 32, signatures: 5, trials: 3000 },
+    { bits: 16, signatures: 3, trials: 3000 },
+    { bits: 64, signatures: 7, trials: 3000 },
+  ]) {
+    const p = lamport(values, generator(seedOf(values))) / values.trials;
+    const error = Math.sqrt((p * (1 - p)) / values.trials);
+    const expected = predictedLamport(values);
+    assert.ok(
+      Math.abs(p - expected) <= 4 * Math.max(error, 0.01),
+      `${JSON.stringify(values)}: ${p} invece di ${expected}`,
+    );
+  }
+  assert.equal(
+    lamport({ bits: 8, signatures: 0, trials: 100 }, generator(1)),
+    0,
+    'senza firme nessun valore è rivelato',
+  );
+  // I numeri del problema: impronte di 256 bit.
+  const at = s => predictedLamport({ bits: 256, signatures: s });
+  assert.ok(Math.abs(at(5) / 2.95e-4 - 1) < 0.01);
+  assert.ok(Math.abs(1 / at(5) - 3387) < 1);
+  assert.ok(Math.abs(at(8) - 0.367) < 0.001);
+  const made = lamportBench();
+  const values = Object.fromEntries(made.params.map(({ id, value }) => [id, value]));
+  assert.deepEqual(made.measure(values, 0), made.measure(values, 0));
+});
+
+test('la firma DSA con lo stesso valore casuale: la chiave si ricava come nella Proposizione 3', () => {
+  // Un gruppo piccolo: p = 2q + 1 con q primo, g di ordine q.
+  const [p, q, g] = [2039n, 1019n, 4n];
+  const power = (base, exponent, modulus) => {
+    let result = 1n;
+    for (let b = base % modulus, e = exponent; e > 0n; e >>= 1n, b = (b * b) % modulus)
+      if (e & 1n) result = (result * b) % modulus;
+    return result;
+  };
+  const inverse = a => power(((a % q) + q) % q, q - 2n, q);
+  const mod = a => ((a % q) + q) % q;
+  for (const [x, k, h1, h2] of [
+    [123n, 456n, 789n, 321n],
+    [7n, 1000n, 5n, 6n],
+  ]) {
+    const r = power(g, k, p) % q;
+    const sign = h => mod((h - x * r) * inverse(k));
+    const [s1, s2] = [sign(h1), sign(h2)];
+    const found = mod((h1 - h2) * inverse(s1 - s2));
+    assert.equal(found, k);
+    assert.equal(mod((h1 - s1 * found) * inverse(r)), x);
+  }
 });

@@ -41,6 +41,13 @@ export default {
   vantaggio: 'advantage',
   'Con {0} partite il vantaggio misurato è {1}, con un errore standard di {2}; la teoria prevede {3}.':
     'With {0} games the measured advantage is {1}, with a standard error of {2}; the theory predicts {3}.',
+  // experiments/crypto/lamport.mjs
+  'Bit dell’impronta firmata': 'Bits of the signed digest',
+  'Firme fatte con la stessa chiave': 'Signatures made with the same key',
+  'firme fatte con la stessa chiave': 'signatures made with the same key',
+  'probabilità di falsificare': 'probability of forging',
+  'Dopo {0} firme con impronte di {1} bit, un messaggio nuovo si firma con i valori rivelati con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
+    'After {0} signatures with digests of {1} bits, a new message is signed with the revealed values with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
   // experiments/crypto/tag.mjs
   'La chiave è servita': 'The key has served',
   'per un solo messaggio': 'for one message only',
@@ -48,7 +55,6 @@ export default {
   'Bit dell’etichetta': 'Tag bits',
   'Tentativi di falsificazione': 'Forgery attempts',
   'esponente dei tentativi': 'exponent of the attempts',
-  'probabilità di falsificare': 'probability of forging',
   'Con il modulo {0} e {1} tentativi, la falsificazione riesce con frequenza {2}, con un errore standard di {3}; la teoria prevede {4}.':
     'With modulus {0} and {1} attempts, forgery succeeds with frequency {2}, with a standard error of {3}; the theory predicts {4}.',
   // experiments/engine/bench.mjs

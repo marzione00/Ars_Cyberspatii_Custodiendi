@@ -322,6 +322,26 @@ Sono scritti per la lezione le due proposizioni con le dimostrazioni, l’argome
 
 Sono scritti per la lezione la dimostrazione della Proposizione 1, l’esperimento, la falsificazione del concatenamento con lunghezze diverse e il problema. `tests/unit/crypto.test.mjs` controlla i moduli primi, la frequenza della falsificazione contro $q/p$ e la falsificazione certa con la chiave usata due volte.
 
+## Fonti della lezione sulle firme digitali
+
+| Affermazione | Fonte |
+|---|---|
+| La proposta delle firme digitali | W. Diffie, M. E. Hellman, *IEEE Transactions on Information Theory* 22 (6), 1976 |
+| Il folletto che firma per un titolare e verifica per chiunque; gli aggiornamenti dei programmi; firme deterministiche e casuali | Anderson, §5.3.5, pp. 164–165 |
+| La definizione con i messaggi scelti dopo aver visto le firme precedenti | S. Goldwasser, S. Micali, R. L. Rivest, *SIAM Journal on Computing* 17 (2), 1988 |
+| L’impronta per togliere la struttura algebrica | Anderson, §5.7.2.3, p. 192 |
+| L’impronta che copre tutto l’insieme modulo $N$, PSS | M. Bellare, P. Rogaway, ACM CCS 1993 e EUROCRYPT 1996; RFC 8017 |
+| La firma di Lamport con 512 valori di 256 bit, l’albero di Merkle, le chiavi ricavate da un contatore | Anderson, §5.6.2, pp. 183–184; L. Lamport, SRI CSL-98, 1979 |
+| LMS e XMSS con lo stato; SLH-DSA senza stato | NIST SP 800-208, 2020; NIST FIPS 205, 2024 |
+| DSA nella forma $s = (h - xr)/k \bmod q$ | Anderson, §5.7.2.3, pp. 192–193 |
+| La chiave privata di Sony ricavata dal valore sempre uguale | fail0verflow, «Console Hacking 2010», 27th Chaos Communication Congress, dicembre 2010 |
+| Il valore ricavato dalla chiave e dall’impronta | T. Pornin, RFC 6979, 2013; RFC 8032 per EdDSA |
+| La firma di Schnorr; l’argomento della biforcazione | C. P. Schnorr, *Journal of Cryptology* 4 (3), 1991; D. Pointcheval, J. Stern, EUROCRYPT 1996 |
+| Il negozio della mafia | Anderson, §5.3.1.2, p. 159 |
+| La firma elettronica qualificata con l’effetto della firma autografa | Regolamento (UE) n. 910/2014, articoli 3 e 25 |
+
+Sono scritti per la lezione le tre proposizioni con le dimostrazioni, il calcolo della probabilità dopo più firme, l’esperimento, la domanda e il problema. `tests/unit/crypto.test.mjs` confronta la frequenza dell’esperimento con $(1 - 2^{-s})^n$, ricalcola i numeri del problema e ricava la chiave di una firma DSA in un gruppo piccolo.
+
 ## Fonti della lezione su Diffie e Hellman
 
 | Affermazione | Fonte |
@@ -436,7 +456,7 @@ H. M. D. Santos, CRC Press, 2022. Manuale di ingegneria della sicurezza con eser
 
 ## Anderson, *Security Engineering*
 
-R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.5.1–5.5.6, 5.6.1, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
+R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore](https://www.cl.cam.ac.uk/archive/rja14/book.html). Espone la materia per casi, con attenzione agli incentivi e agli errori ricorrenti; le dimostrazioni vi sono rare e vanno prese dagli altri manuali. Per le prime lezioni sono stati letti per intero i capitoli 1 e 4, e i §§2.2.3, 3.4.4.6, 3.4.9, 5.2.4, 5.3, 5.5.1–5.5.6, 5.6.1, 5.6.2, 5.7.2.3, 6.2.2–6.2.4, 6.2.11–6.3.1, 6.4.3, 7.2.1, 8.3.3, 8.6, 9.1–9.3, 12.2, 12.4.3, 21.3.1, 21.6, 22.4.1.3 e 27.2; degli altri è stato consultato l’indice, e la tabella dice dove serviranno.
 
 | Capitolo | Argomento | Dove serve |
 |---|---|---|
@@ -444,7 +464,7 @@ R. Anderson, 3ª ed., Wiley, 2020; il volume è gratuito sul [sito dell’autore
 | 2 (pp. 17–62) | gli avversari: Stati, criminalità, dilettanti; attribuzione | Fondamenti, Conflitto |
 | 3 (pp. 63–118) | psicologia, inganno, password | **Accessi 1** (§§3.4.4.6, 3.4.9.1), Accessi |
 | 4 (pp. 119–144) | domanda e risposta, riflessione, ripetitori, Needham e Schroeder, Kerberos, garanzia del progetto | **Protocolli 2 e 3** |
-| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), **Crittografia 2** (§§5.3.1, 5.6.1), **Crittografia 3** (§§5.2.4, 5.5.2, 5.5.5, 5.5.6), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
+| 5 (pp. 145–206) | modelli di sicurezza, cifrari, modi d’uso, impronte, TLS | **Crittografia 1** (§§5.3, 5.5.1, 5.5.3), **Crittografia 2** (§§5.3.1, 5.6.1), **Crittografia 3** (§§5.2.4, 5.5.2, 5.5.5, 5.5.6), **Crittografia 4** (§§5.3.5, 5.6.2, 5.7.2.3), Crittografia, Protocolli, **Fondamenti 4** (nota al §5.7.5) |
 | 6 (pp. 207–242) | permessi, capacità, isolamento, protezione hardware | **Accessi 2** (§§6.2.2–6.2.4, 6.4.3), **Accessi 3** (§§6.2.12, 6.3) |
 | 7 (pp. 243–274) | concorrenza, guasti bizantini, nomi | Reti, Protocolli |
 | 8 (pp. 275–312) | economia della sicurezza | **Fondamenti 3** (§8.6), Conflitto |

@@ -118,3 +118,21 @@ export function forgery({ bits, tries, trials, mode }, next) {
   }
   return forged;
 }
+
+/**
+ * The signature of Lamport used more than once. A key has two secret values for each of the `bits` positions of the
+ * digest; signing reveals, for each position, the value of the bit of the digest. After `signatures` signatures on
+ * random digests, the adversary can sign a new random digest if every value it needs has been revealed. Returns the
+ * trials in which it can.
+ */
+export function lamport({ bits, signatures, trials }, next) {
+  let forged = 0;
+  for (let trial = 0; trial < trials; trial++) {
+    const revealed = Array.from({ length: bits }, () => [false, false]);
+    for (let s = 0; s < signatures; s++) for (let i = 0; i < bits; i++) revealed[i][below(next, 2)] = true;
+    let can = true;
+    for (let i = 0; i < bits; i++) if (!revealed[i][below(next, 2)]) can = false;
+    if (can) forged++;
+  }
+  return forged;
+}

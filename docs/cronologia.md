@@ -2,6 +2,10 @@
 
 Il collaudo di ogni versione è in [collaudo/rapporto.md](collaudo/rapporto.md).
 
+## 0.29.0
+
+Quarta lezione della Crittografia, «Firme digitali»: la definizione di Goldwasser, Micali e Rivest; le due falsificazioni della firma RSA dei libri di testo, con la dimostrazione, l’impronta che copre tutto il modulo e PSS; la firma di Lamport, la dimostrazione che con un solo messaggio la falsificazione richiede una controimmagine e la probabilità di firmare dopo più firme, misurata dall’esperimento `lamport`; gli alberi di Merkle, LMS, XMSS e SLH-DSA; DSA, la dimostrazione che due firme con lo stesso valore rivelano la chiave, il caso della PlayStation 3 e i valori deterministici; la firma di Schnorr e l’argomento della biforcazione; i limiti, l’impronta e il regolamento eIDAS. Una domanda sul confronto fra firma e codice di autenticazione davanti a un giudice e un problema sulle firme di troppo.
+
 ## 0.28.0
 
 Terza lezione della Crittografia, «Autenticazione dei messaggi»: il gioco della falsificazione; il codice di Gilbert, MacWilliams e Sloane con la dimostrazione che resiste a un avversario illimitato, misurato dall’esperimento `etichetta` con la chiave usata una volta o due; Wegman e Carter, GCM e la ripetizione del valore iniziale; il codice a concatenamento, il valore iniziale fisso e CMAC; l’estensione dell’impronta e l’attacco a Flickr del 2009, HMAC e la sua dimostrazione senza resistenza alle collisioni; i tre ordini di cifratura e autenticazione secondo Bellare e Namprempre, Krawczyk, l’attacco di Vaudenay; le ripetizioni e il confronto in tempo costante. Una domanda sul concatenamento con lunghezze diverse e un problema sulle etichette corte.

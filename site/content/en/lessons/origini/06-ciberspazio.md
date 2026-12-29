@@ -4,9 +4,9 @@ obiettivo: Follow the word cyberspace from Wiener’s cybernetics to Gibson’s 
 simbolo: finestre
 fonti: N. Wiener, Cybernetics: or Control and Communication in the Animal and the Machine, 1948 | N. Wiener, The Human Use of Human Beings: Cybernetics and Society, 1950 | S. C. Kleene, On Notation for Ordinal Numbers, Journal of Symbolic Logic 3 (4), 1938, pp. 150–155 | F. Cohen, Computer Viruses: Theory and Experiments, Computers & Security 6 (1), 1987, pp. 22–35 | L. M. Adleman, An Abstract Theory of Computer Viruses, CRYPTO 1988, pp. 354–374 | W. Gibson, Burning Chrome, Omni, July 1982 | W. Gibson, Neuromancer, 1984 | J.-Y. Marion, Viruses in Turing’s Garden, ERCIM News 91, 2012 | J. P. Barlow, A Declaration of the Independence of Cyberspace, 1996 | U.S. Deputy Secretary of Defense, The Definition of Cyberspace, memorandum, 12 May 2008 | NATO, Warsaw Summit Communiqué, 2016 | Decreto-legge 14 giugno 2021, n. 82
 ---
-The name of this site contains a Latin word built on a recent one: *cyberspatium*, cyberspace. The word has three moments. In 1948 Norbert Wiener called cybernetics the study of control and communication in animals and machines. In 1982 William Gibson invented cyberspace for a short story. Between 2008 and 2021 some states and a military alliance defined it in official documents.
+The name of this site contains a Latin word built on a recent one: *cyberspatium*, cyberspace. The word has three moments. In 1948 Norbert Wiener called cybernetics the study of control and communication in animals and machines. In 1982 William Gibson invented cyberspace for a short story. Between 2008 and 2021 some states and a military alliance defined it in official documents. A word born in a short story has ended up in treaties, and along the way it has changed level several times: from the name of a discipline to a literary image, from image to territory, from territory to military domain.
 
-Between the first and the second moment runs another line, that of automata that reproduce themselves, which became programs able to copy themselves. The lesson follows the word and proves the theorem that explains why the space it names contains programs of this kind.
+Between the first and the second moment runs another line, that of automata that reproduce themselves, which became programs able to copy themselves. We shall follow the word and prove the theorem that explains why the space it names contains programs of this kind.
 
 ## The steersman {#wiener}
 
@@ -16,7 +16,7 @@ In September of the same year, at Pasadena, John von Neumann asked whether a mac
 
 ## Programs that know their own text {#ricorsione}
 
-Write $p(x)$ for the result of the program with text $p$ run on input $x$. One assumes only that the language is universal, that is, that a program can run another program whose text it receives, and that a program can write the text of another program.
+Let us write $p(x)$ for the result of the program with text $p$ run on input $x$. We assume only that the language is universal, that is, that a program can run another program whose text it receives, and that a program can write the text of another program.
 
 **Proposition (Kleene, 1938).** For every program $t$ with two inputs there is a program $e$ such that, for every input $x$, $e(x) = t(e, x)$.
 
@@ -24,7 +24,7 @@ Write $p(x)$ for the result of the program with text $p$ run on input $x$. One a
 
 ∎
 
-In the proof the text $g$ is run as a program and at the same time passed as data to itself: it is von Neumann’s tape, read twice. The theorem says that a program can always behave as if it knew its own text, whatever it wants to do with it.
+In the proof the text $g$ is run as a program and at the same time passed as data to itself: it is von Neumann’s tape, read twice. The theorem says that a program can always behave as if it knew its own text, whatever it wants to do with it. The reader of the lesson on trust will recognize in it the sentence that copies itself, and whoever knows logic will recognize the sentence with which Gödel made arithmetic speak about itself: the diagonal lemma and Kleene’s theorem are two forms of the same idea, a description used once as an object and once as the name of the object.
 
 Choices of $t$ give three known cases. With $t(p, x) = p$ one obtains a program that prints itself; in Python one of the best known is the line `s='s=%r;print(s%%s)';print(s%s)`, in which the string `s` serves once as template and once as data: the placeholder `%r` inserts into it the representation of the string itself between quotes, and `%%` becomes a single percent sign, so that printing reproduces the line character by character. With $t(p, x)$ equal to “write $p$ at the end of the program $x$” one obtains a program that copies itself into another, that is, the core of a virus. With a $t$ that queries a detector on the text $p$ and does the opposite of its answer one obtains the program with which Fred Cohen proved, in 1984, that no detector recognises all viruses, as the chapter “Self and nonself” of Ars Cybernetica sets out: the proposition guarantees that that program exists. In 1988 Leonard Adleman, who had suggested the name virus to Cohen, built an abstract definition of viruses on Kleene’s theory. Thompson’s compiler, in the lesson on trust, is a fourth case: it recognises itself and reproduces itself.
 
@@ -52,7 +52,7 @@ The proposition indicates instead a property that every universal environment po
 
 ## Question: A language without viruses {#linguaggio}
 
-Could one design a programming language in which no program can copy itself? Say which hypotheses of the proposition would have to be removed, what would be lost, and which alternatives Cohen indicated.
+Could one design a programming language in which no program can copy itself? Let the reader say which hypotheses of the proposition would have to be removed, what would be lost, and which alternatives Cohen indicated.
 
 ```risposta
 **The hypotheses.** The proof uses two capabilities: running a program whose text one receives, and writing the text of a program. To prevent the construction one must remove one of the two, or remove the possibility of writing the result in a place from which it will be run.
@@ -64,7 +64,7 @@ Could one design a programming language in which no program can copy itself? Say
 
 ## Problem: An impossible detector {#rilevatore}
 
-Suppose there exists a program $R$ that always terminates and that, given the text of a program $p$, answers “yes” if $p$, run on an empty input, prints its own text, and “no” otherwise. Using the proposition, prove that $R$ cannot exist. Then say what the proof has in common with Cohen’s.
+Suppose there exists a program $R$ that always terminates and that, given the text of a program $p$, answers “yes” if $p$, run on an empty input, prints its own text, and “no” otherwise. Let the reader prove, using the proposition, that $R$ cannot exist, and say what the proof has in common with Cohen’s.
 
 ```svolgimento
 **The construction.** Let $t(p, x)$ be the program that runs $R$ on $p$: if the answer is “yes” it prints the character 0, otherwise it prints $p$. By the proposition there is $e$ with $e(x) = t(e, x)$ for every $x$, in particular for the empty input.

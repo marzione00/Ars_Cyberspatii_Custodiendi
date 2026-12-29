@@ -4,9 +4,9 @@ obiettivo: Seguire la parola ciberspazio dalla cibernetica di Wiener alla narrat
 simbolo: finestre
 fonti: N. Wiener, Cybernetics: or Control and Communication in the Animal and the Machine, 1948 | N. Wiener, The Human Use of Human Beings: Cybernetics and Society, 1950 | S. C. Kleene, On Notation for Ordinal Numbers, Journal of Symbolic Logic 3 (4), 1938, pp. 150–155 | F. Cohen, Computer Viruses: Theory and Experiments, Computers & Security 6 (1), 1987, pp. 22–35 | L. M. Adleman, An Abstract Theory of Computer Viruses, CRYPTO 1988, pp. 354–374 | W. Gibson, Burning Chrome, Omni, July 1982 | W. Gibson, Neuromancer, 1984 | J.-Y. Marion, Viruses in Turing’s Garden, ERCIM News 91, 2012 | J. P. Barlow, A Declaration of the Independence of Cyberspace, 1996 | U.S. Deputy Secretary of Defense, The Definition of Cyberspace, memorandum, 12 May 2008 | NATO, Warsaw Summit Communiqué, 2016 | Decreto-legge 14 giugno 2021, n. 82
 ---
-Il nome di questo sito contiene una parola latina costruita su una parola recente: *cyberspatium*, il ciberspazio. La parola ha tre momenti. Nel 1948 Norbert Wiener chiamò cibernetica lo studio del controllo e della comunicazione negli animali e nelle macchine. Nel 1982 William Gibson inventò, per un racconto, il ciberspazio. Fra il 2008 e il 2021 alcuni Stati e un’alleanza militare lo definirono in documenti ufficiali.
+Il nome di questo sito contiene una parola latina costruita su una parola recente: *cyberspatium*, il ciberspazio. La parola ha tre momenti. Nel 1948 Norbert Wiener chiamò cibernetica lo studio del controllo e della comunicazione negli animali e nelle macchine. Nel 1982 William Gibson inventò, per un racconto, il ciberspazio. Fra il 2008 e il 2021 alcuni Stati e un’alleanza militare lo definirono in documenti ufficiali. Una parola nata in un racconto è finita nei trattati, e lungo la strada ha cambiato livello più volte: da nome di una disciplina a immagine letteraria, da immagine a territorio, da territorio a dominio militare.
 
-Fra il primo e il secondo momento corre un’altra linea, quella degli automi che si riproducono, che divennero programmi capaci di copiarsi. La lezione segue la parola e dimostra il teorema che spiega perché lo spazio da essa nominato contiene programmi di questo genere.
+Fra il primo e il secondo momento corre un’altra linea, quella degli automi che si riproducono, che divennero programmi capaci di copiarsi. Seguiremo la parola e dimostreremo il teorema che spiega perché lo spazio da essa nominato contiene programmi di questo genere.
 
 ## Il timoniere {#wiener}
 
@@ -16,7 +16,7 @@ Nel settembre dello stesso anno, a Pasadena, John von Neumann si chiese se una m
 
 ## Programmi che conoscono il proprio testo {#ricorsione}
 
-Si indichi con $p(x)$ il risultato del programma di testo $p$ eseguito sull’ingresso $x$. Si suppone soltanto che il linguaggio sia universale, cioè che un programma possa eseguire un altro programma di cui riceve il testo, e che un programma possa scrivere il testo di un altro programma.
+Indichiamo con $p(x)$ il risultato del programma di testo $p$ eseguito sull’ingresso $x$. Supponiamo soltanto che il linguaggio sia universale, cioè che un programma possa eseguire un altro programma di cui riceve il testo, e che un programma possa scrivere il testo di un altro programma.
 
 **Proposizione (Kleene, 1938).** Per ogni programma $t$ con due ingressi esiste un programma $e$ tale che, per ogni ingresso $x$, $e(x) = t(e, x)$.
 
@@ -24,7 +24,7 @@ Si indichi con $p(x)$ il risultato del programma di testo $p$ eseguito sull’in
 
 ∎
 
-Nella dimostrazione il testo $g$ è eseguito come programma e nello stesso tempo passato come dato a sé stesso: è il nastro di von Neumann, letto due volte. Il teorema dice che un programma può sempre comportarsi come se conoscesse il proprio testo, qualunque cosa voglia farne.
+Nella dimostrazione il testo $g$ è eseguito come programma e nello stesso tempo passato come dato a sé stesso: è il nastro di von Neumann, letto due volte. Il teorema dice che un programma può sempre comportarsi come se conoscesse il proprio testo, qualunque cosa voglia farne. Il lettore della lezione sulla fiducia vi riconoscerà la frase che si ricopia da sé, e chi conosce la logica vi riconoscerà l’enunciato con cui Gödel fece parlare l’aritmetica di sé stessa: il lemma di diagonalizzazione e il teorema di Kleene sono due forme della stessa idea, una descrizione usata una volta come oggetto e una volta come nome dell’oggetto.
 
 Le scelte di $t$ danno tre casi noti. Con $t(p, x) = p$ si ottiene un programma che stampa sé stesso; in Python uno dei più noti è la riga `s='s=%r;print(s%%s)';print(s%s)`, nella quale la stringa `s` serve una volta da modello e una volta da dato: il segnaposto `%r` vi inserisce la rappresentazione della stringa stessa fra apici, e `%%` diventa un solo segno di percentuale, sicché la stampa riproduce la riga carattere per carattere. Con $t(p, x)$ uguale a «scrivi $p$ in fondo al programma $x$» si ottiene un programma che si copia in un altro, cioè il nucleo di un virus. Con $t$ che interroga un rilevatore sul testo $p$ e fa il contrario della sua risposta si ottiene il programma con cui Fred Cohen dimostrò, nel 1984, che nessun rilevatore riconosce tutti i virus, come espone il capitolo «Proprio ed estraneo» di Ars Cybernetica: la proposizione garantisce che quel programma esiste. Nel 1988 Leonard Adleman, che aveva suggerito a Cohen il nome di virus, costruì sulla teoria di Kleene una definizione astratta dei virus. Il compilatore di Thompson, nella lezione sulla fiducia, è un quarto caso: riconosce sé stesso e si riproduce.
 
@@ -52,7 +52,7 @@ La proposizione indica invece una proprietà che ogni ambiente universale possie
 
 ## Domanda: Un linguaggio senza virus {#linguaggio}
 
-Si potrebbe progettare un linguaggio di programmazione nel quale nessun programma possa copiare sé stesso? Si dica quali ipotesi della proposizione occorrerebbe togliere, che cosa si perderebbe, e quali alternative indicava Cohen.
+Si potrebbe progettare un linguaggio di programmazione nel quale nessun programma possa copiare sé stesso? Il lettore dica quali ipotesi della proposizione occorrerebbe togliere, che cosa si perderebbe, e quali alternative indicava Cohen.
 
 ```risposta
 **Le ipotesi.** La dimostrazione usa due capacità: eseguire un programma di cui si riceve il testo, e scrivere il testo di un programma. Per impedire la costruzione occorre togliere una delle due, oppure togliere la possibilità di scrivere il risultato in un luogo dal quale verrà eseguito.
@@ -64,7 +64,7 @@ Si potrebbe progettare un linguaggio di programmazione nel quale nessun programm
 
 ## Problema: Un rilevatore impossibile {#rilevatore}
 
-Si supponga che esista un programma $R$ che termina sempre e che, ricevuto il testo di un programma $p$, risponde «sì» se $p$, eseguito su un ingresso vuoto, stampa il proprio testo, e «no» altrimenti. Usando la proposizione, si dimostri che $R$ non può esistere. Si dica poi che cosa ha in comune la dimostrazione con quella di Cohen.
+Supponiamo che esista un programma $R$ che termina sempre e che, ricevuto il testo di un programma $p$, risponde «sì» se $p$, eseguito su un ingresso vuoto, stampa il proprio testo, e «no» altrimenti. Il lettore dimostri, usando la proposizione, che $R$ non può esistere, e dica che cosa ha in comune la dimostrazione con quella di Cohen.
 
 ```svolgimento
 **La costruzione.** Sia $t(p, x)$ il programma che esegue $R$ su $p$: se la risposta è «sì» stampa il carattere 0, altrimenti stampa $p$. Per la proposizione esiste $e$ con $e(x) = t(e, x)$ per ogni $x$, in particolare per l’ingresso vuoto.
